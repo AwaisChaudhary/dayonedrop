@@ -554,3 +554,11 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - Links in: footer, /tools, /games-by-genre-2027, FH6/Road Kings/new game pages.
 - Checked: node --check, preview + live build, seo_audit clean (live), Playwright 1280/390 on 7 pages (no errors, no overflow, filters work).
 - IndexNow pending https://getdayonedrop.com/racing-games-2027 https://getdayonedrop.com/games-like-forza-horizon https://getdayonedrop.com/games/indycar-racing-the-game https://getdayonedrop.com/games/clutch https://getdayonedrop.com/games/crazy-taxi-world-tour https://getdayonedrop.com/games-by-genre-2027 https://getdayonedrop.com/games/forza-horizon-6 https://getdayonedrop.com/tools
+
+## 2026-11-29 (scheduled demand run, second pass)
+- NEW https://getdayonedrop.com/open-world-games-2027 : "upcoming open world games 2027". 14 open-world games from games.json (Ananta, Demon Tides, FH6 PS5, Sagas of Lumin, Outward 2, Fable, Kirby, Everbloom, Clutch, Honkai: Nexus Anima, Pokémon Winds and Waves, State of Decay 3, Witcher 3 Songs of the Past, MH Wilds Ascendance) with console filter + add-to-list, countdown, Fable / Pokémon / Switch 2 / PS5 / Xbox+PC / TES6-Witcher 4 / after GTA 6 H2s, console table, FAQ.
+- NEW https://getdayonedrop.com/co-op-games-2027 : "upcoming co-op games 2027". 13 co-op/multiplayer games with mode notes, console filter, countdown, couch co-op / online / Duskbloods / State of Decay 3 / party / Hunters Gathering H2s, console table, FAQ.
+- DATA: +1 Rockbeasts (January 2027; Gematsu, Playnews). Board 119.
+- Links in: footer, /tools, /games-by-genre-2027 related list, related boxes on every listed game page, cross-links between the two new pages.
+- Checked: node --check, preview + live build, seo_audit clean, Playwright 1280/390 on 6 pages (no errors, no overflow, console filter works).
+- IndexNow pending https://getdayonedrop.com/open-world-games-2027 https://getdayonedrop.com/co-op-games-2027 https://getdayonedrop.com/games-by-genre-2027 https://getdayonedrop.com/tools https://getdayonedrop.com/months/january-2027

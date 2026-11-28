@@ -4174,6 +4174,32 @@
     }
    ],
    "sources": "SEGA (8 Jun 2026), Gematsu (7 Jun 2026), TechRadar, Engadget, Shacknews"
+  },
+  {
+   "slug": "rockbeasts",
+   "title": "Rockbeasts",
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Lichthund",
+   "genre": "Management RPG",
+   "page": false,
+   "facts": [
+    "Due in January 2027; no exact day yet.",
+    "Coming to PS5, Xbox Series X|S, PC (Steam) and the original Switch.",
+    "A rock band management RPG set in an alternate 1990s America: take a grunge band from the garage to stadiums.",
+    "Made by Lichthund in Warsaw, with Critical Role as co-publisher.",
+    "Iggy Pop and Critical Role's Matthew Mercer are in the voice cast.",
+    "A free demo is on Steam."
+   ],
+   "history": [],
+   "date": null,
+   "window": "January 2027",
+   "month": 1,
+   "status": "window",
+   "about": "A 90s rock band management RPG from Lichthund, co-published by Critical Role, with Iggy Pop in the cast. Free Steam demo out now."
   }
  ]
 }

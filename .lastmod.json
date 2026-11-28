@@ -1,6 +1,6 @@
 {
 "about.html": [
-"21a7839aba160e25",
+"1e3d8e32cb58e83a",
 "2026-11-29"
 ],
 "after-gta-6.html": [
@@ -20,7 +20,11 @@
 "2026-11-29"
 ],
 "calendar.html": [
-"983b5d707fbc562b",
+"78e4d7240c9bbf6d",
+"2026-11-29"
+],
+"co-op-games-2027.html": [
+"1c93760f3a0d10d2",
 "2026-11-29"
 ],
 "countdown.html": [
@@ -48,7 +52,7 @@
 "2026-11-27"
 ],
 "exclusives-2027.html": [
-"ef62cc9ef41a1906",
+"f4643b0205cbac72",
 "2026-11-29"
 ],
 "fighting-games-2027.html": [
@@ -60,7 +64,7 @@
 "2026-11-29"
 ],
 "game-pass-2027.html": [
-"f8a4971d418f8e30",
+"9c1d90b57b270df2",
 "2026-11-29"
 ],
 "games-2028.html": [
@@ -68,7 +72,7 @@
 "2026-11-29"
 ],
 "games-by-genre-2027.html": [
-"664cd41122adddb5",
+"5f55b3bb4c1db601",
 "2026-11-29"
 ],
 "games-december-2026.html": [
@@ -188,11 +192,11 @@
 "2026-11-29"
 ],
 "games-without-release-date-2027.html": [
-"98b74f73145b196a",
+"17e134e32536708b",
 "2026-11-29"
 ],
 "games.html": [
-"389c8acecc95ee55",
+"8da91f451deacb6d",
 "2026-11-29"
 ],
 "games/007-first-light.html": [
@@ -200,19 +204,19 @@
 "2026-11-29"
 ],
 "games/ananta.html": [
-"492ef27814164ff2",
+"447a619731c9f9fb",
 "2026-11-29"
 ],
 "games/clutch.html": [
-"4272471d86ac06b8",
+"9eb6698a181b092b",
 "2026-11-29"
 ],
 "games/crazy-taxi-world-tour.html": [
-"d28e610f3a3222ba",
+"f8844808161116c2",
 "2026-11-29"
 ],
 "games/danganronpa-2x2.html": [
-"82a28c47d8343248",
+"5e4a0412b337d531",
 "2026-11-29"
 ],
 "games/exodus.html": [
@@ -220,7 +224,7 @@
 "2026-11-29"
 ],
 "games/fable.html": [
-"292929ceed9bac49",
+"12e1895616c76f6d",
 "2026-11-29"
 ],
 "games/final-fantasy-vii-revelation.html": [
@@ -228,15 +232,15 @@
 "2026-11-29"
 ],
 "games/final-fantasy-xiv-evercold.html": [
-"d0dfea8740536f97",
+"369d1c47f332be4c",
 "2026-11-29"
 ],
 "games/forza-horizon-6.html": [
-"3571debc77c13f9e",
+"ae929bbd31324971",
 "2026-11-29"
 ],
 "games/game-of-thrones-war-for-westeros.html": [
-"434a5c8c3d6e8410",
+"5b65b67436942d77",
 "2026-11-29"
 ],
 "games/god-of-war-laufey.html": [
@@ -248,19 +252,19 @@
 "2026-11-29"
 ],
 "games/indycar-racing-the-game.html": [
-"fa306681c5f4b5bf",
+"c8bd17e0c8397d67",
 "2026-11-29"
 ],
 "games/kingdom-hearts-iv.html": [
-"74c6511fc5dbb9f3",
+"ad298d6ecf867f2c",
 "2026-11-29"
 ],
 "games/kirby-and-the-world-beyond.html": [
-"760649b1806af7f5",
+"26839b2d85439d9c",
 "2026-11-29"
 ],
 "games/lords-of-the-fallen-ii.html": [
-"338e7d3e49701984",
+"662c02f11f032804",
 "2026-11-29"
 ],
 "games/metro-2039.html": [
@@ -268,11 +272,11 @@
 "2026-11-29"
 ],
 "games/metroid-ravenous.html": [
-"e1969ebbeb1d1f83",
+"47f5422dd0f92757",
 "2026-11-29"
 ],
 "games/monster-hunter-wilds-ascendance.html": [
-"f84be4e9f78ffcc1",
+"8e40c856aeb8d908",
 "2026-11-29"
 ],
 "games/persona-4-revival.html": [
@@ -280,39 +284,39 @@
 "2026-11-29"
 ],
 "games/pokemon-winds-and-waves.html": [
-"69ca310eb66974d7",
+"a994ded16b935ab6",
 "2026-11-29"
 ],
 "games/resident-evil-veronica.html": [
-"73bb63af23f3f111",
+"7d471cd8675d3bfb",
 "2026-11-29"
 ],
 "games/spyro-a-realm-beyond.html": [
-"56efa9d5a88186d0",
+"92deea6385e83c81",
 "2026-11-29"
 ],
 "games/squadron-42.html": [
-"0e88d08ecce1ca07",
+"68f96472b0e79c4d",
 "2026-11-29"
 ],
 "games/state-of-decay-3.html": [
-"719fd79db00425b9",
+"fe10efe3e31c0e4e",
 "2026-11-29"
 ],
 "games/stranger-than-heaven.html": [
-"47177b5b24ac39dc",
+"884319cf9f96fa99",
 "2026-11-29"
 ],
 "games/the-duskbloods.html": [
-"920bde2e21d69a00",
+"1c7a54693aebf2ff",
 "2026-11-29"
 ],
 "games/the-witcher-3-songs-of-the-past.html": [
-"73ad69e655243383",
+"49e9eeb5066ab5df",
 "2026-11-29"
 ],
 "games/titan-quest-ii.html": [
-"52b5069b6bd0290e",
+"5365b9d489bcd90f",
 "2026-11-29"
 ],
 "games/tomb-raider-legacy-of-atlantis.html": [
@@ -320,23 +324,23 @@
 "2026-11-29"
 ],
 "games/until-dawn-2.html": [
-"380d564f02d5b3de",
+"96de0850d13f6b93",
 "2026-11-29"
 ],
 "games/warhammer-40-000-dark-heresy.html": [
-"a1d9c7940f4f95e4",
+"acc6b4ca66bda2ed",
 "2026-11-29"
 ],
 "games/witchbrook.html": [
-"40e49227a0459f2c",
+"f38cff9c5f94962c",
 "2026-11-29"
 ],
 "games/wo-long-2.html": [
-"8ada69f68a488501",
+"d0be34810797b2f3",
 "2026-11-29"
 ],
 "games/xenoblade-genesis.html": [
-"2d5292f9f8d3e8c1",
+"6699a41e5a499fcc",
 "2026-11-29"
 ],
 "gta-6-pc-release-date.html": [
@@ -352,7 +356,7 @@
 "2026-11-29"
 ],
 "index.html": [
-"1f3f8e0c69483337",
+"6792256f6276bd70",
 "2026-11-29"
 ],
 "kids-movies-2027.html": [
@@ -360,7 +364,7 @@
 "2026-11-29"
 ],
 "last-gen-games-2027.html": [
-"5931275c03db63cd",
+"0cb12e405400afdc",
 "2026-11-29"
 ],
 "later-2027.html": [
@@ -376,7 +380,7 @@
 "2026-11-29"
 ],
 "months/january-2027.html": [
-"2a6d0a79e3ffb652",
+"662ed217713c59b0",
 "2026-11-29"
 ],
 "months/june-2027.html": [
@@ -415,20 +419,24 @@
 "d02a4eb092dc8328",
 "2026-11-29"
 ],
+"open-world-games-2027.html": [
+"73df5c64567bb033",
+"2026-11-29"
+],
 "platforms/pc.html": [
-"6cdf446822d2d6a5",
+"4543f6a34eb757b1",
 "2026-11-29"
 ],
 "platforms/ps5.html": [
-"e15737fdde93d132",
+"4613ac8880187c47",
 "2026-11-29"
 ],
 "platforms/switch-2.html": [
-"57566984ca3bac8b",
+"e36db938d651037d",
 "2026-11-29"
 ],
 "platforms/xbox-series.html": [
-"a7315535ecc26aa3",
+"0e80aaaa06e2870a",
 "2026-11-29"
 ],
 "privacy.html": [
@@ -452,7 +460,7 @@
 "2026-11-29"
 ],
 "rpgs-2027.html": [
-"a42ac471463b0193",
+"540220b9c75d41e8",
 "2026-11-29"
 ],
 "shooter-games-2027.html": [
@@ -468,7 +476,7 @@
 "2026-11-29"
 ],
 "tools.html": [
-"137a65cfb4b6f86b",
+"aacf5cf2b7d03fe8",
 "2026-11-29"
 ],
 "winter-2027-anime.html": [
@@ -476,7 +484,7 @@
 "2026-11-29"
 ],
 "xbox-games-showcase-2027.html": [
-"ad645513615ced95",
+"dd01755f70292475",
 "2026-11-29"
 ]
 }
