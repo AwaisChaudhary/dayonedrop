@@ -562,3 +562,10 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - Links in: footer, /tools, /games-by-genre-2027 related list, related boxes on every listed game page, cross-links between the two new pages.
 - Checked: node --check, preview + live build, seo_audit clean, Playwright 1280/390 on 6 pages (no errors, no overflow, console filter works).
 - IndexNow pending https://getdayonedrop.com/open-world-games-2027 https://getdayonedrop.com/co-op-games-2027 https://getdayonedrop.com/games-by-genre-2027 https://getdayonedrop.com/tools https://getdayonedrop.com/months/january-2027
+
+## AUDIT 2026-11-29 (daily technical SEO pass)
+- Found (seo_audit.py + extended checks incl. games/, months/, platforms/, 124 pages): 1 title at 61 chars (/dlc-2027), 3 meta descriptions at 161-162 chars (/games-like-monster-hunter, /horror-movies-2027, /racing-games-2027). No broken links, orphans, pages under 3 inbound links, dup titles/descriptions, missing breadcrumbs, FAQ JSON-LD mismatches or image attribute gaps. robots.txt + sitemap.xml valid (122 URLs).
+- Fixed at source (build.py): title trimmed to 55, the 3 descriptions trimmed to 120-160. Re-audit clean.
+- Remaining: none.
+- Checked 390px render: /dlc-2027, /racing-games-2027: no JS errors, no overflow.
+- IndexNow pending: https://getdayonedrop.com/dlc-2027 https://getdayonedrop.com/games-like-monster-hunter https://getdayonedrop.com/horror-movies-2027 https://getdayonedrop.com/racing-games-2027

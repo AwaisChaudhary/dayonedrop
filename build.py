@@ -3568,7 +3568,7 @@ hm_faq = [("What horror movies are coming out in 2027?", f"We track {len(HMOV)}:
           ("When does Paranormal Activity 8 come out?", "It has been reported for 21 May 2027 and later for 22 October 2027. Paramount has not confirmed a date."),
           ("Is Gremlins 3 coming out in 2027?", "No. Warner Bros. moved it from 19 November 2027 to 6 October 2028.")]
 page("horror-movies-2027.html", "Horror Movies 2027: Every Upcoming Scary Movie Date",
-     f"Horror movies 2027 release dates: The Exorcist: Martyrs (12 Mar), A Quiet Place Part III (30 Jul), The Conjuring: First Communion (10 Sep), Blair Witch. {len(HMOV)} films.",
+     f"Horror movies 2027 release dates: The Exorcist: Martyrs (12 Mar), A Quiet Place Part III (30 Jul), The Conjuring: First Communion (10 Sep). {len(HMOV)} films.",
      _hm_body, 0, hm_faq, crumbs=[("Home", DOMAIN + "/"), ("Upcoming movies 2027", canon("movies-2027.html")), ("Horror movies 2027", canon("horror-movies-2027.html"))])
 
 # --- Disney movies 2027 ---
@@ -5720,7 +5720,7 @@ mh_faq = [("What games are like Monster Hunter?", _and([x[0] for x in LIKE_MH]) 
           ("Is there a Monster Hunter 7?", "Not announced. The next release is the Wilds expansion, Ascendance, in 2027."),
           ("What hunting games come out in 2027?", _and([g["title"] + " (" + nice_date(g) + ")" for g in _mh_soon]) + ".")]
 page("games-like-monster-hunter.html", "Games Like Monster Hunter: 10 Picks & Ascendance 2027",
-     "Games like Monster Hunter on PS5, Xbox, Switch 2 and PC: Rise, World, Wild Hearts, God Eater 3, plus the Wilds Ascendance expansion (2027) and Wilds on Switch 2.",
+     "Games like Monster Hunter on PS5, Xbox, Switch 2 and PC: Rise, World, Wild Hearts, God Eater 3, plus the Wilds Ascendance expansion (2027) and Switch 2.",
      mh_body, 0, mh_faq, crumbs=[("Home", DOMAIN + "/"), ("2027 games by genre", canon("games-by-genre-2027.html")), ("Games like Monster Hunter", canon("games-like-monster-hunter.html"))])
 
 # ---------------- GAMES LIKE ASSASSIN'S CREED (28 Nov 2026, demand: "games like assassin's creed", "assassin's creed hexe release date", "next assassin's creed", DEMAND N74) ----------------
@@ -5929,7 +5929,7 @@ dlc_faq = [("What DLC is coming out in 2027?", "Guild Wars Afterlife (13 Jan), F
            ("Is there Cyberpunk 2077 DLC in 2027?", "No. No expansion after Phantom Liberty is announced; CD Projekt Red is working on Cyberpunk 2."),
            ("When is the next Pokopia DLC?", "Expansion Pass Part 2: Dazzling Decorations on 9 December 2026. Part 3 follows in 2027."),
            ("When does Civilization 7 Earthrise come out?", "In 2027. Firaxis has not given a month.")]
-page("dlc-2027.html", "DLC 2027: Every Expansion Coming (Witcher 3, Starfield, More)",
+page("dlc-2027.html", "DLC 2027: Every Expansion Coming (Witcher 3, Starfield)",
      "Every DLC and expansion coming in 2027: Witcher 3 Songs of the Past, Monster Hunter Wilds Ascendance, FFXIV Evercold, Starfield, Civ VII Earthrise and Pokopia.",
      dlc_body, 0, dlc_faq, crumbs=[("Home", DOMAIN + "/"), ("2027 games by genre", canon("games-by-genre-2027.html")), ("DLC 2027", canon("dlc-2027.html"))])
 
@@ -6185,7 +6185,7 @@ rc_faq = [("What racing games are coming out in 2027?", f"We track {len(_rc)}: "
           ("When does Crazy Taxi: World Tour come out?", "In 2027 on PS5, Xbox Series X|S, Switch 2 and PC. SEGA has not given a month."),
           ("Is there an F1 game in 2027?", "Yes. EA and Codemasters say F1 27 comes out in 2027; there was no F1 26. No date or platforms yet.")]
 page("racing-games-2027.html", "Racing Games 2027: Every Upcoming Driving Game Date",
-     "Every racing game coming in 2027: Forza Horizon 6 on PS5 (26 Jan), IndyCar (early 2027), Clutch (spring), Crazy Taxi: World Tour and F1 27, with a console filter.",
+     "Every racing game coming in 2027: Forza Horizon 6 on PS5 (26 Jan), IndyCar (early 2027), Clutch (spring), Crazy Taxi and F1 27, with a console filter.",
      _rc_body, 0, rc_faq, crumbs=[("Home", DOMAIN + "/"), ("2027 games by genre", canon("games-by-genre-2027.html")), ("Racing games 2027", canon("racing-games-2027.html"))])
 
 
