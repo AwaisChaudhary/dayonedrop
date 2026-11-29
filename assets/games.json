@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "games": [
   {
    "slug": "armatus",
@@ -2748,27 +2748,74 @@
    ],
    "dev": "Capcom",
    "genre": "Action platformer",
-   "page": false,
+   "page": true,
    "facts": [
-    "A new mainline Mega Man game from Capcom, announced at The Game Awards 2025.",
-    "Coming to PS5, Xbox Series X|S, Switch 2 and PC, and also to PS4, Xbox One and the original Switch.",
-    "Set for spring 2027; no exact date yet."
+    "Capcom announced it at The Game Awards on 11 December 2025 as the twelfth mainline Mega Man game.",
+    "Release window: spring 2027. Capcom has not given an exact day yet.",
+    "Platforms: PS5, Xbox Series X|S, Switch 2 and PC (Steam and Epic Games Store), plus PS4, Xbox One and the original Switch.",
+    "It is a side-scrolling 2D action platformer in the classic style, with a new cel-shaded art style.",
+    "Proto Man is a second playable character. He fights up close with a shield and a heat gauge to manage, while Mega Man uses ranged shots.",
+    "The Custom Chip system lets you pick support chips before a stage, such as a one-hit barrier, an auto-charging Mega Buster or a Rush jump boost.",
+    "Override is a time-limited powered-up form for both heroes that refills as you defeat enemies.",
+    "Mega Man and Proto Man amiibo launch alongside the game. Capcom has not said what they do yet.",
+    "2027 is the 40th anniversary of Mega Man, which started in 1987. Capcom ran a fan contest to design one of the new Robot Masters."
    ],
    "history": [
     {
-     "when": "Dec 2025",
-     "text": "Announced at The Game Awards for 2027."
+     "when": "11 Dec 2025",
+     "text": "Announced at The Game Awards 2025 for 2027, with a fan Robot Master design contest."
     },
     {
-     "when": "Sep 2026",
-     "text": "Window narrowed to spring 2027."
+     "when": "Aug 2026",
+     "text": "Proto Man shown as a playable character (Gamescom Opening Night Live trailer, per Final Weapon)."
+    },
+    {
+     "when": "9 Sep 2026",
+     "text": "Window narrowed to spring 2027 in the Nintendo Direct; Mega Man and Proto Man amiibo announced; Epic Games Store added for PC."
+    },
+    {
+     "when": "16 Sep 2026",
+     "text": "Shown at the Capcom Spotlight for Tokyo Game Show 2026."
     }
    ],
    "date": null,
    "window": "Spring 2027",
    "month": 4,
    "status": "window",
-   "about": "Capcom's new Mega Man action platformer, out in spring 2027 on new and last-gen consoles."
+   "about": "The twelfth mainline Mega Man game: a classic 2D action platformer with a cel-shaded look and Proto Man as a second playable hero. Capcom has it set for spring 2027 on PS5, Xbox Series X|S, Switch 2, PC, PS4, Xbox One and Switch, in the series' 40th anniversary year.",
+   "sources": "Capcom via Gematsu (11 Dec 2025, 9 Sep 2026), VGC (12 Dec 2025), Final Weapon (9 Sep 2026), Worthplaying hands-on preview (23 Sep 2026)",
+   "seo_title": "Mega Man: Dual Override Release Date: Spring 2027 (Switch 2, PS5)",
+   "qa_note": "It is the twelfth mainline game, Proto Man is playable, and it also comes to PS4, Xbox One and Switch.",
+   "faq": [
+    [
+     "What is the Mega Man: Dual Override release date?",
+     "Spring 2027. Capcom has not announced an exact day yet."
+    ],
+    [
+     "Is Mega Man: Dual Override on Switch 2?",
+     "Yes. It is coming to Switch 2 and the original Switch, as well as PS5, PS4, Xbox Series X|S, Xbox One and PC."
+    ],
+    [
+     "Is Mega Man: Dual Override on PS4 and Xbox One?",
+     "Yes. Capcom confirmed PS4 and Xbox One versions alongside the new consoles."
+    ],
+    [
+     "Is Proto Man playable in Mega Man: Dual Override?",
+     "Yes. Proto Man is the second playable character, with close-range shield attacks and a heat gauge."
+    ],
+    [
+     "Is Mega Man: Dual Override 2D?",
+     "Yes. It is a side-scrolling 2D action platformer in the classic Mega Man style, with a cel-shaded art style."
+    ],
+    [
+     "Is Mega Man: Dual Override Mega Man 12?",
+     "Capcom calls it the twelfth mainline Mega Man game, so it follows Mega Man 11 (2018), but its name is Dual Override."
+    ],
+    [
+     "Is there a Mega Man: Dual Override amiibo?",
+     "Yes. Mega Man and Proto Man amiibo launch alongside the game in spring 2027. What they unlock has not been announced."
+    ]
+   ]
   },
   {
    "slug": "the-expanse-osiris-reborn",
@@ -2799,20 +2846,27 @@
    "genre": "Creature-collecting RPG",
    "page": false,
    "facts": [
-    "A final closed beta starts on 25 November 2026.",
-    "Console versions have not been confirmed."
+    "HoYoverse announced the spring 2027 launch window on 5 November 2026.",
+    "Coming to PC, iOS and Android. No console version has been announced.",
+    "An open-world creature-catching adventure RPG where Anima fight in auto-chess style strategy battles.",
+    "The final closed beta began on 25 November 2026 on PC, iOS and Android, with limited places and a data wipe at the end. It covers the starting town Iia, the Nexus Arena competitive mode, a player RV and Anima habitats.",
+    "No exact release day yet."
    ],
    "history": [
     {
-     "when": "Nov 2026",
-     "text": "Spring 2027 launch window announced"
+     "when": "5 Nov 2026",
+     "text": "Spring 2027 launch window and final closed beta announced."
+    },
+    {
+     "when": "25 Nov 2026",
+     "text": "Final closed beta began on PC, iOS and Android."
     }
    ],
    "date": null,
    "window": "Spring 2027",
    "month": 4,
    "status": "window",
-   "about": "Honkai: Nexus Anima is HoYoverse's open-world creature-collecting game, due in spring 2027 on PC (and mobile)."
+   "about": "Honkai: Nexus Anima is HoYoverse's open-world creature-catching RPG with auto-chess style battles, due in spring 2027 on PC, iOS and Android."
   },
   {
    "slug": "kirby-and-the-world-beyond",

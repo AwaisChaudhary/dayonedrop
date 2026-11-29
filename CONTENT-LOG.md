@@ -633,3 +633,10 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - Links in: footer, two games-like hub lists, games-like-skyrim, games-like-the-witcher-3, related boxes on Witchbrook / Fable / Persona 4 Revival / Songs of the Past guides.
 - Checked: node --check, preview + live build, seo_audit, Playwright 1280/390 on 5 pages (no errors, no overflow, filter works).
 - IndexNow pending https://getdayonedrop.com/games-like-hogwarts-legacy https://getdayonedrop.com/games/god-of-war-laufey https://getdayonedrop.com/games-like-skyrim https://getdayonedrop.com/games/witchbrook
+
+## 2026-11-30 (scheduled demand run, first pass; indexing-first rule: 1 new page)
+- NEW GUIDE https://getdayonedrop.com/games/mega-man-dual-override : "mega man dual override release date" / "switch 2" / "ps4" / "proto man" / "mega man 12". Quick answer (spring 2027, no day), 9 facts (12th mainline, 7 platforms incl. Epic, 2D cel-shaded, Proto Man shield + heat gauge, Custom Chips, Override, amiibo, 40th anniversary + fan Robot Master contest), 4-step history, 7 FAQs. Sources: Capcom via Gematsu (11 Dec 2025, 9 Sep 2026), VGC, Final Weapon, Worthplaying preview.
+- REFRESH https://getdayonedrop.com/games-like-pokemon : "When does Honkai: Nexus Anima come out?" H2 (PC/iOS/Android, final closed beta 25 Nov, no console) + 2 FAQs; removed an unsourced free-to-play line. Honkai facts/history updated in games.json.
+- Links in: footer, platformer-games-2027 Mega Man H2, biggest-games-2027 (BIG_WHY), calendar/platform/genre lists via _glink; guide links out to platformer, last-gen and family pages.
+- Checked: node --check, preview + live build, seo_audit (1 pre-existing desc note), Playwright 1280/390 on 5 pages (no errors, no overflow).
+- IndexNow pending https://getdayonedrop.com/games/mega-man-dual-override https://getdayonedrop.com/games-like-pokemon https://getdayonedrop.com/platformer-games-2027 https://getdayonedrop.com/biggest-games-2027
