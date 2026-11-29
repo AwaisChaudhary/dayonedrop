@@ -1230,6 +1230,32 @@
    "month": 2
   },
   {
+   "slug": "lets-build-a-dungeon",
+   "title": "Let's Build a Dungeon",
+   "platforms": [
+    "PC"
+   ],
+   "dev": "",
+   "genre": "Management sim",
+   "page": false,
+   "facts": [
+    "Starts Steam Early Access on PC on 11 February 2027.",
+    "A game-development sim: you run a studio making an MMORPG, and the RPG you build is playable.",
+    "Date announced in September 2026 around Tokyo Game Show (PC Gamer, RPGamer, Automaton)."
+   ],
+   "history": [
+    {
+     "when": "Sep 2026",
+     "text": "Early Access date set for 11 February 2027."
+    }
+   ],
+   "date": "2027-02-11",
+   "window": "",
+   "month": 2,
+   "status": "dated",
+   "about": "A game-studio sim where you build and run your own MMORPG, and the RPG you make is actually playable. Steam Early Access on 11 February 2027."
+  },
+  {
    "slug": "tomb-raider-legacy-of-atlantis",
    "title": "Tomb Raider: Legacy of Atlantis",
    "date": "2027-02-12",

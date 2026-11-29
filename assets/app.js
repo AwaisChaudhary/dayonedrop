@@ -412,6 +412,40 @@
   }
 
   /* Fighting games 2027: console filter, add to list */
+  /* which console for 2027: tick games, get best console and pair */
+  var wct = $("#wc-tool");
+  if (wct) {
+    var WPL = ["PS5", "Xbox Series X|S", "PC", "Switch 2"], wbox = $$("input[type=checkbox]", wct), wout = $("#wc-out");
+    var wesc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    var wname = function (b) { var sp = b.parentNode.querySelector("span"); return sp ? sp.textContent : b.value; };
+    var won = function (b, p) { return ("|" + b.getAttribute("data-p") + "|").indexOf("|" + p + "|") > -1; };
+    var drawWc = function () {
+      var pick = wbox.filter(function (b) { return b.checked; });
+      try { localStorage.setItem("dod-wc", JSON.stringify(pick.map(function (b) { return b.value; }))); } catch (err) {}
+      if (!pick.length) { wout.innerHTML = '<div class="empty">Tick at least one game above.</div>'; return; }
+      var score = WPL.map(function (p) { return [p, pick.filter(function (b) { return won(b, p); }).length]; }).sort(function (a, b) { return b[1] - a[1]; });
+      var html = '<div class="row"><span><strong>Best single console for your ' + pick.length + " game" + (pick.length === 1 ? "" : "s") + ": " + wesc(score[0][0]) + "</strong></span><b>" + score[0][1] + " of " + pick.length + "</b></div>";
+      html += score.slice(1).map(function (x) { return '<div class="row"><span>' + wesc(x[0]) + "</span><b>" + x[1] + " of " + pick.length + "</b></div>"; }).join("");
+      var miss = pick.filter(function (b) { return !won(b, score[0][0]); });
+      if (miss.length) {
+        var best = null;
+        for (var i = 0; i < WPL.length; i++) for (var j = i + 1; j < WPL.length; j++) {
+          var n = pick.filter(function (b) { return won(b, WPL[i]) || won(b, WPL[j]); }).length;
+          if (!best || n > best[2]) best = [WPL[i], WPL[j], n];
+        }
+        html += miss.map(function (b) { return '<div class="row hot"><span>Not on ' + wesc(score[0][0]) + ": " + wesc(wname(b)) + ' <span class="muted">(' + wesc(WPL.filter(function (p) { return won(b, p); }).join(", ")) + ")</span></span><b>Miss</b></div>"; }).join("");
+        html += '<div class="row"><span>Best pair: <strong>' + wesc(best[0]) + " + " + wesc(best[1]) + "</strong></span><b>" + best[2] + " of " + pick.length + "</b></div>";
+      } else html += '<div class="row"><span>' + wesc(score[0][0]) + " plays every game you picked.</span><b>All</b></div>";
+      wout.innerHTML = html;
+    };
+    var wsaved = []; try { wsaved = JSON.parse(localStorage.getItem("dod-wc") || "[]") || []; } catch (err) {}
+    wbox.forEach(function (b) { if (wsaved.indexOf(b.value) > -1) b.checked = true; b.addEventListener("change", drawWc); });
+    $("#wc-big").addEventListener("click", function () { wbox.forEach(function (b) { b.checked = b.parentNode.hasAttribute("data-big"); }); drawWc(); });
+    $("#wc-star").addEventListener("click", function () { wbox.forEach(function (b) { b.checked = WL.indexOf(b.value) > -1; }); drawWc(); if (!WL.length) toast("Your ★ list is empty. Star games on the board first."); });
+    $("#wc-clear").addEventListener("click", function () { wbox.forEach(function (b) { b.checked = false; }); drawWc(); });
+    drawWc();
+  }
+
   var fgt = $("#fg-tool");
   if (fgt) {
     var fsel = store.get("dod-fg", { p: "" }) || { p: "" };

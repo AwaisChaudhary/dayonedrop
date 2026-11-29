@@ -598,3 +598,11 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - IndexNow pending https://getdayonedrop.com/metroidvania-games-2027 https://getdayonedrop.com/platformer-games-2027 https://getdayonedrop.com/games-like-hollow-knight https://getdayonedrop.com/games-by-genre-2027 https://getdayonedrop.com/tools https://getdayonedrop.com/
 - 2026-11-29 04:35 UTC IndexNow FLUSHED (daily traffic check 29 Nov)
 - 29 Nov 11:20 PKT growth strategist: NEW HUB /new-tv-shows (35 confirmed premieres Dec 2026-Jan 2027 from existing TV_DEC/TV_JAN data, next-up list, new series, by-month links, FAQ). Linked from footer, January TV page, related lists. IndexNow pending https://getdayonedrop.com/new-tv-shows
+
+## 2026-11-29 (scheduled demand run, fifth pass)
+- NEW TOOL https://getdayonedrop.com/which-console-2027 : "which console should I buy" (holiday buying peak). Tick 2027 games -> best console, counts, misses, best pair; console table, single-console big games, PS5 vs Switch 2, PC coverage, every pair ranked, last-gen counts, FAQ.
+- NEW https://getdayonedrop.com/family-games-2027 : "family games 2027" / "switch 2 games for kids". 14 picks with console filter, add-to-list, countdown, younger kids / play together / Pokémon / Kirby / age rating H2s, console table, FAQ.
+- DATA: +1 Let's Build a Dungeon (11 Feb 2027 PC EA; PC Gamer, RPGamer, Automaton). Board 128. REFRESH /months/february-2027 via data.
+- Links in: footer, /tools (card + list), every platform page, /exclusives-2027, /cozy-games-2027, /kids-movies-2027, big game guides, family game guides.
+- Checked: node --check, preview + live build, seo_audit, Playwright 1280/390 on 6 pages (no errors, no overflow, picker and filter work).
+- IndexNow pending https://getdayonedrop.com/which-console-2027 https://getdayonedrop.com/family-games-2027 https://getdayonedrop.com/tools https://getdayonedrop.com/months/february-2027 https://getdayonedrop.com/exclusives-2027 https://getdayonedrop.com/platforms/switch-2
