@@ -606,3 +606,10 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - Links in: footer, /tools (card + list), every platform page, /exclusives-2027, /cozy-games-2027, /kids-movies-2027, big game guides, family game guides.
 - Checked: node --check, preview + live build, seo_audit, Playwright 1280/390 on 6 pages (no errors, no overflow, picker and filter work).
 - IndexNow pending https://getdayonedrop.com/which-console-2027 https://getdayonedrop.com/family-games-2027 https://getdayonedrop.com/tools https://getdayonedrop.com/months/february-2027 https://getdayonedrop.com/exclusives-2027 https://getdayonedrop.com/platforms/switch-2
+
+## 2026-11-29 (scheduled demand run, sixth pass)
+- NEW https://getdayonedrop.com/spring-2027-anime : "spring 2027 anime" / "april 2027 anime" / "anime 2027". 13 confirmed April 2027 shows (Anime Eiga list + 1 English outlet each), new/returning + Crunchyroll filter, Kagurabachi / Gundam RG XARX-ZERO / Skip and Loafer S2 / Dangers in My Heart S3 / Crunchyroll / "What anime is coming out in 2027?" H2s, FAQ.
+- NEW https://getdayonedrop.com/games-like-expedition-33 : "games like clair obscur expedition 33". 12 picks with platform + style filter, 2027 turn-based RPGs + Persona 4 Revival countdown, combat / Switch 2 (not announced) / sequel-DLC / GOTY 2025 H2s, FAQ.
+- Links in: footer (both), winter 2027 anime, new TV shows hub, rpgs-2027, jrpgs-2027, games-like-persona, tools, game-awards-2026, related boxes on 8 turn-based game pages.
+- Checked: node --check, preview + live build, seo_audit clean (live), Playwright 1280/390 on 6 pages (no errors, no overflow, filters work).
+- IndexNow pending https://getdayonedrop.com/spring-2027-anime https://getdayonedrop.com/games-like-expedition-33 https://getdayonedrop.com/winter-2027-anime https://getdayonedrop.com/games-like-persona https://getdayonedrop.com/jrpgs-2027 https://getdayonedrop.com/tools
