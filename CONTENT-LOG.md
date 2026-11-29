@@ -586,3 +586,13 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - Fixed: games.json re-sorted by month then date (Rockbeasts, Wild Wild Eden and others had been appended at the end).
 - Left out: Girls' Frontline: The Lunasia Covenant (2027, iOS/Android only); Goodbye Seoul (early 2027 PC, Gematsu only so far); Canyons (November 2027 PS5/Xbox/PC, Gematsu only verified; re-check); Resident Evil Veronica fall 2027 (report only, stays "2027"); Pokémon Winds and Waves delay (report only); ReVamp (Gematsu 25 Mar vs Rogueliker 27 Mar, still conflicting); Warhammer Blood Bowl (PC Gamer/games.gg "early 2027" vs God is a Geek "spring 2027"); Garten of Banban 9 2027 (single source).
 - Checked build: node --check, preview + live build, Playwright on index, calendar, PS5, PC, June 2027 (no page errors; The Backworld on index/calendar/PC/June).
+
+## 2026-11-29 (scheduled demand run, fourth pass)
+- NEW https://getdayonedrop.com/metroidvania-games-2027 : "upcoming metroidvania games 2027". 7 games (Lelu, Metroid Ravenous, Mariachi Legends, Bloodstained: The Scarlet Engagement, Blighted, City of None, Iron Bramble) with console filter + add-to-list, countdown, Metroid Ravenous / Bloodstained / City of None / co-op / Switch 2 / PS5-Xbox-PC H2s, console table, FAQ.
+- NEW https://getdayonedrop.com/platformer-games-2027 : "upcoming platformer games 2027". 9 games (Demon Tides, Trine 6, Petal Runner, Kirby and the World Beyond, Spyro, Mega Man: Dual Override, Gravity Circuit 2, Kidbash, N Plus Infinity Times Two), 3D / 2D / co-op / Switch 2 H2s, FAQ.
+- DATA: +4 City of None, Iron Bramble, N Plus Infinity Times Two, Kidbash: Super Legend. Board 127.
+- REFRESH /games-like-hollow-knight: 2027 metroidvania list 4 -> 7, new "Is there a new game from the Celeste developers?" H2, link to the new page.
+- FIX assets/app.js: console filters split platform lists on "|", so "Xbox Series X|S" never matched (Xbox chip showed 0 on the board, games, month, genre and list pages). Now matched with delimiters. Checked board, games, January, horror, RPG and list pages.
+- Links in: footer, /tools, /games-by-genre-2027 related list, related boxes on every listed game page, cross-links between the two new pages.
+- Checked: node --check, preview + live build, seo_audit clean, Playwright 1280/390 (no errors, no overflow, filters work).
+- IndexNow pending https://getdayonedrop.com/metroidvania-games-2027 https://getdayonedrop.com/platformer-games-2027 https://getdayonedrop.com/games-like-hollow-knight https://getdayonedrop.com/games-by-genre-2027 https://getdayonedrop.com/tools https://getdayonedrop.com/

@@ -130,7 +130,7 @@
         var ps = (r.dataset.plat || "").split("|"), ok;
         if (plat === "all") ok = true;
         else if (plat === "watch") ok = WL.indexOf(r.dataset.slug) > -1;
-        else ok = ps.indexOf(plat) > -1;
+        else ok = ("|" + ps.join("|") + "|").indexOf("|" + plat + "|") > -1;
         r.hidden = !ok; if (ok) shown++;
       });
       var em = $("#board-empty"); if (em) em.hidden = shown > 0;
@@ -334,7 +334,7 @@
     var drawRpg = function () {
       var n = 0;
       rrows.forEach(function (r) {
-        var ok = (!rplat || r.getAttribute("data-plat").split("|").indexOf(rplat) > -1) && (!rsty || r.getAttribute("data-rpg-style") === rsty);
+        var ok = (!rplat || ("|" + r.getAttribute("data-plat") + "|").indexOf("|" + rplat + "|") > -1) && (!rsty || r.getAttribute("data-rpg-style") === rsty);
         r.hidden = !ok; if (ok) n++;
       });
       $$("#rpg-list .sec-head + .out").forEach(function (box) {
@@ -361,7 +361,7 @@
     var drawGen = function () {
       var n = 0;
       grows.forEach(function (r) {
-        var ok = (!gsel.p || r.getAttribute("data-plat").split("|").indexOf(gsel.p) > -1) && (!gsel.g || r.getAttribute("data-genre") === gsel.g);
+        var ok = (!gsel.p || ("|" + r.getAttribute("data-plat") + "|").indexOf("|" + gsel.p + "|") > -1) && (!gsel.g || r.getAttribute("data-genre") === gsel.g);
         r.hidden = !ok; if (ok) n++;
       });
       $$("#gen-list [data-gsec]").forEach(function (sec) {
@@ -388,7 +388,7 @@
     var drawHor = function () {
       hshown = [];
       hrows.forEach(function (r) {
-        var ok = (!hsel.p || r.getAttribute("data-hplat").split("|").indexOf(hsel.p) > -1) && (!hsel.d || r.getAttribute("data-hdated") === "1");
+        var ok = (!hsel.p || ("|" + r.getAttribute("data-hplat") + "|").indexOf("|" + hsel.p + "|") > -1) && (!hsel.d || r.getAttribute("data-hdated") === "1");
         r.hidden = !ok; if (ok) hshown.push(r.getAttribute("data-slug"));
       });
       $$("[data-hor-p]", hot).forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-hor-p") === hsel.p ? "true" : "false"); });
@@ -419,7 +419,7 @@
     var drawFg = function () {
       fshown = [];
       frows.forEach(function (r) {
-        var ok = !fsel.p || r.getAttribute("data-fplat").split("|").indexOf(fsel.p) > -1;
+        var ok = !fsel.p || ("|" + r.getAttribute("data-fplat") + "|").indexOf("|" + fsel.p + "|") > -1;
         r.hidden = !ok; if (ok) fshown.push(r.getAttribute("data-slug") || "");
       });
       $$("[data-fg-p]", fgt).forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-fg-p") === fsel.p ? "true" : "false"); });
@@ -500,7 +500,7 @@
     var drawTb = function () {
       tshown = [];
       trows.forEach(function (r) {
-        var ok = (!tsel.p || r.getAttribute("data-plat").split("|").indexOf(tsel.p) > -1) && (!tsel.b || r.getAttribute("data-bk") === tsel.b);
+        var ok = (!tsel.p || ("|" + r.getAttribute("data-plat") + "|").indexOf("|" + tsel.p + "|") > -1) && (!tsel.b || r.getAttribute("data-bk") === tsel.b);
         r.hidden = !ok; if (ok) tshown.push(r.getAttribute("data-slug"));
       });
       $$("[data-tb-p]", tbt).forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-tb-p") === tsel.p ? "true" : "false"); });
@@ -700,7 +700,7 @@
     var giRun = function () {
       var q = (giQ.value || "").trim().toLowerCase(), n = 0;
       giRows.forEach(function (r) {
-        var ok = (giP === "all" || (r.dataset.plat || "").split("|").indexOf(giP) > -1)
+        var ok = (giP === "all" || ("|" + (r.dataset.plat || "") + "|").indexOf("|" + giP + "|") > -1)
           && (giS === "all" || (giS === "delayed" ? r.dataset.st === "delayed" : (giS === "dated") === (r.dataset.dated === "1")))
           && (!q || (r.dataset.q || "").indexOf(q) > -1);
         r.hidden = !ok; if (ok) n++;
@@ -777,7 +777,7 @@
     var drawDec = function () {
       var n = 0, next = null;
       drows.forEach(function (r) {
-        var ok = !dp || (dp === "big" ? r.hasAttribute("data-big") : r.getAttribute("data-plat").split("|").indexOf(dp) > -1);
+        var ok = !dp || (dp === "big" ? r.hasAttribute("data-big") : ("|" + r.getAttribute("data-plat") + "|").indexOf("|" + dp + "|") > -1);
         r.hidden = !ok; r.classList.remove("hot");
         if (ok) { n++; if (!next && r.getAttribute("data-dec-date") > dtoday) next = r; }
       });
@@ -802,7 +802,7 @@
     var drawMo = function () {
       mshown = []; var now = Date.now(), nx = null, nxd = 0;
       mrows.forEach(function (r) {
-        var ok = !mp || (mp === "big" ? r.hasAttribute("data-mo-big") : r.getAttribute("data-mo-plat").split("|").indexOf(mp) > -1);
+        var ok = !mp || (mp === "big" ? r.hasAttribute("data-mo-big") : ("|" + r.getAttribute("data-mo-plat") + "|").indexOf("|" + mp + "|") > -1);
         r.hidden = !ok; r.classList.remove("hot");
         if (ok) {
           mshown.push(r.getAttribute("data-mo-slug"));
@@ -848,7 +848,7 @@
         b.hidden = en < wtoday;
         var lbl = $(".wk-lbl", b); if (lbl) lbl.textContent = st === wthis ? "This week · " : st === wnext ? "Next week · " : "";
         $$("[data-wk-date]", b).forEach(function (r) {
-          var ok = !wp || (wp === "big" ? r.hasAttribute("data-big") : r.getAttribute("data-plat").split("|").indexOf(wp) > -1);
+          var ok = !wp || (wp === "big" ? r.hasAttribute("data-big") : ("|" + r.getAttribute("data-plat") + "|").indexOf("|" + wp + "|") > -1);
           r.hidden = !ok; r.classList.remove("hot");
           if (ok) {
             n++;

@@ -2313,6 +2313,37 @@
    "sources": "RPG Site (1 Jul 2026), RPGamer (Jul 2026)"
   },
   {
+   "slug": "kidbash-super-legend",
+   "title": "Kidbash: Super Legend",
+   "date": null,
+   "window": "Early 2027",
+   "month": 3,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Authentic Remixes, Fat Raccoon, Level Up (published by Acclaim)",
+   "genre": "Action platformer",
+   "status": "window",
+   "page": false,
+   "about": "A roguelike action platformer with a 90s cartoon look, published by the revived Acclaim. Due in early 2027 on consoles and PC.",
+   "facts": [
+    "Published by Acclaim.",
+    "Roguelike action platformer with a nostalgic 90s style.",
+    "Coming to PS5, Xbox Series X|S, Switch 2 and PC (plus last-gen consoles).",
+    "Release window: early 2027."
+   ],
+   "history": [
+    {
+     "when": "May 2026",
+     "text": "Announced for early 2027."
+    }
+   ],
+   "sources": "Gematsu, Nintendo Life (May 2026)"
+  },
+  {
    "slug": "exodus",
    "title": "Exodus",
    "date": "2027-04-07",
@@ -4320,6 +4351,98 @@
     }
    ],
    "sources": "Gematsu (4 Sep 2026), Automaton (4 Sep 2026)"
+  },
+  {
+   "slug": "city-of-none",
+   "title": "City of None",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Extremely OK Games",
+   "genre": "Metroidvania",
+   "status": "window",
+   "page": false,
+   "about": "A 2D metroidvania from Extremely OK Games, the studio of Celeste co-creator Maddy Thorson, where you switch between a spirit form and a human form to take back a fallen city. Due in 2027 on PC and Switch 2.",
+   "facts": [
+    "Made by Extremely OK Games, led by Celeste co-creator Maddy Thorson.",
+    "You swap between a spirit form and a human form to explore.",
+    "Announced in April 2026 for PC (Steam) with a 2027 release window.",
+    "Switch and Switch 2 versions were added in October 2026."
+   ],
+   "history": [
+    {
+     "when": "Apr 2026",
+     "text": "Announced for PC with a 2027 window."
+    },
+    {
+     "when": "Oct 2026",
+     "text": "Switch and Switch 2 versions announced."
+    }
+   ],
+   "sources": "Game Informer, Gematsu, Kotaku (Apr 2026); GamingBolt (Oct 2026)"
+  },
+  {
+   "slug": "iron-bramble",
+   "title": "Iron Bramble",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Rusted Moss team (published by PLAYISM)",
+   "genre": "Metroidvania",
+   "status": "window",
+   "page": false,
+   "about": "A fast 'momentum metroidvania' from the makers of Rusted Moss: swing with a grappling hook through a cyber-gothic world. Due in 2027 on PC (Steam).",
+   "facts": [
+    "From the developers of the grappling-hook shooter metroidvania Rusted Moss.",
+    "Published by PLAYISM.",
+    "Built around momentum and a grappling hook.",
+    "Coming to PC (Steam) in 2027."
+   ],
+   "history": [
+    {
+     "when": "May 2026",
+     "text": "Announced for PC with a 2027 window."
+    }
+   ],
+   "sources": "Gematsu, Famitsu, Time Extension (May 2026)"
+  },
+  {
+   "slug": "n-plus-infinity-times-two",
+   "title": "N Plus Infinity Times Two",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Metanet Software",
+   "genre": "Platformer",
+   "status": "window",
+   "page": false,
+   "about": "The multiplayer-focused follow-up to the precision platformer N++, from Metanet Software. Due in 2027 on PS5, Xbox Series X|S, Switch 2 and PC.",
+   "facts": [
+    "Made by Metanet Software, the two-person team behind N++.",
+    "Built around local and online multiplayer races and co-op.",
+    "Announced in June 2026 for PS5, Xbox Series X|S, Switch 2 and PC.",
+    "Release window: 2027."
+   ],
+   "history": [
+    {
+     "when": "Jun 2026",
+     "text": "Announced for 2027."
+    }
+   ],
+   "sources": "Gematsu, PC Gamer, Engadget (Jun 2026)"
   }
  ]
 }
