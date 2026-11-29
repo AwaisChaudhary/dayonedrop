@@ -649,3 +649,9 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - Floating filter bar mirrors a page's console/date chips once the tool scrolls away; jump-to-month nav is sticky; 36px chips (44px on touch), calmer delayed pulse.
 - Checked: SEO diff vs 6896bc8 on 139 pages = 0 (titles, descriptions, canonicals, robots, JSON-LD, H1s, main+footer links, rel attrs, ad slots, AdSense, GA, all visible words kept); Playwright 390px: 0 JS errors, 0 overflow; filters still work through the floating bar; seo_audit unchanged. Live check from the sandbox was blocked (proxy 403), push to main confirmed.
 - Score: 9/10. Left for next time: game guide pages untouched beyond nav; pass-card tiles are still letter blocks, not art.
+
+## 2026-11-30 (scheduled demand run, second pass)
+- NEW guide: /games/outward-2 (Outward 2 Early Access 8 Feb 2027, PC; 10 facts, 7 FAQs, quick answer; footer link). Demand: 'outward 2 release date' pages at Playnews/Allkeyshop/GSMgotech.
+- DATA: The Wolf Among Us 2 (2027, PS5/XSX/Switch 2/PC + Xbox One/Switch) added to games.json (Gematsu, VGC, PC Gamer).
+- REFRESH: /games-without-release-date-2027 + H2 'When does The Wolf Among Us 2 come out?' + 2 FAQs.
+- IndexNow pending https://getdayonedrop.com/games/outward-2 https://getdayonedrop.com/games-without-release-date-2027 https://getdayonedrop.com/months/february-2027

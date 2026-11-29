@@ -1180,22 +1180,63 @@
    "dev": "Nine Dots Studio",
    "genre": "Survival RPG",
    "status": "delayed",
-   "page": false,
-   "about": "Nine Dots Studio's open-world survival RPG sequel, starting Steam Early Access on 8 February 2027 after a delay from 2026.",
+   "page": true,
+   "about": "Nine Dots Studio's open-world survival RPG sequel, set again in the world of Aurai, where you play an ordinary adventurer rather than a chosen hero. It starts Early Access on PC (Steam, Epic Games Store and GOG) on 8 February 2027, after a delay from July 2026.",
    "facts": [
-    "Sequel to the 2019 survival RPG Outward from Nine Dots Studio.",
-    "Launches in Early Access on PC (Steam) on 8 February 2027.",
-    "Delayed from 2026 into 2027 less than a month before its planned launch."
+    "Early Access starts on 8 February 2027 on PC, through Steam, Epic Games Store and GOG.",
+    "No console versions have been announced. Early Access is PC only.",
+    "It was due in July 2026 but Nine Dots delayed it into 2027 in June 2026, less than a month before launch, saying the game was not yet good enough to charge money for.",
+    "The first Early Access build has three fully playable regions and three starting scenarios. Nine Dots expects 12 to 18 months in Early Access before the full release.",
+    "Co-op: two-player split-screen and online co-op are on the feature list, like the first Outward.",
+    "You pick one of three starting scenarios and eleven backgrounds, and you play an ordinary adventurer, not a chosen hero.",
+    "A full-year seasonal cycle changes four areas, each with its own biome, and merchants and NPCs can move with the seasons.",
+    "New systems: passive skills that grow from what you do (the Exercise system), ritual spellcasting, weapon movesets, a backpack inventory, and a pack mule you can earn.",
+    "Getting knocked out has consequences, as in the first game, instead of a simple reload.",
+    "An open beta for testers has run since 7 June 2026."
    ],
    "history": [
     {
      "when": "Jun 2026",
-     "text": "Early Access delayed from 2026 into 2027."
+     "text": "Early Access delayed from July 2026 into 2027 (announced 16 June on Steam)."
     },
     {
      "when": "Oct 2026",
-     "text": "Early Access date set for 8 February 2027."
+     "text": "Early Access date set for 8 February 2027 on Steam, Epic Games Store and GOG."
     }
+   ],
+   "no_preorder": true,
+   "sources": "Nine Dots Studio via Gematsu (8 Oct 2026), GamingBolt (9 Oct 2026), RPGamer (Oct 2026), PC Gamer (16 Jun 2026)",
+   "seo_title": "Outward 2 Release Date: Early Access 8 February 2027 (PC)",
+   "qa_note": "It is Early Access, PC only for now, with split-screen and online co-op for two players.",
+   "faq": [
+    [
+     "When does Outward 2 come out?",
+     "Outward 2 starts Early Access on PC on 8 February 2027. The full 1.0 release is expected after 12 to 18 months in Early Access, so not before 2028."
+    ],
+    [
+     "Is Outward 2 coming to PS5 or Xbox?",
+     "Not yet. Only the PC Early Access version (Steam, Epic Games Store and GOG) has been announced. The first Outward did come to consoles, but Nine Dots has not confirmed console plans for Outward 2."
+    ],
+    [
+     "Does Outward 2 have split-screen co-op?",
+     "Yes. Two-player split-screen and online co-op are on the official feature list."
+    ],
+    [
+     "Why was Outward 2 delayed?",
+     "Nine Dots delayed it in June 2026, less than a month before its July launch. The studio said that sticking to the plan might deliver a game that did not meet players' expectations."
+    ],
+    [
+     "How long will Outward 2 be in Early Access?",
+     "Nine Dots expects 12 to 18 months. The first build has three playable regions and three starting scenarios."
+    ],
+    [
+     "Is there an Outward 2 beta?",
+     "An open beta for testers has been running since 7 June 2026."
+    ],
+    [
+     "How much does Outward 2 cost?",
+     "The price has not been announced yet. We will add it once it is on the store pages."
+    ]
    ]
   },
   {
@@ -4675,6 +4716,42 @@
     }
    ],
    "sources": "Gematsu, PC Gamer, Engadget (Jun 2026)"
+  },
+  {
+   "slug": "the-wolf-among-us-2",
+   "title": "The Wolf Among Us 2",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "Switch 2",
+    "PC"
+   ],
+   "lastgen": [
+    "Xbox One",
+    "Switch"
+   ],
+   "dev": "Telltale Games",
+   "genre": "Narrative adventure",
+   "status": "delayed",
+   "page": false,
+   "about": "Telltale's long-awaited sequel to its 2013 fairy-tale noir adventure. Bigby Wolf is back as sheriff of Fabletown in modern New York, with Snow White central to the story. Set for 2027.",
+   "facts": [
+    "Coming in 2027 to PS5, Xbox Series X|S, Switch 2 and PC (Steam, Epic Games Store), plus Xbox One and the original Switch.",
+    "Made by Telltale Games with PM Studios as co-publisher.",
+    "Set after the first game in Fabletown, modern-day New York, with Bigby Wolf as sheriff.",
+    "First announced years ago and missed earlier 2023 and 2025 targets. The 2027 window was given at Summer Game Fest on 5 June 2026.",
+    "A remaster of the original The Wolf Among Us was announced for holiday 2026."
+   ],
+   "history": [
+    {
+     "when": "Jun 2026",
+     "text": "Re-revealed at Summer Game Fest with a 2027 window after missing 2023 and 2025."
+    }
+   ],
+   "sources": "Gematsu (5 Jun 2026), VGC (5 Jun 2026), PC Gamer (Jun 2026)"
   }
  ]
 }
