@@ -1076,3 +1076,75 @@
   $$("[data-bf-f]", t).forEach(function (c) { c.addEventListener("click", function () { sel = c.getAttribute("data-bf-f"); draw(); }); });
   draw(); setInterval(draw, 30000);
 })();
+
+/* UI layer (29 Nov 2026): nav dropdowns, board clip, "more" toggles, floating filter bar */
+(function () {
+  "use strict";
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  /* dropdowns: click to open, Escape / outside click to close */
+  var dds = $$(".navdd");
+  function closeAll(except) { dds.forEach(function (d) { if (d !== except) { d.classList.remove("open"); var b = d.querySelector(".dd-btn"); if (b) b.setAttribute("aria-expanded", "false"); } }); }
+  dds.forEach(function (d) {
+    var b = d.querySelector(".dd-btn");
+    b.addEventListener("click", function (ev) { ev.stopPropagation(); var o = !d.classList.contains("open"); closeAll(d); d.classList.toggle("open", o); b.setAttribute("aria-expanded", o); });
+  });
+  document.addEventListener("click", function (ev) { if (!ev.target.closest(".navdd") && !ev.target.closest(".topbar")) closeAll(); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { var o = document.querySelector(".navdd.open .dd-btn"); closeAll(); if (o) o.focus(); } });
+  var mob = window.matchMedia("(max-width: 820px)");
+  if (mob.matches) { var h = document.querySelector(".navdd.here"); if (h) { h.classList.add("open"); h.querySelector(".dd-btn").setAttribute("aria-expanded", "true"); } }
+
+  /* departures board: show first rows, button reveals all */
+  var board = document.getElementById("board");
+  if (board) {
+    var n = $$("tbody tr", board).length;
+    if (n > 18) {
+      board.classList.add("clip");
+      var wrap = document.createElement("div"); wrap.className = "board-more";
+      var btn = document.createElement("button"); btn.type = "button"; btn.className = "btn line sm"; btn.setAttribute("aria-expanded", "false");
+      btn.textContent = "Show the full board (" + n + " games)";
+      btn.addEventListener("click", function () { var c = board.classList.toggle("clip"); btn.setAttribute("aria-expanded", !c); btn.textContent = c ? "Show the full board (" + n + " games)" : "Show less"; if (c) board.scrollIntoView({ block: "start" }); });
+      wrap.appendChild(btn);
+      var after = board.querySelector(".board-scroll"); after.parentNode.insertBefore(wrap, after.nextSibling);
+    }
+  }
+
+  /* long descriptions: clamp to 2 lines with a "More" toggle */
+  $$(".desc.long").forEach(function (d) {
+    if (d.scrollHeight <= d.clientHeight + 4) return;
+    var b = document.createElement("button"); b.type = "button"; b.className = "more-btn"; b.textContent = "More"; b.setAttribute("aria-expanded", "false");
+    b.addEventListener("click", function () { var o = d.classList.toggle("open"); b.textContent = o ? "Less" : "More"; b.setAttribute("aria-expanded", o); });
+    d.parentNode.insertBefore(b, d.nextSibling);
+  });
+
+  /* floating filter bar: mirrors the page's first filter tool once it scrolls away */
+  if (document.querySelector('nav.chips[aria-label^="Jump"]')) return;
+  var tool = null;
+  $$(".tool").some(function (t) { if (t.querySelectorAll(".chips button.chip").length >= 3) { tool = t; return true; } return false; });
+  if (!tool || !("IntersectionObserver" in window)) return;
+  var sec = tool.closest("section") || tool.parentNode, zone = [sec], hsum = sec.getBoundingClientRect().height, nx = sec.nextElementSibling;
+  while (hsum < window.innerHeight * 1.6 && nx && zone.length < 3) { if (nx.tagName === "SECTION" && !nx.classList.contains("faq") && !nx.classList.contains("nl")) { zone.push(nx); hsum += nx.getBoundingClientRect().height; } else if (nx.tagName === "SECTION") break; nx = nx.nextElementSibling; }
+  if (hsum < window.innerHeight * 1.6) return;
+  var bar = document.createElement("div"); bar.className = "fbar"; bar.setAttribute("aria-hidden", "true");
+  var inner = document.createElement("div"); inner.className = "wrap"; bar.appendChild(inner);
+  var lbl = document.createElement("span"); lbl.className = "fb-lbl"; lbl.textContent = "Filter"; inner.appendChild(lbl);
+  var pairs = [];
+  $$(".chips", tool).forEach(function (grp, gi) {
+    var bs = $$("button.chip", grp); if (!bs.length) return;
+    if (gi) { var s = document.createElement("span"); s.className = "fb-gap"; inner.appendChild(s); }
+    bs.forEach(function (o) {
+      var c = document.createElement("button"); c.type = "button"; c.className = "chip"; c.tabIndex = -1; c.textContent = o.textContent;
+      c.addEventListener("click", function () { o.click(); sync(); });
+      inner.appendChild(c); pairs.push([o, c]);
+    });
+  });
+  function sync() { pairs.forEach(function (p) { p[1].setAttribute("aria-pressed", p[0].getAttribute("aria-pressed") || "false"); }); }
+  sync();
+  new MutationObserver(sync).observe(tool, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
+  document.body.appendChild(bar);
+  var toolOut = false, secIn = true;
+  function upd() { bar.classList.toggle("show", toolOut && secIn); }
+  new IntersectionObserver(function (es) { es.forEach(function (x) { toolOut = !x.isIntersecting && x.boundingClientRect.top < 0; }); upd(); }, { rootMargin: "-62px 0px 0px 0px" }).observe(tool);
+  var vis = zone.map(function () { return false; });
+  var zo = new IntersectionObserver(function (es) { es.forEach(function (x) { vis[zone.indexOf(x.target)] = x.isIntersecting; }); secIn = vis.some(Boolean); upd(); }, { rootMargin: "-140px 0px -40% 0px" });
+  zone.forEach(function (z) { zo.observe(z); });
+})();

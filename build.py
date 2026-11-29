@@ -145,6 +145,12 @@ def plat_text(g):
     return ", ".join(g["platforms"]) if g["platforms"] else "TBC"
 
 
+def plat_chips(g):
+    if not g["platforms"]:
+        return "TBC"
+    return '<span class="pfs">' + '<i class="cm">, </i>'.join(f'<span class="pf">{e(p)}</span>' for p in g["platforms"]) + '</span>'
+
+
 def status_html(g):
     lab = {"dated": "ON TIME", "delayed": "DELAYED", "window": "SCHEDULED"}[g["status"]]
     return f'<span class="stat {g["status"]}">{lab}</span>'
@@ -220,6 +226,258 @@ def write_redirects(root):
 
 # Footer redesign 30 Nov (Awais: footer Site column was 100+ links). Full list lives on /all-pages.
 FOOT_SITE = [('new-games-this-week.html', 'New games this week'), ('later-2027.html', 'Games later in 2027 (May–Dec)'), ('games-without-release-date-2027.html', '2027 games with no release date'), ('countdown.html', 'Game release countdown'), ('games-december-2026.html', 'Games coming out in December 2026'), ('biggest-games-2027.html', 'Biggest games of 2027'), ('after-gta-6.html', 'What to play after GTA 6'), ('games-like-gta-6.html', 'Games like GTA 6'), ('gta-6-pc-release-date.html', 'GTA 6 PC release date'), ('games-like-elden-ring.html', 'Games like Elden Ring'), ('games-like-hollow-knight.html', 'Games like Hollow Knight'), ('games-like-zelda.html', 'Games like Zelda'), ('games-like-stardew-valley.html', 'Games like Stardew Valley'), ('games-like-pokemon.html', 'Games like Pokémon'), ('games-like-minecraft.html', 'Games like Minecraft'), ('games-like-animal-crossing.html', 'Games like Animal Crossing'), ('games-like-fortnite.html', 'Games like Fortnite'), ('games-like-baldurs-gate-3.html', "Games like Baldur's Gate 3"), ('games-like-palworld.html', 'Games like Palworld'), ('games-like-skyrim.html', 'Games like Skyrim'), ('games-like-hades.html', 'Games like Hades'), ('games-like-the-witcher-3.html', 'Games like The Witcher 3'), ('games-like-red-dead-redemption-2.html', 'Games like Red Dead Redemption 2'), ('games-like-cyberpunk-2077.html', 'Games like Cyberpunk 2077'), ('games-like-persona.html', 'Games like Persona 5'), ('games-like-expedition-33.html', 'Games like Expedition 33'), ('games-like-final-fantasy.html', 'Games like Final Fantasy'), ('games-like-resident-evil.html', 'Games like Resident Evil'), ('games-like-silent-hill.html', 'Games like Silent Hill'), ('games-like-mass-effect.html', 'Games like Mass Effect'), ('games-like-god-of-war.html', 'Games like God of War'), ('games-like-ghost-of-tsushima.html', 'Games like Ghost of Tsushima'), ('games-like-monster-hunter.html', 'Games like Monster Hunter'), ('games-like-assassins-creed.html', "Games like Assassin's Creed"), ('games-like-hitman.html', 'Games like Hitman'), ('games-like-horizon.html', 'Games like Horizon Zero Dawn'), ('games-like-hogwarts-legacy.html', 'Games like Hogwarts Legacy'), ('games-like-forza-horizon.html', 'Games like Forza Horizon'), ('cozy-games-2027.html', 'Cozy games of 2027'), ('games/monster-hunter-wilds-ascendance.html', 'Monster Hunter Wilds: Ascendance'), ('games/game-of-thrones-war-for-westeros.html', 'Game of Thrones: War for Westeros'), ('delayed-games-2027.html', 'Delayed games of 2027'), ('release-clashes-2027.html', '2027 release clashes'), ('exclusives-2027.html', '2027 console exclusives'), ('rpgs-2027.html', 'Every RPG of 2027'), ('games-by-genre-2027.html', '2027 games by genre'), ('horror-games-2027.html', 'Horror games of 2027'), ('fighting-games-2027.html', 'Fighting games of 2027'), ('strategy-games-2027.html', 'Strategy games of 2027'), ('shooter-games-2027.html', 'Shooter games of 2027'), ('racing-games-2027.html', 'Racing games of 2027'), ('open-world-games-2027.html', 'Open-world games of 2027'), ('co-op-games-2027.html', 'Co-op games of 2027'), ('jrpgs-2027.html', 'JRPGs of 2027'), ('survival-games-2027.html', 'Survival games of 2027'), ('indie-games-2027.html', 'Indie games of 2027'), ('metroidvania-games-2027.html', 'Metroidvania games of 2027'), ('platformer-games-2027.html', 'Platformer games of 2027'), ('games-2028.html', 'Games coming out in 2028'), ('remakes-2027.html', 'Game remakes of 2027'), ('dlc-2027.html', 'DLC and expansions 2027'), ('game-awards-2026.html', 'Game Awards 2026: 2027 nominees'), ('games/resident-evil-veronica.html', 'Resident Evil Veronica'), ('games/kirby-and-the-world-beyond.html', 'Kirby and the World Beyond'), ('games/xenoblade-genesis.html', 'Xenoblade Genesis'), ('games/the-duskbloods.html', 'The Duskbloods'), ('games/state-of-decay-3.html', 'State of Decay 3'), ('games/lords-of-the-fallen-ii.html', 'Lords of the Fallen 2'), ('games/squadron-42.html', 'Squadron 42'), ('games/ananta.html', 'Ananta (free-to-play)'), ('games/titan-quest-ii.html', 'Titan Quest II'), ('games/warhammer-40-000-dark-heresy.html', 'Warhammer 40K: Dark Heresy'), ('game-pass-2027.html', 'Xbox Game Pass 2027'), ('ps-plus-monthly-games.html', 'PS Plus monthly games'), ('epic-free-games.html', 'Epic free games this week'), ('steam-sale-dates.html', 'Steam sale dates 2026-2027'), ('black-friday-game-sales-2026.html', 'Black Friday 2026 game sales'), ('movies-2027.html', 'Upcoming movies 2027'), ('horror-movies-2027.html', 'Horror movies 2027'), ('disney-movies-2027.html', 'Disney movies 2027'), ('kids-movies-2027.html', 'Kids movies 2027'), ('new-tv-shows.html', 'New TV shows coming out soon'), ('new-tv-shows-december-2026.html', 'New TV shows December 2026'), ('new-tv-shows-january-2027.html', 'New TV shows January 2027'), ('movies-december-2026.html', 'Movies coming out in December 2026'), ('winter-2027-anime.html', 'Winter 2027 anime'), ('spring-2027-anime.html', 'Spring 2027 anime'), ('movies-january-2027.html', 'Movies coming out in January 2027'), ('nintendo-direct.html', 'Next Nintendo Direct'), ('xbox-games-showcase-2027.html', 'Xbox Games Showcase 2027'), ('backlog-planner-2027.html', '2027 backlog planner'), ('which-console-2027.html', 'Which console for 2027 games?'), ('family-games-2027.html', 'Family games of 2027'), ('last-gen-games-2027.html', '2027 games on PS4 and Switch 1'), ('games/hyrule-warriors-age-of-calamity-definitive-edition.html', 'Hyrule Warriors: Age of Calamity DE'), ('games/final-fantasy-xiv-evercold.html', 'FFXIV Evercold'), ('games/spyro-a-realm-beyond.html', 'Spyro: A Realm Beyond'), ('games/007-first-light.html', '007 First Light on Switch 2'), ('games/kingdom-hearts-iv.html', 'Kingdom Hearts 4'), ('games/dragon-ball-xenoverse-3.html', 'Dragon Ball Xenoverse 3'), ('games/danganronpa-2x2.html', 'Danganronpa 2x2'), ('games/pokemon-winds-and-waves.html', 'Pokémon Winds and Waves'), ('games/stranger-than-heaven.html', 'Stranger Than Heaven'), ('games/mega-man-dual-override.html', 'Mega Man: Dual Override'), ('about.html', 'About and contact'), ('privacy.html', 'Privacy policy')]
+# ---------------- UI LAYER (29 Nov 2026 UI upgrade) ----------------
+# Visual-only pass over every page body: board-style list tiles, platform chips, status pills,
+# quick-answer header panel with a month heat strip, and mini calendar strips above one-month lists.
+# It never removes text or links: it only adds classes and decorative (aria-hidden) strips.
+import re as _uire
+_UI_MON = {m: i + 1 for i, m in enumerate(MONTHS)}
+_UI_MS = [m[:3] for m in MONTHS]
+_UI_PLAT = {"PS5", "PS4", "Xbox Series X|S", "Xbox One", "PC", "Switch 2", "Switch 1", "Switch", "Mac", "iOS", "Android", "Xbox", "Mobile", "PS VR2", "Steam Deck", "Linux"}
+_UI_HOT = {"new game", "new season", "new series", "new anime", "announced for game pass", "game pass day one", "only on pc", "switch 2 only", "only on switch 2", "only on ps5", "ps5 only", "new console version"}
+_UI_BY_TITLE = {html.escape(g["title"]): g for g in GAMES}
+
+def _ui_date(txt):
+    """'7 January 2027' -> (2027, 1, 7); 'February 2027' -> (2027, 2, None); else None."""
+    m = _uire.fullmatch(r"(\d{1,2}) ([A-Z][a-z]+) (\d{4})", txt.strip())
+    if m and m.group(2) in _UI_MON:
+        return (int(m.group(3)), _UI_MON[m.group(2)], int(m.group(1)))
+    m = _uire.fullmatch(r"([A-Z][a-z]+) (\d{4})", txt.strip())
+    if m and m.group(1) in _UI_MON:
+        return (int(m.group(2)), _UI_MON[m.group(1)], None)
+    return None
+
+def _ui_plats(seg):
+    pre = ""
+    for p in ("Also on ", "also on ", "New: ", "Old consoles: "):
+        if seg.startswith(p):
+            pre, seg = p, seg[len(p):]
+    parts = seg.split(", ")
+    if parts and all(p in _UI_PLAT for p in parts):
+        chips = '<i class="cm">, </i>'.join(f'<span class="pf">{p}</span>' for p in parts)
+        return (f'<span class="pf-pre">{pre}</span>' if pre else "") + chips
+    return None
+
+def _ui_meta(txt):
+    segs = txt.split(" · ")
+    out = []
+    for i, s in enumerate(segs):
+        pl = _ui_plats(s)
+        low = html.unescape(s).lower()
+        if pl:
+            out.append(f'<span class="pfs">{pl}</span>')
+        elif low in _UI_HOT:
+            out.append(f'<span class="tag hot">{s}</span>')
+        elif low == "delayed":
+            out.append(f'<span class="tag late">{s}</span>')
+        elif i == 0 and len(s) <= 30 and s:
+            out.append(f'<span class="tag">{s}</span>')
+        else:
+            out.append(f'<span>{s}</span>')
+    return '<i class="sep"> · </i>'.join(out)
+
+def _ui_row(row):
+    """row = full '<div class="row"...>...</div>' string with no nested div."""
+    head_end = row.index(">") + 1
+    head, inner = row[:head_end], row[head_end:-6]
+    if 'class="row"' not in head or "<div" in inner:
+        return row
+    if inner.startswith("<span><strong>Quick answer:</strong>"):
+        return head.replace('class="row"', 'class="row qa"') + inner + "</div>"
+    cls = ["row", "tl"]
+    # meta lines -> chips
+    def meta_sub(m):
+        t = m.group(1)
+        if ("<" in t) or len(t) > 150 or (". " in t and " · " not in t):
+            return m.group(0)
+        if " · " in t or _ui_plats(t):
+            return f'<span class="muted meta">{_ui_meta(t)}</span>'
+        return m.group(0)
+    inner = _uire.sub(r'<span class="muted">([^<]*)</span>', meta_sub, inner)
+    inner = _uire.sub(r'<span class="muted">([^<]{170,})</span>', lambda m: f'<span class="muted desc long">{m.group(1)}</span>', inner)
+    # status pill for tracked games
+    sm = _uire.match(r'<span><strong>(.*?)</strong>', inner)
+    if sm and 'class="stat' not in inner:
+        name = _uire.sub(r"<[^>]+>", "", sm.group(1))
+        g = _UI_BY_TITLE.get(name)
+        if g:
+            inner = inner[:sm.end()] + " " + status_html(g) + inner[sm.end():]
+            cls.append("st-" + g["status"])
+    elif 'class="stat delayed' in inner:
+        cls.append("st-delayed")
+    # trailing date flap
+    bm = _uire.search(r'<b(?: class="([^"]*)")?>([^<]{1,40})</b>$', inner)
+    if bm:
+        cls.append("has-d")
+        if _ui_date(bm.group(2)):
+            cls.append("dated-row")
+    head = head.replace('class="row"', f'class="{" ".join(cls)}"', 1)
+    return head + inner + "</div>"
+
+def _ui_rows(body):
+    out, i = [], 0
+    for m in _uire.finditer(r'<div class="row"[^>]*>', body):
+        if m.start() < i:
+            continue
+        end = body.find("</div>", m.end())
+        nxt = body.find("<div", m.end())
+        if end < 0 or (0 <= nxt < end):
+            continue
+        out.append(body[i:m.start()])
+        out.append(_ui_row(body[m.start():end + 6]))
+        i = end + 6
+    out.append(body[i:])
+    return "".join(out)
+
+def _ui_blocks(body):
+    """Yield (start, end) of every <div class="out"...> block (depth-matched)."""
+    for m in _uire.finditer(r'<div class="out"[^>]*>', body):
+        depth, j = 1, m.end()
+        for t in _uire.finditer(r"<div\b|</div>", body[j:]):
+            depth += 1 if t.group(0) == "<div" else -1
+            if depth == 0:
+                yield m.start(), j + t.end()
+                break
+
+def _ui_row_dates(chunk):
+    res = []
+    for m in _uire.finditer(r'<div class="row[^"]*"[^>]*><span><strong>(.*?)</strong>.*?<b(?: class="[^"]*")?>([^<]{1,40})</b></div>', chunk):
+        d = _ui_date(m.group(2))
+        if d:
+            res.append((_uire.sub(r"<[^>]+>", "", m.group(1)), d))
+    return res
+
+def _ui_calstrip(y, mo, days):
+    n = (datetime.date(y + (mo == 12), mo % 12 + 1, 1) - datetime.date(y, mo, 1)).days
+    cells = ""
+    for d in range(1, n + 1):
+        c = days.get(d, 0)
+        wk = datetime.date(y, mo, d).weekday() >= 5
+        lv = 0 if not c else 1 if c == 1 else 2 if c == 2 else 3
+        cells += f'<span class="cs-d l{lv}{" we" if wk else ""}" title="{d} {MONTHS[mo-1]}: {c} release{"s" if c != 1 else ""}"><i>{d}</i></span>'
+    busiest = max(days, key=lambda k: days[k]) if days else None
+    note = f'Busiest day: {busiest} {_UI_MS[mo-1]} ({days[busiest]})' if busiest and days[busiest] > 1 else f'{sum(days.values())} dated'
+    return (f'<div class="calstrip" aria-hidden="true"><div class="cs-top"><span>{_UI_MS[mo-1].upper()} {y}</span><span>{note}</span></div>'
+            f'<div class="cs-days" style="--n:{n}">{cells}</div></div>')
+
+def _ui_heat(counts, label):
+    """counts: ordered list of ((y, m), n) for a run of months."""
+    mx = max(n for _k, n in counts) or 1
+    cells = ""
+    for (y, m), n in counts:
+        lv = 0 if n == 0 else min(4, 1 + int(3 * n / mx - 1e-9)) if n else 0
+        cells += f'<span class="hm l{lv}"><b></b><i>{_UI_MS[m-1]}</i></span>'
+    return f'<div class="heat" aria-hidden="true"><span class="heat-lbl">{label}</span><div class="heat-row" style="--n:{len(counts)}">{cells}</div></div>'
+
+def _ui_header(body):
+    """Quick-answer panel: add a key-numbers bar and month heat strip after it (list pages)."""
+    m = _uire.search(r'<div class="out"[^>]*><div class="row qa">.*?</div></div>', body, _uire.S)
+    if not m:
+        return body
+    seen = {}
+    for name, d in _ui_row_dates(body):
+        seen.setdefault(name, d)
+    if len(seen) < 5:
+        return body
+    ms = collections.Counter((y, mo) for y, mo, _d in seen.values())
+    keys = sorted(ms)
+    a, b = keys[0], keys[-1]
+    run, cur = [], a
+    while cur <= b and len(run) < 14:
+        run.append((cur, ms.get(cur, 0)))
+        cur = (cur[0] + (cur[1] == 12), cur[1] % 12 + 1)
+    if len(run) < 2:
+        return body
+    busy = max(run, key=lambda x: x[1])
+    exact = sum(1 for d in seen.values() if d[2])
+    first = min((d for d in seen.values() if d[2]), default=None)
+    last = max((d for d in seen.values() if d[2]), default=None)
+    kn = ((f'<div class="kn"><b>{first[2]} {_UI_MS[first[1]-1]}</b><span>first date</span></div>' if first else "")
+          + (f'<div class="kn"><b>{last[2]} {_UI_MS[last[1]-1]}</b><span>last exact date</span></div>' if last and last != first else "")
+          + f'<div class="kn"><b>{_UI_MS[busy[0][1]-1]}</b><span>busiest month</span></div>')
+    panel = f'<div class="keybar"><div class="kns">{kn}</div>{_ui_heat(run, "When the dates on this page land")}</div>'
+    return body[:m.end()] + panel + body[m.end():]
+
+def _ui_calstrips(body):
+    ins = []
+    for s, t in _ui_blocks(body):
+        ds = [d for _n, d in _ui_row_dates(body[s:t]) if d[2]]
+        if len(ds) < 4 or len({(y, mo) for y, mo, _d in ds}) != 1:
+            continue
+        y, mo = ds[0][0], ds[0][1]
+        ins.append((s, _ui_calstrip(y, mo, collections.Counter(d for _y, _m, d in ds))))
+    for s, html_ in reversed(ins):
+        body = body[:s] + html_ + body[s:]
+    return body
+
+def ui_enhance(body):
+    body = _ui_rows(body)
+    body = _ui_header(body)
+    body = _ui_calstrips(body)
+    return body
+
+def busy_weeks_strip(depth=0):
+    """Home/calendar: 'busiest weeks of 2027' heat strip, one cell per week."""
+    start = datetime.date(2026, 12, 28)
+    wk = collections.Counter()
+    names = collections.defaultdict(list)
+    for g in GAMES:
+        if g["date"] and g["date"].startswith("2027"):
+            d = datetime.date.fromisoformat(g["date"])
+            i = (d - start).days // 7
+            wk[i] += 1
+            names[i].append(g["title"])
+    mx = max(wk.values()) if wk else 1
+    top = sorted(wk, key=lambda i: (-wk[i], i))[:3]
+    cells, labels = "", ""
+    for i in range(53):
+        mon = start + datetime.timedelta(days=7 * i)
+        n = wk.get(i, 0)
+        lv = 0 if n == 0 else min(4, 1 + int(3 * n / mx - 1e-9))
+        tip = f'Week of {mon.day} {_UI_MS[mon.month-1]}: {n} game{"s" if n != 1 else ""}' + (": " + ", ".join(names[i][:4]) if n else "")
+        cells += f'<span class="wk l{lv}{" top" if i in top else ""}" title="{e(tip)}"></span>'
+    for m in range(1, 13):
+        first = datetime.date(2027, m, 1)
+        col = (first - start).days // 7 + 1
+        labels += f'<span style="grid-column:{col}">{_UI_MS[m-1]}</span>'
+    toplist = "".join(f'<li><b>{(start + datetime.timedelta(days=7*i)).day} {_UI_MS[(start + datetime.timedelta(days=7*i)).month-1]}</b> {wk[i]} games: {e(", ".join(names[i][:3]))}{"…" if len(names[i]) > 3 else ""}</li>' for i in sorted(top))
+    return (f'<div class="busy"><div class="busy-head"><h2>Which weeks of 2027 are the busiest?</h2>'
+            f'<p class="muted">Each square is one week. Brighter means more games with an exact date that week.</p></div>'
+            f'<div class="busy-grid" aria-hidden="true">{cells}</div><div class="busy-lbl" aria-hidden="true">{labels}</div>'
+            f'<ol class="busy-top">{toplist}</ol></div>')
+
+# ---- nav with grouped dropdowns ----
+def _nav_groups():
+    mp = month_pages_list()
+    months = [("months/" + MONTH_SLUGS[m - 1] + ".html", MONTHS[m - 1] + " 2027") for m in mp] + [("later-2027.html", "Later in 2027"), ("games-december-2026.html", "December 2026"), ("games-2028.html", "2028")]
+    return [
+        ("games", "Games", [
+            ("Browse", [("games.html", "All games"), ("new-games-this-week.html", "New this week"), ("biggest-games-2027.html", "Biggest of 2027"), ("delayed-games-2027.html", "Delayed games"), ("games-without-release-date-2027.html", "No date yet"), ("dlc-2027.html", "DLC and expansions"), ("all-pages.html", "All pages A–Z")]),
+            ("By month", months),
+            ("By console", [("platforms/" + s + ".html", l) for _p, s, l in PLAT_PAGES_FOOT] + [("exclusives-2027.html", "Exclusives"), ("last-gen-games-2027.html", "PS4 and Switch 1")]),
+            ("By genre", [("games-by-genre-2027.html", "All genres"), ("rpgs-2027.html", "RPGs"), ("jrpgs-2027.html", "JRPGs"), ("horror-games-2027.html", "Horror"), ("shooter-games-2027.html", "Shooters"), ("open-world-games-2027.html", "Open world"), ("co-op-games-2027.html", "Co-op"), ("cozy-games-2027.html", "Cozy"), ("indie-games-2027.html", "Indie"), ("remakes-2027.html", "Remakes")]),
+            ("Games like", [("games-like-gta-6.html", "GTA 6"), ("games-like-elden-ring.html", "Elden Ring"), ("games-like-zelda.html", "Zelda"), ("games-like-stardew-valley.html", "Stardew Valley"), ("games-like-pokemon.html", "Pokémon"), ("games-like-skyrim.html", "Skyrim"), ("after-gta-6.html", "What to play after GTA 6")]),
+        ]),
+        ("screen", "Movies &amp; TV", [
+            ("Movies", [("movies-2027.html", "Movies 2027"), ("movies-december-2026.html", "December 2026"), ("movies-january-2027.html", "January 2027"), ("horror-movies-2027.html", "Horror movies"), ("disney-movies-2027.html", "Disney movies"), ("kids-movies-2027.html", "Kids movies")]),
+            ("TV and anime", [("new-tv-shows.html", "New TV shows"), ("new-tv-shows-december-2026.html", "TV December 2026"), ("new-tv-shows-january-2027.html", "TV January 2027"), ("winter-2027-anime.html", "Winter 2027 anime"), ("spring-2027-anime.html", "Spring 2027 anime")]),
+        ]),
+        ("tools", "Tools", [
+            ("Plan", [("tools.html", "All tools"), ("countdown.html", "Release countdown"), ("backlog-planner-2027.html", "Backlog planner"), ("release-clashes-2027.html", "Release clashes"), ("which-console-2027.html", "Which console?")]),
+            ("Deals and events", [("game-pass-2027.html", "Game Pass 2027"), ("ps-plus-monthly-games.html", "PS Plus monthly"), ("epic-free-games.html", "Epic free games"), ("steam-sale-dates.html", "Steam sale dates"), ("nintendo-direct.html", "Nintendo Direct"), ("xbox-games-showcase-2027.html", "Xbox Showcase 2027"), ("game-awards-2026.html", "Game Awards 2026")]),
+        ]),
+    ]
+
+def nav_html(file, depth):
+    def a(f, n):
+        return f'<a href="{href(f, depth)}"{" aria-current=\"page\"" if f == file else ""}>{n}</a>'
+    items = [f'<li>{a("index.html", "Departures")}</li>', f'<li>{a("calendar.html", "2027 Calendar")}</li>']
+    for gid, label, cols in _nav_groups():
+        here = any(f == file for _h, ls in cols for f, _n in ls) or (gid == "games" and file.startswith(("games/", "months/", "platforms/")))
+        body = "".join(f'<div class="dd-col"><strong>{h}</strong><ul>{"".join(f"<li>{a(f, n)}</li>" for f, n in ls)}</ul></div>' for h, ls in cols)
+        items.append(f'<li class="navdd{" here" if here else ""}"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-{gid}">{label}<span class="dd-car" aria-hidden="true"></span></button>'
+                     f'<div class="dd-panel cols-{len(cols)}" id="dd-{gid}">{body}</div></li>')
+    return "".join(items)
 
 
 def page(file, title, desc, body, depth=0, faqs=None, crumbs=None, extra_ld=None):
@@ -243,7 +501,8 @@ def page(file, title, desc, body, depth=0, faqs=None, crumbs=None, extra_ld=None
     ga = ""
     if GA_ID:
         ga = f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","{GA_ID}");</script>'
-    nav = "".join(f'<li><a href="{href(f, depth)}"{" aria-current=\"page\"" if f == file else ""}>{n}</a></li>' for f, n in NAV)
+    nav = nav_html(file, depth)
+    body = ui_enhance(body)
     tick = "".join(f"<span><b>{e(short_date(g))}</b> {e(g['title'].upper())}</span>" for g in GAMES)
     doc = f'''<!DOCTYPE html>
 <html lang="en">
@@ -308,7 +567,7 @@ def board_rows(depth):
         t = f'<a href="{href("games/" + g["slug"] + ".html", depth)}">{e(g["title"])}</a>' if g["page"] else e(g["title"])
         rows.append(f'''<tr data-slug="{g["slug"]}" data-plat="{e("|".join(g["platforms"]))}">
 <td><button class="star" type="button" data-slug="{g["slug"]}" data-name="{e(g["title"])}" aria-pressed="false">☆</button></td>
-<td class="d"><span>{e(short_date(g))}</span></td><td class="t">{t}</td><td class="p">{e(plat_text(g))}</td>
+<td class="d"><span>{e(short_date(g))}</span></td><td class="t">{t}</td><td class="p">{plat_chips(g)}</td>
 <td class="tminus">--</td><td>{status_html(g)}</td></tr>''')
     return "".join(rows)
 
@@ -387,6 +646,7 @@ home = f'''<header class="hero"><div class="wrap">
 {board(0)}
 <div class="btns" style="margin-top:14px"><button class="btn line sm" type="button" id="share-list">Share my list</button></div>
 </div></section>
+<section class="busy-sec"><div class="wrap">{busy_weeks_strip()}</div></section>
 {AD.format("home-mid")}
 <section><div class="wrap">
 <div class="sec-head"><h2>Which 2027 games have a full guide?</h2><p class="muted">Release history, platforms and countdowns for the games everyone is waiting for.</p></div>
@@ -445,6 +705,7 @@ cal = f'''<header class="hero"><div class="wrap"><span class="kicker">2027 calen
 <p class="lead">Every confirmed date, month by month. Highlighted days have a launch. Games with only a season or year are listed in their likely month.</p>
 <p class="muted" style="margin:0">Last checked {e(UPDATED)} · {len(_cal_dated)} exact dates</p></div></header>
 <section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_cal_quick)}</span></div></div>
+{busy_weeks_strip()}
 <div class="sec-head"><h2>What games come out in each month of 2027?</h2></div><div class="months">{"".join(month_html(m) for m in range(1, 13))}</div></div></section>
 {AD.format("cal-mid")}
 <section><div class="wrap"><div class="sec-head"><h2>How many games launch each month of 2027?</h2></div><div class="out" style="margin-bottom:28px">{_cal_mrows}</div>
