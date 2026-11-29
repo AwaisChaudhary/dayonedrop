@@ -597,3 +597,4 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - Checked: node --check, preview + live build, seo_audit clean, Playwright 1280/390 (no errors, no overflow, filters work).
 - IndexNow pending https://getdayonedrop.com/metroidvania-games-2027 https://getdayonedrop.com/platformer-games-2027 https://getdayonedrop.com/games-like-hollow-knight https://getdayonedrop.com/games-by-genre-2027 https://getdayonedrop.com/tools https://getdayonedrop.com/
 - 2026-11-29 04:35 UTC IndexNow FLUSHED (daily traffic check 29 Nov)
+- 29 Nov 11:20 PKT growth strategist: NEW HUB /new-tv-shows (35 confirmed premieres Dec 2026-Jan 2027 from existing TV_DEC/TV_JAN data, next-up list, new series, by-month links, FAQ). Linked from footer, January TV page, related lists. IndexNow pending https://getdayonedrop.com/new-tv-shows
