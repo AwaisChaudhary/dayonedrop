@@ -235,3 +235,18 @@ footer a:hover { color: var(--amber); }
 [hidden] { display: none !important; }
 .bl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px; }
 .bl-tool-note { font-size: .85rem; }
+
+/* Footer redesign 30 Nov: no 100-link column; full list on /all-pages */
+.foot { grid-template-columns: 1.6fr repeat(5, 1fr); gap: 24px 28px; }
+.foot strong { display: block; margin-bottom: 10px; color: var(--ink, #fff); }
+footer .foot-all { color: var(--amber); font-weight: 700; }
+@media (max-width: 1000px) { .foot { grid-template-columns: 1fr 1fr 1fr; } .foot > div:first-child { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .foot { grid-template-columns: 1fr 1fr; } }
+.ag-q { width: 100%; max-width: 520px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--rule); background: rgba(255,255,255,.04); color: inherit; font: inherit; }
+.ag-jump { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 14px 0 6px; font-size: .92rem; }
+.ag-h { margin-top: 34px; }
+.ag-list { list-style: none; padding: 0; margin: 12px 0 0; columns: 3 240px; column-gap: 32px; }
+.ag-list li { break-inside: avoid; padding: 4px 0; }
+.ag-list a { text-decoration: none; }
+.ag-list a:hover { color: var(--amber); text-decoration: underline; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
