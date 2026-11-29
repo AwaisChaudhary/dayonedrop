@@ -4200,6 +4200,94 @@
    "month": 1,
    "status": "window",
    "about": "A 90s rock band management RPG from Lichthund, co-published by Critical Role, with Iggy Pop in the cast. Free Steam demo out now."
+  },
+  {
+   "slug": "last-harbor",
+   "title": "Last Harbor",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "tinyBuild",
+   "genre": "Survival crafting",
+   "status": "window",
+   "page": false,
+   "about": "tinyBuild's persistent open-world multiplayer survival game set in a zombie-overrun Pacific Northwest, where your base is a boat you build and keep afloat. Coming to PC in 2027.",
+   "facts": [
+    "Announced by tinyBuild in June 2026 for PC (Steam) in 2027; no month yet.",
+    "Your home base is a boat you build, upgrade and maintain, because zombies hold the land.",
+    "A persistent online world: play solo or team up with friends and other players you meet.",
+    "Gunfire draws zombie hordes, which discourages fighting other players.",
+    "Safe harbors with guards let you rent anchorage."
+   ],
+   "history": [
+    {
+     "when": "Jun 2026",
+     "text": "Announced for PC in 2027."
+    }
+   ],
+   "sources": "GamingBolt (6 Jun 2026), Gaming Trend (5 Jun 2026)"
+  },
+  {
+   "slug": "wild-wild-eden",
+   "title": "Wild Wild Eden",
+   "date": null,
+   "window": "Early 2027",
+   "month": 3,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Magnus Games Studio (Shueisha Games)",
+   "genre": "Survival crafting RPG",
+   "status": "window",
+   "page": false,
+   "about": "An open-world survival crafting RPG with monster taming and breeding on a planet of floating islands, starting Steam Early Access in early 2027.",
+   "facts": [
+    "Starts Steam Early Access on PC in early 2027 (the publisher's text says spring 2027).",
+    "Made by Magnus Games Studio and published by Shueisha Games.",
+    "Tame beasts, ride them through the sky and breed them to pass on traits.",
+    "Play solo or online with friends.",
+    "First shown as Project Survival at BitSummit in July 2023."
+   ],
+   "history": [
+    {
+     "when": "Jul 2026",
+     "text": "Named Wild Wild Eden and set for Early Access in early 2027."
+    }
+   ],
+   "sources": "RPG Site (1 Jul 2026), RPGamer (Jul 2026)"
+  },
+  {
+   "slug": "craftopia",
+   "title": "Craftopia",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PC",
+    "Xbox Series X|S"
+   ],
+   "dev": "Pocketpair",
+   "genre": "Survival crafting",
+   "status": "window",
+   "page": false,
+   "about": "Pocketpair's first open-world survival game, made before Palworld, leaves Early Access with a full 1.0 release on PC and Xbox Series X|S in 2027.",
+   "facts": [
+    "Full 1.0 release in 2027 on PC (Steam and Microsoft Store) and Xbox Series X|S; no month yet.",
+    "Made by Pocketpair, the studio behind Palworld.",
+    "It has been in Steam Early Access since 2020.",
+    "The Xbox One version is dropped for 1.0.",
+    "Multiplayer survival with hunting, farming, building, automation and hack-and-slash combat."
+   ],
+   "history": [
+    {
+     "when": "Sep 2026",
+     "text": "1.0 release set for 2027; Xbox One version discontinued."
+    }
+   ],
+   "sources": "Gematsu (4 Sep 2026), Automaton (4 Sep 2026)"
   }
  ]
 }

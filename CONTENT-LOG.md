@@ -569,3 +569,13 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - Remaining: none.
 - Checked 390px render: /dlc-2027, /racing-games-2027: no JS errors, no overflow.
 - IndexNow pending: https://getdayonedrop.com/dlc-2027 https://getdayonedrop.com/games-like-monster-hunter https://getdayonedrop.com/horror-movies-2027 https://getdayonedrop.com/racing-games-2027
+
+## 2026-11-29 (scheduled demand run, third pass)
+- NEW https://getdayonedrop.com/jrpgs-2027 : "upcoming jrpgs 2027" / "jrpg 2027". 12 JRPGs from games.json (Terranigma, Fate/Extra Record, Romancing SaGa 3, Muramasa, Persona 4 Revival, FFXIV Evercold, Atelier Karia, Eternal Anima, FF7 Revelation, Kingdom Hearts IV, Pokémon Winds and Waves, Xenoblade Genesis) with console filter + add-to-list, countdown, turn-based / action / remake / Persona / FF7 / KH4 / Switch 2 / PS5-Xbox / Stranger Than Heaven H2s, console table, FAQ.
+- NEW https://getdayonedrop.com/survival-games-2027 : "upcoming survival games 2027". 6 games (Outward 2, Wild Wild Eden, Into the Dead: Our Darkest Days, State of Decay 3, Last Harbor, Craftopia) with crafting / zombie / co-op notes, console filter, countdown, FAQ.
+- NEW https://getdayonedrop.com/indie-games-2027 : "indie games 2027". 23 indie games with console filter, countdown, January / Witchbrook / metroidvania / cozy / Early Access / Switch 2 H2s, console table, FAQ.
+- DATA: +3 Last Harbor (2027; GamingBolt, Gaming Trend), Wild Wild Eden (Early 2027; RPG Site, RPGamer), Craftopia 1.0 (2027; Gematsu, Automaton). Board 122.
+- REFRESH /rpgs-2027: "What JRPGs come out in 2027?" H2 linking the new page.
+- Links in: footer, /tools, /games-by-genre-2027 related list, related boxes on every JRPG and survival game page.
+- Checked: node --check, preview + live build, seo_audit clean, Playwright 1280/390 on 7 pages (no errors, no overflow, console filter works).
+- IndexNow pending https://getdayonedrop.com/jrpgs-2027 https://getdayonedrop.com/survival-games-2027 https://getdayonedrop.com/indie-games-2027 https://getdayonedrop.com/rpgs-2027 https://getdayonedrop.com/games-by-genre-2027 https://getdayonedrop.com/tools
