@@ -1004,6 +1004,40 @@
    "about": "Action RPG game launching in early 2027."
   },
   {
+   "slug": "tales-of-tuscany",
+   "title": "Tales of Tuscany",
+   "date": "2027-02-02",
+   "window": "2 February 2027",
+   "month": 2,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Nico Papalia / Top Hat Studios",
+   "genre": "RPG",
+   "status": "dated",
+   "page": false,
+   "about": "A comedy open-world RPG with microgame-style moments, from the creator of Athenian Rhapsody. You play a sheep putting Tuscany back together after a wizard wrecks it. Out 2 February 2027.",
+   "facts": [
+    "Follow-up to Athenian Rhapsody (2024) from solo developer Nico Papalia.",
+    "Published by Top Hat Studios.",
+    "Choose-your-own-adventure style story with quick, silly minigames.",
+    "Release date: 2 February 2027 on PS5, Xbox Series X|S and PC (a Switch version is also listed)."
+   ],
+   "history": [
+    {
+     "when": "Apr 2025",
+     "text": "Announced."
+    },
+    {
+     "when": "Nov 2026",
+     "text": "Dated for 2 February 2027."
+    }
+   ],
+   "sources": "Gematsu, RPGamer (Nov 2026)"
+  },
+  {
    "slug": "he-man-and-the-masters-of-the-universe-dragon-pearl-of-destruction",
    "title": "He-Man and the Masters of the Universe: Dragon Pearl of Destruction",
    "platforms": [
@@ -2965,6 +2999,40 @@
    "sources": "Gematsu (2 Jun 2026), Pure Xbox (2 Jun 2026), Car Throttle"
   },
   {
+   "slug": "the-eminence-in-shadow-phantom-echoes",
+   "title": "The Eminence in Shadow: Phantom Echoes",
+   "date": "2027-05-13",
+   "window": "13 May 2027",
+   "month": 5,
+   "platforms": [
+    "PS5",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Team Caravan / NIS America",
+   "genre": "Action roguelite",
+   "status": "dated",
+   "page": false,
+   "about": "An action roguelite based on The Eminence in Shadow anime, and the series' first console game. Several playable characters and a fully voiced story. Out 13 May 2027.",
+   "facts": [
+    "First console game for The Eminence in Shadow series.",
+    "Developed by Team Caravan; published by Aiming, NIS America and Clouded Leopard Entertainment.",
+    "Action roguelite with multiple playable characters and a voiced story mode.",
+    "Release date: 13 May 2027 on PS5, Switch 2 and PC."
+   ],
+   "history": [
+    {
+     "when": "Sep 2026",
+     "text": "Announced for 2027."
+    },
+    {
+     "when": "Nov 2026",
+     "text": "Dated for 13 May 2027."
+    }
+   ],
+   "sources": "Gematsu, Nintendo Everything, VGChartz (Sep-Nov 2026)"
+  },
+  {
    "slug": "god-of-war-laufey",
    "title": "God of War: Laufey",
    "date": "2027-05-20",
@@ -3347,6 +3415,40 @@
    ],
    "seo_title": "Kingdom Hearts 4 Release Date: Late 2027 (PS5, Xbox, PC)",
    "qa_note": "Kingdom Hearts 4 (Square Enix writes it as Kingdom Hearts IV) is the next main game in the series, and its directors have said it will not slip out of 2027."
+  },
+  {
+   "slug": "canyons",
+   "title": "Canyons",
+   "date": null,
+   "window": "November 2027",
+   "month": 11,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "RedRuins Softworks / HypeTrain Digital",
+   "genre": "Co-op shooter",
+   "status": "window",
+   "page": false,
+   "about": "A four-player co-op PvE third-person shooter set in a post-apocalyptic canyon world, where your squad runs a huge Crawler vehicle. Due November 2027.",
+   "facts": [
+    "Four-player co-op PvE third-person shooter with looting.",
+    "Your team captains a mobile base called a Crawler.",
+    "Published by HypeTrain Digital.",
+    "Release window: November 2027 on PS5, Xbox Series X|S and PC."
+   ],
+   "history": [
+    {
+     "when": "Nov 2025",
+     "text": "Revealed with a gameplay teaser."
+    },
+    {
+     "when": "Oct 2026",
+     "text": "Set for November 2027."
+    }
+   ],
+   "sources": "Gematsu, Playnews (Oct 2026)"
   },
   {
    "slug": "pokemon-winds-and-waves",

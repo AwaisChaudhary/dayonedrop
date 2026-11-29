@@ -613,3 +613,9 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - Links in: footer (both), winter 2027 anime, new TV shows hub, rpgs-2027, jrpgs-2027, games-like-persona, tools, game-awards-2026, related boxes on 8 turn-based game pages.
 - Checked: node --check, preview + live build, seo_audit clean (live), Playwright 1280/390 on 6 pages (no errors, no overflow, filters work).
 - IndexNow pending https://getdayonedrop.com/spring-2027-anime https://getdayonedrop.com/games-like-expedition-33 https://getdayonedrop.com/winter-2027-anime https://getdayonedrop.com/games-like-persona https://getdayonedrop.com/jrpgs-2027 https://getdayonedrop.com/tools
+
+## 2026-11-29 (scheduled data check, evening)
+- Checked: "delayed to 2027" news (Showa American Story, Duskbloods, Lords of the Fallen II, Pokémon Winds and Waves: already on the board, no new dates), Gematsu November 2027 release-date posts, morning "left out" list.
+- Added 3 (board now 131): Tales of Tuscany (2 Feb 2027, PS5/Xbox/PC; Gematsu, RPGamer), The Eminence in Shadow: Phantom Echoes (13 May 2027, PS5/Switch 2/PC; Gematsu, Nintendo Everything, VGChartz), Canyons (November 2027, PS5/Xbox/PC; Gematsu, Playnews, now 2 sources).
+- Left out: Tales of Tuscany Switch version (outlets say "Switch", unclear if Switch 2) and mobile (Gematsu only); Goodbye Seoul (still no second outlet with early 2027); ReVamp (Gematsu 25 Mar vs Rogueliker 27 Mar, still conflicting); Warhammer Blood Bowl ("early 2027" vs "spring 2027", unchanged); Lords of the Fallen II exact day (CI Games says it comes in December; re-check); Resident Evil Veronica / Pokémon Winds and Waves reports (unconfirmed).
+- Checked build: node --check, preview + live build, Playwright on index, calendar, PS5, February 2027 (no page errors; new games show).
