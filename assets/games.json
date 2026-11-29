@@ -3903,15 +3903,21 @@
     "Xbox Series X|S",
     "PC"
    ],
-   "dev": "Bandai Namco",
+   "dev": "Bandai Namco (publisher)",
    "genre": "Fighting",
    "status": "window",
-   "page": false,
-   "about": "The next Dragon Ball Xenoverse, set in a new world in Age 1000 with West City as the hub and original characters by Akira Toriyama. Due in 2027.",
+   "page": true,
+   "about": "The third Dragon Ball Xenoverse, a story-driven action RPG set in Age 1000, ten years after the last game, with West City as the hub and new characters by Akira Toriyama. Due in 2027 on PS5, Xbox Series X|S and PC.",
    "facts": [
     "Announced by Bandai Namco at Dragon Ball Games Battle Hour on 19-20 April 2026.",
-    "Planned for 2027 on PS5, Xbox Series and Steam. Bandai Namco's European site lists late 2027.",
-    "Set in Age 1000, with West City as the hub. Players join the Great Saiyan Squad."
+    "Coming in 2027 on PS5, Xbox Series X|S and PC (Steam). Bandai Namco's European site lists late 2027. There is no exact day yet.",
+    "No Switch 2, Switch, PS4 or Xbox One version has been announced.",
+    "Set in Age 1000, ten years after the last entry. West City is the hub, and you can boost and fly across it.",
+    "Gamma 1 brings your hero into the Great Saiyan Squad. Bulma also appears.",
+    "You create your own hero. Saiyans (with Super Saiyan forms) and Earthlings are confirmed as races, with different ways to fight.",
+    "New combat systems: Soul Assist (a big attack with a Dragon Ball ally) and Soul Switch (briefly taking on a character's power, e.g. Krillin, Piccolo, Vegeta, Future Trunks or Tien).",
+    "New original characters Brett, Lilica, ROM and Tap, from a world first imagined by Akira Toriyama.",
+    "Linking your Xenoverse 2 data to a free Bandai Namco ID unlocks Xenoverse 3 rewards at launch: gold and rainbow Martial Arts Festival outfits and up to 21 acrylic figures from the Final Festival event, which began on 30 October 2026. There is no deadline."
    ],
    "history": [
     {
@@ -3921,9 +3927,49 @@
     {
      "when": "20 Apr 2026",
      "text": "Revealed as Dragon Ball Xenoverse 3 for 2027 on PS5, Xbox Series and PC."
+    },
+    {
+     "when": "23 Jun 2026",
+     "text": "New trailer with the first look at gameplay and life in West City."
+    },
+    {
+     "when": "25 Oct 2026",
+     "text": "Xenoverse 2 link-data rewards for Xenoverse 3 announced for the 10th anniversary."
+    },
+    {
+     "when": "30 Oct 2026",
+     "text": "Xenoverse 2 Final Festival of Universes event began, unlocking Xenoverse 3 rewards."
     }
    ],
-   "sources": "PlayStation Blog (20 Apr 2026), Bandai Namco Europe (19 Apr 2026)"
+   "sources": "Bandai Namco Europe (19 Apr and 23 Jun 2026), Bandai Namco (25 Oct 2026), PlayStation Blog, Gfinity, Crunchyroll News",
+   "seo_title": "Dragon Ball Xenoverse 3 Release Date: 2027 (PS5, Xbox, PC)",
+   "qa_note": "Bandai Namco's European site says late 2027, and no Switch 2 version has been announced.",
+   "faq": [
+    [
+     "What is the Dragon Ball Xenoverse 3 release date?",
+     "There is no exact day yet. Bandai Namco says 2027 on PS5, Xbox Series X|S and PC, and its European site lists late 2027."
+    ],
+    [
+     "Is Dragon Ball Xenoverse 3 coming to Switch 2?",
+     "Not announced. Only PS5, Xbox Series X|S and PC (Steam) are confirmed."
+    ],
+    [
+     "Is Dragon Ball Xenoverse 3 on PS4?",
+     "No. It is only announced for PS5, Xbox Series X|S and PC."
+    ],
+    [
+     "Can I transfer my Xenoverse 2 save to Xenoverse 3?",
+     "Not your character, but you can link Xenoverse 2 data to a free Bandai Namco ID to unlock rewards in Xenoverse 3: Martial Arts Festival outfits and up to 21 acrylic figures. There is no deadline, and the platform does not have to match."
+    ],
+    [
+     "What races are in Dragon Ball Xenoverse 3?",
+     "Saiyans and Earthlings are confirmed so far. Bandai Namco has not listed the full set."
+    ],
+    [
+     "When is Dragon Ball Xenoverse 3 set?",
+     "In Age 1000, ten years after the last entry in the series, with West City as the main hub."
+    ]
+   ]
   },
   {
    "slug": "toshinden-collection",
