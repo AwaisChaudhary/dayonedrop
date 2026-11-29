@@ -959,6 +959,32 @@
    "month": 1
   },
   {
+   "slug": "rockbeasts",
+   "title": "Rockbeasts",
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Lichthund",
+   "genre": "Management RPG",
+   "page": false,
+   "facts": [
+    "Due in January 2027; no exact day yet.",
+    "Coming to PS5, Xbox Series X|S, PC (Steam) and the original Switch.",
+    "A rock band management RPG set in an alternate 1990s America: take a grunge band from the garage to stadiums.",
+    "Made by Lichthund in Warsaw, with Critical Role as co-publisher.",
+    "Iggy Pop and Critical Role's Matthew Mercer are in the voice cast.",
+    "A free demo is on Steam."
+   ],
+   "history": [],
+   "date": null,
+   "window": "January 2027",
+   "month": 1,
+   "status": "window",
+   "about": "A 90s rock band management RPG from Lichthund, co-published by Critical Role, with Iggy Pop in the cast. Free Steam demo out now."
+  },
+  {
    "slug": "elta-defy-all-gods",
    "title": "Elta: Defy All Gods",
    "platforms": [
@@ -2258,6 +2284,35 @@
    "sources": "iRacing press release (10 Jul 2026), Windows Central (13 Jul 2026), RACER (10 Jul 2026), Car Throttle"
   },
   {
+   "slug": "wild-wild-eden",
+   "title": "Wild Wild Eden",
+   "date": null,
+   "window": "Early 2027",
+   "month": 3,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Magnus Games Studio (Shueisha Games)",
+   "genre": "Survival crafting RPG",
+   "status": "window",
+   "page": false,
+   "about": "An open-world survival crafting RPG with monster taming and breeding on a planet of floating islands, starting Steam Early Access in early 2027.",
+   "facts": [
+    "Starts Steam Early Access on PC in early 2027 (the publisher's text says spring 2027).",
+    "Made by Magnus Games Studio and published by Shueisha Games.",
+    "Tame beasts, ride them through the sky and breed them to pass on traits.",
+    "Play solo or online with friends.",
+    "First shown as Project Survival at BitSummit in July 2023."
+   ],
+   "history": [
+    {
+     "when": "Jul 2026",
+     "text": "Named Wild Wild Eden and set for Early Access in early 2027."
+    }
+   ],
+   "sources": "RPG Site (1 Jul 2026), RPGamer (Jul 2026)"
+  },
+  {
    "slug": "exodus",
    "title": "Exodus",
    "date": "2027-04-07",
@@ -3097,6 +3152,38 @@
     }
    ],
    "sources": "Gematsu, Worthplaying, GamingBolt, Noisy Pixel, Automaton West"
+  },
+  {
+   "slug": "the-backworld",
+   "title": "The Backworld",
+   "date": null,
+   "window": "Q2 2027",
+   "month": 6,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Numor Games",
+   "genre": "Horror RPG",
+   "status": "window",
+   "page": false,
+   "about": "A narrative horror RPG from Numor Games, published by Top Hat Studios, with turn-based fights and a strange, non-linear world to explore. Due on PC in the second quarter of 2027.",
+   "facts": [
+    "A narrative-driven horror RPG with turn-based combat.",
+    "Developed by Numor Games and published by Top Hat Studios.",
+    "Due in Q2 2027 (April to June); no exact day yet.",
+    "Coming to PC via Steam, where a demo is already available."
+   ],
+   "history": [
+    {
+     "when": "Apr 2025",
+     "text": "Top Hat Studios announced as publisher."
+    },
+    {
+     "when": "Nov 2026",
+     "text": "Q2 2027 launch window set."
+    }
+   ],
+   "sources": "Gematsu, RPGamer, VGChartz (Nov 2026)"
   },
   {
    "slug": "showa-american-story",
@@ -4176,32 +4263,6 @@
    "sources": "SEGA (8 Jun 2026), Gematsu (7 Jun 2026), TechRadar, Engadget, Shacknews"
   },
   {
-   "slug": "rockbeasts",
-   "title": "Rockbeasts",
-   "platforms": [
-    "PS5",
-    "Xbox Series X|S",
-    "PC"
-   ],
-   "dev": "Lichthund",
-   "genre": "Management RPG",
-   "page": false,
-   "facts": [
-    "Due in January 2027; no exact day yet.",
-    "Coming to PS5, Xbox Series X|S, PC (Steam) and the original Switch.",
-    "A rock band management RPG set in an alternate 1990s America: take a grunge band from the garage to stadiums.",
-    "Made by Lichthund in Warsaw, with Critical Role as co-publisher.",
-    "Iggy Pop and Critical Role's Matthew Mercer are in the voice cast.",
-    "A free demo is on Steam."
-   ],
-   "history": [],
-   "date": null,
-   "window": "January 2027",
-   "month": 1,
-   "status": "window",
-   "about": "A 90s rock band management RPG from Lichthund, co-published by Critical Role, with Iggy Pop in the cast. Free Steam demo out now."
-  },
-  {
    "slug": "last-harbor",
    "title": "Last Harbor",
    "date": null,
@@ -4229,35 +4290,6 @@
     }
    ],
    "sources": "GamingBolt (6 Jun 2026), Gaming Trend (5 Jun 2026)"
-  },
-  {
-   "slug": "wild-wild-eden",
-   "title": "Wild Wild Eden",
-   "date": null,
-   "window": "Early 2027",
-   "month": 3,
-   "platforms": [
-    "PC"
-   ],
-   "dev": "Magnus Games Studio (Shueisha Games)",
-   "genre": "Survival crafting RPG",
-   "status": "window",
-   "page": false,
-   "about": "An open-world survival crafting RPG with monster taming and breeding on a planet of floating islands, starting Steam Early Access in early 2027.",
-   "facts": [
-    "Starts Steam Early Access on PC in early 2027 (the publisher's text says spring 2027).",
-    "Made by Magnus Games Studio and published by Shueisha Games.",
-    "Tame beasts, ride them through the sky and breed them to pass on traits.",
-    "Play solo or online with friends.",
-    "First shown as Project Survival at BitSummit in July 2023."
-   ],
-   "history": [
-    {
-     "when": "Jul 2026",
-     "text": "Named Wild Wild Eden and set for Early Access in early 2027."
-    }
-   ],
-   "sources": "RPG Site (1 Jul 2026), RPGamer (Jul 2026)"
   },
   {
    "slug": "craftopia",

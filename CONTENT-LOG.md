@@ -579,3 +579,10 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - Links in: footer, /tools, /games-by-genre-2027 related list, related boxes on every JRPG and survival game page.
 - Checked: node --check, preview + live build, seo_audit clean, Playwright 1280/390 on 7 pages (no errors, no overflow, console filter works).
 - IndexNow pending https://getdayonedrop.com/jrpgs-2027 https://getdayonedrop.com/survival-games-2027 https://getdayonedrop.com/indie-games-2027 https://getdayonedrop.com/rpgs-2027 https://getdayonedrop.com/games-by-genre-2027 https://getdayonedrop.com/tools
+
+## 2026-11-29 (scheduled data check, morning)
+- Checked: "delayed to 2027" news (past 2 months), Gematsu November 2027 announcements, earlier "left out" list (ReVamp, Warhammer Blood Bowl, Space Marine 2 Switch 2, Calx, Game Rant TBAs), window games. Lords of the Fallen II: CI Games CEO confirms April 2027 with exact day in December (GamesRadar+, GameSpot, TrueAchievements, 25 Nov), already on the board as April 2027. No date changes for tracked games.
+- Added 1 (board now 123): The Backworld (Q2 2027, PC; Numor Games / Top Hat Studios; Gematsu, RPGamer, VGChartz).
+- Fixed: games.json re-sorted by month then date (Rockbeasts, Wild Wild Eden and others had been appended at the end).
+- Left out: Girls' Frontline: The Lunasia Covenant (2027, iOS/Android only); Goodbye Seoul (early 2027 PC, Gematsu only so far); Canyons (November 2027 PS5/Xbox/PC, Gematsu only verified; re-check); Resident Evil Veronica fall 2027 (report only, stays "2027"); Pokémon Winds and Waves delay (report only); ReVamp (Gematsu 25 Mar vs Rogueliker 27 Mar, still conflicting); Warhammer Blood Bowl (PC Gamer/games.gg "early 2027" vs God is a Geek "spring 2027"); Garten of Banban 9 2027 (single source).
+- Checked build: node --check, preview + live build, Playwright on index, calendar, PS5, PC, June 2027 (no page errors; The Backworld on index/calendar/PC/June).
