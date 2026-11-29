@@ -640,3 +640,12 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - Links in: footer, platformer-games-2027 Mega Man H2, biggest-games-2027 (BIG_WHY), calendar/platform/genre lists via _glink; guide links out to platformer, last-gen and family pages.
 - Checked: node --check, preview + live build, seo_audit (1 pre-existing desc note), Playwright 1280/390 on 5 pages (no errors, no overflow).
 - IndexNow pending https://getdayonedrop.com/games/mega-man-dual-override https://getdayonedrop.com/games-like-pokemon https://getdayonedrop.com/platformer-games-2027 https://getdayonedrop.com/biggest-games-2027
+
+## UI UPGRADE 2026-11-30 (scheduled UI run; honest score 8 → 9/10)
+- Nav: Departures, 2027 Calendar + grouped dropdowns Games ▾ (Browse / By month / By console / By genre / Games like), Movies & TV ▾, Tools ▾; accordion groups on mobile, current group auto-opens; Escape/outside-click close.
+- Lists (every page, via ui_enhance() in build.py, visual only): board-style tiles with status edge (green on time, red delayed, blue scheduled) + ON TIME/DELAYED pill for tracked games, split-flap date chip, platform chips, genre/service tags (New series/New season highlighted), long descriptions clamp to 2 lines with More.
+- List headers: highlighted Quick answer panel + key-numbers bar (first date, last exact date, busiest month) with a month heat strip; mini day-calendar strip above every one-month list (busiest day).
+- Home + calendar: "Which weeks of 2027 are the busiest?" 53-week heat strip with top-3 weeks; departures board clipped to ~16 rows with "Show the full board" (sticky table header), platform chips in the board.
+- Floating filter bar mirrors a page's console/date chips once the tool scrolls away; jump-to-month nav is sticky; 36px chips (44px on touch), calmer delayed pulse.
+- Checked: SEO diff vs 6896bc8 on 139 pages = 0 (titles, descriptions, canonicals, robots, JSON-LD, H1s, main+footer links, rel attrs, ad slots, AdSense, GA, all visible words kept); Playwright 390px: 0 JS errors, 0 overflow; filters still work through the floating bar; seo_audit unchanged. Live check from the sandbox was blocked (proxy 403), push to main confirmed.
+- Score: 9/10. Left for next time: game guide pages untouched beyond nav; pass-card tiles are still letter blocks, not art.
