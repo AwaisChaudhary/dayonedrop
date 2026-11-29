@@ -626,3 +626,10 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - Links in: footer, fighting-games-2027 Xenoverse H2, biggest-games-2027 (BIG_WHY), which-console-2027, every platform/genre list via _glink; guide links out to fighting-games-2027, spring-2027-anime, calendar.
 - Checked: node --check, preview + live build, Playwright 1280/390 on 5 pages (no errors, no overflow).
 - IndexNow pending https://getdayonedrop.com/games/dragon-ball-xenoverse-3 https://getdayonedrop.com/games-without-release-date-2027 https://getdayonedrop.com/fighting-games-2027 https://getdayonedrop.com/biggest-games-2027
+
+## 2026-11-29 (scheduled demand run, eighth pass; indexing-first rule: 1 new page)
+- NEW https://getdayonedrop.com/games-like-hogwarts-legacy : "games like hogwarts legacy" / "hogwarts legacy 2 release date" / "magic school games". 12 picks with platform + style filter, 2027 magic games (Witchbrook, Persona 4 Revival, Fable, Songs of the Past) + Witchbrook countdown, Hogwarts Legacy 2 (in development, no date) / magic school / Fable / Switch / PS5-Xbox-PC / kids H2s, FAQ.
+- REFRESH https://getdayonedrop.com/games/god-of-war-laufey : FAQ for searchers of the old 16 Feb date (now 20 May 2027; Gematsu, VGC rechecked).
+- Links in: footer, two games-like hub lists, games-like-skyrim, games-like-the-witcher-3, related boxes on Witchbrook / Fable / Persona 4 Revival / Songs of the Past guides.
+- Checked: node --check, preview + live build, seo_audit, Playwright 1280/390 on 5 pages (no errors, no overflow, filter works).
+- IndexNow pending https://getdayonedrop.com/games-like-hogwarts-legacy https://getdayonedrop.com/games/god-of-war-laufey https://getdayonedrop.com/games-like-skyrim https://getdayonedrop.com/games/witchbrook

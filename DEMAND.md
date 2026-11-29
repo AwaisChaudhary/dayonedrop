@@ -5,14 +5,14 @@ Target: 5,000+ visitors a day on this site, the same goal as NeonCoast. Awais: "
 ## COMPETITOR WATCH 29 Nov 2026 (daily; vs GamesRadar release dates (upd. 27 Nov), G2A 'biggest games 2027' (14 Oct); Driffle did not load)
 We have 127 tracked games (72 exact dates), 86 pages. GamesRadar lists ~37 dated Jan-Apr 2027 games + ~115 'TBC 2027'; we already carry all of its Jan-Mar dated games checked today (Armatus to Super Battle Golf).
 1. GAP: TBC 2027 depth: GamesRadar ~115 undated, we have ~55 windows. Plan: +5 per run with 2 sources; first from the 28 Nov list still missing: The Wolf Among Us 2, Virtua Fighter Crossroads, Marvel 1943: Rise of Hydra (all 3 on GamesRadar TBC 2027; need a 2nd current source each), then Rainbow Six Tactics, Senua, Kena: Scars of Kosmora.
-2. GAP: date conflict watch: God of War Laufey is 16 Feb 2027 on G2A but 20 May 2027 on GamesRadar; we have 20 May. Plan: confirm with PlayStation Blog + 1 more, then add a 'date changed' note so searchers of the old date land on us.
+2. DONE 29 Nov (20 May confirmed by Gematsu + VGC; FAQ for the old date on the guide, see N125) GAP: date conflict watch: God of War Laufey is 16 Feb 2027 on G2A but 20 May 2027 on GamesRadar; we have 20 May. Plan: confirm with PlayStation Blog + 1 more, then add a 'date changed' note so searchers of the old date land on us.
 3. GAP: G2A has a pre-order table (Tomb Raider: Legacy of Atlantis, Persona 4 Revival). Plan: 'pre-order' row on game pages that already have a /go/ link; never invent prices.
 4. BETTER-THAN-THEM: GamesRadar is one long article with month anchors and no filters. Ours: platform + month + genre filters on /calendar with 'add to my calendar' (.ics) per game and a 'my wishlist' that emails nothing and needs no login (stored on device), plus the 'verified <date> · 2 sources' stamp from 28 Nov.
 
 ## DAILY RADAR 2026-11-29 (06:45 PKT, Google autocomplete US; striking-distance GSC left to the 10:47 GSC review)
 - R12 DONE (already covered, see N112) "rdr3" after GTA 6: 'after gta 6' autocomplete includes "rdr3 after gta 6". Only confirmed facts (2 sources); otherwise an FAQ "Is Red Dead Redemption 3 coming?" on games-like-red-dead-redemption-2 rather than a thin page.
 - R13 PART-DONE 29 Nov (February +1 Let's Build a Dungeon, see N116; both month pages already have Quick answers) "games coming out in february 2027" (#3) and "games coming out in january 2027" (#9): make sure both months have full pages (3+ games) or strong anchors on later-2027 with dates; refresh January now (peak in December).
-- R14 OPEN (buying) "2027 games coming out ps5" / "games coming out in 2027 xbox" (#10 '2027 games', #2): refresh platform pages with 'Quick answer' counts and pre-order links where /go/ affiliate exists.
+- R14 DONE 29 Nov (Quick answer counts on all 4 platform pages) (buying) "2027 games coming out ps5" / "games coming out in 2027 xbox" (#10 '2027 games', #2): refresh platform pages with 'Quick answer' counts and pre-order links where /go/ affiliate exists.
 
 ## COMPETITOR WATCH 28 Nov 2026 (daily; vs GamesRadar release dates (upd. 27 Nov), Game Informer /2027, Gematsu, RPGamer)
 We have 103 tracked games (60 exact dates, 43 windows), 87 pages. GamesRadar shows ~120 games in "TBC 2027".
@@ -76,6 +76,13 @@ Tools in this repo: `seo_post.py` (runs at the end of build.py: sitemap = every 
 4. NEVER: stamp fake lastmod/"updated" dates, change URLs of pages that get traffic (if unavoidable, 301 in _redirects), keyword-stuff, mass-produce thin pages, buy links, swap links, or copy competitors' text/data.
 5. Links: only real editorial links via outreach batches Awais approves; build "linkable assets" (original data, free tools, maps) and list pitch targets in DEMAND for approval.
 6. Monthly: run seo_audit.py on the whole site and fix broken links, orphans, duplicate titles/descriptions, missing schema.
+
+## DEMAND RUN 29 Nov 2026 (scheduled, eighth pass; 1 new page per the indexing-first rule)
+Evidence: "games like hogwarts legacy" has dedicated evergreen lists from GamesRadar+ ("10 games like Hogwarts Legacy"), SlashFilm ("25 best"), VideoGamer, Prima Games, G2A, Eneba, Gameranx ("top 20"), ComicBook ("while waiting for Hogwarts Legacy 2"); Nov 2026 Hogwarts Legacy 2 news cycle (Game Rant, TweakTown, NoobFeed "December reveal rumours", gameslatestnews 23 Nov "release date still unconfirmed"). God of War Laufey: G2A and old SDCC articles still say 16 Feb; Gematsu, VGC, Wccftech, Collider confirm the delay to 20 May 2027.
+N124. DONE 29 Nov https://getdayonedrop.com/games-like-hogwarts-legacy (12 picks, platform + "what you loved" filter: spells / school life / open world / story; 2027 list Witchbrook, Persona 4 Revival, Fable, Songs of the Past + Witchbrook countdown; Hogwarts Legacy 2 / magic school / Fable / Switch / PS5-Xbox-PC / kids H2s, FAQ).
+N125. DONE 29 Nov (COMPETITOR WATCH 29 Nov item 2) God of War Laufey date conflict: 20 May 2027 is correct (Gematsu, VGC); FAQ "Is God of War Laufey still coming out on 16 February 2027?" added to https://getdayonedrop.com/games/god-of-war-laufey .
+N126. DONE (already in place) R14 platform pages all have Quick answer counts.
+N127. OPEN: Hogwarts Legacy 2 guide page only when Warner Bros. gives a title/window (watch TGA 10 Dec). Next "games like" demand ideas: "games like Ghost of Yotei" (check overlap with Ghost of Tsushima page first), "games like Death Stranding", "games like Sekiro" (fold into Elden Ring page).
 
 ## DEMAND RUN 29 Nov 2026 (scheduled, seventh pass; 1 new page per the indexing-first rule)
 Evidence: Dragon Ball Xenoverse 3 news cycle (Bandai Namco 25 Oct XV2 link rewards, Final Festival 30 Oct, XV3 Road Tour posts 6 Oct + 18 Nov; Gfinity, OpenCritic, IBTimes, ar-pay, dayone-app "release date" pages ranking); MLB The Show 27 announced 17 Nov (Gematsu, Final Weapon, Player.One, realsport101 "release date / early access / lockout" pages).
