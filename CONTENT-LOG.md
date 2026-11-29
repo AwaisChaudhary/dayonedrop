@@ -596,3 +596,4 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - Links in: footer, /tools, /games-by-genre-2027 related list, related boxes on every listed game page, cross-links between the two new pages.
 - Checked: node --check, preview + live build, seo_audit clean, Playwright 1280/390 (no errors, no overflow, filters work).
 - IndexNow pending https://getdayonedrop.com/metroidvania-games-2027 https://getdayonedrop.com/platformer-games-2027 https://getdayonedrop.com/games-like-hollow-knight https://getdayonedrop.com/games-by-genre-2027 https://getdayonedrop.com/tools https://getdayonedrop.com/
+- 2026-11-29 04:35 UTC IndexNow FLUSHED (daily traffic check 29 Nov)
