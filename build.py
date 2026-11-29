@@ -5815,7 +5815,7 @@ e33_faq = [("What games are like Clair Obscur: Expedition 33?", _and([x[0] for x
            ("Did Expedition 33 win Game of the Year?", "Yes, at The Game Awards 2025, as one of a record nine wins."),
            ("What turn-based RPGs come out in 2027?", _and([g["title"] + " (" + nice_date(g) + ")" for g in _e33_soon]) + ".")]
 page("games-like-expedition-33.html", "Games Like Clair Obscur: Expedition 33: 12 RPGs + 2027",
-     "Games like Clair Obscur: Expedition 33 on PS5, Xbox, Switch 2 and PC: Sea of Stars, Metaphor, Lost Odyssey, Paper Mario, plus 2027 turn-based RPGs and Switch 2 news.",
+     "Games like Clair Obscur: Expedition 33 on PS5, Xbox, Switch 2 and PC: Sea of Stars, Metaphor, Lost Odyssey, Paper Mario, plus 2027 turn-based RPGs.",
      e33_body, 0, e33_faq, crumbs=[("Home", DOMAIN + "/"), ("Every RPG of 2027", canon("rpgs-2027.html")), ("Games like Expedition 33", canon("games-like-expedition-33.html"))])
 
 # ---------------- GAMES LIKE RESIDENT EVIL (27 Nov 2026, demand: "games like resident evil", "games like resident evil requiem", "resident evil 10 release date", DEMAND N58) ----------------
@@ -6707,7 +6707,7 @@ hl_faq = [("What games are like Hogwarts Legacy?", _and([x[0] for x in LIKE_HL[1
           ("What games are like Hogwarts Legacy on Switch?", _and(_hl_on("switch")) + "."),
           ("Is Fable like Hogwarts Legacy?", "In mood: a funny British fairy-tale RPG with a big world to explore, though not a school game. It comes out " + (nice_date(_hl_fable) if _hl_fable else "in 2027") + " on Xbox, PC and PS5.")]
 page("games-like-hogwarts-legacy.html", "Games Like Hogwarts Legacy: 12 Magic Picks & 2027 Games",
-     "Games like Hogwarts Legacy on PS5, Xbox, Switch 2 and PC: Avowed, Skyrim, LEGO Harry Potter, Fire Emblem, plus Witchbrook and Fable in 2027 and Hogwarts Legacy 2 news.",
+     "Games like Hogwarts Legacy on PS5, Xbox, Switch 2 and PC: Avowed, Skyrim, LEGO Harry Potter, Fire Emblem, plus Witchbrook, Fable and Hogwarts Legacy 2 news.",
      hl_body, 0, hl_faq, crumbs=[("Home", DOMAIN + "/"), ("2027 games by genre", canon("games-by-genre-2027.html")), ("Games like Hogwarts Legacy", canon("games-like-hogwarts-legacy.html"))])
 
 # ---------------- RACING GAMES 2027 (29 Nov 2026, demand: "racing games 2027", "upcoming racing games 2027", DEMAND N91 racing; FH6 PS5 26 Jan) ----------------

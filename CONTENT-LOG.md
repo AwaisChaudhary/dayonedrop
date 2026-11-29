@@ -655,3 +655,11 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - DATA: The Wolf Among Us 2 (2027, PS5/XSX/Switch 2/PC + Xbox One/Switch) added to games.json (Gematsu, VGC, PC Gamer).
 - REFRESH: /games-without-release-date-2027 + H2 'When does The Wolf Among Us 2 come out?' + 2 FAQs.
 - IndexNow pending https://getdayonedrop.com/games/outward-2 https://getdayonedrop.com/games-without-release-date-2027 https://getdayonedrop.com/months/february-2027
+
+## 2026-11-30 AUDIT (daily technical SEO pass, 04:30 PKT; Monday weekly extra)
+- Found (seo_audit.py + extended checks, 89 root pages + 39 /games/ pages): 2 meta descriptions over 160 (/games-like-hogwarts-legacy 167, /games-like-expedition-33 165), 1 title over 60 (/games/mega-man-dual-override 65, from its seo_title). No broken links, orphans, pages under 3 links in, dup titles/descriptions, missing canonicals/H1/breadcrumbs, FAQ JSON-LD mismatches, noindex or image attribute gaps; robots.txt + sitemap.xml valid (137 URLs, clean URLs).
+- Fixed at source: 2 descriptions in build.py trimmed to 147/156; seo_title in assets/games.json shortened to 59 ("Mega Man: Dual Override Release Date: Spring 2027, Switch 2"). Re-audit clean (0 issues).
+- Remaining / acceptable: none.
+- Weekly CWV (10 heaviest HTML incl. inline): / 185 KB, /calendar 177, /games-without-release-date-2027 174, /games-by-genre-2027 170, /games 169, /new-games-this-week 154, /xbox-games-showcase-2027 138, /release-clashes-2027 135, /exclusives-2027 133, /rpgs-2027 131. None over 300 KB: no trim needed.
+- Checked 390px render: /games-like-hogwarts-legacy, /games/mega-man-dual-override: no JS errors, no horizontal overflow.
+- IndexNow pending https://getdayonedrop.com/games-like-hogwarts-legacy https://getdayonedrop.com/games-like-expedition-33 https://getdayonedrop.com/games/mega-man-dual-override
