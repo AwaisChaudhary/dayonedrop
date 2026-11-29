@@ -33,6 +33,10 @@ R3. OPEN: deal pages: Steam winter sale 2026 dates + best deals, Switch 2 deals,
 R4. Every game page gets a 'Where to buy' slot (data-aff) for Green Man Gaming / Fanatical / Humble / Amazon once Awais's affiliate accounts exist.
 
 
+## EVENING RADAR 2026-11-29 (18:45 PKT, Trends past 24h + Google autocomplete US)
+- E-R2 OPEN (buying) 'new movies to stream' / 'new movies on netflix' / 'on prime' (autocomplete 'new movies' #1, #4, #8): /new-movies-streaming hub (December 2026 streaming premieres by service, 2+ schedules agree), linked from movies-2027 and new-tv-shows.
+- Note: 'games coming out in february 2027' (#8) already served by months/february-2027 - refresh it (3+ games, quick answer).
+
 ## EVENING RADAR 27 Nov 2026 (18:40 PKT)
 E1. DONE 27 Nov (N61): 'switch 2 games' autocomplete #1-3 = black friday deals / black friday / on sale. /black-friday-game-sales-2026 exists: make sure it has a Switch 2 section with H2 'Switch 2 Black Friday deals' (today is Black Friday).
 E2. OPEN: 'new movies' -> to stream, in theaters now, on netflix, to watch at home; 'new tv shows' -> this week, out now, tonight. Check the movie/TV pages cover 'this week' and 'to stream' wording in titles.
