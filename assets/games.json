@@ -3912,18 +3912,71 @@
    "dev": "ArtPlay / 505 Games",
    "genre": "Metroidvania",
    "status": "delayed",
-   "page": false,
-   "about": "Koji Igarashi's next Bloodstained game from ArtPlay, pushed from 2026 into 2027.",
+   "page": true,
+   "about": "Koji Igarashi's next Bloodstained game from his studio ArtPlay, published by 505 Games: a 2.5D gothic metroidvania set in 16th-century England, with two heroes you swap between. It was planned for 2026 and is now coming in 2027 to PS5, Xbox Series X|S and PC.",
    "facts": [
-    "Made by ArtPlay, the studio of Castlevania veteran Koji Igarashi, and published by 505 Games.",
-    "Coming to PS5, Xbox Series X|S and PC (Steam) in 2027. No month yet.",
-    "Planned for 2026, then delayed to 2027 in August 2026."
+    "Coming in 2027 to PS5, Xbox Series X|S and PC (Steam and Epic Games Store). There is no month or day yet.",
+    "No Switch 2, Switch or PS4 version has been announced, even though the first game, Ritual of the Night, came to Switch and PS4.",
+    "Made by ArtPlay, the studio of Castlevania: Symphony of the Night veteran Koji Igarashi (IGA), and published by 505 Games.",
+    "Announced in June 2025 at a PlayStation State of Play, with a 2026 window.",
+    "Delayed to 2027 on 26 August 2026 in a video update from Igarashi, who said the game had entered its final stages and the team was working to make it the best it can be.",
+    "It is a prequel to Bloodstained: Ritual of the Night, set in 16th-century England, where the Demon Lord Elias rules a ghostly castle.",
+    "Two playable heroes: Leonard \"Leo\" Brandon of the Church's Black Wolves and Alexander \"Alex\" Kyteler of the Kingdom's White Stags.",
+    "The Buddy System: you control one hero while the other helps in combat, and you can switch at any time. Combat uses the new Epiphany Combat System.",
+    "Exploration, crafting, cooking and side quests return, on what 505 Games calls the biggest map in the series, with a day and night cycle.",
+    "English and Japanese voice acting. A gameplay trailer followed on 17 September 2026. No co-op, price, editions or demo have been announced."
    ],
    "history": [
     {
+     "when": "Jun 2025",
+     "text": "Announced at a PlayStation State of Play for 2026 on PS5, Xbox Series X|S and PC."
+    },
+    {
      "when": "Aug 2026",
-     "text": "Delayed from 2026 to 2027."
+     "text": "Delayed from 2026 to 2027 in a video update from Koji Igarashi (26 August)."
+    },
+    {
+     "when": "Sep 2026",
+     "text": "Gameplay trailer shows the two heroes, the Buddy System, new enemies and areas (17 September)."
     }
+   ],
+   "no_preorder": true,
+   "sources": "505 Games / ArtPlay via Gematsu (26 Aug 2026), VGC (26 Aug 2026), GamesRadar (26 Aug 2026), GamingBolt (26 Aug 2026), Worthplaying (17 Sep 2026), Push Square (Sep 2026), PlayStation Blog (Jun 2025)",
+   "seo_title": "Bloodstained: The Scarlet Engagement Release Date (2027)",
+   "qa_note": "It is a prequel to Ritual of the Night with two swappable heroes. No Switch 2 version has been announced.",
+   "faq": [
+    [
+     "When does Bloodstained: The Scarlet Engagement come out?",
+     "In 2027. ArtPlay and 505 Games have not given a month or day yet. It was first planned for 2026."
+    ],
+    [
+     "Is Bloodstained: The Scarlet Engagement coming to Switch 2?",
+     "Not so far. Only PS5, Xbox Series X|S and PC (Steam and Epic) are announced. Ritual of the Night did come to Switch, so a later port is possible, but nothing is confirmed."
+    ],
+    [
+     "Is it coming to PS4 or Xbox One?",
+     "No. It is only announced for current consoles and PC."
+    ],
+    [
+     "Why was Bloodstained: The Scarlet Engagement delayed?",
+     "Koji Igarashi said in August 2026 that the team moved the release to 2027 to make the game the best it can be. He said it had entered its final stages."
+    ],
+    [
+     "Is it a sequel to Ritual of the Night?",
+     "It is a prequel. It is set years before Ritual of the Night, in 16th-century England."
+    ],
+    [
+     "Who are the playable characters?",
+     "Leo Brandon of the Black Wolves and Alex Kyteler of the White Stags. You control one while the other assists, and you can switch any time."
+    ],
+    [
+     "Does Bloodstained: The Scarlet Engagement have co-op?",
+     "No co-op has been announced. The two heroes are both controlled by one player through the Buddy System."
+    ],
+    [
+     "Can I pre-order it?",
+     "Not yet. There is no price or pre-order. You can wishlist it on Steam and Epic."
+    ]
    ]
   },
   {

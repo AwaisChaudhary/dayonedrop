@@ -663,3 +663,10 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - Weekly CWV (10 heaviest HTML incl. inline): / 185 KB, /calendar 177, /games-without-release-date-2027 174, /games-by-genre-2027 170, /games 169, /new-games-this-week 154, /xbox-games-showcase-2027 138, /release-clashes-2027 135, /exclusives-2027 133, /rpgs-2027 131. None over 300 KB: no trim needed.
 - Checked 390px render: /games-like-hogwarts-legacy, /games/mega-man-dual-override: no JS errors, no horizontal overflow.
 - IndexNow pending https://getdayonedrop.com/games-like-hogwarts-legacy https://getdayonedrop.com/games-like-expedition-33 https://getdayonedrop.com/games/mega-man-dual-override
+
+## 2026-11-30 (scheduled demand run, third pass; indexing-first rule: 1 new page)
+- NEW GUIDE https://getdayonedrop.com/games/bloodstained-the-scarlet-engagement : "bloodstained the scarlet engagement release date" / "switch 2" / "co-op". Quick answer (2027, no month, PS5/Xbox Series/PC, no Switch 2), 10 facts (ArtPlay/505, prequel in 16th-century England, Leo + Alex, Buddy System, Epiphany Combat, biggest map, day/night), 3-step history, 8 FAQs. Sources: Gematsu, VGC, GamesRadar, GamingBolt (26 Aug 2026), Worthplaying (17 Sep 2026), Push Square, PlayStation Blog.
+- REFRESH https://getdayonedrop.com/metroidvania-games-2027 : H2 + FAQ "Is Bloodstained: The Scarlet Engagement coming to Switch 2?", guide link in the Bloodstained H2.
+- Links in: footer, metroidvania-games-2027, games-like-hollow-knight, biggest-games-2027 (BIG_WHY), calendar/platform/genre lists via _glink.
+- Checked: node --check, preview + live build, seo_audit, Playwright 1280/390 on 5 pages (no errors, no overflow).
+- IndexNow pending https://getdayonedrop.com/games/bloodstained-the-scarlet-engagement https://getdayonedrop.com/metroidvania-games-2027 https://getdayonedrop.com/games-like-hollow-knight https://getdayonedrop.com/biggest-games-2027
