@@ -670,3 +670,9 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - Links in: footer, metroidvania-games-2027, games-like-hollow-knight, biggest-games-2027 (BIG_WHY), calendar/platform/genre lists via _glink.
 - Checked: node --check, preview + live build, seo_audit, Playwright 1280/390 on 5 pages (no errors, no overflow).
 - IndexNow pending https://getdayonedrop.com/games/bloodstained-the-scarlet-engagement https://getdayonedrop.com/metroidvania-games-2027 https://getdayonedrop.com/games-like-hollow-knight https://getdayonedrop.com/biggest-games-2027
+
+## 2026-11-30 (scheduled data check, morning)
+- Checked: "delayed to 2027" news (Duskbloods, Fable, Pokémon Winds and Waves report, Lords of the Fallen II: no new dates), Gematsu 23-29 Nov release posts, previous "left out" list.
+- Added 2 (board now 134): Nobunaga's Ambition: Hishou (12 March 2027, PS5/Switch 2/PC, Japan and Asia only; original Switch dropped; Gematsu, Final Weapon, GameSpark), Homura Hime console versions (2027, PS5/Switch 2; PC already out; Gematsu, Final Weapon).
+- Left out: The Streamer's Alt Account Labyrinth (29 Jan 2027 PC, Gematsu only); Sentimental Graffiti Re (25 Mar 2027, PS5 + original Switch, Gematsu only for the date); Paper Shredder (12 Jan 2027, still single source); Lords of the Fallen II exact day (CI Games: date reveal in December, stays April 2027); Goodbye Seoul (still no second outlet); ReVamp (Gematsu 25 Mar vs Rogueliker, unchanged); Warhammer Blood Bowl ("early 2027" vs "spring 2027", unchanged); Pokémon Winds and Waves / Resident Evil Veronica (reports only).
+- Checked build: node --check, preview + live build, Playwright on index, calendar, PS5, Switch 2, March 2027 (no page errors; new games show).

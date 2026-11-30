@@ -2012,6 +2012,40 @@
    "about": "Game with a confirmed release date in 2027."
   },
   {
+   "slug": "nobunagas-ambition-hishou",
+   "title": "Nobunaga's Ambition: Hishou",
+   "date": "2027-03-12",
+   "window": "12 March 2027 (Japan and Asia)",
+   "month": 3,
+   "platforms": [
+    "PS5",
+    "Switch 2",
+    "PC"
+   ],
+   "dev": "Koei Tecmo / Kou Shibusawa",
+   "genre": "Strategy",
+   "status": "dated",
+   "page": false,
+   "about": "The newest entry in Koei Tecmo's long-running Sengoku-era historical strategy series. Out 12 March 2027 in Japan and Asia on PS5, Switch 2 and PC; no Western release has been announced.",
+   "facts": [
+    "Published by Koei Tecmo under the Kou Shibusawa brand.",
+    "Release date: 12 March 2027 in Japan and Asia, on PS5, Switch 2 and PC (Steam).",
+    "The original Switch version was dropped in November 2026.",
+    "Text options are Japanese, Traditional Chinese and Simplified Chinese; no English release is announced yet."
+   ],
+   "history": [
+    {
+     "when": "Jun 2026",
+     "text": "Announced for PS5, Switch 2, Switch and PC."
+    },
+    {
+     "when": "Nov 2026",
+     "text": "Switch version dropped; dated for 12 March 2027 in Japan and Asia."
+    }
+   ],
+   "sources": "Gematsu, Final Weapon (Nov 2026)"
+  },
+  {
    "slug": "007-first-light",
    "title": "007 First Light",
    "platforms": [
@@ -4805,6 +4839,39 @@
     }
    ],
    "sources": "Gematsu (5 Jun 2026), VGC (5 Jun 2026), PC Gamer (Jun 2026)"
+  },
+  {
+   "slug": "homura-hime",
+   "title": "Homura Hime",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PS5",
+    "Switch 2"
+   ],
+   "dev": "Crimson Dusk / PLAYISM",
+   "genre": "Action",
+   "status": "window",
+   "page": false,
+   "about": "A 3D bullet-hell action game from Crimson Dusk, published by PLAYISM. It came out on PC in March 2026; the PS5 and Switch 2 versions are due together in 2027.",
+   "facts": [
+    "Developed by Crimson Dusk and published by PLAYISM.",
+    "Already out on PC (Steam) since 4 March 2026.",
+    "PS5 version announced in November 2026 for 2027, launching alongside the Switch 2 version.",
+    "The Switch 2 version was first planned for 2026."
+   ],
+   "history": [
+    {
+     "when": "Mar 2026",
+     "text": "Released on PC."
+    },
+    {
+     "when": "Nov 2026",
+     "text": "PS5 version announced; PS5 and Switch 2 due together in 2027."
+    }
+   ],
+   "sources": "Gematsu, Final Weapon (Nov 2026)"
   }
  ]
 }
