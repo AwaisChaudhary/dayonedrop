@@ -4,10 +4,15 @@ Target: 5,000+ visitors a day on this site, the same goal as NeonCoast. Awais: "
 
 ## DAILY RADAR 2026-11-30 (06:45 PKT, Google autocomplete US via Chrome; Trends/GSC striking distance left to the 10:47 GSC review; weekly Keyword Planner category check deferred to the 11:15 growth run)
 Built since yesterday: 8 (family-games-2027, games-like-expedition-33, games-like-hogwarts-legacy, metroidvania-games-2027, new-tv-shows, platformer-games-2027, spring-2027-anime, which-console-2027). Covered/skip: gta 7 / rockstar next game (/after-gta-6), kids/horror/disney movies 2027 (pages exist), games 2027 by console (platform pages).
-- R15 OPEN (buying-intent: what to buy) Games like GTA 6 for PC / PS5 / Android: 'games like gta 6' #2-#5; 1 page mentions it. Add 3 H2 sections (platform filters) to /games-like-gta-6.
+- R15 DONE 30 Nov (already covered: /games-like-gta-6 has PS5, PC, Xbox and Android/iPhone H2s + platform filter + FAQs) (buying-intent: what to buy) Games like GTA 6 for PC / PS5 / Android: 'games like gta 6' #2-#5; 1 page mentions it. Add 3 H2 sections (platform filters) to /games-like-gta-6.
 - R16 OPEN Movies February 2027: 'movies 2027' #8 (#5 january exists as /movies-january-2027). New /movies-february-2027 (same template, 2 sources per date).
-- R17 OPEN New TV shows this week / tonight: 'new tv shows' #5 and #6; 0 pages use 'this week'. Add a dated 'This week' block at the top of /new-tv-shows (auto from TV_DEC/TV_JAN data).
-- R18 OPEN Switch 2 exclusive games 2027: 'switch 2 games 2027' #6/#7. Check /exclusives-2027 has a Switch 2 H2; if not add one + link from Switch 2 page.
+- R17 DONE 30 Nov https://getdayonedrop.com/new-tv-shows (H2 'What new TV shows come out this week?' + FAQ, Monday-Sunday block built from TV_DEC/TV_JAN each build) New TV shows this week / tonight: 'new tv shows' #5 and #6; 0 pages use 'this week'. Add a dated 'This week' block at the top of /new-tv-shows (auto from TV_DEC/TV_JAN data).
+- R18 DONE 30 Nov (already covered: /exclusives-2027 has H2 'Which 2027 games are only on Switch 2?' + FAQ; Switch 2 platform page links it) Switch 2 exclusive games 2027: 'switch 2 games 2027' #6/#7. Check /exclusives-2027 has a Switch 2 H2; if not add one + link from Switch 2 page.
+
+## DEMAND RUN 30 Nov 2026 (fourth pass; indexing-first rule: 1 new page)
+N137. DONE 30 Nov https://getdayonedrop.com/games/rev-noir : 'rev noir release date' / 'rev noir switch 2' / 'rev noir ps4' / 'rev noir turn based'. Evidence: Game8 runs a dedicated 'Rev. NOiR release date and time' page, releases.com, Pixeltwelve 'release date, platforms, single player', Push Square + Noobfeed game pages; 2027 window from Konami press release (3 Sep 2026), Gematsu, RPG Site, Siliconera, RPGamer, VGChartz. Was missing from games.json. Also H2 + FAQ on https://getdayonedrop.com/jrpgs-2027 and link from /rpgs-2027.
+N138. DONE 30 Nov (R17) 'new tv shows this week' block on https://getdayonedrop.com/new-tv-shows .
+N139. OPEN: Showa American Story already moved to 28 Oct 2027 in games.json (Gematsu Nov 2026). Lords of the Fallen II April 2027, exact date 'next month' (Nintendo Life) - recheck in December. TGA 10 Dec: add every new 2027 date the same night.
 
 ## DEMAND RUN 30 Nov 2026 (third pass; indexing-first rule: 1 new page)
 N134. DONE 30 Nov https://getdayonedrop.com/games/bloodstained-the-scarlet-engagement : 'bloodstained scarlet engagement release date' / 'switch 2' / 'ps4' / 'co-op' / 'characters'. Evidence: delay to 2027 covered by 15+ outlets (Gematsu, VGC, GamesRadar, RPG Site, Shacknews, GamingBolt, Siliconera, PSU, Niche Gamer, VGChartz, ANN), Sept gameplay trailer (Worthplaying, Push Square); games.gg runs a dedicated game page. Was OPEN as N130.

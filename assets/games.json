@@ -4872,6 +4872,78 @@
     }
    ],
    "sources": "Gematsu, Final Weapon (Nov 2026)"
+  },
+  {
+   "slug": "rev-noir",
+   "title": "Rev. NOiR",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "ILCA (Konami, publisher)",
+   "genre": "Action RPG",
+   "status": "window",
+   "page": true,
+   "about": "Konami's new original JRPG, made by ILCA: a dark fantasy where a phenomenon called Lightfall brings death to everything it touches, with fast action battles whose fighting styles change with your choices. Due in 2027 on PS5, Xbox Series X|S and PC (Steam).",
+   "facts": [
+    "Coming in 2027 on PS5, Xbox Series X|S and PC (Steam). Konami has not given a month or day yet.",
+    "No Switch 2, Switch, PS4 or Xbox One version has been announced.",
+    "Published by Konami and developed by ILCA. It is a new series, not a sequel.",
+    "Single-player only (1 player, per Konami's fact sheet).",
+    "Combat is strategic real-time action: your fighting style evolves with the choices and decisions you make.",
+    "The world is threatened by Lightfall, which kills all it touches. A power in the heavens called the Determinant guides people through 'astral ordinances'.",
+    "You play Asch, a quiet boy whose ordinance tells him to 'save many people'. He travels with Fine, a young cleric who wields the Rainbow Astria, her guard Diana, and Kross, a gunner who joins as a guide.",
+    "Japanese voices include Takeo Otsuka (Asch) and Kana Ichinose (Fine). Trailers have been shown in English and Japanese.",
+    "Konami says you can wishlist it now, and it has a Steam store page. Pre-orders, editions and price are not announced."
+   ],
+   "history": [
+    {
+     "when": "Feb 2026",
+     "text": "Revealed by Konami as a new action RPG for PS5."
+    },
+    {
+     "when": "3 Sep 2026",
+     "text": "Story and battle trailers at State of Play and Konami Press Start; 2027 window set and Xbox Series X|S and PC versions confirmed."
+    }
+   ],
+   "no_preorder": true,
+   "sources": "Konami press release (3 Sep 2026), Gematsu (3 Sep 2026), RPG Site (Feb and Sep 2026), Siliconera (Sep 2026), RPGamer (Feb and Sep 2026)",
+   "seo_title": "Rev. NOiR Release Date: 2027 (PS5, Xbox, PC)",
+   "qa_note": "It is single-player, made by ILCA for Konami, and no Switch 2 version has been announced.",
+   "faq": [
+    [
+     "When does Rev. NOiR come out?",
+     "Konami says 2027 on PS5, Xbox Series X|S and PC (Steam). There is no month or exact day yet."
+    ],
+    [
+     "Is Rev. NOiR coming to Switch 2?",
+     "Not announced. Only PS5, Xbox Series X|S and PC are confirmed."
+    ],
+    [
+     "Is Rev. NOiR on PS4?",
+     "No. It is only announced for PS5, Xbox Series X|S and PC."
+    ],
+    [
+     "Who is making Rev. NOiR?",
+     "ILCA develops it and Konami publishes it. It is a brand-new series."
+    ],
+    [
+     "Is Rev. NOiR turn-based?",
+     "No. It uses strategic real-time action combat, and your fighting style changes with the choices you make."
+    ],
+    [
+     "Is Rev. NOiR multiplayer?",
+     "No. Konami lists it as a single-player game."
+    ],
+    [
+     "Can I pre-order Rev. NOiR?",
+     "Not yet. Konami says it is open for wishlists (it has a Steam store page), but price and editions are not announced."
+    ]
+   ]
   }
  ]
 }
