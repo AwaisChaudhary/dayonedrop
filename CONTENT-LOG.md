@@ -683,3 +683,4 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - new-tv-shows: 'What new TV shows come out this week?' block (auto Monday-Sunday) + FAQ (radar R17).
 - R15/R18 checked: already covered.
 - IndexNow pending https://getdayonedrop.com/games/rev-noir https://getdayonedrop.com/jrpgs-2027 https://getdayonedrop.com/rpgs-2027 https://getdayonedrop.com/new-tv-shows
+- IndexNow FLUSHED 2026-11-30 09:40 PKT (daily traffic run; 32 URLs, HTTP 200)
