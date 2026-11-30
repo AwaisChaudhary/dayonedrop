@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "games": [
   {
    "slug": "armatus",
@@ -1098,7 +1098,7 @@
     },
     {
      "when": "Sep 2026",
-     "text": "Dated for 4 February 2027."
+     "text": "Dated for 4 February 2027 at a State of Play, after a February 2027 window in June."
     }
    ],
    "facts": [
@@ -1425,8 +1425,8 @@
    ],
    "history": [
     {
-     "when": "2026",
-     "text": "Release date set for 12 February 2027."
+     "when": "Jun 2026",
+     "text": "Delayed into 2027 and set for 12 February 2027, with a Switch 2 version added."
     }
    ]
   },
@@ -1511,14 +1511,17 @@
    ],
    "history": [
     {
-     "when": "2026",
-     "text": "Release date set for 18 February 2027."
+     "when": "7 Jun 2026",
+     "text": "Dated for 18 February 2027 on PS5, Xbox and PC at the Xbox Games Showcase."
     },
     {
      "when": "Sep 2026",
      "text": "Switch 2 version announced for 20 May 2027."
     }
-   ]
+   ],
+   "plat_dates": {
+    "Switch 2": "2027-05-20"
+   }
   },
   {
    "slug": "psikyo-memories",
@@ -1641,8 +1644,8 @@
    ],
    "history": [
     {
-     "when": "2026",
-     "text": "Release date set for 23 February 2027."
+     "when": "7 Jun 2026",
+     "text": "Dated for 23 February 2027 on Xbox, PS5 and PC at the Xbox Games Showcase."
     }
    ]
   },
@@ -1924,7 +1927,9 @@
    "facts": [
     "Team Ninja is making it and Koei Tecmo is publishing it.",
     "It launches on PS5, Xbox Series X|S, Switch 2 and PC on the same day.",
-    "It is on Xbox Game Pass from day one."
+    "It is on Xbox Game Pass from day one.",
+    "Its full name is Wo Long 2: Wings of Ember. The date was revealed on 16 September 2026.",
+    "A time-limited alpha demo went live the day the date was announced."
    ],
    "history": [
     {
@@ -2624,7 +2629,9 @@
    "facts": [
     "It's the first game from Archetype Entertainment, a studio of veteran RPG makers.",
     "Space travel bends time, so friends and places age while you're away.",
-    "It was first described as an early 2027 game before getting its April date."
+    "It was first described as an early 2027 game before getting its April date.",
+    "It was dated at gamescom Opening Night Live on 25 August 2026, for PS5, Xbox Series X|S and PC (Steam).",
+    "The gamescom trailer introduced Salt, an octopus-like companion who joins your crew."
    ],
    "history": [
     {
@@ -2632,8 +2639,8 @@
      "text": "Announced for early 2027."
     },
     {
-     "when": "2026",
-     "text": "Release date set for 7 April 2027."
+     "when": "25 Aug 2026",
+     "text": "Dated for 7 April 2027 at gamescom Opening Night Live."
     }
    ]
   },
@@ -2657,12 +2664,14 @@
    "facts": [
     "It completes the remake trilogy that began with Final Fantasy VII Remake and Rebirth.",
     "It launches on Xbox and Switch 2 as well as PS5 and PC.",
-    "It's made by Square Enix, the series' original creators."
+    "It's made by Square Enix, the series' original creators.",
+    "Square Enix dated it at the 3 September 2026 State of Play, and pre-orders opened the same day.",
+    "Square Enix says the physical and digital versions launch on the same day."
    ],
    "history": [
     {
-     "when": "2026",
-     "text": "Release date set for 8 April 2027."
+     "when": "3 Sep 2026",
+     "text": "Dated for 8 April 2027 at a State of Play, on PS5, Xbox, Switch 2 and PC on the same day."
     }
    ]
   },

@@ -70,6 +70,15 @@ def short_date(g):
 
 
 
+def for_plat(g, plat):
+    """Copy of g with the platform-specific date when one platform launches later (games.json plat_dates, 1 Dec 2026)."""
+    pd = (g.get("plat_dates") or {}).get(plat) if plat else None
+    if not pd:
+        return g
+    c = dict(g); c["date"] = pd; c["month"] = int(pd[5:7]); c["_first"] = g["date"]
+    return c
+
+
 def _plat_short(g):
     m = {"PS5": "PS5", "Xbox Series X|S": "Xbox", "PC": "PC", "Switch 2": "Switch 2", "Switch": "Switch", "PS4": "PS4", "Xbox One": "Xbox One"}
     ps = [m.get(p, p) for p in (g.get("platforms") or [])]
@@ -709,7 +718,7 @@ def _ics_fold(line):
     out.append(b.decode("utf-8"))
     return "\r\n ".join(out)
 def feed_ics(name, plat):
-    gs = sorted([g for g in GAMES if g["date"] and (plat is None or plat in g["platforms"])], key=lambda g: g["date"])
+    gs = sorted([for_plat(g, plat) for g in GAMES if g["date"] and (plat is None or plat in g["platforms"])], key=lambda g: g["date"])
     ln = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DayOneDrop//2027 release calendar//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
           f"X-WR-CALNAME:{_ics_esc('DayOneDrop: ' + name + ' release dates')}", "X-WR-CALDESC:Video game release dates from getdayonedrop.com. Updates itself when a date changes.",
           "REFRESH-INTERVAL;VALUE=DURATION:PT12H", "X-PUBLISHED-TTL:PT12H"]
@@ -835,6 +844,31 @@ def _glink(g, depth=0):
 def month_file(m):
     return "months/" + MONTH_SLUGS[m - 1] + ".html" if m in month_pages_list() else None
 BIG_WHY_SLUGS = {"stranger-than-heaven", "forza-horizon-6", "metroid-ravenous", "until-dawn-2", "metro-2039", "tomb-raider-legacy-of-atlantis", "persona-4-revival", "fable", "wo-long-2", "exodus", "final-fantasy-vii-revelation", "lords-of-the-fallen-ii", "spyro-a-realm-beyond", "god-of-war-laufey", "squadron-42", "kingdom-hearts-iv", "kirby-and-the-world-beyond", "pokemon-winds-and-waves", "xenoblade-genesis", "resident-evil-veronica", "dragon-ball-xenoverse-3", "mega-man-dual-override", "bloodstained-the-scarlet-engagement"}
+BIG_WHY = {
+    "stranger-than-heaven": "A brand-new crime saga from the Like a Dragon studio, and it is in Xbox Game Pass.",
+    "forza-horizon-6": "The Japan-set racer finally reaches PS5, after launching on Xbox and PC in May 2026.",
+    "metroid-ravenous": "Nintendo's next 2D Metroid, from MercurySteam, the team that made Metroid Dread.",
+    "until-dawn-2": "The sequel to the choice-driven horror hit, and a PS5 exclusive.",
+    "metro-2039": "The next Metro shooter from 4A Games, out on PS5, Xbox and PC on the same day.",
+    "tomb-raider-legacy-of-atlantis": "A ground-up remake of Lara Croft's first adventure, also coming to Switch 2.",
+    "persona-4-revival": "A full remake of Persona 4 Golden, also in Game Pass. The Switch 2 version follows on 20 May 2027.",
+    "fable": "Playground Games' reboot of Fable. Xbox's headline game of early 2027, and also on PS5.",
+    "wo-long-2": "Team Ninja's next hard-hitting action RPG, in Game Pass from day one.",
+    "exodus": "A big new sci-fi RPG from a studio of veteran RPG makers, where space travel ages the world around you.",
+    "final-fantasy-vii-revelation": "The last part of the Final Fantasy VII remake trilogy, now on Xbox and Switch 2 as well.",
+    "lords-of-the-fallen-ii": "The sequel to the 2023 soulslike, now set for April 2027 after two delays, and coming to Switch 2 and Steam.",
+    "spyro-a-realm-beyond": "A new Spyro the Dragon adventure, announced for Xbox Game Pass.",
+    "god-of-war-laufey": "The next main God of War, with Faye as the hero for the first time. PS5 only.",
+    "squadron-42": "The single-player Star Citizen campaign with Mark Hamill and Gary Oldman, delayed from 2026 to dodge GTA 6. PC only.",
+    "kingdom-hearts-iv": "The next main Kingdom Hearts game, aiming for late 2027.",
+    "kirby-and-the-world-beyond": "A new Kirby adventure made for Switch 2.",
+    "pokemon-winds-and-waves": "The Generation 10 main Pokémon games, only on Switch 2.",
+    "xenoblade-genesis": "A new Xenoblade role-playing game for Switch 2.",
+    "resident-evil-veronica": "Capcom's remake of Resident Evil Code: Veronica, on every current console including Switch 2.",
+    "mega-man-dual-override": "The first mainline Mega Man since 2018, with Proto Man playable, for the 40th anniversary.",
+    "dragon-ball-xenoverse-3": "The first new Xenoverse in ten years, set in Age 1000 with a hero you create. PS5, Xbox and PC.",
+    "bloodstained-the-scarlet-engagement": "Koji Igarashi's Bloodstained prequel with two swappable heroes, delayed from 2026. PS5, Xbox and PC.",
+}
 # 2027 versions of games already out elsewhere: single-platform in our data but NOT exclusives (checked 22 Nov 2026).
 PORTS = {"forza-horizon-6": "Already out on Xbox Series X|S and PC since May 2026. This is the PS5 version.",
          "007-first-light": "Already out on PS5, Xbox Series X|S and PC. This is the delayed Switch 2 version."}
@@ -972,6 +1006,43 @@ def is_excl(g, plat):
 plat_urls = []
 
 
+_TH = 'style="text-align:left;padding:6px"'
+_TD = 'style="padding:6px;border-top:1px solid var(--line, rgba(127,127,127,.25));vertical-align:top"'
+def _plat_glance(plat, long, games):
+    """Month-by-month count table for a platform page (quality pass 1 Dec 2026)."""
+    by = {}
+    for g in games:
+        by.setdefault(g["month"] if g["date"] else 13, []).append(g)
+    rows = ""
+    for m in sorted(by):
+        gs = by[m]
+        big = [g for g in gs if g["slug"] in BIG_WHY_SLUGS] + [g for g in gs if g["page"] and g["slug"] not in BIG_WHY_SLUGS]
+        names = ", ".join(_glink(g, 1) for g in big[:3]) or e(gs[0]["title"])
+        lab = "No exact date yet" if m == 13 else f'<a href="#m{m}">{MONTHS[m - 1]} 2027</a>'
+        rows += f'<tr><td {_TD}>{lab}</td><td {_TD}><strong>{len(gs)}</strong></td><td {_TD}>{names}</td></tr>'
+    return (f'<div class="sec-head"><h2>How many {e(long)} games come out each month in 2027?</h2></div>'
+            f'<div style="overflow-x:auto;margin-bottom:24px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem">'
+            f'<thead><tr><th {_TH}>Month</th><th {_TH}>Games</th><th {_TH}>Biggest names</th></tr></thead><tbody>{rows}</tbody></table></div>')
+
+
+def _plat_busiest(games):
+    c = {}
+    for g in games:
+        if g["date"]: c[g["month"]] = c.get(g["month"], 0) + 1
+    if not c: return None, 0
+    m = max(sorted(c), key=lambda k: c[k])
+    return m, c[m]
+
+
+def _plat_big(plat, long, games):
+    big = [g for g in games if g["slug"] in BIG_WHY_SLUGS]
+    if not big: return ""
+    rows = "".join(f'<div class="row"><span><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(BIG_WHY[g["slug"]])}</span></span><b>{e(nice_date(g))}</b></div>' for g in big)
+    return (f'<div class="sec-head"><h2>What are the biggest {e(long)} games of 2027?</h2><span class="muted">{len(big)}</span></div>'
+            f'<div class="out" style="margin-bottom:12px">{rows}</div>'
+            f'<p class="muted" style="margin-bottom:28px">Our picks from the <a href="{href("biggest-games-2027.html", 1)}">biggest games of 2027</a>, filtered to {e(long)}, in release order.</p>')
+
+
 def _plat_extra(plat, long, games, excl):
     """Question-style summary blocks for a platform page (refresh 23 Nov 2026)."""
     out = ""
@@ -1010,6 +1081,9 @@ def plat_row(g, depth, plat):
     t = f'<a href="{href("games/" + g["slug"] + ".html", depth)}">{e(g["title"])}</a>' if g["page"] else e(g["title"])
     others = [x for x in g["platforms"] if x != plat]
     also = PORTS[g["slug"]] if g["slug"] in PORTS else ("Only on " + plat) if not others else ("Also on " + ", ".join(others))
+    if g.get("_first"):
+        also = f'{", ".join(others)} get it first, on {nice_date({"date": g["_first"], "window": ""})}. The {plat} version follows later.'
+
     genre = (e(g["genre"]) + " · ") if g["genre"] else ""
     return f'<div class="row"><span><strong>{t}</strong><br><span class="muted">{genre}{e(also)}</span></span><b>{e(nice_date(g))}</b></div>'
 
@@ -1017,7 +1091,7 @@ def plat_row(g, depth, plat):
 for plat, slug, long in PLAT_PAGES:
     f = "platforms/" + slug + ".html"
     plat_urls.append(f)
-    games = [g for g in GAMES if plat in g["platforms"]]
+    games = sorted([for_plat(g, plat) for g in GAMES if plat in g["platforms"]], key=lambda g: (g["date"] is None, g["date"] or ""))
     dated = [g for g in games if g["date"]]
     excl = [g for g in games if is_excl(g, plat)]
     by_month = {}
@@ -1048,6 +1122,7 @@ for plat, slug, long in PLAT_PAGES:
             + (f', and the next one is {e(dated[0]["title"])} on {e(nice_date(dated[0]))}' if dated else '')
             + (f'. Only on {e(long)}: {e(", ".join(g["title"] for g in excl))}.' if excl else f'. None of them are {e(long)} exclusives right now.')
             + f'</span></div></div>'
+            + _plat_glance(plat, long, games) + _plat_big(plat, long, games)
             + ('<nav class="chips" aria-label="Jump to month" style="margin-bottom:22px">' + "".join(f'<a class="chip" style="text-decoration:none" href="#m{m}">{"No date yet" if m == 13 else MONTHS[m - 1][:3] + " 2027"}</a>' for m in sorted(by_month)) + '</nav>')
             + f'{blocks}'
             + _plat_extra(plat, long, games, excl) +
@@ -1074,6 +1149,7 @@ for plat, slug, long in PLAT_PAGES:
         (f"How many {long} games are coming in 2027?", f"We track {len(games)} confirmed {long} games for 2027 so far. This list grows as publishers announce dates and platforms."),
         (f"What is the next big {long} game in 2027?", (f"{first['title']} is the first dated {long} game on our list, launching {nice_date(first)}." if first else "No exact dates are confirmed yet.")),
         (f"Which 2027 games are only on {long}?", ex),
+        (f"What is the busiest month for {long} games in 2027?", (lambda bm: f"{MONTHS[bm[0] - 1]} 2027, with {bm[1]} dated {long} launches so far." if bm[0] else "No month has an exact date yet.")(_plat_busiest(games))),
         (f"Which 2027 games are not coming to {long}?", (f"{len(skip)} tracked games are not announced for {long}, including " + ", ".join(g["title"] for g in skip[:5]) + ". See our 2027 console exclusives page for the full list.") if skip else f"Every 2027 game we track is announced for {long}."),
     ]
     page(f, f"{long} Game Release Dates 2027: All {len(games)} Games | DayOneDrop",
@@ -2898,31 +2974,6 @@ TGA_ZONES = [("Los Angeles (PT)", "4:30pm Thu 10 Dec"), ("New York (ET)", "7:30p
 
 # ---------------- BIGGEST GAMES OF 2027 (23 Nov 2026) ----------------
 # Editorial pick: new entries in major series or from major studios. Dates/platforms come from games.json only.
-BIG_WHY = {
-    "stranger-than-heaven": "A brand-new crime saga from the Like a Dragon studio, and it is in Xbox Game Pass.",
-    "forza-horizon-6": "The Japan-set racer finally reaches PS5, after launching on Xbox and PC in May 2026.",
-    "metroid-ravenous": "Nintendo's next 2D Metroid, from MercurySteam, the team that made Metroid Dread.",
-    "until-dawn-2": "The sequel to the choice-driven horror hit, and a PS5 exclusive.",
-    "metro-2039": "The next Metro shooter from 4A Games, out on PS5, Xbox and PC on the same day.",
-    "tomb-raider-legacy-of-atlantis": "A ground-up remake of Lara Croft's first adventure, also coming to Switch 2.",
-    "persona-4-revival": "A full remake of Persona 4 Golden, on every current console and in Game Pass.",
-    "fable": "Playground Games' reboot of Fable. Xbox's headline game of early 2027, and also on PS5.",
-    "wo-long-2": "Team Ninja's next hard-hitting action RPG, in Game Pass from day one.",
-    "exodus": "A big new sci-fi RPG from a studio of veteran RPG makers, where space travel ages the world around you.",
-    "final-fantasy-vii-revelation": "The last part of the Final Fantasy VII remake trilogy, now on Xbox and Switch 2 as well.",
-    "lords-of-the-fallen-ii": "The sequel to the 2023 soulslike, now set for April 2027 after two delays, and coming to Switch 2 and Steam.",
-    "spyro-a-realm-beyond": "A new Spyro the Dragon adventure, announced for Xbox Game Pass.",
-    "god-of-war-laufey": "The next main God of War, with Faye as the hero for the first time. PS5 only.",
-    "squadron-42": "The single-player Star Citizen campaign with Mark Hamill and Gary Oldman, delayed from 2026 to dodge GTA 6. PC only.",
-    "kingdom-hearts-iv": "The next main Kingdom Hearts game, aiming for late 2027.",
-    "kirby-and-the-world-beyond": "A new Kirby adventure made for Switch 2.",
-    "pokemon-winds-and-waves": "The Generation 10 main Pokémon games, only on Switch 2.",
-    "xenoblade-genesis": "A new Xenoblade role-playing game for Switch 2.",
-    "resident-evil-veronica": "Capcom's remake of Resident Evil Code: Veronica, on every current console including Switch 2.",
-    "mega-man-dual-override": "The first mainline Mega Man since 2018, with Proto Man playable, for the 40th anniversary.",
-    "dragon-ball-xenoverse-3": "The first new Xenoverse in ten years, set in Age 1000 with a hero you create. PS5, Xbox and PC.",
-    "bloodstained-the-scarlet-engagement": "Koji Igarashi's Bloodstained prequel with two swappable heroes, delayed from 2026. PS5, Xbox and PC.",
-}
 _gbs = {g["slug"]: g for g in GAMES}
 assert set(BIG_WHY) == BIG_WHY_SLUGS
 _bg = [_gbs[s] for s in BIG_WHY if s in _gbs]
@@ -2958,6 +3009,29 @@ _bg_tga_html = (f'<div class="sec-head"><h2>Which 2027 games are up for Most Ant
     f'<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row"><span>{_gname(g)}<br><span class="muted">{e(", ".join(g["platforms"]))}</span></span><b>{e(nice_date(g))}</b></div>' for g in _bg_tga)
     + f'<div class="row"><span>The Witcher 4<br><span class="muted">{e(TGA_EXTRA["the-witcher-4"]["note"])}</span></span><b>2028</b></div></div>'
     f'<p class="muted" style="margin-bottom:28px">The winner is named on 10 December 2026. See every nominee and pick your winner on our <a href="{href("game-awards-2026.html", 0)}">Game Awards 2026 page</a>.</p>')
+# Gap table + month counts (quality pass 1 Dec 2026)
+_bg_gap_rows = ""
+_bg_tight = []
+for _a, _b in zip(_bg_dated, _bg_dated[1:]):
+    _gd = (datetime.date.fromisoformat(_b["date"]) - datetime.date.fromisoformat(_a["date"])).days
+    if _gd <= 7: _bg_tight.append((_a, _b, _gd))
+    _bg_gap_rows += (f'<tr><td {_TD}>{_gname(_a)} <span class="muted">({e(short_date(_a).title())})</span></td><td {_TD}>{_gname(_b)} <span class="muted">({e(short_date(_b).title())})</span></td>'
+                     f'<td {_TD}><strong>{_gd} day{"s" if _gd != 1 else ""}</strong>{" · tight" if _gd <= 7 else ""}</td></tr>')
+_bg_mc = {}
+for _g in _bg:
+    if _g["date"] or any(_mn in (_g["window"] or "") for _mn in MONTHS): _bg_mc.setdefault(_g["month"], []).append(_g)
+_bg_bm = max(sorted(_bg_mc), key=lambda k: len(_bg_mc[k]))
+_bg_top = [m for m in sorted(_bg_mc) if len(_bg_mc[m]) == len(_bg_mc[_bg_bm])]
+_bg_bm_txt = (f"{MONTHS[_bg_bm - 1]} 2027, with {len(_bg_mc[_bg_bm])} of our picks." if len(_bg_top) == 1 else
+              " and ".join(MONTHS[m - 1] for m in _bg_top) + f" 2027 tie, with {len(_bg_mc[_bg_bm])} of our picks each.")
+_bg_month_rows = "".join(f'<tr><td {_TD}>{MONTHS[m - 1]} 2027</td><td {_TD}><strong>{len(_bg_mc[m])}</strong></td><td {_TD}>{", ".join(_gname(g) for g in _bg_mc[m])}</td></tr>' for m in sorted(_bg_mc))
+_bg_plan = (f'<div class="sec-head"><h2>Which month has the most big games in 2027?</h2></div>'
+    f'<p>{e(_bg_bm_txt)} Games with only a season or "2027" and no month are left out of this count.</p>'
+    f'<div style="overflow-x:auto;margin-bottom:28px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Month</th><th {_TH}>Big games</th><th {_TH}>Which ones</th></tr></thead><tbody>{_bg_month_rows}</tbody></table></div>'
+    f'<div class="sec-head"><h2>How much time do I get between the big 2027 launches?</h2></div>'
+    f'<p>Here is the gap between each dated big game and the next one. {len(_bg_tight)} of the {len(_bg_dated) - 1} gaps are a week or less, so if you buy at launch you will not finish one before the next arrives. '
+    f'Use the <a href="{href("backlog-planner-2027.html", 0)}">backlog planner</a> to check against how long each game takes.</p>'
+    f'<div style="overflow-x:auto;margin-bottom:28px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Game</th><th {_TH}>Next big game</th><th {_TH}>Gap</th></tr></thead><tbody>{_bg_gap_rows}</tbody></table></div>')
 _bg_pick = "".join(f'<label class="clash-opt"><input type="checkbox" value="{e(g["slug"])}"> <span>{e(g["title"])}</span> <span class="muted mono">{e(short_date(g) if g["date"] else g["window"])}</span></label>' for g in _bg)
 _bg_tool = f'''<div class="tool" id="top-tool"><h2 style="font-size:1.5rem;margin-top:0">Make your 2027 top list and share it</h2>
 <p class="muted">Tick the games you are most excited for, in order (your first tick is number 1, up to 10). You get a ready-to-paste list with dates and a link that opens your picks for friends.</p>
@@ -2970,7 +3044,7 @@ bg_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Biggest
            f'<p class="lead">The 2027 games from the biggest series and studios, in release order, with the date, the consoles and one line on why each one matters. Then make your own top list and share it.</p>'
            f'<p class="muted" style="margin:0">Last checked {e(UPDATED)} · dates confirmed by publishers or two trusted outlets · our picks, not a sales forecast</p></div></header>'
            f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_bg_quick)}</span></div></div>'
-           f'<div class="sec-head"><h2>When do the biggest games of 2027 come out?</h2><span class="muted">{len(_bg_dated)} dated · {len(_bg_open)} season or year only</span></div>{_bg_secs}{_bg_tga_html}</div></section>'
+           f'<div class="sec-head"><h2>When do the biggest games of 2027 come out?</h2><span class="muted">{len(_bg_dated)} dated · {len(_bg_open)} season or year only</span></div>{_bg_secs}{_bg_tga_html}{_bg_plan}</div></section>'
            + AD.format("big-mid") +
            f'<section><div class="wrap">{_bg_tool}</div></section>'
            f'<section><div class="wrap">'
@@ -2992,6 +3066,8 @@ bg_faq = [
     ("Is GTA 6 a 2027 game?", "No. Rockstar launched GTA 6 on 19 November 2026 for PS5 and Xbox Series X|S, so it is not on our 2027 list. See our page on what to play after GTA 6."),
     ("Which big 2027 games are on Switch 2?", f"{len(_bg_cnt['Switch 2'])} of our picks: " + ", ".join(g["title"] for g in _bg_cnt["Switch 2"]) + "."),
     ("Which big 2027 games are PS5 exclusives?", "From our picks: " + (", ".join(g["title"] for g in _bg if g["platforms"] == ["PS5"] and g["slug"] != "forza-horizon-6") or "none") + ". Forza Horizon 6 on PS5 is a late port, not an exclusive."),
+    ("Which month has the most big games in 2027?", _bg_bm_txt + " " + " ".join(f"{MONTHS[m - 1]}: " + ", ".join(g["title"] for g in _bg_mc[m]) + "." for m in _bg_top)),
+    ("When does Persona 4 Revival come out on Switch 2?", "On 20 May 2027. PS5, Xbox Series X|S and PC get it first, on 18 February 2027."),
     ("When does Pokémon Winds and Waves come out?", "Sometime in 2027 on Switch 2. No month or exact date has been announced yet."),
     ("Which 2027 games are nominated for Most Anticipated Game at The Game Awards 2026?", "Fable, Final Fantasy VII Revelation, God of War Laufey and Resident Evil Veronica. The fifth nominee, The Witcher 4, is targeting 2028. The winner is named on 10 December 2026."),
     ("When does Resident Evil Veronica come out?", "Sometime in 2027 on PS5, Xbox Series X|S, PC and Switch 2. Capcom has not announced a month or date yet."),
