@@ -699,3 +699,4 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - Links in: footer, both games-like pages, calendar/platform/month lists via _glink.
 - Checked: node --check, preview + live build, seo_audit (1 known webcal false positive), Playwright 1280/390 on 4 pages (no errors, no overflow).
 - IndexNow pending https://getdayonedrop.com/games/muramasa-revenant-blades https://getdayonedrop.com/games-like-ghost-of-tsushima https://getdayonedrop.com/games-like-elden-ring
+- IndexNow FLUSHED 2026-11-30 16:05 PKT (afternoon push; new pages since 09:40, HTTP 200)
