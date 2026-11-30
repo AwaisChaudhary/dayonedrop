@@ -1945,16 +1945,72 @@
     "Xbox Series X|S",
     "PC"
    ],
-   "dev": "",
+   "dev": "Bandai Namco Studios (Bandai Namco Entertainment, publisher)",
    "genre": "Action",
-   "page": false,
-   "facts": [],
-   "history": [],
+   "page": true,
+   "facts": [
+    "Comes out on 5 March 2027 on PS5, Xbox Series X|S and PC (Steam).",
+    "No PS4, Switch or Switch 2 version has been announced.",
+    "Made by Bandai Namco Studios and published by Bandai Namco Entertainment.",
+    "A new Gundam timeline (part of the RG Project, alongside the anime XARX-Zero). Humanity fights a giant unknown threat, the Apocalypse, not other humans, so you need no Gundam knowledge.",
+    "Fast third-person mech action: high-speed fights across large ground and air zones, against enemies far bigger than your Gundam.",
+    "You pilot the Gundam Helix as the ace RE-X. You customise its weapons, frame, thrusters, Apocalypse Units (AP-U) and colours; each weapon has its own moves and skills.",
+    "Other characters: Vii (a Haro assist unit), Sofia, April (captain of the ship Stellarvane), Big Paul (sand pirate leader) and Elaine (a knight commander).",
+    "Prices: Standard $59.99 / £49.99 / €59.99; Deluxe $79.99 / £64.99 / €79.99 (Mission Reward Booster, 14-colour pack, premium mod skins, digital art and music).",
+    "Physical Launch Edition (poster, reversible cover, Gundam Card Game promo card) and a Collector's Edition with an HG 1/144 Gundam Helix model kit. Pre-order bonus: early unlock of the Earth Blue colour scheme."
+   ],
+   "history": [
+    {
+     "when": "Jun 2026",
+     "text": "Announced for 2027."
+    },
+    {
+     "when": "3 Sep 2026",
+     "text": "Dated for 5 March 2027 at PlayStation State of Play; editions and prices revealed."
+    },
+    {
+     "when": "Oct 2026",
+     "text": "Walkthrough of combat, customisation and bosses released."
+    }
+   ],
    "date": "2027-03-05",
    "window": "",
    "month": 3,
    "status": "dated",
-   "about": "Action game launching in early 2027."
+   "about": "A brand-new Gundam action game in its own timeline: you pilot the customisable Gundam Helix against a giant alien threat called the Apocalypse, across ground and air zones around the solar system. Out 5 March 2027 on PS5, Xbox Series X|S and PC (Steam).",
+   "sources": "Bandai Namco Entertainment America (3 Sep 2026), Gematsu (3 Sep 2026), Shacknews (3 Sep 2026), Game Informer, Automaton (9 Sep 2026)",
+   "seo_title": "Gundam Rogue Orbit Release Date: 5 March 2027",
+   "qa_note": "It is a new Gundam action game by Bandai Namco Studios with a customisable Gundam Helix; Standard Edition $59.99. Not on Switch 2.",
+   "faq": [
+    [
+     "When does Gundam Rogue Orbit come out?",
+     "On 5 March 2027 on PS5, Xbox Series X|S and PC (Steam)."
+    ],
+    [
+     "Is Gundam Rogue Orbit on Switch 2 or PS4?",
+     "No. Only PS5, Xbox Series X|S and PC are announced."
+    ],
+    [
+     "How much is Gundam Rogue Orbit?",
+     "$59.99 / £49.99 / €59.99 for the Standard Edition and $79.99 / £64.99 / €79.99 for the Deluxe Edition."
+    ],
+    [
+     "Do I need to know Gundam to play Rogue Orbit?",
+     "No. It is a new timeline where humanity fights an alien threat, built so newcomers and action fans can jump in."
+    ],
+    [
+     "Is Gundam Rogue Orbit open world?",
+     "It is not described as open world. Battles take place in large ground and air zones across the solar system, with a story told between missions."
+    ],
+    [
+     "What is the Gundam Rogue Orbit pre-order bonus?",
+     "An early unlock of the Earth Blue colour scheme for the Gundam Helix."
+    ],
+    [
+     "Who makes Gundam Rogue Orbit?",
+     "Bandai Namco Studios develops it and Bandai Namco Entertainment publishes it."
+    ]
+   ]
   },
   {
    "slug": "petal-runner",

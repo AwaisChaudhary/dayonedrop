@@ -605,10 +605,13 @@ DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:Gundam Rogue Orbit launches (PS5\, Xbox\, PC)
-DESCRIPTION:Gundam Rogue Orbit launches on PS5\, Xbox Series X|S\, PC. Act
- ion game launching in early 2027. Latest date: https://getdayonedrop.com/c
- alendar
-URL:https://getdayonedrop.com/calendar
+DESCRIPTION:Gundam Rogue Orbit launches on PS5\, Xbox Series X|S\, PC. A b
+ rand-new Gundam action game in its own timeline: you pilot the customisabl
+ e Gundam Helix against a giant alien threat called the Apocalypse\, across
+  ground and air zones around the solar system. Out 5 March 2027 on PS5\, X
+ box Series X|S and PC (Steam). Latest date: https://getdayonedrop.com/game
+ s/gundam-rogue-orbit
+URL:https://getdayonedrop.com/games/gundam-rogue-orbit
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

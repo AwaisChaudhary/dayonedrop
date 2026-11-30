@@ -8,11 +8,11 @@
 "2026-11-30"
 ],
 "all-pages.html": [
-"3a55d3c79c124bd3",
+"3eb63d274cf67ad3",
 "2026-11-30"
 ],
 "backlog-planner-2027.html": [
-"9e3e693c978b7e75",
+"2ffbc06783406caa",
 "2026-11-30"
 ],
 "biggest-games-2027.html": [
@@ -32,7 +32,7 @@
 "2026-11-30"
 ],
 "countdown.html": [
-"3d5ba3c58c7a0649",
+"b357232a8759960c",
 "2026-11-30"
 ],
 "cozy-games-2027.html": [
@@ -216,7 +216,7 @@
 "2026-11-30"
 ],
 "games.html": [
-"65b74f7986c62206",
+"a1019725a525bd56",
 "2026-11-30"
 ],
 "games/007-first-light.html": [
@@ -273,6 +273,10 @@
 ],
 "games/god-of-war-laufey.html": [
 "b9a2dfb843748a30",
+"2026-11-30"
+],
+"games/gundam-rogue-orbit.html": [
+"3b0588375cbe3ad6",
 "2026-11-30"
 ],
 "games/hyrule-warriors-age-of-calamity-definitive-edition.html": [
@@ -400,7 +404,7 @@
 "2026-11-30"
 ],
 "index.html": [
-"0476e9dee4875828",
+"64cfb6536f69659d",
 "2026-11-30"
 ],
 "indie-games-2027.html": [
@@ -412,7 +416,7 @@
 "2026-11-30"
 ],
 "kids-movies-2027.html": [
-"f1b2f8fa0d81db58",
+"d76007fbc7ae6a93",
 "2026-11-30"
 ],
 "last-gen-games-2027.html": [
@@ -448,19 +452,23 @@
 "2026-11-30"
 ],
 "movies-2027.html": [
-"0094c5608cdb5282",
+"ee1403ec921df986",
 "2026-11-30"
 ],
 "movies-december-2026.html": [
 "a5268b2c80324187",
 "2026-11-30"
 ],
+"movies-february-2027.html": [
+"ae2d37b9a001d092",
+"2026-11-30"
+],
 "movies-january-2027.html": [
-"1646a1a34c52e414",
+"c2dff568be9ff7a6",
 "2026-11-30"
 ],
 "new-games-this-week.html": [
-"df5d242a7b40cad1",
+"4a9311c7a1cca924",
 "2026-11-30"
 ],
 "new-tv-shows-december-2026.html": [
@@ -516,7 +524,7 @@
 "2026-11-30"
 ],
 "release-clashes-2027.html": [
-"77d73b856b061588",
+"7ef6ca196d37cd35",
 "2026-11-30"
 ],
 "remakes-2027.html": [
@@ -548,7 +556,7 @@
 "2026-11-30"
 ],
 "tools.html": [
-"cca3ec5faefdbd7b",
+"6e932359aee13966",
 "2026-11-30"
 ],
 "which-console-2027.html": [
@@ -560,7 +568,7 @@
 "2026-11-30"
 ],
 "xbox-games-showcase-2027.html": [
-"1acf6da13e778842",
+"d32f14ce495b5b46",
 "2026-11-30"
 ]
 }
