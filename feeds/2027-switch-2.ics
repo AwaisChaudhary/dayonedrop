@@ -164,6 +164,18 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:gal-guardians-servants-of-the-dark-switch-2-switch-2@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Gal Guardians: Servants of the Dark (Switch 2) launches (Switch 2)
+DESCRIPTION:Gal Guardians: Servants of the Dark (Switch 2) launches on Swi
+ tch 2. The Switch 2 version of Inti Creates' gothic action platformer\, fi
+ rst released in 2025. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:muramasa-revenant-blades-switch-2@getdayonedrop.com
 DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270204

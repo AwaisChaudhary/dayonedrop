@@ -700,3 +700,9 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - Checked: node --check, preview + live build, seo_audit (1 known webcal false positive), Playwright 1280/390 on 4 pages (no errors, no overflow).
 - IndexNow pending https://getdayonedrop.com/games/muramasa-revenant-blades https://getdayonedrop.com/games-like-ghost-of-tsushima https://getdayonedrop.com/games-like-elden-ring
 - IndexNow FLUSHED 2026-11-30 16:05 PKT (afternoon push; new pages since 09:40, HTTP 200)
+
+## 2026-11-30 (scheduled data check, evening)
+- Checked: "delayed to 2027" / "pushed to 2027" news (Duskbloods, Blighted, Fable already listed), Lords of the Fallen II (still April 2027, no day), Gematsu release-date posts, January 2027 dates (Fate/Extra Record, Armatus, Danganronpa 2x2, Wandering Sword already listed), Exstetra and Bus Simulator 27 (both already out in 2026, not 2027).
+- Added 3 (board now 138): Stronghold 4 Early Access (20 April 2027, PC; delayed from 7 Dec 2026; Gematsu, Worthplaying, PC Games, Playnews), Gachiakuta: Breakout (2027, PS5/Xbox Series/PC; Gematsu, RPG Site, Siliconera, RPGamer), Gal Guardians: Servants of the Dark Switch 2 version (28 Jan 2027; Gematsu, Final Weapon, Niche Gamer).
+- Left out (unchanged from morning): Streamer's Alt Account Labyrinth, Sentimental Graffiti Re, Paper Shredder, Goodbye Seoul (single source); ReVamp (25 vs 27 Mar); Warhammer Blood Bowl (early vs spring 2027); Pokémon Winds and Waves / Resident Evil Veronica dates (reports only); Lords of the Fallen II exact day (due in December).
+- Checked build: node --check, preview + live build, Playwright on index, calendar, PS5, PC, Switch 2, January/April 2027, later-2027 (no page errors; new games show on the right pages).

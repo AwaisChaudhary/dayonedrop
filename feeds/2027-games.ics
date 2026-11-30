@@ -364,6 +364,18 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:gal-guardians-servants-of-the-dark-switch-2-all@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Gal Guardians: Servants of the Dark (Switch 2) launches (Switch 2)
+DESCRIPTION:Gal Guardians: Servants of the Dark (Switch 2) launches on Swi
+ tch 2. The Switch 2 version of Inti Creates' gothic action platformer\, fi
+ rst released in 2025. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:elta-defy-all-gods-all@getdayonedrop.com
 DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270202
@@ -893,6 +905,18 @@ SUMMARY:Psycho Dead launches (PS5\, PC)
 DESCRIPTION:Psycho Dead launches on PS5\, PC. A third-person survival horr
  or game about a psychic girl escaping a research lab\, out on 15 April 202
  7. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:stronghold-4-all@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:Stronghold 4 launches (PC)
+DESCRIPTION:Stronghold 4 launches on PC. The next castle-building and sieg
+ e strategy game from FireFly\, opening in Steam Early Access. Delayed befo
+ re: dates can move. Latest date: https://getdayonedrop.com/calendar
 URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT

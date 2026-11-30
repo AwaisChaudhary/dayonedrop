@@ -764,6 +764,18 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:stronghold-4-pc@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:Stronghold 4 launches (PC)
+DESCRIPTION:Stronghold 4 launches on PC. The next castle-building and sieg
+ e strategy game from FireFly\, opening in Steam Early Access. Delayed befo
+ re: dates can move. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:melty-blood-twi-lumina-pc@getdayonedrop.com
 DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270422

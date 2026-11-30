@@ -959,6 +959,25 @@
    "month": 1
   },
   {
+   "slug": "gal-guardians-servants-of-the-dark-switch-2",
+   "title": "Gal Guardians: Servants of the Dark (Switch 2)",
+   "date": "2027-01-28",
+   "window": "",
+   "month": 1,
+   "platforms": [
+    "Switch 2"
+   ],
+   "dev": "Inti Creates",
+   "genre": "Metroidvania",
+   "status": "dated",
+   "page": false,
+   "about": "The Switch 2 version of Inti Creates' gothic action platformer, first released in 2025.",
+   "facts": [
+    "The Switch 2 version launches on 28 January 2027."
+   ],
+   "history": []
+  },
+  {
    "slug": "rockbeasts",
    "title": "Rockbeasts",
    "platforms": [
@@ -2619,6 +2638,32 @@
     {
      "when": "Nov 2026",
      "text": "Release date set for 15 April 2027."
+    }
+   ]
+  },
+  {
+   "slug": "stronghold-4",
+   "title": "Stronghold 4",
+   "date": "2027-04-20",
+   "window": "",
+   "month": 4,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "FireFly Studios",
+   "genre": "Strategy",
+   "status": "delayed",
+   "page": false,
+   "about": "The next castle-building and siege strategy game from FireFly, opening in Steam Early Access.",
+   "facts": [
+    "Steam Early Access starts on 20 April 2027.",
+    "Moved from 7 December 2026 to add more content before launch.",
+    "PC only at Early Access launch."
+   ],
+   "history": [
+    {
+     "when": "November 2026",
+     "text": "Early Access delayed from 7 December 2026 to 20 April 2027"
     }
    ]
   },
@@ -4995,6 +5040,34 @@
      "Can I pre-order Rev. NOiR?",
      "Not yet. Konami says it is open for wishlists (it has a Steam store page), but price and editions are not announced."
     ]
+   ]
+  },
+  {
+   "slug": "gachiakuta-breakout",
+   "title": "Gachiakuta: Breakout",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Com2uS",
+   "genre": "Action RPG",
+   "status": "window",
+   "page": false,
+   "about": "A survival action RPG based on the Gachiakuta anime, previously known as Gachiakuta: The Game.",
+   "facts": [
+    "Due in 2027; no exact date yet.",
+    "Coming to PS5, Xbox Series X|S and PC (Steam).",
+    "Renamed from Gachiakuta: The Game in September 2026."
+   ],
+   "history": [
+    {
+     "when": "September 2026",
+     "text": "Title revealed as Gachiakuta: Breakout, set for 2027"
+    }
    ]
   }
  ]
