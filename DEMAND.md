@@ -1,3 +1,11 @@
+## PERMANENT QUALITY RULES (Awais 30 Nov 2026 18:40: "Make sure anything like this doesn't happen again") - apply to EVERY run, on top of anything below
+Why: NeonCoast, DayOneDrop and Pitchside lost ~99% of Google impressions from 25 Nov 2026 after publishing dozens of fast, thin pages a day; the slower, tool-based sites kept growing.
+1. PAGE CAP: at most 3 NEW pages per site per day across ALL scheduled runs combined (check `git log --since=midnight --diff-filter=A -- '*.html'` before building; if 3 already, improve instead). Never bulk-generate templated pages (location/type/game/team/city stubs).
+2. QUALITY BAR for any new page: a real search need with evidence; a genuinely better answer than page 1 of Google (original tool, table, data or first-hand-style practical detail); at least ~700 words of unique, useful main text OR a working tool; no near-duplicate of an existing page (if close, add an H2 + FAQ to that page instead); facts from 2+ trusted sources; written for people, not for keywords.
+3. IMPROVE MORE THAN YOU ADD: at least half of all runs improve existing pages (the ones with Search Console impressions first) instead of adding new ones.
+4. MONTHLY PRUNE: pages with zero clicks after 60 days and under ~400 words get merged into a stronger page and noindexed (logged as PRUNED).
+5. EARLY WARNING: if Search Console daily impressions drop more than 50% below the previous 7-day average for 2 days in a row (and other sites didn't drop the same days), freeze new pages on that site immediately, write RECOVERY MODE at the top of this file and tell Awais the same day.
+
 ## RECOVERY MODE 2026-11-30 18:30 PKT (Awais approved: "whatever will bring the traffic up") - OVERRIDES every queue below
 Google impressions collapsed from 25 Nov (core update timing). Until Search Console daily impressions are back to half the 22-24 Nov level for 3 days in a row: NO NEW PAGES and no new sitemap URLs on this site (data/results/fact updates on existing pages are fine). Every run improves existing pages instead (priority list in WEEKLY FOCUS below / docs/GSC-QUERIES.md); the SEO growth run may noindex thin zero-click pages (max 5 per run, merged into a stronger page first, logged as PRUNED). New ideas stay OPEN 'after recovery'.
 
