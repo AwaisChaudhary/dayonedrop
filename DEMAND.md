@@ -1,3 +1,10 @@
+## COMPETITOR WATCH 30 Nov 2026 (daily; vs Game Informer /2027 (Jan-Mar 2027 dated list) and /2026 (December list); Driffle 2027 calendar did not load)
+We have 135 tracked games (76 exact dates), 92 html pages. Of Game Informer's ~66 dated Jan-Mar 2027 games we carry all but 8 small ones.
+1. GAP: Game Informer Jan-Mar 2027 titles we don't have: Paper Shredder (12 Jan, Xbox/PC), Sovereign Tower (14 Jan, Switch), Grindworm (18 Jan, PC), Polyaris (19 Jan, PC), Calx (21 Jan, PS5/Xbox/Switch/PC), Mr Magpie's Harmless Card Game (18 Feb), Fool King EA (2 Mar, PC), ReVamp (25 Mar, PC). Plan: add to games.json only with a 2nd source (Steam/store page or Gematsu); small indies = calendar rows, no own pages.
+2. GAP: December 2026 depth: Game Informer lists ~45 December releases (e.g. Dragon Quest Monsters: The Withered World 3 Dec, Thief: The Dark Project Remastered 3 Dec, Rayman Legends Retold 3 Dec, Attack on Titan 3 10 Dec, Professor Layton and the New World of Steam 10 Dec, Path of Exile 2 consoles 11 Dec). Plan: check /games-december-2026 carries every one of these with 2 sources; this month's page gets traffic NOW.
+3. GAP: TBC 2027 depth (GamesRadar ~115 undated, we ~55 windows; open since 29 Nov). Plan: +5 per run with 2 sources.
+4. BETTER-THAN-THEM: Game Informer and GamesRadar are single long lists with no filters or calendar export. Ship the WEEKLY FOCUS asset: subscribable .ics feed of the 2027 calendar on /calendar (one link, auto-updates in Google/Apple Calendar), plus platform + month filters and a device-only wishlist.
+
 ## WEEKLY FOCUS 2026-11-30 (Monday scorecard) - READ FIRST
 Last 7 days 65 sessions vs 138 (-53%); Google impressions ~1,000/day -> ~0 from 25 Nov. Dec target 2,000 (~465/week). ONE CHANGE THIS WEEK: build the linkable asset (free subscribable .ics 2027 release calendar on /calendar) and improve the 10 strongest pages (calendar, PS5/Switch 2/Xbox/PC lists, biggest games 2027, games like GTA 6); max 2 new pages a day, only with 2+ sources. No thin game stubs.
 
