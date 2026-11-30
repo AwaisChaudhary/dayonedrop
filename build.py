@@ -182,7 +182,9 @@ def faq_block(faqs):
 
 # ---- Email signup (Kit form 10215426). Sign-ups go to Kit; Kit redirects to /thanks, then /welcome after confirming. ----
 NL_SKIP = ("thanks.html", "welcome.html", "404.html", "privacy.html")
-NOINDEX = ("thanks.html", "welcome.html", "404.html")
+NOINDEX = ("thanks.html", "welcome.html", "404.html",
+    # RECOVERY 30 Nov 2026: game stubs under ~250 unique words and zero Google impressions (expand to 700+ words before re-indexing)
+    "games/witchbrook.html", "games/clutch.html", "games/crazy-taxi-world-tour.html", "games/indycar-racing-the-game.html")
 def signup(file):
     if file in NL_SKIP:
         return ""
