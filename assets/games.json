@@ -1096,18 +1096,70 @@
     "PC",
     "Switch 2"
    ],
-   "dev": "",
+   "dev": "Vanillaware (Marvelous / XSEED, publisher)",
    "genre": "Action RPG",
-   "page": false,
-   "facts": [],
-   "history": [],
+   "page": true,
+   "facts": [
+    "Comes out on 4 February 2027 in Japan, North America and Europe, on PS5, Switch 2, Switch and PC (Steam).",
+    "No PS4 or Xbox version has been announced.",
+    "Made by Vanillaware (13 Sentinels, Unicorn Overlord) and published by Marvelous (XSEED in North America).",
+    "It is a new version of Muramasa: The Demon Blade (Wii, 2009) and Muramasa Rebirth (PS Vita, 2013), with the Genroku Legends side stories folded into one complete game.",
+    "Six playable characters from the start: Kisuke, Momohime, Okoi, Gonbe, Arashimaru and Rajaki. You pick whose story to play first.",
+    "Marvelous promises new combat and weapon systems, extra modes, over 100 swords to forge and up to 4K resolution.",
+    "New English voice acting and an updated translation, plus a Reminisce (classic) mode with the Vita versions in improved graphics, a gallery, character viewer and replay mode.",
+    "US prices: $49.99 on PS5 and Switch, $59.99 on Switch 2 (full game on the cartridge, not a game-key card). Limited Edition $89.99 / $99.99 with an art book, CD and a small folding screen.",
+    "Europe: €49.99 / £44.99 standard; Limited Edition €69.99 / £59.99 with an art book. Physical pre-orders are open; digital prices are not announced yet."
+   ],
+   "history": [
+    {
+     "when": "Jun 2026",
+     "text": "Announced for early 2027, including Switch 2 and the original Switch."
+    },
+    {
+     "when": "10 Sep 2026",
+     "text": "Dated for 4 February 2027 on PS5, Switch 2, Switch and PC; prices, Limited Edition and English cast revealed."
+    }
+   ],
    "date": "2027-02-04",
    "window": "",
    "month": 2,
    "status": "dated",
-   "about": "A 2D action RPG with hand-drawn art and sword combat.",
+   "about": "Vanillaware's hand-drawn 2D sword-fighting action RPG set in Genroku-era Japan, rebuilt from Muramasa Rebirth and its Genroku Legends stories into one game with six playable heroes. Out 4 February 2027 on PS5, Switch 2, Switch and PC (Steam).",
    "lastgen": [
     "Switch"
+   ],
+   "sources": "Marvelous USA via PlayStation Blog (10 Sep 2026), Gematsu (10 Sep 2026), RPG Site (10 Sep 2026), Siliconera (Sep 2026), Nintendo Life (Jun 2026)",
+   "seo_title": "Muramasa: Revenant Blades Release Date: 4 Feb 2027",
+   "qa_note": "It is a 2D action RPG by Vanillaware, also on the original Switch, with six playable characters and a $59.99 Switch 2 cartridge.",
+   "faq": [
+    [
+     "When does Muramasa: Revenant Blades come out?",
+     "On 4 February 2027 on PS5, Switch 2, Switch and PC (Steam), the same day in Japan, North America and Europe."
+    ],
+    [
+     "Is Muramasa: Revenant Blades on Switch 1?",
+     "Yes. It comes to the original Switch as well as Switch 2. The Switch 2 version costs $59.99 and has the full game on the cartridge."
+    ],
+    [
+     "Is Muramasa: Revenant Blades on PS4 or Xbox?",
+     "No. Only PS5, Switch 2, Switch and PC are announced."
+    ],
+    [
+     "Is Muramasa: Revenant Blades a remake?",
+     "It is a reworked version of Muramasa Rebirth (Vita) and its Genroku Legends DLC, with new combat and weapon systems, six playable characters, 4K support and English voices."
+    ],
+    [
+     "How much is Muramasa: Revenant Blades?",
+     "In the US, $49.99 on PS5 and Switch and $59.99 on Switch 2; Limited Editions are $89.99 and $99.99. In Europe, €49.99 / £44.99."
+    ],
+    [
+     "Does Muramasa: Revenant Blades have English voice acting?",
+     "Yes. It has a new English dub, including Khoi Dao as Kisuke and Alice Himora as Momohime."
+    ],
+    [
+     "Who makes Muramasa: Revenant Blades?",
+     "Vanillaware, the studio behind 13 Sentinels and Unicorn Overlord. Marvelous publishes it."
+    ]
    ]
   },
   {

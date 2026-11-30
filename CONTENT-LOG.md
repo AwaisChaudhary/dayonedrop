@@ -691,3 +691,11 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - Links in: footer, tools, games-like-hitman, survival-games-2027, outward-2 + road-kings guides (rel).
 - Checked: node --check, preview + live build, seo_audit (only 'broken' = webcal:// links, false positive), Playwright 1280/390 on 7 pages (no errors, no overflow, finder filters), .ics lines <=75 octets with CRLF.
 - IndexNow pending https://getdayonedrop.com/games-like-death-stranding https://getdayonedrop.com/calendar https://getdayonedrop.com/platforms/ps5 https://getdayonedrop.com/platforms/xbox-series https://getdayonedrop.com/platforms/pc https://getdayonedrop.com/platforms/switch-2 https://getdayonedrop.com/tools
+
+## 2026-11-30 (scheduled demand run, evening)
+- NEW GUIDE https://getdayonedrop.com/games/muramasa-revenant-blades : 4 Feb 2027 on PS5, Switch 2, Switch, PC; 9 facts (Vanillaware/Marvelous, Rebirth + Genroku Legends in one, 6 playable heroes, 100+ swords, 4K, English dub, US/EU prices, Switch 2 full cartridge), 2-step history, 7 FAQs. Sources: PlayStation Blog (Marvelous USA), Gematsu, RPG Site, Siliconera, Nintendo Life.
+- REFRESH https://getdayonedrop.com/games-like-ghost-of-tsushima : H2 + FAQ 'What games are like Ghost of Yotei?', title/description target Yotei.
+- REFRESH https://getdayonedrop.com/games-like-elden-ring : H2 + FAQ 'What games are like Sekiro?' (Nine Sols, Lies of P, Wo Long, Phantom Blade Zero, Rise of the Ronin, Onimusha, Wukong; Wo Long 2 in 2027).
+- Links in: footer, both games-like pages, calendar/platform/month lists via _glink.
+- Checked: node --check, preview + live build, seo_audit (1 known webcal false positive), Playwright 1280/390 on 4 pages (no errors, no overflow).
+- IndexNow pending https://getdayonedrop.com/games/muramasa-revenant-blades https://getdayonedrop.com/games-like-ghost-of-tsushima https://getdayonedrop.com/games-like-elden-ring

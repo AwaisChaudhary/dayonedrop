@@ -421,10 +421,13 @@ DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20270204
 DTEND;VALUE=DATE:20270205
 SUMMARY:Muramasa: Revenant Blades launches (PS5\, PC\, Switch 2)
-DESCRIPTION:Muramasa: Revenant Blades launches on PS5\, PC\, Switch 2. A 2
- D action RPG with hand-drawn art and sword combat. Latest date: https://ge
- tdayonedrop.com/calendar
-URL:https://getdayonedrop.com/calendar
+DESCRIPTION:Muramasa: Revenant Blades launches on PS5\, PC\, Switch 2. Van
+ illaware's hand-drawn 2D sword-fighting action RPG set in Genroku-era Japa
+ n\, rebuilt from Muramasa Rebirth and its Genroku Legends stories into one
+  game with six playable heroes. Out 4 February 2027 on PS5\, Switch 2\, Sw
+ itch and PC (Steam). Latest date: https://getdayonedrop.com/games/muramasa
+ -revenant-blades
+URL:https://getdayonedrop.com/games/muramasa-revenant-blades
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
