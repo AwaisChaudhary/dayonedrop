@@ -1,0 +1,552 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DayOneDrop//2027 release calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:DayOneDrop: Xbox Series X|S release dates
+X-WR-CALDESC:Video game release dates from getdayonedrop.com. Updates itse
+ lf when a date changes.
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:armatus-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Armatus launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Armatus launches on PS5\, Xbox Series X|S\, PC\, Switch 2. A f
+ ast sci-fi shooter. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brokenlore-ascend-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:BrokenLore: Ascend launches (PS5\, Xbox\, PC)
+DESCRIPTION:BrokenLore: Ascend launches on PS5\, Xbox Series X|S\, PC. A s
+ urvival horror game in the BrokenLore series. Latest date: https://getdayo
+ nedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:danganronpa-2x2-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Danganronpa 2x2 launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Danganronpa 2x2 launches on PS5\, Xbox Series X|S\, PC\, Switc
+ h 2. An expanded remake of Danganronpa 2: Goodbye Despair. It keeps the or
+ iginal island murder mystery and adds a brand-new scenario with different 
+ murders and culprits. Delayed before: dates can move. Latest date: https:/
+ /getdayonedrop.com/games/danganronpa-2x2
+URL:https://getdayonedrop.com/games/danganronpa-2x2
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:terranigma-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Terranigma launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Terranigma launches on PS5\, Xbox Series X|S\, PC\, Switch 2. 
+ The 1995 Super Nintendo action RPG returns on modern consoles and PC on 14
+  January 2027\, its first official release in North America. Latest date: 
+ https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:stranger-than-heaven-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Stranger Than Heaven launches (PS5\, Xbox\, PC)
+DESCRIPTION:Stranger Than Heaven launches on PS5\, Xbox Series X|S\, PC. A
+  new crime drama from Ryu Ga Gotoku Studio\, the Like a Dragon team. It fo
+ llows one man across five cities and fifty years of 20th-century Japan. La
+ test date: https://getdayonedrop.com/games/stranger-than-heaven
+URL:https://getdayonedrop.com/games/stranger-than-heaven
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:titan-quest-ii-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Titan Quest II launches (PS5\, Xbox\, PC)
+DESCRIPTION:Titan Quest II launches on PS5\, Xbox Series X|S\, PC. The ful
+ l 1.0 release of the Greek-myth action RPG sequel\, leaving PC Early Acces
+ s and arriving on PS5 and Xbox Series X|S the same day. Latest date: https
+ ://getdayonedrop.com/games/titan-quest-ii
+URL:https://getdayonedrop.com/games/titan-quest-ii
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:arizona-sunshine-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Arizona Sunshine launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Arizona Sunshine launches on PS5\, Xbox Series X|S\, PC\, Swit
+ ch 2. Shooter game launching in early 2027. Latest date: https://getdayone
+ drop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wandering-sword-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Wandering Sword launches (PS5\, Xbox\, Switch 2)
+DESCRIPTION:Wandering Sword launches on PS5\, Xbox Series X|S\, Switch 2. 
+ Wandering Sword\, the 2023 PC wuxia RPG\, arrives on PS5\, Xbox Series X|S
+  and Switch 2 on 21 January 2027. Delayed before: dates can move. Latest d
+ ate: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:hark-the-ghoul-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Hark the Ghoul launches (PC\, PS5\, Xbox +more)
+DESCRIPTION:Hark the Ghoul launches on PC\, PS5\, Xbox Series X|S\, Switch
+  2. Hark the Ghoul is a gothic first-person dungeon crawler from Deep Deni
+ zens and Kwalee\, out on 21 January 2027 for PC\, PS5\, Xbox Series X|S\, 
+ Switch 2 and the original Switch. Latest date: https://getdayonedrop.com/c
+ alendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lelu-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Lelu launches (Xbox\, PC\, Switch 2)
+DESCRIPTION:Lelu launches on Xbox Series X|S\, PC\, Switch 2. A black-and-
+ white metroidvania about a clockwork toy that wakes up and tries to escape
+  a maze-like toy factory. Out 21 January 2027 on Xbox Series X|S\, Switch 
+ 2 and PC. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:crystals-of-irm-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Crystals of Irm launches (PS5\, Xbox\, PC)
+DESCRIPTION:Crystals of Irm launches on PS5\, Xbox Series X|S\, PC. An old
+ -school dungeon-crawling RPG where three heroes travel the land of Irm to 
+ recover its lost red\, blue and green crystals. Out 21 January 2027 on PS5
+ \, Xbox Series X|S and PC. Delayed before: dates can move. Latest date: ht
+ tps://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:everything-is-crab-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Everything is Crab launches (PS5\, Xbox\, Switch 2)
+DESCRIPTION:Everything is Crab launches on PS5\, Xbox Series X|S\, Switch 
+ 2. An evolution roguelite where every path leads to becoming a crab. Alrea
+ dy out on PC\, it comes to PS5\, Xbox Series X|S and Switch 2 (plus the or
+ iginal Switch) on 26 January 2027. Latest date: https://getdayonedrop.com/
+ calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tropico-7-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Tropico 7 launches (PS5\, Xbox\, PC)
+DESCRIPTION:Tropico 7 launches on PS5\, Xbox Series X|S\, PC. Run your own
+  island nation again as El Presidente. Latest date: https://getdayonedrop.
+ com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:warhammer-40-000-dark-heresy-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Warhammer 40\,000: Dark Heresy launches (PS5\, Xbox\, PC)
+DESCRIPTION:Warhammer 40\,000: Dark Heresy launches on PS5\, Xbox Series X
+ |S\, PC. A party-based\, turn-based CRPG from the makers of Rogue Trader. 
+ You start as a lowly acolyte of the Inquisition and hunt heresy across the
+  Calixis Sector. Latest date: https://getdayonedrop.com/games/warhammer-40
+ -000-dark-heresy
+URL:https://getdayonedrop.com/games/warhammer-40-000-dark-heresy
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:witchbrook-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Witchbrook launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Witchbrook launches on PS5\, Xbox Series X|S\, PC\, Switch 2. 
+ A cosy life sim about studying magic at a college in a seaside town. Delay
+ ed before: dates can move. Latest date: https://getdayonedrop.com/games/wi
+ tchbrook
+URL:https://getdayonedrop.com/games/witchbrook
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:nioh-3-complete-edition-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Nioh 3: Complete Edition launches (PS5\, Xbox\, PC)
+DESCRIPTION:Nioh 3: Complete Edition launches on PS5\, Xbox Series X|S\, P
+ C. Team Ninja's samurai action RPG makes its Xbox debut on 28 January 2027
+  with a Complete Edition\, which also releases on PS5 and PC. Latest date:
+  https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:elta-defy-all-gods-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:Elta: Defy All Gods launches (PS5\, Xbox\, PC)
+DESCRIPTION:Elta: Defy All Gods launches on PS5\, Xbox Series X|S\, PC. Ac
+ tion RPG game launching in early 2027. Latest date: https://getdayonedrop.
+ com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tales-of-tuscany-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:Tales of Tuscany launches (PS5\, Xbox\, PC)
+DESCRIPTION:Tales of Tuscany launches on PS5\, Xbox Series X|S\, PC. A com
+ edy open-world RPG with microgame-style moments\, from the creator of Athe
+ nian Rhapsody. You play a sheep putting Tuscany back together after a wiza
+ rd wrecks it. Out 2 February 2027. Latest date: https://getdayonedrop.com/
+ calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:he-man-and-the-masters-of-the-universe-dragon-pearl-of-destruction-xbo
+ x-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:He-Man and the Masters of the Universe: Dragon Pearl of Destructio
+ n launches (PS5\, Xbox\, PC)
+DESCRIPTION:He-Man and the Masters of the Universe: Dragon Pearl of Destru
+ ction launches on PS5\, Xbox Series X|S\, PC. Action game launching in ear
+ ly 2027. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:metro-2039-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:Metro 2039 launches (PS5\, Xbox\, PC)
+DESCRIPTION:Metro 2039 launches on PS5\, Xbox Series X|S\, PC. The next ch
+ apter in the post-apocalyptic Metro shooter series\, from 4A Games. Latest
+  date: https://getdayonedrop.com/games/metro-2039
+URL:https://getdayonedrop.com/games/metro-2039
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:romancing-saga-3-destinies-united-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270205
+SUMMARY:Romancing SaGa 3: Destinies United launches (PS5\, Xbox\, PC +more
+ )
+DESCRIPTION:Romancing SaGa 3: Destinies United launches on PS5\, Xbox Seri
+ es X|S\, PC\, Switch 2. Romancing SaGa 3: Destinies United is Square Enix'
+ s full remake of the SNES-era classic\, out 4 February 2027. Latest date: 
+ https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:spyder-agent-8-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:Spyder: Agent 8 launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Spyder: Agent 8 launches on PS5\, Xbox Series X|S\, PC\, Switc
+ h 2. A retro-futuristic stealth and puzzle adventure published by PQube\, 
+ out on 11 February 2027. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tomb-raider-legacy-of-atlantis-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Tomb Raider: Legacy of Atlantis launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Tomb Raider: Legacy of Atlantis launches on PS5\, Xbox Series 
+ X|S\, PC\, Switch 2. A full reimagining of Lara Croft's very first adventu
+ re\, rebuilt for today's consoles. Latest date: https://getdayonedrop.com/
+ games/tomb-raider-legacy-of-atlantis
+URL:https://getdayonedrop.com/games/tomb-raider-legacy-of-atlantis
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:persona-4-revival-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:Persona 4 Revival launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Persona 4 Revival launches on PS5\, Xbox Series X|S\, PC\, Swi
+ tch 2. A full remake of Persona 4 Golden: a murder mystery in the small to
+ wn of Inaba\, mixed with school life and turn-based battles. Latest date: 
+ https://getdayonedrop.com/games/persona-4-revival
+URL:https://getdayonedrop.com/games/persona-4-revival
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mr-magpies-harmless-card-game-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:Mr. Magpie's Harmless Card Game launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Mr. Magpie's Harmless Card Game launches on PS5\, Xbox Series 
+ X|S\, PC\, Switch 2. A dark\, comic deckbuilding card game with Minesweepe
+ r-style puzzles\, out on 18 February 2027. Latest date: https://getdayoned
+ rop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:the-road-of-dust-and-sorrow-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:The Road of Dust and Sorrow launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:The Road of Dust and Sorrow launches on PS5\, Xbox Series X|S\
+ , PC\, Switch 2. A story-driven pixel-art horror adventure about a mother 
+ and daughter surviving a famine-struck land of feral 'Dusters'. Delayed to
+  19 February 2027. Delayed before: dates can move. Latest date: https://ge
+ tdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fable-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270224
+SUMMARY:Fable launches (PS5\, Xbox\, PC)
+DESCRIPTION:Fable launches on PS5\, Xbox Series X|S\, PC. A fresh start fo
+ r the Fable series. You play a new Hero in the fairy-tale land of Albion\,
+  full of humour and choices. Latest date: https://getdayonedrop.com/games/
+ fable
+URL:https://getdayonedrop.com/games/fable
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:final-fantasy-xiv-evercold-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270224
+SUMMARY:Final Fantasy XIV: Evercold launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Final Fantasy XIV: Evercold launches on PS5\, Xbox Series X|S\
+ , PC\, Switch 2. Evercold is the next expansion for Final Fantasy XIV Onli
+ ne (patch 8.0). It launches 23 February 2027 after a four-week delay\, wit
+ h early access from 19 February. Delayed before: dates can move. Latest da
+ te: https://getdayonedrop.com/games/final-fantasy-xiv-evercold
+URL:https://getdayonedrop.com/games/final-fantasy-xiv-evercold
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:atelier-karia-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:Atelier Karia: The Night Kingdom & The Guide of Memories launches 
+ (PS5\, Xbox\, PC +more)
+DESCRIPTION:Atelier Karia: The Night Kingdom & The Guide of Memories launc
+ hes on PS5\, Xbox Series X|S\, PC\, Switch 2. A new entry in the cosy craf
+ ting-RPG Atelier series. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:demi-and-the-fractured-dream-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Demi and the Fractured Dream launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Demi and the Fractured Dream launches on PS5\, Xbox Series X|S
+ \, PC\, Switch 2. Demi and the Fractured Dream is an action adventure from
+  Yarn Owl\, now set for 27 February 2027. Delayed before: dates can move. 
+ Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:eternal-anima-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Eternal Anima launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Eternal Anima launches on PS5\, Xbox Series X|S\, PC\, Switch 
+ 2. A retro-style JRPG inspired by 8-bit classics\, set across the past and
+  the present. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:trine-6-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Trine 6: Together in Time launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Trine 6: Together in Time launches on PS5\, Xbox Series X|S\, 
+ PC\, Switch 2. The next co-op puzzle adventure in the Trine series. Latest
+  date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wo-long-2-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Wo Long 2: Wings of Ember launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Wo Long 2: Wings of Ember launches on PS5\, Xbox Series X|S\, 
+ PC\, Switch 2. The sequel to Team Ninja's fast\, demanding action RPG Wo L
+ ong. Latest date: https://getdayonedrop.com/games/wo-long-2
+URL:https://getdayonedrop.com/games/wo-long-2
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gundam-rogue-orbit-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:Gundam Rogue Orbit launches (PS5\, Xbox\, PC)
+DESCRIPTION:Gundam Rogue Orbit launches on PS5\, Xbox Series X|S\, PC. Act
+ ion game launching in early 2027. Latest date: https://getdayonedrop.com/c
+ alendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:grave-seasons-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+SUMMARY:Grave Seasons launches (PS5\, Xbox\, PC)
+DESCRIPTION:Grave Seasons launches on PS5\, Xbox Series X|S\, PC. A farmin
+ g life sim with a dark mystery underneath. Latest date: https://getdayoned
+ rop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:road-kings-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:Road Kings launches (PS5\, Xbox\, PC)
+DESCRIPTION:Road Kings launches on PS5\, Xbox Series X|S\, PC. A new game 
+ launching on 11 March 2027. Latest date: https://getdayonedrop.com/calenda
+ r
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:my-arms-are-longer-now-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:My Arms Are Longer Now launches (PS5\, Xbox\, Switch 2 +more)
+DESCRIPTION:My Arms Are Longer Now launches on PS5\, Xbox Series X|S\, Swi
+ tch 2\, PC. Game with a confirmed release date in 2027. Latest date: https
+ ://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:baptiste-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Baptiste launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Baptiste launches on PS5\, Xbox Series X|S\, PC\, Switch 2. A 
+ psychological horror game seen through the eyes of a child\, haunted by a 
+ cursed doll. It moved from fall 2026 to 25 March 2027. Delayed before: dat
+ es can move. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:exodus-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270407
+DTEND;VALUE=DATE:20270408
+SUMMARY:Exodus launches (PS5\, Xbox\, PC)
+DESCRIPTION:Exodus launches on PS5\, Xbox Series X|S\, PC. A story-driven 
+ sci-fi RPG about travelling between stars\, where the years you lose to sp
+ ace travel change the world you come back to. Latest date: https://getdayo
+ nedrop.com/games/exodus
+URL:https://getdayonedrop.com/games/exodus
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:final-fantasy-vii-revelation-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270408
+DTEND;VALUE=DATE:20270409
+SUMMARY:Final Fantasy VII Revelation launches (PS5\, Xbox\, Switch 2 +more
+ )
+DESCRIPTION:Final Fantasy VII Revelation launches on PS5\, Xbox Series X|S
+ \, Switch 2\, PC. The final part of Square Enix's three-part Final Fantasy
+  VII remake\, bringing Cloud's story to its ending. Latest date: https://g
+ etdayonedrop.com/games/final-fantasy-vii-revelation
+URL:https://getdayonedrop.com/games/final-fantasy-vii-revelation
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mariachi-legends-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270427
+DTEND;VALUE=DATE:20270428
+SUMMARY:Mariachi Legends launches (PS5\, Xbox\, PC)
+DESCRIPTION:Mariachi Legends launches on PS5\, Xbox Series X|S\, PC. A new
+  game launching on 27 April 2027. Latest date: https://getdayonedrop.com/c
+ alendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:rustown-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261130T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Rustown launches (Xbox\, PC)
+DESCRIPTION:Rustown launches on Xbox Series X|S\, PC. A story-driven post-
+ apocalyptic stealth adventure set in a slum of the infected\, five years a
+ fter the 'idiot virus' pandemic\, as you search for your missing father. L
+ atest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

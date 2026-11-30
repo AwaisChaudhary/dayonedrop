@@ -684,3 +684,10 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - R15/R18 checked: already covered.
 - IndexNow pending https://getdayonedrop.com/games/rev-noir https://getdayonedrop.com/jrpgs-2027 https://getdayonedrop.com/rpgs-2027 https://getdayonedrop.com/new-tv-shows
 - IndexNow FLUSHED 2026-11-30 09:40 PKT (daily traffic run; 32 URLs, HTTP 200)
+
+## 2026-11-30 (scheduled demand run, afternoon)
+- NEW tool/asset: subscribable 2027 release calendar feeds (auto-updating .ics): /feeds/2027-games.ics (76 dates), 2027-ps5 (58), 2027-xbox (42), 2027-pc (65), 2027-switch-2 (40). Built from games.json each build; _headers sets text/calendar. Section 'Can I subscribe to the 2027 release calendar?' + FAQ on /calendar (#subscribe); H2 on PS5, Xbox, PC, Switch 2 pages; /tools entry. Weekly focus asset.
+- NEW page: /games-like-death-stranding (13-pick platform + 'what you love' finder, 2027 picks with Outward 2 countdown, H2s 'Is Death Stranding 2 on PC?', 'When do OD and Physint come out?', per-platform H2s, 5 FAQs). Demand: Insider Gaming, SVG, GameSpot, TheGamer, PC Gamer, Pocket Gamer lists. Sources: Kojima Productions (DS2 PC 19 Mar 2026), GamesRadar+, PCGamesN.
+- Links in: footer, tools, games-like-hitman, survival-games-2027, outward-2 + road-kings guides (rel).
+- Checked: node --check, preview + live build, seo_audit (only 'broken' = webcal:// links, false positive), Playwright 1280/390 on 7 pages (no errors, no overflow, finder filters), .ics lines <=75 octets with CRLF.
+- IndexNow pending https://getdayonedrop.com/games-like-death-stranding https://getdayonedrop.com/calendar https://getdayonedrop.com/platforms/ps5 https://getdayonedrop.com/platforms/xbox-series https://getdayonedrop.com/platforms/pc https://getdayonedrop.com/platforms/switch-2 https://getdayonedrop.com/tools
