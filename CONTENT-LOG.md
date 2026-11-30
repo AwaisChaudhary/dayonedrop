@@ -724,3 +724,9 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - THIN PAGES: none pruned. Lowest indexable pages are the big-game guides (478-600 words, all over the ~400 bar and several with GSC impressions); no other page under ~400 words besides about/privacy (excluded).
 - Checked: node --check, preview + live build, seo_audit (1 pre-existing broken link, unchanged vs before), Playwright 1280/390 on 7 pages (0 errors, 0 overflow).
 - IndexNow pending https://getdayonedrop.com/biggest-games-2027 https://getdayonedrop.com/platforms/ps5 https://getdayonedrop.com/platforms/switch-2 https://getdayonedrop.com/platforms/xbox-series https://getdayonedrop.com/platforms/pc https://getdayonedrop.com/games/persona-4-revival https://getdayonedrop.com/games/exodus https://getdayonedrop.com/games/final-fantasy-vii-revelation https://getdayonedrop.com/games/wo-long-2
+
+## 2026-12-01 AUDIT (daily technical SEO pass, 04:35 PKT)
+- Found (seo_audit.py + extended checks, 94 root files + /games/ pages, 139 sitemap URLs): 0 real issues. seo_audit.py "broken links" on /calendar = the 5 webcal:// feed links, all present in feeds/ (false positive). No titles over 60, descriptions outside 120-160, dup titles/descriptions, orphans, pages under 3 links in, missing canonicals/H1/breadcrumbs, FAQ JSON-LD mismatches or image attribute gaps; robots.txt + sitemap.xml valid (clean URLs, no noindex URLs listed).
+- Fixed: nothing needed. Rebuild from main produced no diff (committed HTML matches sources).
+- Remaining / acceptable: games/witchbrook, games/clutch, games/crazy-taxi-world-tour, games/indycar-racing-the-game noindex by design (30 Nov prune; expand to 700+ words before re-indexing).
+- IndexNow pending: none (no page changed).
