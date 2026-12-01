@@ -837,7 +837,7 @@ page("games.html", f"Upcoming Games 2027: All {len(GAMES)} Release Dates, Month 
      gi, 0, gi_faq, crumbs=[("Home", DOMAIN + "/"), ("All games", canon("games.html"))])
 
 # ---------------- GAME PAGES ----------------
-GP_TRACKED_ALL = {"stranger-than-heaven", "persona-4-revival", "fable", "wo-long-2", "spyro-a-realm-beyond", "the-expanse-osiris-reborn", "state-of-decay-3", "at-fates-end", "clockwork-revolution"}
+GP_TRACKED_ALL = {"armatus", "stranger-than-heaven", "persona-4-revival", "fable", "wo-long-2", "spyro-a-realm-beyond", "the-expanse-osiris-reborn", "state-of-decay-3", "at-fates-end", "clockwork-revolution"}
 PLAT_LINKS = [("platforms/" + s2 + ".html", p2) for p2, s2, l2 in PLAT_PAGES_FOOT]
 def _glink(g, depth=0):
     return f'<a href="{href("games/" + g["slug"] + ".html", depth)}">{e(g["title"])}</a>' if g["page"] else e(g["title"])
@@ -1209,6 +1209,18 @@ for m in month_pages_list():
         _mwk = (f'<div class="sec-head"><h2>What is the busiest week of {mname} 2027?</h2><span class="mono amber">{len(busiest)} launches</span></div>'
                 f'<div class="out" style="margin-bottom:28px">{"".join(mrow(g) for g in busiest)}</div>')
     _mpl = ("".join(f'<div class="row"><span><a href="{href("platforms/" + s2 + ".html", 1)}">{e(l2)}</a><br><span class="muted">{e(", ".join(g["title"] for g in games if p2 in g["platforms"]) or "Nothing yet")}</span></span><b>{pc[p2]} of {len(games)}</b></div>' for p2, s2, l2 in PLAT_PAGES))
+    # 1 Dec 2026 recovery pass: single-console games and last-gen versions, computed from games.json
+    _mone = [g for g in games if len(g["platforms"]) == 1]
+    _mexcl = (f'<div class="sec-head"><h2>Which {mname} 2027 games are only on one console?</h2><span class="muted">{len(_mone)}</span></div>'
+              + (f'<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row"><span>{_glink(x, 1)}<br><span class="muted">Only on {e(x["platforms"][0])}' + (" (already out on Xbox and PC)" if x["slug"] == "forza-horizon-6" else "") + f'</span></span><b>{e(nice_date(x))}</b></div>' for x in _mone) + '</div>'
+                 if _mone else f'<p>None. Every {mname} 2027 game we track launches on at least two of PS5, Xbox Series X|S, PC and Switch 2.</p>')
+              + f'<p class="muted" style="margin-bottom:28px">"Only on one console" means one of the four current platforms at launch; some come to more later. Full list: <a href="{href("exclusives-2027.html", 1)}">2027 console exclusives</a>.</p>')
+    _mlgs = [g for g in games if g.get("lastgen")]
+    _lgn = lambda x: ", ".join("Switch 1" if y == "Switch" else y for y in x["lastgen"])
+    _mlg = (f'<div class="sec-head"><h2>Which {mname} 2027 games are also on PS4, Xbox One or Switch 1?</h2><span class="muted">{len(_mlgs)}</span></div>'
+            + (f'<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row"><span>{_glink(x, 1)}<br><span class="muted">Also on {e(_lgn(x))}</span></span><b>{e(nice_date(x))}</b></div>' for x in _mlgs) + '</div>'
+               if _mlgs else f'<p>None of the {mname} 2027 games we track are confirmed for a last-gen console.</p>')
+            + f'<p class="muted" style="margin-bottom:28px">Still on an older console? See every <a href="{href("last-gen-games-2027.html", 1)}">2027 game on PS4 and Switch 1</a>.</p>')
     prev_next = []
     ml = month_pages_list(); i = ml.index(m)
     if m == 1: prev_next.append(f'<a class="btn line sm" href="{href("games-december-2026.html", 1)}">← December 2026</a>')
@@ -1220,7 +1232,8 @@ for m in month_pages_list():
             f'Each date is checked against the publisher or two trusted outlets, and we mark delays as they happen.</p>'
             f'<p class="muted" style="margin:0">Last checked {e(UPDATED)} · Games per console: {platline}</p></div></header>'
             f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_mq)}</span></div></div>{_motool}{blocks}{_mwk}{_mextra}'
-            f'<div class="sec-head"><h2>Which {mname} 2027 games are on my console?</h2></div><div class="out" style="margin-bottom:28px">{_mpl}</div>'
+            f'<div class="sec-head"><h2>How many {mname} 2027 games are on each console?</h2></div><div class="out" style="margin-bottom:28px">{_mpl}</div>'
+            f'{_mexcl}{_mlg}'
             f'<p class="muted">See which weeks clash in the <a href="{href("release-clashes-2027.html", 1)}">2027 release clash finder</a>. Add any date to your calendar from the <a href="{href("calendar.html", 1)}">2027 calendar</a>, or star games on the <a href="{href("index.html", 1)}#board">departures board</a>.</p>'
             f'<div class="btns" style="display:flex;gap:10px;flex-wrap:wrap">{"".join(prev_next)}</div>'
             f'<div class="sec-head" style="margin-top:28px"><h2>Related pages and tools</h2></div><ul>'
@@ -1236,6 +1249,8 @@ for m in month_pages_list():
         (f"What is the busiest week of {mname} 2027?", big_week),
         (f"Which {mname} 2027 games were delayed?", (f"{len(_mdel)}: " + ", ".join(g["title"] for g in _mdel) + ".") if _mdel else f"None of the {mname} 2027 games we track have been delayed so far."),
         (f"Are any {mname} 2027 games on Xbox Game Pass?", ("Yes: " + ", ".join(g["title"] for g in _mgp) + ".") if _mgp else f"None of the {mname} 2027 games we track are confirmed for Game Pass yet."),
+        (f"Which {mname} 2027 games are console exclusives?", (f"{len(_mone)} launch on only one platform: " + ", ".join(f"{g['title']} ({g['platforms'][0]})" for g in _mone) + ".") if _mone else f"None. Every {mname} 2027 game we track launches on at least two platforms."),
+        (f"Which {mname} 2027 games are on PS4 or Switch 1?", (", ".join(f"{g['title']} ({_lgn(g)})" for g in _mlgs) + ".") if _mlgs else f"None of the {mname} 2027 games we track are confirmed for PS4, Xbox One or the original Switch."),
     ] + [(f"Which {mname} 2027 games are on {l2}?", (f"{pc[p2]}: " + ", ".join(g["title"] for g in games if p2 in g["platforms"]) + ".") if pc[p2] else f"None of the {mname} 2027 games we track are confirmed for {l2} yet.") for p2, s2, l2 in PLAT_PAGES if p2 in ("PS5", "Switch 2")]
     page(f, f"Games Coming Out in {mname} 2027: All {len(games)} Release Dates | DayOneDrop",
          f"All {len(games)} video games releasing in {mname} 2027 on PS5, Xbox, PC and Switch 2, in date order with platforms and delays. Checked {UPDATED}."[:160],
@@ -2537,19 +2552,36 @@ LIKE_GTA = [
     ("Mafia: Definitive Edition", "PS4, Xbox One, PC (plays on PS5 and Xbox Series X|S)", "A remake of the 1930s gangster classic: tommy guns, old cars and a tight crime story.", "ps5 pc xbox", "crime story cars"),
     ("Sleeping Dogs: Definitive Edition", "PS4, Xbox One, PC", "GTA in Hong Kong: an undercover cop inside a triad, with martial-arts fights, night markets and car chases.", "pc xbox ps4", "crime cars"),
     ("Watch Dogs 2", "PS4, Xbox One, PC", "Open-world San Francisco where you hack the city instead of only shooting it. Lighter and funnier than GTA.", "pc xbox ps4", "chaos cars"),
-    ("Yakuza 0", "PS4, Xbox One, PC", "A 1980s Japanese crime drama with street brawls and hours of side stories. The Like a Dragon series is the GTA of Japan.", "pc xbox ps4", "crime story"),
+    ("Yakuza 0 Director's Cut", "PS5, Xbox Series X|S, PC, Switch 2", "A 1980s Japanese crime drama with street brawls and hours of side stories. The Like a Dragon series is the GTA of Japan. The Director's Cut (Switch 2 June 2025, other consoles and PC 8 December 2025) replaced the old PS4/Xbox One version.", "ps5 pc xbox switch", "crime story"),
     ("L.A. Noire", "PS4, Xbox One, Switch, PC", "Rockstar-published 1940s detective game: solve crimes in a recreated Los Angeles instead of committing them.", "pc xbox switch ps4", "story detail cars"),
     ("Just Cause 3", "PS4, Xbox One, PC", "Pure open-world chaos: grappling hooks, wingsuits and explosions. Great if GTA's rampages are your favourite part.", "pc xbox ps4", "chaos"),
     ("Crimson Desert", "PS5, Xbox Series X|S, PC", "A huge 2026 open world to explore. Fantasy, not crime, but the same feeling of freedom and discovery.", "ps5 pc xbox", "detail rpg"),
 ]
+# 1 Dec 2026: Netflix removed GTA III + Vice City (Dec 2024, GameSpot/Pocket Gamer.biz) and San Andreas (12 Dec 2025, What's on Netflix/GTA BOOM);
+# Red Dead Redemption leaves Netflix 2 Dec 2026 but stays on sale on App Store/Google Play (What's on Netflix 3 Nov 2026; TechCrunch Dec 2025 launch).
 LIKE_MOBILE = [
-    ("Grand Theft Auto: The Trilogy (Netflix Games)", "Android, iPhone and iPad (free with a Netflix subscription)", "GTA III, Vice City and San Andreas on your phone. Vice City is the original Miami-style GTA that GTA 6 returns to."),
-    ("Bully: Anniversary Edition", "Android, iPhone", "Rockstar's school-yard open world. Small, funny and full of GTA's humour."),
+    ("Grand Theft Auto: San Andreas - Definitive Edition", "Android, iPhone and iPad (paid, App Store and Google Play)", "The biggest classic GTA: a whole state with three cities, gangs, cars and planes. It left Netflix Games in December 2025 and is now bought on its own; Netflix saves do not carry over."),
+    ("Red Dead Redemption", "Android, iPhone and iPad (paid, App Store and Google Play)", "Rockstar's first Wild West outlaw story, the prequel setting of Red Dead 2. It leaves Netflix Games on 2 December 2026 but stays on sale as a standalone app."),
+    ("Bully: Anniversary Edition", "Android, iPhone (paid)", "Rockstar's school-yard open world. Small, funny and full of GTA's humour."),
 ]
 LIKE_ROBLOX = [
     ("Jailbreak", "Cops and robbers: escape prison, rob banks and stores, and run from police in fast cars. The most-recommended GTA-style Roblox game."),
     ("Emergency Hamburg", "City roleplay in Hamburg: be a police officer, firefighter, medic, driver or criminal."),
     ("Southwest Florida", "Florida city roleplay based around Bonita Springs, with jobs, cars and police. The closest Roblox setting to GTA 6's Leonida."),
+]
+# Setting / era / online for each LIKE_GTA pick (store pages and publisher descriptions; stable facts)
+LIKE_COMPARE = [
+    ("Grand Theft Auto V", "Los Santos and Blaine County (fictional Los Angeles and California)", "Today", "Yes: GTA Online"),
+    ("Red Dead Redemption 2", "American frontier (fictional states)", "1899", "Yes: Red Dead Online"),
+    ("Cyberpunk 2077", "Night City, a fictional Californian megacity", "2077", "No"),
+    ("Mafia: The Old Country", "Sicily", "Early 1900s", "No"),
+    ("Mafia: Definitive Edition", "Lost Heaven, a fictional Chicago-style city", "1930s", "No"),
+    ("Sleeping Dogs: Definitive Edition", "Hong Kong", "Today", "No"),
+    ("Watch Dogs 2", "San Francisco Bay Area", "Today", "Yes: drop-in co-op and hacker battles"),
+    ("Yakuza 0 Director's Cut", "Tokyo and Osaka (fictional districts)", "1988", "Story is single-player"),
+    ("L.A. Noire", "Los Angeles", "1947", "No"),
+    ("Just Cause 3", "Medici, a fictional Mediterranean island", "Today", "No"),
+    ("Crimson Desert", "Pywel, a fantasy continent", "Fantasy", "No"),
 ]
 _LIKE_LABEL = {"crime": "Crime story", "chaos": "Open-world chaos", "cars": "Cars and chases", "story": "Big story", "detail": "Detailed world", "rpg": "RPG choices"}
 _like_rows = "".join(f'<div class="row" data-lp="{e(x[3])}" data-ll="{e(x[4])}"><span><strong>{e(x[0])}</strong><br><span class="muted">{e(x[2])}</span><br><span class="muted">{e(x[1])}</span>'
@@ -2564,7 +2596,7 @@ LIKE_BETTER = [
     ("A slower, more detailed world", "Red Dead Redemption 2", "Same studio. Hunting, camp life and an outlaw story told over dozens of hours."),
     ("More choices and character builds", "Cyberpunk 2077", "You build your character and pick how missions go. GTA 6 has a fixed story."),
     ("A tighter crime story", "Mafia: The Old Country", "Shorter and more cinematic, with no sandbox padding."),
-    ("More side stories and fist fights", "Yakuza 0", "Hours of strange side stories and a brawler combat system."),
+    ("More side stories and fist fights", "Yakuza 0 Director's Cut", "Hours of strange side stories and a brawler combat system."),
     ("Bigger explosions", "Just Cause 3", "Grappling hook, wingsuit and destruction everywhere."),
     ("Playing on PC today", "Grand Theft Auto V", "GTA 6 has no PC version yet. GTA V is on PC now, with GTA Online."),
 ]
@@ -2575,7 +2607,7 @@ like_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Games
              f'<p class="lead">Open-world crime games you can play right now on PS5, Xbox, PC, phones and Roblox, plus the 2027 games coming next.</p>'
              f'<p class="muted" style="margin:0">Last checked {e(UPDATED)}</p></div></header>'
              f'<section><div class="wrap"><div class="out" style="margin-bottom:12px"><div class="row"><span><strong>Quick answer:</strong> the best games like GTA 6 are '
-             f'GTA V and Red Dead Redemption 2 (same studio), Cyberpunk 2077, Mafia: The Old Country and Sleeping Dogs. On phones, play the GTA Trilogy on Netflix Games; '
+             f'GTA V and Red Dead Redemption 2 (same studio), Cyberpunk 2077, Mafia: The Old Country and Sleeping Dogs. On phones, buy GTA: San Andreas or Red Dead Redemption (both left Netflix Games); '
              f'on Roblox, try Jailbreak. GTA 6 itself is not on PC yet. The next GTA-style game is Stranger Than Heaven, a crime drama due in 2027.</span></div></div>'
              f'<div class="tool" id="like-tool" style="margin-bottom:24px"><h2 style="font-size:1.5rem;margin-top:0">Which game like GTA 6 should I play?</h2>'
              f'<p class="muted">Pick your platform and the part of GTA 6 you liked most. The list below narrows to matching games, and your choice is remembered on this device.</p>{_like_chips}'
@@ -2583,14 +2615,19 @@ like_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Games
              f'<div class="sec-head"><h2>What are the best games like GTA 6?</h2><span class="muted">{len(LIKE_GTA)} picks</span></div>'
              f'<div class="out" id="like-list" style="margin-bottom:10px">{_like_rows}</div><p class="empty" id="like-none" hidden>No pick matches both. Try "Anything" or another platform.</p>'
              f'<div style="margin-bottom:28px"></div>'
-             f'<div class="sec-head"><h2>What games are like GTA 6 on PS5?</h2></div><p>{e(_plat_list("ps5"))}.</p>'
+             f'<div class="sec-head"><h2>What games are like GTA 6 on PS5?</h2></div><p>{e(_plat_list("ps5"))}. The PS4 versions of {e(", ".join(x[0] for x in LIKE_GTA if "ps4" in x[3].split() and "ps5" not in x[3].split()))} also play on PS5 through backward compatibility.</p>'
              f'<div class="sec-head"><h2>What games are like GTA 6 on PC?</h2></div><p>{e(_plat_list("pc"))}. GTA 6 has no PC version or date yet, so GTA V is the closest Rockstar game you can play on PC.</p>'
              f'<div class="sec-head"><h2>What games are like GTA 6 on Xbox?</h2></div><p>{e(_plat_list("xbox"))}.</p>'
              f'<div class="sec-head"><h2>Are there games like GTA 6 for Android and iPhone?</h2></div><div class="out" style="margin-bottom:28px">'
              + "".join(f'<div class="row"><span><strong>{e(t)}</strong><br><span class="muted">{e(w)}</span><br><span class="muted">{e(pl)}</span></span></div>' for t, pl, w in LIKE_MOBILE) +
              f'</div><div class="sec-head"><h2>What are the best free Roblox games like GTA 6?</h2></div><div class="out" style="margin-bottom:28px">'
              + "".join(f'<div class="row"><span><strong>{e(t)}</strong><br><span class="muted">{e(w)}</span></span><b>Free</b></div>' for t, w in LIKE_ROBLOX) +
-             f'</div><div class="sec-head"><h2>Is there a game better than GTA 6?</h2></div>'
+             f'</div><div class="sec-head"><h2>How do the games like GTA 6 compare?</h2></div>'
+             f'<p>Setting, era and online play for every pick above, so you can find the closest match to the modern-day Leonida of GTA 6.</p>'
+             f'<div style="overflow-x:auto;margin-bottom:28px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">Where</th><th style="text-align:left;padding:6px">When</th><th style="text-align:left;padding:6px">Online mode</th></tr></thead><tbody>'
+             + "".join(f'<tr><td style="padding:6px;border-top:1px solid var(--rule)"><strong>{e(a)}</strong></td><td style="padding:6px;border-top:1px solid var(--rule)">{e(b)}</td><td style="padding:6px;border-top:1px solid var(--rule)">{e(c)}</td><td style="padding:6px;border-top:1px solid var(--rule)">{e(d)}</td></tr>' for a, b, c, d in LIKE_COMPARE) +
+             f'</tbody></table></div>'
+             f'<div class="sec-head"><h2>Is there a game better than GTA 6?</h2></div>'
              f'<p>No game has a bigger, busier modern city than Leonida, but some do one thing better. Pick by what you want more of:</p>'
              f'<div style="overflow-x:auto;margin-bottom:28px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">If you want</th><th style="text-align:left;padding:6px">Play</th><th style="text-align:left;padding:6px">Why</th></tr></thead><tbody>'
              + "".join(f'<tr><td style="padding:6px;border-top:1px solid var(--rule)">{e(a)}</td><td style="padding:6px;border-top:1px solid var(--rule)"><strong>{e(b)}</strong></td><td style="padding:6px;border-top:1px solid var(--rule)">{e(c)}</td></tr>' for a, b, c in LIKE_BETTER) +
@@ -2613,7 +2650,9 @@ like_faq = [
     ("What is the best game like GTA 6?", "GTA V is the closest: same studio, same kind of crime story and open city. If you have played it, try Red Dead Redemption 2 for Rockstar's detail, or Cyberpunk 2077 for a modern neon city."),
     ("What games are like GTA 6 on PC?", _plat_list("pc") + ". GTA 6 is not on PC yet."),
     ("What games are like GTA 6 on PS5?", _plat_list("ps5") + "."),
-    ("Are there games like GTA 6 for Android?", "Yes. The GTA Trilogy (GTA III, Vice City and San Andreas) is on Android and iPhone through Netflix Games, and Bully: Anniversary Edition is on both phones."),
+    ("Are there games like GTA 6 for Android?", "Yes. GTA: San Andreas - Definitive Edition, Red Dead Redemption and Bully: Anniversary Edition are paid apps on Android and iPhone. The GTA Trilogy is no longer on Netflix Games: GTA III and Vice City left in December 2024 and San Andreas on 12 December 2025."),
+    ("Is the GTA Trilogy still on Netflix?", "No. GTA III and Vice City left Netflix Games in December 2024 and San Andreas left on 12 December 2025. San Andreas - Definitive Edition is still sold on the App Store and Google Play, and Netflix saves do not carry over. Red Dead Redemption leaves Netflix Games on 2 December 2026 and also stays on sale as its own app."),
+    ("Can I play games like GTA 6 on PS5 if they are PS4 games?", "Yes. PS5 runs almost every PS4 game, so the PS4 versions of Sleeping Dogs: Definitive Edition, Watch Dogs 2, L.A. Noire and Just Cause 3 play on PS5, as do Red Dead Redemption 2 and Mafia: Definitive Edition."),
     ("What are the best Roblox games like GTA 6?", "Jailbreak, Emergency Hamburg and Southwest Florida. All three are free open-world roleplay games with cars, jobs and police."),
     ("Is there a game better than GTA 6?", "That depends on what you like. Red Dead Redemption 2 has deeper detail, Cyberpunk 2077 has more RPG choices and Yakuza 0 has more side stories. None has a bigger modern city than GTA 6's Leonida."),
     ("What upcoming games are like GTA 6?", "; ".join(f"{g['title']} ({nice_date(g)}, {', '.join(g['platforms'])})" for g in _like_soon) + ". Stranger Than Heaven, a crime drama from the Like a Dragon studio, is the closest match."),
@@ -2721,9 +2760,10 @@ page("delayed-games-2027.html", f"Games Delayed to 2027: Every Delay and New Dat
 # Game Pass list = games named for Xbox Game Pass in 2027 by BOTH Pure Xbox (14 Jun 2026 roundup) and Digital Citizen's 2027 Game Pass table
 # (Moosa: Pure Xbox Mar + Jun 2026 and Digital Citizen prose). Magicians: The Devil's Deal left out (one source only).
 # At Fate's End added 24 Nov 2026: Xbox Wire (Jun 2025 reveal) + Pure Xbox (Oct 2026 delay: 'still coming to Game Pass').
-# Day one wording only where confirmed: Fable (Gematsu, RPG Site, VGChartz), Wo Long 2 (games.json fact).
+# Day one wording only where confirmed: Fable (Gematsu, RPG Site, VGChartz), Wo Long 2 (games.json fact), Armatus (added 1 Dec 2026: Xbox Wire Nov 2025 Partner Preview + Pure Xbox + VGChartz).
+# Tropico 7 day one Game Pass reported by VGChartz/LevelUp only: recheck before adding.
 GP_TRACKED = sorted(GP_TRACKED_ALL)
-GP_DAY_ONE = {"fable", "wo-long-2"}
+GP_DAY_ONE = {"fable", "wo-long-2", "armatus"}
 GP_OTHER = [("Bad Magpie", "Early 2027"), ("Join Us", "March 2027"),
             ("Alien Deathstorm", "2027"), ("Moosa: Dirty Fate", "2027"), ("Senua", "2027"),
             ("Valor Mortis", "2027"), ("Vivarium", "2027")]
@@ -2764,9 +2804,10 @@ _gp_extra = (f'<div class="sec-head" style="margin-top:28px"><h2>When does each 
              f'<div class="sec-head" style="margin-top:28px"><h2>Which 2027 Game Pass games were delayed?</h2><span class="muted">{len(_gp_del)}</span></div>'
              + (f'<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row"><span><strong>{_gname(g)}</strong><br><span class="muted">{e(next((h["text"] for h in reversed(g.get("history") or []) if "elay" in h.get("text", "")), "Delayed"))}</span></span><b>{e(nice_date(g))}</b></div>' for g in _gp_del) + '</div>' if _gp_del else '<p>None so far.</p>')
              + f'<p class="muted">A delay does not take a game off Game Pass. Every game above is still announced for the service. Full delay history: <a href="{href("delayed-games-2027.html", 0)}">games delayed to 2027</a>.</p>')
-_gp_quick = (f"{_gp_total} games are announced for Xbox Game Pass in 2027 so far. The first big ones are "
+def _and_list(xs): return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+_gp_quick = (f"{_gp_total} games are announced for Xbox Game Pass in 2027 so far. The first ones are "
              + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _gp_dated[:2]) + (f" and {_gp_dated[2]['title']} ({nice_date(_gp_dated[2])})" if len(_gp_dated) > 2 else "")
-             + ". Fable and Wo Long 2 are confirmed for Game Pass on launch day."
+             + ". " + _and_list([g["title"] for g in _gp if g["slug"] in GP_DAY_ONE]) + " are confirmed for Game Pass on launch day."
              + (f" The next Game Pass launch is {_gp_n['title']} on {nice_date(_gp_n)}." if _gp_n else ""))
 gp_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Xbox Game Pass</span>'
            f'<h1>Every 2027 game coming to<br><span class="amber">Xbox Game Pass.</span></h1>'

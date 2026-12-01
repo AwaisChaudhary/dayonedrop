@@ -14,8 +14,9 @@ DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Armatus launches (PS5\, Xbox\, PC +more)
-DESCRIPTION:Armatus launches on PS5\, Xbox Series X|S\, PC\, Switch 2. A f
- ast sci-fi shooter. Latest date: https://getdayonedrop.com/calendar
+DESCRIPTION:Armatus launches on PS5\, Xbox Series X|S\, PC\, Switch 2. A t
+ hird-person roguelite shooter: fight demons through a ruined\, gothic Pari
+ s. Latest date: https://getdayonedrop.com/calendar
 URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -226,10 +227,10 @@ UID:tropico-7-pc@getdayonedrop.com
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270128
 DTEND;VALUE=DATE:20270129
-SUMMARY:Tropico 7 launches (PS5\, Xbox\, PC)
-DESCRIPTION:Tropico 7 launches on PS5\, Xbox Series X|S\, PC. Run your own
-  island nation again as El Presidente. Latest date: https://getdayonedrop.
- com/calendar
+SUMMARY:Tropico 7 launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Tropico 7 launches on PS5\, Xbox Series X|S\, PC\, Switch 2. R
+ un your own island nation again as El Presidente. Latest date: https://get
+ dayonedrop.com/calendar
 URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT

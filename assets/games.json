@@ -13,13 +13,16 @@
    "dev": "",
    "genre": "Shooter",
    "page": false,
-   "facts": [],
+   "facts": [
+    "Launches 7 January 2027 on Switch 2, PS5, Xbox Series X|S and PC (Gematsu, GamingBolt).",
+    "Day one on Xbox Game Pass, first shown at the Xbox Partner Preview in November 2025 (Xbox Wire, Pure Xbox)."
+   ],
    "history": [],
    "date": "2027-01-07",
    "window": "",
    "month": 1,
    "status": "dated",
-   "about": "A fast sci-fi shooter."
+   "about": "A third-person roguelite shooter: fight demons through a ruined, gothic Paris."
   },
   {
    "slug": "brokenlore-ascend",
@@ -748,12 +751,16 @@
    "platforms": [
     "PS5",
     "Xbox Series X|S",
-    "PC"
+    "PC",
+    "Switch 2"
    ],
    "dev": "",
    "genre": "City builder",
    "page": false,
-   "facts": [],
+   "facts": [
+    "Launches 28 January 2027 on PS5, Xbox Series X|S, PC and Switch 2 (Gematsu, Nintendo Life).",
+    "The Switch 2 version was announced in September 2026 for the same day as the other versions (Gematsu, Worthplaying)."
+   ],
    "history": [],
    "date": "2027-01-28",
    "window": "",
