@@ -2346,12 +2346,12 @@ DEC26 = [
     ("2026-12-03", "Aeterna Lucis", ["PS5", "Xbox Series X|S", "PC"], "PS4, Xbox One, Switch", "Metroidvania", "Also on Switch 1, not listed for Switch 2.", False, "new"),
     ("2026-12-03", "Eriksholm: The Stolen Dream", ["Switch 2"], "", "Stealth", "Switch 2 version of the 2025 stealth game.", False, "port"),
     # 26 Nov 2026 competitor watch: dated the same on both Game Informer's 2026 list and GamesRadar+ (upd. 25 Nov); platforms = both agree.
-    ("2026-12-03", "Apple Crumble", ["PC"], "", "", "", False, "new"),
-    ("2026-12-03", "Dumpster Gang", ["PC"], "", "", "", False, "new"),
+    ("2026-12-03", "Apple Crumble", ["PC"], "", "Adventure", "", False, "new"),
+    ("2026-12-03", "Dumpster Gang", ["PC"], "", "Multiplayer sim", "", False, "new"),
     ("2026-12-03", "The Journey Home", ["PC"], "", "", "", False, "new"),
     ("2026-12-04", "Acts of Blood", ["PC"], "", "", "", False, "new"),
-    ("2026-12-04", "A Game About Digging A Hole Together", ["PS5", "Xbox Series X|S", "PC", "Switch 2"], "", "", "", False, "new"),
-    ("2026-12-04", "Petit Planet", ["PC"], "", "", "", False, "new"),
+    ("2026-12-04", "A Game About Digging A Hole Together", ["PS5", "Xbox Series X|S", "PC", "Switch 2"], "", "Co-op sim", "", False, "new"),
+    ("2026-12-04", "Petit Planet", ["PC"], "", "Life sim", "Also on iOS and Android.", False, "new"),
     ("2026-12-08", "Don't Fret", ["PS5", "Xbox Series X|S", "PC"], "", "", "", False, "new"),
     ("2026-12-09", "Hookeye", ["PC"], "", "", "", False, "new"),
     ("2026-12-04", "Monster Hunter Wilds", ["Switch 2"], "", "Action RPG", "Capcom's 2025 hit arrives on Switch 2, with local and cross-platform play.", True, "port"),
@@ -2360,6 +2360,10 @@ DEC26 = [
     ("2026-12-10", "Attack on Titan 3", ["PS5", "Xbox Series X|S", "PC", "Switch 2"], "", "Action", "Koei Tecmo's third Attack on Titan game, out the same day as The Game Awards.", True, "new"),
     ("2026-12-10", "Professor Layton and the New World of Steam", ["Switch 2", "PS5", "PC"], "Switch", "Puzzle adventure", "The first new Layton game in over ten years, and the series' first time on PlayStation.", True, "new"),
     ("2026-12-10", "Stage Tour", ["PS5", "Xbox Series X|S", "PC", "Switch 2"], "", "", "", False, "new"),
+    # 3 Dec 2026 recovery quality pass: on Game Informer + Screen Rant December lists AND a dated publisher announcement covered by 2+ outlets.
+    ("2026-12-03", "Waltz and Jam", ["PS5", "Switch 2", "PC"], "", "", "Dated on 3 December in October 2026 (Gematsu, Insider Gaming).", False, "new"),
+    ("2026-12-07", "Coral Island", ["Switch 2"], "", "Farming life sim", "Switch 2 version of the farming sim, out with the free 1.4 update (Gematsu, Nintendo Everything).", False, "port"),
+    ("2026-12-14", "Silver Palace", ["PS5", "PC"], "", "Action RPG", "Free to play open-world detective action RPG, also on iOS and Android (Siliconera, Automaton).", False, "new"),
     ("2026-12-11", "Path of Exile 2 (1.0)", ["PS5", "Xbox Series X|S", "PC"], "", "Action RPG", "The full 1.0 launch after Early Access. Free to play.", True, "early"),
 ]
 DEC26.sort(key=lambda x: x[0])
@@ -2393,6 +2397,11 @@ _jan = sorted([g for g in GAMES if g["month"] == 1 and g["date"]], key=lambda g:
 _dwk1 = [x for x in DEC26 if x[0] <= "2026-12-06"]
 _dold = [x for x in DEC26 if x[3]]
 _dfree = [x for x in DEC26 if "free to play" in x[5].lower()]
+_dout = [x for x in DEC26 if x[0] <= UPDATED]
+_dcome = [x for x in DEC26 if x[0] > UPDATED]
+_dindie = [x for x in DEC26 if not x[6] and x[7] == "new"]
+_dstatus = (f"As of {_dnice(UPDATED)[:-5]}, {len(_dout)} of the {len(DEC26)} December games {'is' if len(_dout) == 1 else 'are'} out and {len(_dcome)} {'is' if len(_dcome) == 1 else 'are'} still to come"
+            + (f", starting with {_dcome[0][1]} on {_dnice(_dcome[0][0])[:-5]}." if _dcome else "."))
 dec_body = (f'<header class="hero"><div class="wrap"><span class="kicker">December 2026</span>'
             f'<h1>Games coming out in December 2026:<br><span class="amber">{len(DEC26)} launches before 2027.</span></h1>'
             f'<p class="lead">Every confirmed video game release for December 2026 on PS5, Xbox Series X|S, PC and Switch 2, in date order. Games that are already out get marked as you scroll the month.</p>'
@@ -2414,6 +2423,12 @@ dec_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Decemb
             f'<div class="out" style="margin-bottom:28px">{"".join(_drowd(x) for x in _ddelay)}</div>'
             f'<div class="sec-head"><h2>Which December 2026 games are remakes or new versions?</h2><span class="muted">{len(_dremake)}</span></div>'
             f'<p>' + e(", ".join(x[1] for x in _dremake)) + '. If you already own the original, check each store for an upgrade price before you buy.</p>'
+            f'<div class="sec-head" style="margin-top:28px"><h2>Which December 2026 games are still to come?</h2><span class="muted">{len(_dcome)}</span></div>'
+            f'<p>{e(_dstatus)} The list below is fixed at our last check; the console filter at the top marks released games live in your own time zone.</p>'
+            + (f'<div class="out" style="margin-bottom:28px">{"".join(_drowd(x) for x in _dcome)}</div>' if _dcome else '<p style="margin-bottom:28px">Every December game is out. See <a href="' + href("months/january-2027.html", 0) + '">January 2027</a> for what is next.</p>') +
+            f'<div class="sec-head"><h2>What smaller and indie games come out in December 2026?</h2><span class="muted">{len(_dindie)}</span></div>'
+            f'<p>Beyond the big names, {len(_dindie)} smaller new games are dated for December, most of them on PC: ' + e(", ".join(f"{x[1]} ({_dnice(x[0])[:-5]}{', ' + x[4][0].lower() + x[4][1:] if x[4] and not x[4][:3].isupper() else (', ' + x[4] if x[4] else '')})" for x in _dindie)) + '. '
+            f'For more of the same in the new year, see <a href="{href("indie-games-2027.html", 0)}">indie games of 2027</a> and <a href="{href("cozy-games-2027.html", 0)}">cozy games of 2027</a>.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>What games come out in the first week of December 2026?</h2><span class="muted">{len(_dwk1)}</span></div>'
             f'<p>Tuesday 1 to Sunday 6 December is the busiest week of the month, with {len(_dwk1)} launches, {len([x for x in _dwk1 if x[6]])} of them big releases:</p>'
             f'<div class="out" style="margin-bottom:28px">{"".join(_drowd(x) for x in _dwk1)}</div>'
@@ -2445,6 +2460,8 @@ dec_faq = [
     ("What games come out on PS5 in December 2026?", f"{len(_dcnt['PS5'])}: " + ", ".join(f"{x[1]} ({_dnice(x[0])[:-5]})" for x in _dcnt["PS5"]) + "."),
     ("What Switch 2 games come out in December 2026?", f"{len(_dcnt['Switch 2'])}: " + ", ".join(f"{x[1]} ({_dnice(x[0])[:-5]})" for x in _dcnt["Switch 2"]) + "."),
     ("What Xbox games come out in December 2026?", f"{len(_dcnt['Xbox Series X|S'])}: " + ", ".join(f"{x[1]} ({_dnice(x[0])[:-5]})" for x in _dcnt["Xbox Series X|S"]) + "."),
+    ("Which December 2026 games are still to come?", _dstatus + (" Still to come: " + ", ".join(f"{x[1]} ({_dnice(x[0])[:-5]})" for x in _dcome) + "." if _dcome else "")),
+    ("Is Coral Island coming to Switch 2?", "Yes. The Switch 2 version of Coral Island launches on 7 December 2026, alongside the game's free 1.4 update."),
     ("Is Monster Hunter Wilds coming to Switch 2?", "Yes. Capcom released the date in the September 2026 Nintendo Direct: 4 December 2026, with local and cross-platform play."),
     ("Is Professor Layton and the New World of Steam on PS5?", "Yes. It launches on 10 December 2026 on Switch 2, Switch, PS5 and PC."),
     ("What games come out the first week of December 2026?", f"{len(_dwk1)} games from 1 to 6 December: " + ", ".join(f"{x[1]} ({_dnice(x[0])[:-5]})" for x in _dwk1) + "."),
@@ -2901,6 +2918,9 @@ def _wk_block(mon, xs):
             f'<div class="out">{rows}</div><p class="empty wk-none" hidden>Nothing for that console this week.</p></div>')
 _wk_now = _wk_map.get(_wk_this, [])
 _wk_now_left = [x for x in _wk_now if x["date"] >= UPDATED]
+_wk_now_out = [x for x in _wk_now if x["date"] < UPDATED]
+_wk_prev_mon = _wk_this - datetime.timedelta(days=7)
+_wk_prev = _wk_map.get(_wk_prev_mon, [])
 _wk_next = _wk_map.get(_wk_this + datetime.timedelta(days=7), [])
 _wk_future = [(m, xs) for m, xs in _wk_list if xs]
 _wk_busy = sorted(_wk_future, key=lambda kv: (-len(kv[1]), kv[0]))[:6]
@@ -2919,13 +2939,24 @@ if _wk_now_left:
 else:
     _wk_q1 = f"No tracked games come out for the rest of this week ({_wk_lab(_wk_this)})."
 _wk_q2 = (f" Next week ({_wk_lab(_wk_this + datetime.timedelta(days=7))}) brings {len(_wk_next)}: {_wk_names(_wk_next)}." if _wk_next else " Next week has no tracked launches.")
-_wk_quick = _wk_q1 + _wk_q2
+_wk_q0 = (f" Already out this week: {_wk_names(_wk_now_out)}." if _wk_now_out else "")
+_wk_quick = _wk_q1 + _wk_q0 + _wk_q2
+_wk_prev_txt = (f"{len(_wk_prev)} tracked game{'s' if len(_wk_prev) != 1 else ''} came out in the week of {_wk_lab(_wk_prev_mon)}: {_wk_names(_wk_prev, 6)}." if _wk_prev
+                else f"No tracked games came out in the week of {_wk_lab(_wk_prev_mon)}.")
 _wk_chips = ('<div class="chips" role="group" aria-label="Console"><button class="chip" type="button" data-wk-p="" aria-pressed="true">All consoles</button>'
              + "".join(f'<button class="chip" type="button" data-wk-p="{e(p)}" aria-pressed="false">{e(p)}</button>' for p in PLATS)
              + '<button class="chip" type="button" data-wk-p="big" aria-pressed="false">Big releases only</button></div>')
 _wk_busy_tbl = ('<div style="overflow-x:auto"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Week</th><th style="padding:6px">Games</th><th style="text-align:left;padding:6px">Biggest launches</th></tr></thead><tbody>'
                 + "".join(f'<tr><td style="padding:6px;border-top:1px solid var(--rule)">{e(_wk_lab(m))}</td><td class="mono" style="padding:6px;text-align:center;border-top:1px solid var(--rule)">{len(xs)}</td>'
                           f'<td style="padding:6px;border-top:1px solid var(--rule)">{e(_wk_names(xs, 3))}</td></tr>' for m, xs in _wk_busy) + '</tbody></table></div>')
+def _wk_pl(xs, p): return [x for x in xs if p in x["plats"]]
+def _wk_pl_txt(xs):
+    return (", ".join(x["title"] for x in xs[:5]) + (f" and {len(xs) - 5} more" if len(xs) > 5 else "")) if xs else "None tracked"
+_wk_plat_tbl = ('<div style="overflow-x:auto"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Console</th>'
+                '<th style="text-align:left;padding:6px">This week</th><th style="text-align:left;padding:6px">Next week</th></tr></thead><tbody>'
+                + "".join(f'<tr><td style="padding:6px;border-top:1px solid var(--rule)">{e(p)}</td><td style="padding:6px;border-top:1px solid var(--rule)"><span class="mono amber">{len(_wk_pl(_wk_now, p))}</span> {e(_wk_pl_txt(_wk_pl(_wk_now, p)))}</td>'
+                          f'<td style="padding:6px;border-top:1px solid var(--rule)"><span class="mono amber">{len(_wk_pl(_wk_next, p))}</span> {e(_wk_pl_txt(_wk_pl(_wk_next, p)))}</td></tr>' for p in PLATS)
+                + '</tbody></table></div>')
 _wk_dow_rows = "".join(f'<div class="row"><span>{e(d)}</span><b>{n} launch{"es" if n != 1 else ""}</b></div>' for d, n in _wk_dow_sorted)
 wk_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Week by week</span>'
            f'<h1>New games coming out<br><span class="amber">this week and next.</span></h1>'
@@ -2939,7 +2970,12 @@ wk_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Week by
            + AD.format("wk-mid") +
            f'<section><div class="wrap"><div class="sec-head"><h2>What games are coming out week by week?</h2><span class="muted">{len(_wk_list)} weeks</span></div>'
            f'<div id="wk-list">{"".join(_wk_block(m, xs) for m, xs in _wk_list)}</div>'
-           f'<div class="sec-head" style="margin-top:28px"><h2>When is the next big release?</h2></div>'
+           f'<div class="sec-head" style="margin-top:28px"><h2>What new games come out this week on PS5, Xbox, PC and Switch 2?</h2></div>'
+           f'<p>The same launches split by console, for {e(_wk_lab(_wk_this))} and the week after. A game on several consoles counts once for each.</p>{_wk_plat_tbl}'
+           + (f'<div class="sec-head" style="margin-top:28px"><h2>What games came out last week?</h2><span class="muted">{len(_wk_prev)}</span></div>'
+              f'<p>{e(_wk_prev_txt)} Missed one? Most new releases get their first discount in the next big store sale, such as the <a href="{href("steam-sale-dates.html", 0)}">Steam Winter Sale</a>.</p>'
+              f'<div class="out" style="margin-bottom:28px">{"".join(_wk_row(x) for x in _wk_prev)}</div>' if _wk_prev else '')
+           + f'<div class="sec-head" style="margin-top:28px"><h2>When is the next big release?</h2></div>'
            + (f'<p>{_wk_nextbig["name"]} on {e(_wk_dayname(_wk_nextbig["date"]))} {e(nice_date({"date": _wk_nextbig["date"], "window": ""}))} ({e(", ".join(_wk_nextbig["plats"]))}).</p>'
               f'<div class="cdw"><span class="lbl">Countdown to {e(_wk_nextbig["title"])}</span><div class="cd" data-countdown="{_wk_nextbig["date"]}">'
               '<div class="cd-unit"><span class="flaps" data-u="0"></span><span>Days</span></div><div class="cd-unit"><span class="flaps" data-u="1"></span><span>Hrs</span></div>'
@@ -2961,6 +2997,10 @@ wk_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Week by
 wk_faq = [
     ("What games come out this week?", _wk_q1 + " This page updates the week on its own, so it is always the current week when you open it."),
     ("What games come out next week?", _wk_q2.strip()),
+] + ([("What games came out last week?", _wk_prev_txt)] if _wk_prev else []) + [
+    (f"What new {_cn} games come out this week?", (f"{len(_wk_pl(_wk_now, _p))} in the week of {_wk_lab(_wk_this)}: {_wk_pl_txt(_wk_pl(_wk_now, _p))}." if _wk_pl(_wk_now, _p) else f"No tracked {_cn} launches in the week of {_wk_lab(_wk_this)}.")
+     + (f" Next week: {_wk_pl_txt(_wk_pl(_wk_next, _p))}." if _wk_pl(_wk_next, _p) else "")) for _p, _cn in [("PS5", "PS5"), ("Switch 2", "Switch 2"), ("Xbox Series X|S", "Xbox"), ("PC", "PC")]
+] + [
     ("What day do new video games come out?", f"Most launch on a {_wk_dow_sorted[0][0]} or {_wk_dow_sorted[1][0]}: {_wk_dow_sorted[0][1]} and {_wk_dow_sorted[1][1]} of the {len(_wk_items)} dated launches we track."),
     ("What is the busiest week for game releases coming up?", f"{_wk_lab(_wk_busy[0][0])}, with {len(_wk_busy[0][1])} launches including {_wk_names(_wk_busy[0][1], 3)}." if _wk_busy else "No week has more than one launch yet."),
     ("When is the next big game release?", (f"{_wk_nextbig['title']} on {nice_date({'date': _wk_nextbig['date'], 'window': ''})}." if _wk_nextbig else "No big release is dated yet.")),
