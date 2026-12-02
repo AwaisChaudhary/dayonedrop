@@ -751,3 +751,10 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - PRUNED 2026-12-03: 83 pages with ZERO Google impressions in 90 days (GSC page report: only 50 URLs had any) set to noindex,follow and removed from the sitemap (139 -> 56 URLs). Includes 27 games-like lists, movie/TV/anime pages, most genre lists and 16 game stubs. All stay live for visitors; their facts already sit on the calendar, month, platform and genre-hub pages. Kept despite 0 impressions: games-like-gta-6, gta-6-pc-release-date, which-console-2027, games-without-release-date-2027.
 - Footer cut from ~120 site links to 17 core links (the huge link list looked like a doorway/link farm).
 - Next: deepen the calendar + 4 platform pages (SEO runs), then request AdSense review ~5 Dec. Re-index a pruned page only after it is rebuilt as a clearly original, in-depth page.
+
+## 2026-12-03 AUDIT (daily technical SEO pass, 04:16 PKT)
+- Found (seo_audit.py + extended checks, 146 files / 56 indexable, sitemap 56 URLs): 0 new issues. No titles over 60, descriptions outside 120-160, dup titles/descriptions, orphans, pages under 3 links in, missing canonicals/H1/breadcrumbs, FAQ JSON-LD mismatches, images missing alt/width/height, invalid JSON-LD, noindex pages in the sitemap or canonical/sitemap URL mismatches; robots.txt + sitemap.xml valid.
+- Fixed: nothing needed. Fresh build.py run matched the committed output (only cache-busting ?v= / regenerated binaries differed; not committed).
+- Remaining / acceptable: seo_audit.py flags webcal://getdayonedrop.com/feeds/*.ics on /calendar as broken; false positive (all 5 .ics files exist). 90 noindex pages are the deliberate AdSense prune.
+- Checked 390px render: /after-gta-6, /all-pages: no JS errors, no horizontal overflow.
+- IndexNow pending: none (no page changed).
