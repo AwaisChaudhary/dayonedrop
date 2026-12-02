@@ -746,3 +746,8 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - THIN PAGES: none pruned. Lowest indexable pages: about (418) and big-game guides (510+ words); nothing under ~400.
 - Checked: node --check, preview + live build, seo_audit (1 known false positive: webcal feed links), JSON-LD parses, Playwright 1280/390 on 4 pages (0 errors, 0 overflow).
 - IndexNow pending https://getdayonedrop.com/games-december-2026 https://getdayonedrop.com/new-games-this-week
+
+## 2026-12-03 ADSENSE FIX ("Low-value content" rejection, 2 Dec 15:19 PKT; Awais approved 3 Dec 02:08)
+- PRUNED 2026-12-03: 83 pages with ZERO Google impressions in 90 days (GSC page report: only 50 URLs had any) set to noindex,follow and removed from the sitemap (139 -> 56 URLs). Includes 27 games-like lists, movie/TV/anime pages, most genre lists and 16 game stubs. All stay live for visitors; their facts already sit on the calendar, month, platform and genre-hub pages. Kept despite 0 impressions: games-like-gta-6, gta-6-pc-release-date, which-console-2027, games-without-release-date-2027.
+- Footer cut from ~120 site links to 17 core links (the huge link list looked like a doorway/link farm).
+- Next: deepen the calendar + 4 platform pages (SEO runs), then request AdSense review ~5 Dec. Re-index a pruned page only after it is rebuilt as a clearly original, in-depth page.
