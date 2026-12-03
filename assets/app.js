@@ -1148,3 +1148,44 @@
   var zo = new IntersectionObserver(function (es) { es.forEach(function (x) { vis[zone.indexOf(x.target)] = x.isIntersecting; }); secIn = vis.some(Boolean); upd(); }, { rootMargin: "-140px 0px -40% 0px" });
   zone.forEach(function (z) { zo.observe(z); });
 })();
+
+/* 2027 calendar: show one console (3 Dec 2026) */
+(function () {
+  var box = document.getElementById("cal-plat"), wrap = document.getElementById("cal-months");
+  if (!box || !wrap) return;
+  var chips = Array.prototype.slice.call(box.querySelectorAll(".chip")), cnt = document.getElementById("cal-count");
+  var has = function (el, p) { return p === "all" || ("|" + (el.getAttribute("data-p") || "") + "|").indexOf("|" + p + "|") > -1; };
+  var run = function (p) {
+    var total = {};
+    chips.forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-p") === p ? "true" : "false"); });
+    Array.prototype.slice.call(wrap.querySelectorAll(".month")).forEach(function (mo) {
+      var n = {}, lis = Array.prototype.slice.call(mo.querySelectorAll(".mlist li"));
+      lis.forEach(function (li) { var ok = has(li, p); li.hidden = !ok; if (ok) { var a = li.querySelector("span:last-child"); n[a ? a.textContent.replace(/ \(.*version\)$/, "") : ""] = 1; } });
+      Array.prototype.slice.call(mo.querySelectorAll(".day[data-p]")).forEach(function (d) { d.classList.toggle("has", has(d, p)); });
+      var k = Object.keys(n).length, sm = mo.querySelector(".mcount"), none = mo.querySelector(".mnone");
+      if (sm) sm.textContent = k + (k === 1 ? " game" : " games");
+      if (none) none.hidden = !(lis.length && k === 0);
+      Object.keys(n).forEach(function (x) { total[x] = 1; });
+    });
+    if (cnt) cnt.textContent = p === "all" ? "" : "Showing " + Object.keys(total).length + " games on " + (p === "Xbox Series X|S" ? "Xbox Series X|S" : p) + ".";
+    try { localStorage.setItem("dod-cal-p", p); } catch (e) {}
+  };
+  chips.forEach(function (c) { c.addEventListener("click", function () { run(c.getAttribute("data-p")); }); });
+  var sv = null; try { sv = localStorage.getItem("dod-cal-p"); } catch (e) {}
+  if (sv && chips.some(function (c) { return c.getAttribute("data-p") === sv; })) run(sv);
+})();
+
+/* Delayed games: show one console (3 Dec 2026) */
+(function () {
+  var box = document.getElementById("dl-plat"), list = document.getElementById("dl-list");
+  if (!box || !list) return;
+  var chips = Array.prototype.slice.call(box.querySelectorAll(".chip")), rows = Array.prototype.slice.call(list.querySelectorAll(".row[data-plat]")), cnt = document.getElementById("dl-count");
+  chips.forEach(function (c) {
+    c.addEventListener("click", function () {
+      var p = c.getAttribute("data-p"), n = 0;
+      chips.forEach(function (x) { x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
+      rows.forEach(function (r) { var ok = p === "all" || ("|" + r.getAttribute("data-plat") + "|").indexOf("|" + p + "|") > -1; r.hidden = !ok; if (ok) n++; });
+      if (cnt) cnt.textContent = p === "all" ? "" : n + " delayed game" + (n === 1 ? "" : "s") + " on " + p + ".";
+    });
+  });
+})();

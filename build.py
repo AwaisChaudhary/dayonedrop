@@ -682,29 +682,44 @@ page("index.html", "2027 Game Release Dates: Live Launch Board | DayOneDrop",
                "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": g["title"] + " (" + nice_date(g) + ")"} for i, g in enumerate(GAMES)]})
 
 # ---------------- CALENDAR ----------------
+CAL_PLATS = [("PS5", "PS5"), ("Xbox Series X|S", "Xbox"), ("PC", "PC"), ("Switch 2", "Switch 2")]
+def _cal_entries(m):
+    """(game, date-or-None, platforms) shown in month m. A platform that launches later (plat_dates) gets its own entry in its own month (3 Dec 2026)."""
+    out = []
+    for g in GAMES:
+        pd = g.get("plat_dates") or {}
+        main = [p for p in g["platforms"] if p not in pd]
+        if g["month"] == m and (main or not g["platforms"]):
+            out.append((g, g["date"], main))
+        for p, dd in pd.items():
+            if int(dd[5:7]) == m and dd[:4] == "2027":
+                out.append((g, dd, [p]))
+    return sorted(out, key=lambda x: (x[1] or "9999", x[0]["title"]))
 def month_html(m):
     first = datetime.date(2027, m, 1)
     days_in = (datetime.date(2027 + (m == 12), (m % 12) + 1, 1) - first).days
     lead_blank = first.weekday()
+    ents = _cal_entries(m)
     dated = {}
-    for g in GAMES:
-        if g["date"]:
-            d = datetime.date.fromisoformat(g["date"])
-            if d.month == m:
-                dated.setdefault(d.day, []).append(g)
+    for g, dd, ps in ents:
+        if dd:
+            dated.setdefault(datetime.date.fromisoformat(dd).day, []).append((g, ps))
     cells = "".join(f"<b>{x}</b>" for x in "MTWTFSS") + "<span></span>" * lead_blank
     for d in range(1, days_in + 1):
         if d in dated:
-            names = ", ".join(x["title"] for x in dated[d])
-            cells += f'<span class="day has" title="{e(names)}">{d}</span>'
+            names = ", ".join(x[0]["title"] for x in dated[d])
+            dp = "|".join(sorted({p for x in dated[d] for p in x[1]}))
+            cells += f'<span class="day has" data-p="{e(dp)}" title="{e(names)}">{d}</span>'
         else:
             cells += f'<span class="day">{d}</span>'
-    games = [g for g in GAMES if g["month"] == m]
     items = ""
-    for g in games:
+    for g, dd, ps in ents:
         name = f'<a href="{href("games/" + g["slug"] + ".html", 0)}">{e(g["title"])}</a>' if g["page"] else e(g["title"])
-        items += f'<li><span class="dd">{e(short_date(g) if g["date"] else "TBC")}</span><span>{name}</span></li>'
-    return f'''<div class="month"><h3>{(f'<a href="{href("months/" + MONTH_SLUGS[m - 1] + ".html", 0)}">{MONTHS[m - 1]} 2027</a>') if m in month_pages_list() else MONTHS[m - 1] + " 2027"} <small>{len(games)} game{"s" if len(games) != 1 else ""}</small></h3><div class="days">{cells}</div>{f'<ul class="mlist">{items}</ul>' if items else '<p class="muted" style="margin:10px 0 0;font-size:.9rem">No dates announced yet.</p>'}</div>'''
+        later = (f' <span class="muted">({e(ps[0] if ps[0] != "Xbox Series X|S" else "Xbox")} version)</span>' if dd != g["date"] else "")
+        lbl = short_date({"date": dd, "window": g["window"]}) if dd else "TBC"
+        items += f'<li data-p="{e("|".join(ps))}"><span class="dd">{e(lbl)}</span><span>{name}{later}</span></li>'
+    n = len({x[0]["slug"] for x in ents})
+    return f'''<div class="month" data-m="{m}"><h3>{(f'<a href="{href("months/" + MONTH_SLUGS[m - 1] + ".html", 0)}">{MONTHS[m - 1]} 2027</a>') if m in month_pages_list() else MONTHS[m - 1] + " 2027"} <small class="mcount">{n} game{"s" if n != 1 else ""}</small></h3><div class="days">{cells}</div>{f'<ul class="mlist">{items}</ul>' if items else '<p class="muted" style="margin:10px 0 0;font-size:.9rem">No dates announced yet.</p>'}<p class="muted mnone" hidden style="margin:10px 0 0;font-size:.9rem">None on this console yet.</p></div>'''
 
 # ---------------- SUBSCRIBABLE 2027 CALENDAR FEEDS (30 Nov 2026, WEEKLY FOCUS linkable asset; demand: "2027 game release calendar", "video game release calendar google calendar", "subscribe game release dates") ----------------
 # One .ics per platform plus one for everything. Subscribed calendars refresh themselves, so a date change on the board reaches every subscriber.
@@ -751,35 +766,91 @@ _feed_sec = (f'<div class="sec-head" id="subscribe"><h2>Can I subscribe to the 2
              f'<p>Subscribe once and every 2027 release date appears in your own calendar app as an all-day event. When a game is delayed or gets an exact day, we change the board and your calendar picks it up on its next refresh (usually within a day). Pick everything, or only your console:</p>'
              f'<div class="out" style="margin-bottom:12px">{_feed_rows}</div>'
              f'<p class="muted" style="margin-bottom:28px">On Android, use the Google Calendar button on a computer once; it then syncs to your phone. Want to stop? Remove or unsubscribe from the calendar in your app. No sign-up, no email.</p>')
-_cal_counts = {m: sum(1 for g in GAMES if g["month"] == m) for m in range(1, 13)}
+def _yr_only(g): return not g["date"] and str(g.get("window", "")).strip() == "2027"
+_cal_counts = {m: sum(1 for g in GAMES if g["month"] == m and not _yr_only(g)) for m in range(1, 13)}
+_cal_yearonly = sum(1 for g in GAMES if _yr_only(g))
+# --- calendar quality pass 3 Dec 2026 (recovery): recent date changes, console x month table, quarter split, console filter ---
+import re as _cre
+_MON3 = {x[:3].lower(): i + 1 for i, x in enumerate(MONTHS)}
+def _hist_date(w):
+    """'1 Dec 2026' -> (2026,12,1); 'Nov 2026' -> (2026,11,0); anything vaguer -> None."""
+    p = str(w).replace(",", " ").split()
+    try:
+        if len(p) == 3 and p[1][:3].lower() in _MON3: return (int(p[2]), _MON3[p[1][:3].lower()], int(p[0]))
+        if len(p) == 2 and p[0][:3].lower() in _MON3: return (int(p[1]), _MON3[p[0][:3].lower()], 0)
+    except ValueError:
+        return None
+    return None
+_upd = datetime.date.fromisoformat(UPDATED)
+_recent_from = (_upd - datetime.timedelta(days=35))
+_cal_recent = []
+for _g in GAMES:
+    for _h in _g.get("history") or []:
+        _hd = _hist_date(_h.get("when", ""))
+        if _hd and (_hd[0], _hd[1]) >= (_recent_from.year, _recent_from.month) and (_hd[2] == 0 or datetime.date(*_hd) >= _recent_from):
+            _tx = _h.get("text", "")
+            if _cre.search(r"delay|dated|date|window|moved|set for|brought forward", _tx, _cre.I) and not _cre.search(r"^(still|pre-order|nominated)|beta", _tx, _cre.I):
+                _cal_recent.append((_hd, _g, _h))
+_cal_recent.sort(key=lambda x: (x[0], x[1]["title"]), reverse=True)
+_cal_recent = _cal_recent[:14]
+def _hist_lbl(hd): return (f"{hd[2]} " if hd[2] else "") + MONTHS[hd[1] - 1][:3] + f" {hd[0]}"
+def _cal_glink(g): return f'<a href="{href("games/" + g["slug"] + ".html", 0)}">{e(g["title"])}</a>' if g["page"] else e(g["title"])
+_cal_recent_html = "".join(
+    f'<div class="row tl"><span><strong>{_cal_glink(g)}</strong>'
+    f'<br><span class="muted">{e(h["text"])}</span></span><b class="mono" style="white-space:nowrap">{e(_hist_lbl(hd))}</b></div>' for hd, g, h in _cal_recent)
+_cal_recent_sec = (f'<div class="sec-head" id="changes"><h2>Which 2027 release dates changed recently?</h2><p class="muted">New dates and delays from the last five weeks, newest first.</p></div><div class="out" style="margin-bottom:28px">{_cal_recent_html}</div>') if _cal_recent else ""
+_cal_pm = {p: {m: len({x[0]["slug"] for x in _cal_entries(m) if p in x[2] and not (x[1] is None and _yr_only(x[0]))}) for m in range(1, 13)} for p, _ in CAL_PLATS}
+_cal_pm_yr = {p: sum(1 for g in GAMES if _yr_only(g) and p in g["platforms"]) for p, _ in CAL_PLATS}
+_cal_pm_tbl = ('<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Month</th>'
+    + "".join(f'<th style="padding:6px">{e(s)}</th>' for _, s in CAL_PLATS) + '</tr></thead><tbody>'
+    + "".join(f'<tr><td style="padding:6px">{MONTHS[m - 1][:3]} 2027</td>' + "".join(f'<td style="padding:6px;text-align:center">{_cal_pm[p][m] or "–"}</td>' for p, _ in CAL_PLATS) + '</tr>' for m in range(1, 13))
+    + '<tr><td style="padding:6px">2027, no month yet</td>' + "".join(f'<td style="padding:6px;text-align:center">{_cal_pm_yr[p] or "–"}</td>' for p, _ in CAL_PLATS) + '</tr>'
+    + '<tr><td style="padding:6px"><strong>All 2027</strong></td>' + "".join(f'<td style="padding:6px;text-align:center"><strong>{sum(_cal_pm[p].values()) + _cal_pm_yr[p]}</strong></td>' for p, _ in CAL_PLATS) + '</tr></tbody></table></div>')
+_cal_ptot = {p: sum(_cal_pm[p].values()) + _cal_pm_yr[p] for p, _ in CAL_PLATS}
+_cal_pm_top = max(CAL_PLATS, key=lambda x: _cal_ptot[x[0]])
+_cal_q = [sum(1 for g in GAMES if g["date"] and (int(g["date"][5:7]) - 1) // 3 == q) for q in range(4)]
+_cal_chips = ('<div class="chips" id="cal-plat" role="group" aria-label="Show one console" style="margin-bottom:14px"><button class="chip" type="button" data-p="all" aria-pressed="true">All consoles</button>'
+    + "".join(f'<button class="chip" type="button" data-p="{e(p)}" aria-pressed="false">{e(s)}</button>' for p, s in CAL_PLATS) + '</div>'
+    + '<p class="muted" id="cal-count" aria-live="polite" style="margin:-6px 0 14px;font-size:.9rem"></p>')
+
 _cal_busy = max(_cal_counts, key=lambda m: _cal_counts[m])
 _cal_dated = sorted([g for g in GAMES if g["date"]], key=lambda x: x["date"])
 _cal_window = [g for g in GAMES if not g["date"]]
 _cal_quick = (f"We track {len(GAMES)} games for 2027: {len(_cal_dated)} with an exact date and {len(_cal_window)} with only a season or year. "
               f"{MONTHS[_cal_busy - 1]} 2027 is the busiest month with {_cal_counts[_cal_busy]} launches"
-              + (f", and the first dated game is {_cal_dated[0]['title']} on {nice_date(_cal_dated[0])}." if _cal_dated else "."))
-_cal_mrows = "".join(f'<div class="row"><span>{(f'<a href="{href("months/" + MONTH_SLUGS[m - 1] + ".html", 0)}">{MONTHS[m - 1]} 2027</a>') if m in month_pages_list() else MONTHS[m - 1] + " 2027"}</span><b>{_cal_counts[m]} game{"s" if _cal_counts[m] != 1 else ""}</b></div>' for m in range(1, 13))
+              + (f", and the first dated game is {_cal_dated[0]['title']} on {nice_date(_cal_dated[0])}." if _cal_dated else ".")
+              + (f" Latest change ({_hist_lbl(_cal_recent[0][0])}): {_cal_recent[0][1]['title']}. {_cal_recent[0][2]['text'].rstrip('.')}." if _cal_recent else ""))
+_cal_mrows = "".join(f'<div class="row"><span>{(f'<a href="{href("months/" + MONTH_SLUGS[m - 1] + ".html", 0)}">{MONTHS[m - 1]} 2027</a>') if m in month_pages_list() else MONTHS[m - 1] + " 2027"}</span><b>{_cal_counts[m]} game{"s" if _cal_counts[m] != 1 else ""}</b></div>' for m in range(1, 13)) + (f'<div class="row"><span>2027, no month yet</span><b>{_cal_yearonly} games</b></div>' if _cal_yearonly else "")
 cal = f'''<header class="hero"><div class="wrap"><span class="kicker">2027 calendar</span><h1>The 2027 game<br><span class="amber">release calendar.</span></h1>
 <p class="lead">Every confirmed date, month by month. Highlighted days have a launch. Games with only a season or year are listed in their likely month.</p>
 <p class="muted" style="margin:0">Last checked {e(UPDATED)} · {len(_cal_dated)} exact dates</p></div></header>
 <section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_cal_quick)}</span></div></div>
 {busy_weeks_strip()}
-<div class="sec-head"><h2>What games come out in each month of 2027?</h2></div><div class="months">{"".join(month_html(m) for m in range(1, 13))}</div></div></section>
+<div class="sec-head"><h2>What games come out in each month of 2027?</h2></div>{_cal_chips}<div class="months" id="cal-months">{"".join(month_html(m) for m in range(1, 13))}</div></div></section>
 {AD.format("cal-mid")}
 <section><div class="wrap"><div class="sec-head"><h2>How many games launch each month of 2027?</h2></div><div class="out" style="margin-bottom:28px">{_cal_mrows}</div>
+<div class="sec-head"><h2>How many 2027 games come out on each console, month by month?</h2></div>
+<p>Counts below include exact dates and games with only a month or season, placed in their likely month. Games with only a year (2027) get their own row. {e(_cal_pm_top[1])} has the most tracked 2027 launches ({_cal_ptot[_cal_pm_top[0]]}). When a console gets a game later than the others, it is counted in the month that console gets it. Use the console buttons above the calendar to show only your console's days.</p>
+{_cal_pm_tbl}
+<p class="muted" style="margin-bottom:28px">Exact dates by quarter: {_cal_q[0]} in January to March, {_cal_q[1]} in April to June, {_cal_q[2]} in July to September and {_cal_q[3]} in October to December. The back half of 2027 fills up as publishers announce dates, usually at summer showcases.</p>
+{_cal_recent_sec}
 {_feed_sec}
 <div class="sec-head"><h2>How do I add one 2027 release date to my calendar?</h2><p class="muted">One tap, and your phone reminds you on launch day.</p></div>
 <div class="out">{"".join(f'<div class="row"><span>{e(g["title"])} · <span class="muted">{e(nice_date(g))}</span></span><span class="btns"><a class="btn sm" href="{gcal(g)}" rel="nofollow noopener" target="_blank">Google Calendar</a><a class="btn line sm" href="{ics(g)}" download="{g["slug"]}.ics">Apple / Outlook</a></span></div>' for g in _cal_dated)}</div>
 <div class="sec-head" style="margin-top:28px"><h2>Related pages and tools</h2></div><ul>
 <li><a href="{href("backlog-planner-2027.html", 0)}">2027 backlog planner</a>: will you finish each game before the next launch?</li>
 <li><a href="{href("release-clashes-2027.html", 0)}">2027 release clashes</a>: which games land the same week</li>
-<li><a href="{href("delayed-games-2027.html", 0)}">Games delayed to 2027</a></li></ul></div></section>'''
+<li><a href="{href("delayed-games-2027.html", 0)}">Games delayed to 2027</a></li>
+<li><a href="{href("platforms/ps5.html", 0)}">PS5</a>, <a href="{href("platforms/switch-2.html", 0)}">Switch 2</a>, <a href="{href("platforms/xbox-series.html", 0)}">Xbox</a> and <a href="{href("platforms/pc.html", 0)}">PC</a> 2027 release lists</li></ul></div></section>'''
 cal_faq = [
     ("Which month has the most game releases in 2027?", f"{MONTHS[_cal_busy - 1]} 2027, with {_cal_counts[_cal_busy]} tracked launches so far."),
     ("What is the first game of 2027?", (f"{_cal_dated[0]['title']}, on {nice_date(_cal_dated[0])}." if _cal_dated else "No exact dates yet.")),
     ("How many 2027 games have a release date?", f"{len(_cal_dated)} of the {len(GAMES)} games we track have an exact day. The rest have a season or year, such as spring 2027."),
     ("Can I subscribe to the 2027 game release calendar?", f"Yes. Subscribe free in Google Calendar, Apple Calendar or Outlook to all {_feed_n['2027-games']} dated 2027 games, or to only PS5, Xbox, PC or Switch 2. It updates itself when a date changes."),
     ("How do I get a reminder for a release date?", "Use the Google Calendar or Apple / Outlook buttons on this page. They add the launch day to your calendar for free."),
+    ("Which console has the most 2027 games?", f"{_cal_pm_top[1]}, with {_cal_ptot[_cal_pm_top[0]]} of the {len(GAMES)} games we track. " + ", ".join(f"{s}: {_cal_ptot[p]}" for p, s in CAL_PLATS if p != _cal_pm_top[0]) + "."),
+    ("Can I see only PS5, Xbox, PC or Switch 2 games on the calendar?", "Yes. Tap a console above the month grid and the calendar shows only that console's launch days and games. Your choice is remembered on this device."),
+    *([("What is the latest 2027 release date change?", f"{_cal_recent[0][1]['title']}: {_cal_recent[0][2]['text']} ({_hist_lbl(_cal_recent[0][0])}).")] if _cal_recent else []),
     ("Why do some games show TBC?", "Some publishers have only shared a season or a year. We add the exact day as soon as it's announced."),
 ]
 page("calendar.html", "2027 Video Game Release Calendar, Month by Month | DayOneDrop",
@@ -2690,7 +2761,7 @@ def _drow(g):
     t = f'<a href="{href("games/" + g["slug"] + ".html", 0)}">{e(g["title"])}</a>' if g["page"] else e(g["title"])
     last = (g.get("history") or [{}])[-1].get("text", "")
     plats = ", ".join(g["platforms"]) or "Platforms TBC"
-    return f'<div class="row"><span><strong>{t}</strong><br><span class="muted">{e(last)}</span><br><span class="muted">{e(plats)}</span></span><b>{e(nice_date(g))}</b></div>'
+    return f'<div class="row" data-plat="{e("|".join(g["platforms"]))}"><span><strong>{t}</strong><br><span class="muted">{e(last)}</span><br><span class="muted">{e(plats)}</span></span><b>{e(nice_date(g))}</b></div>'
 _dl_m = {}
 for _g in _delayed:
     _dl_m.setdefault(_g["month"], []).append(_g)
@@ -2732,16 +2803,34 @@ _dc_rows.sort(key=lambda gh: (gh[0]["month"] or 13, gh[0]["date"] or "9999"))
 _dc_html = ((f'<div class="sec-head"><h2>Which 2027 release dates changed in {MONTHS[_dc_mon.month - 1]} {_dc_mon.year}?</h2><span class="muted">{len(_dc_rows)}</span></div>'
              f'<p class="muted">Every date set, moved or delayed this month on our board, in release order. Built from each game\'s date history, so it updates on every data check.</p>'
              f'<div class="out" style="margin-bottom:28px">' + "".join(f'<div class="row"><span><strong>{_gname(g)}</strong><br><span class="muted">{e(h["when"])}: {e(h["text"])}</span></span><b>{e(nice_date(g))}</b></div>' for g, h in _dc_rows) + '</div>') if _dc_rows else "")
+# Quality pass 3 Dec 2026 (recovery): shorter quick answer, most recent delays (by history date), console filter on the main list.
+_dl_recent = []
+for _g in _delayed:
+    for _h in _g.get("history") or []:
+        _hd = _hist_date(_h.get("when", ""))
+        if _hd and "delay" in _h.get("text", "").lower():
+            _dl_recent.append((_hd, _g, _h))
+_dl_recent.sort(key=lambda x: (x[0], x[1]["title"]), reverse=True)
+_dl_recent = _dl_recent[:8]
+_dl_recent_html = ((f'<div class="sec-head"><h2>Which games were delayed most recently?</h2><span class="muted">latest {len(_dl_recent)}</span></div>'
+                    f'<p class="muted">Newest first, by the month the delay was announced. Use this to see whether a game you are waiting for has just slipped.</p>'
+                    f'<div class="out" style="margin-bottom:28px">' + "".join(f'<div class="row"><span><strong>{_gname(g)}</strong><br><span class="muted">{e(h["text"])}</span></span><b style="white-space:nowrap">{e(_hist_lbl(hd))}</b></div>' for hd, g, h in _dl_recent) + '</div>') if _dl_recent else "")
+_dl_win = len([g for g in _delayed if not g["date"]])
+_dl_quick = (f"{len(_delayed)} games on our 2027 board have been delayed: {len(_delayed) - _dl_win} now have an exact new date and {_dl_win} only a window. "
+             + (f"The next delayed game to launch is {_dl_next['title']} on {nice_date(_dl_next)}. " if _dl_next else "")
+             + (f"The most recent delay is {_dl_recent[0][1]['title']} ({_hist_lbl(_dl_recent[0][0])}: {_dl_recent[0][2]['text'].rstrip('.')}). " if _dl_recent else "")
+             + (f"{len(_dl_multi)} have slipped more than once ({', '.join(g['title'] for g in _dl_multi)}). " if _dl_multi else "")
+             + (f"{_dl_gta6[0][0]['title']} is the clearest GTA 6 delay: its developer named GTA 6 as the reason." if _dl_gta6 else ""))
+_dl_chips = ('<div class="chips" id="dl-plat" role="group" aria-label="Show one console" style="margin-bottom:12px"><button class="chip" type="button" data-p="all" aria-pressed="true">All consoles</button>'
+             + "".join(f'<button class="chip" type="button" data-p="{e(p)}" aria-pressed="false">{e(s)}</button>' for p, s in CAL_PLATS) + '</div>'
+             '<p class="muted" id="dl-count" aria-live="polite" style="margin:-4px 0 10px;font-size:.9rem"></p>')
 delays_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Delay tracker</span>'
                f'<h1>Games delayed to 2027<br><span class="amber">{len(_delayed)} on our board.</span></h1>'
                f'<p class="lead">Every tracked game that has slipped into 2027 or moved to a later date, with its new date and what changed. We add each delay as soon as the publisher or two trusted outlets confirm it.</p>'
                f'<p class="muted" style="margin:0">Last checked {e(UPDATED)}</p></div></header>'
-               f'<section><div class="wrap"><div class="out" style="margin-bottom:12px"><div class="row"><span><strong>Quick answer:</strong> {len(_delayed)} games on our 2027 board have been delayed' + (f", and {_dl_next['title']} ({nice_date(_dl_next)}) is the next to launch" if _dl_next else "") + '. The full list: '
-               + (", ".join(f"{g['title']} (now {nice_date(g)})" for g in _delayed) if _delayed else "no tracked games are delayed right now") +
-               '.' + (f' {len(_dl_multi)} have slipped more than once: ' + ", ".join(g["title"] for g in _dl_multi) + '.' if _dl_multi else '') +
-               (f' {_dl_gta6[0][0]["title"]} is the clearest GTA 6 delay: its developer named GTA 6 as the reason.' if _dl_gta6 else '') + f'</span></div></div><div class="sec-head"><h2>Which games have been delayed to 2027?</h2><span class="muted">{len(_delayed)}</span></div>'
-               f'<div class="out" style="margin-bottom:28px">{"".join(_drow(g) for g in _delayed)}</div>'
-               + _dc_html +
+               f'<section><div class="wrap"><div class="out" style="margin-bottom:12px"><div class="row"><span><strong>Quick answer:</strong> {e(_dl_quick.strip())}</span></div></div><div class="sec-head"><h2>Which games have been delayed to 2027?</h2><span class="muted">{len(_delayed)}</span></div>'
+               + _dl_chips + f'<div class="out" id="dl-list" style="margin-bottom:28px">{"".join(_drow(g) for g in _delayed)}</div>'
+               + _dl_recent_html + _dc_html +
                f'<div class="sec-head"><h2>Which delayed games are on my console?</h2></div><div class="out" style="margin-bottom:28px">'
                + "".join(f'<div class="row"><span><a href="{href("platforms/" + s2 + ".html", 0)}">{e(l2)}</a><br><span class="muted">{e(", ".join(g["title"] for g in _delayed if p2 in g["platforms"]) or "None right now")}</span></span>'
                          f'<b>{sum(1 for g in _delayed if p2 in g["platforms"])} delayed</b></div>' for p2, s2, l2 in PLAT_PAGES_FOOT) +
@@ -2762,6 +2851,7 @@ delays_faq = [
     ("Which delayed games still have no release date?", (", ".join(f"{g['title']} ({nice_date(g)})" for g in _dl_loose) + ".") if _dl_loose else "All delayed games we track have an exact date now."),
     ("Which games were delayed to 2027?", ("On our board: " + ", ".join(g["title"] for g in _delayed) + ".") if _delayed else "None of the games we track right now."),
     ("Is God of War Laufey delayed?", "Yes. It was planned for February 2027 and is now dated 20 May 2027 on PS5.") if any(g["slug"] == "god-of-war-laufey" for g in _delayed) else ("How do you track delays?", "We only mark a delay when the publisher or two trusted outlets confirm the new date."),
+    ("What is the most recent game delay of 2027?", (f"{_dl_recent[0][1]['title']}: {_dl_recent[0][2]['text'].rstrip('.')} (announced {_hist_lbl(_dl_recent[0][0])})." if _dl_recent else "No recent delays on our board.")),
     ("How do you check delays?", "We only mark a game as delayed when the publisher or at least two trusted gaming news sites confirm the new date or window."),
     ("Which month has the most delayed games?", _dl_month_txt),
     (f"Which release dates changed in {MONTHS[_dc_mon.month - 1]} {_dc_mon.year}?", ("; ".join(f"{g['title']}: {h['text'].rstrip('.')}" for g, h in _dc_rows) + ".") if _dc_rows else "No tracked date changed this month yet."),
@@ -3691,7 +3781,7 @@ nd_faq = [
     ("When is the next Nintendo Direct?", (f"{_xs_day(ND_NEXT[0])} at {ND_NEXT[3]}." if ND_NEXT else "Nintendo has not announced it. Nintendo usually confirms a Direct only a day or two before it airs.")),
     ("When was the last Nintendo Direct?", f"{_xs_day(_nd_last[0])}. It lasted {_nd_last[2]} and dated Switch 2 games including Metroid: Ravenous, Danganronpa 2x2 and Hyrule Warriors: Age of Calamity Definitive Edition."),
     ("How many Nintendo Directs were there in 2026?", "Two full Nintendo Directs (9 June and 9 September) and a Partner Showcase (5 February), plus smaller shows such as Indie World and single-game Directs."),
-    ("What was announced at the September 2026 Nintendo Direct?", "2027 dates for Metroid: Ravenous (28 January), Danganronpa 2x2 (14 January), Tomb Raider: Legacy of Atlantis, Hyrule Warriors: Age of Calamity Definitive Edition (25 February), Final Fantasy VII Revelation (8 April) and the Switch 2 version of Persona 4 Revival (20 May), plus Kirby and the World Beyond for spring 2027."),
+    ("What was announced at the September 2026 Nintendo Direct?", "2027 dates for Metroid: Ravenous (28 January), Danganronpa 2x2 (14 January), Tomb Raider: Legacy of Atlantis, Hyrule Warriors: Age of Calamity Definitive Edition (25 February), Final Fantasy VII Revelation (8 April) and the Switch 2 version of Persona 4 Revival (20 May), plus Kirby and the World Beyond for spring 2027 (later dated 4 March 2027)."),
     ("Which Switch 2 games of 2027 have no date yet?", ", ".join(f"{g['title']} ({nice_date(g)})" for g in _sw_und) + "."),
     ("Is there a Nintendo Direct in December 2026?", "None is announced. The Game Awards on 10 December 2026 is the next confirmed show."),
 ]
@@ -5300,7 +5390,7 @@ ze_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Games l
            f'<div class="sec-head" style="margin-top:28px"><h2>When does the Legend of Zelda movie come out?</h2></div>'
            f'<p>{e(_ze_mov_d)}, in cinemas worldwide. It is a live-action film from Sony Pictures and Nintendo, directed by Wes Ball, with Bo Bragason as Zelda and Benjamin Evan Ainsworth as Link. It was first set for 26 March 2027, then 7 May, before moving a week earlier. More 2027 film dates are on <a href="{href("movies-2027.html", 0)}">upcoming movies 2027</a>.</p>'
            f'<div class="sec-head" style="margin-top:28px"><h2>What 2027 game is most like old-school top-down Zelda?</h2></div>'
-           f'<p>Demi and the Fractured Dream (27 February 2027, from Yarn Owl and Annapurna Interactive) is a top-down action adventure, and Terranigma (14 January 2027) brings back a 1995 Super Nintendo action RPG that never had an official North American release. For 3D exploration on Switch 2, Kirby and the World Beyond (spring 2027) lets you roam a large open world.</p>'
+           f'<p>Demi and the Fractured Dream (27 February 2027, from Yarn Owl and Annapurna Interactive) is a top-down action adventure, and Terranigma (14 January 2027) brings back a 1995 Super Nintendo action RPG that never had an official North American release. For 3D exploration on Switch 2, Kirby and the World Beyond (4 March 2027) lets you roam a large open world.</p>'
            f'<div class="sec-head" style="margin-top:28px"><h2>What games are like Zelda on PS5 and Xbox?</h2></div>'
            f'<p>PS5: {e(_and(_ze_on("ps5")))}. Xbox: {e(_and(_ze_on("xbox")))}. In 2027, Fable (fairy-tale action RPG, {e(nice_date(next((g for g in _ze_soon if g["slug"] == "fable"), {"date": "2027-02-23", "window": ""})))}) is the big one on both.</p>'
            f'<div class="sec-head" style="margin-top:28px"><h2>What games are like Zelda on Switch 2?</h2></div>'
@@ -7688,7 +7778,7 @@ _pf_next = next((g for g in _pf_dated if g["date"] >= UPDATED), None)
 _pf_p = {p: [g for g in _pf if p in g["platforms"]] for p in PLATS}
 def _pf_tag(t): return [g for g in _pf if t in PF_NOTE[g["slug"]][1].split()]
 _pf_quick = (f"We track {len(_pf)} platformers for 2027. Demon Tides reaches PS5 and Switch 2 on 21 January, Trine 6 follows on 4 March and Petal Runner on 8 March. "
-             "Spring 2027 is the big season: Kirby and the World Beyond (Switch 2), Spyro: A Realm Beyond, Mega Man: Dual Override and Gravity Circuit 2, with N Plus Infinity Times Two later in 2027.")
+             "Spring 2027 is the big season: Kirby and the World Beyond (4 March, Switch 2), Spyro: A Realm Beyond, Mega Man: Dual Override and Gravity Circuit 2, with N Plus Infinity Times Two later in 2027.")
 _pf_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Platformers</span>'
             f'<h1>Platformer games coming in 2027:<br><span class="amber">every release date.</span></h1>'
             f'<p class="lead">Every 2D and 3D platformer confirmed for 2027, from Kirby and the World Beyond and Spyro: A Realm Beyond to Mega Man: Dual Override and Trine 6, with a console filter, a countdown and an add-to-list button.</p>'
@@ -7708,7 +7798,7 @@ _pf_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Platfo
             f'<div class="sec-head" style="margin-top:28px"><h2>What 2D platformers come out in 2027?</h2></div>'
             f'<p>{e(_jr_names(_pf_tag("2d")))}. For 2D games built around exploring one big map, see the <a href="{href("metroidvania-games-2027.html", 0)}">metroidvanias of 2027</a>, led by Metroid Ravenous on 28 January.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>When does Kirby and the World Beyond come out?</h2></div>'
-            f'<p>In <strong>spring 2027</strong>, only on Nintendo Switch 2. Nintendo has not given a day yet. <a href="{href("games/kirby-and-the-world-beyond.html", 0)}">Kirby and the World Beyond release page</a>.</p>'
+            f'<p>On <strong>4 March 2027</strong>, only on Nintendo Switch 2. Nintendo revealed the date on 1 December 2026. <a href="{href("games/kirby-and-the-world-beyond.html", 0)}">Kirby and the World Beyond release page</a>.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>When does the new Spyro game come out?</h2></div>'
             f'<p>Spyro: A Realm Beyond is set for <strong>spring 2027</strong> on PS5, Xbox Series X|S, PC and Switch 2, and it is on Game Pass Ultimate and PC Game Pass on day one. Toys for Bob makes it; Tom Kenny voices Spyro again. <a href="{href("games/spyro-a-realm-beyond.html", 0)}">Spyro: A Realm Beyond release page</a>.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>When does Mega Man: Dual Override come out?</h2></div>'
@@ -7724,7 +7814,7 @@ _pf_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Platfo
             f'<li><a href="{href("platforms/switch-2.html", 0)}">Every Switch 2 game of 2027</a></li>'
             f'<li><a href="{href("countdown.html", 0)}">Game release countdown</a> for any 2027 game</li></ul></div></section>')
 pf_faq = [("What platformer games are coming out in 2027?", f"We track {len(_pf)}: " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _pf) + "."),
-          ("When does Kirby and the World Beyond come out?", "In spring 2027, only on Nintendo Switch 2, with no exact day yet."),
+          ("When does Kirby and the World Beyond come out?", "On 4 March 2027, only on Nintendo Switch 2."),
           ("When does Spyro: A Realm Beyond come out?", "In spring 2027 on PS5, Xbox Series X|S, PC and Switch 2, and on Game Pass on day one."),
           ("When does Mega Man: Dual Override come out?", "In spring 2027 on PS5, Xbox Series X|S, Switch 2, PC, PS4, Xbox One and Switch."),
           ("Is there a new 3D Mario in 2027?", "Nintendo has not announced one. The 3D platformers set for 2027 are " + _jr_names(_pf_tag("3d")) + "."),
@@ -7921,7 +8011,7 @@ def _famrow(g):
     _s, _t, why = _fam_by[g["slug"]]
     return (f'<div class="row" data-fplat="{e("|".join(g["platforms"]))}" data-fdated="{1 if g["date"] else 0}" data-slug="{e(g["slug"])}"><span><strong>{_gname(g)}</strong> <span class="muted mono">· {e(_FAM_TAG[_t])}</span>'
             f'<br><span class="muted">{e(why)}</span><br><span class="muted">{e(", ".join(g["platforms"]))}' + (f' · also {e(", ".join(g["lastgen"]))}' if g.get("lastgen") else "") + f'</span></span><b>{e(nice_date(g))}</b></div>')
-_fam_quick = (f"The biggest family games of 2027 are Pokémon Winds and Waves (2027, Switch 2), Kirby and the World Beyond (spring 2027, Switch 2) and Spyro: A Realm Beyond (spring 2027, every console). "
+_fam_quick = (f"The biggest family games of 2027 are Pokémon Winds and Waves (2027, Switch 2), Kirby and the World Beyond (4 March 2027, Switch 2) and Spyro: A Realm Beyond (spring 2027, every console). "
               + (f"The next one out is {_fam_next['title']} on {nice_date(_fam_next)}. " if _fam_next else "")
               + f"For playing together, Witchbrook (28 January), Trine 6 (4 March) and Golf With Your Friends 2 are the picks. We list {len(_fam)} in all.")
 _fam_tbl = ('<div style="overflow-x:auto"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Console</th><th style="padding:6px">Family games</th><th style="text-align:left;padding:6px">Which ones</th></tr></thead><tbody>'
@@ -7952,7 +8042,7 @@ _fam_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Famil
              f'<div class="sec-head" style="margin-top:28px"><h2>When do the new Pokémon games come out?</h2></div>'
              f'<p>Pokémon Winds and Pokémon Waves come out in <strong>2027</strong> on Switch 2 only, with one worldwide launch day. Nintendo and The Pokémon Company have not given a month yet. Full details on the <a href="{href("games/pokemon-winds-and-waves.html", 0)}">Pokémon Winds and Waves guide</a>.</p>'
              f'<div class="sec-head" style="margin-top:28px"><h2>When does Kirby and the World Beyond come out?</h2></div>'
-             f'<p>In <strong>spring 2027</strong>, only on Switch 2. Nintendo has not given an exact day. See the <a href="{href("games/kirby-and-the-world-beyond.html", 0)}">Kirby and the World Beyond guide</a>.</p>'
+             f'<p>On <strong>4 March 2027</strong>, only on Switch 2. See the <a href="{href("games/kirby-and-the-world-beyond.html", 0)}">Kirby and the World Beyond guide</a>.</p>'
              f'<div class="sec-head" style="margin-top:28px"><h2>Which 2027 family games are on Switch 2, PS5, Xbox and PC?</h2></div>{_fam_tbl}'
              f'<div class="sec-head" style="margin-top:28px"><h2>How do I check a game\'s age rating?</h2></div>'
              f'<p>Look for the ESRB rating (North America) or the PEGI rating (Europe and the UK) on the store page or the box. Most 2027 games are not rated yet; ratings usually appear a few weeks before launch. '
@@ -7965,7 +8055,7 @@ _fam_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Famil
              f'<li><a href="{href("countdown.html", 0)}">Game release countdown</a> for any dated 2027 game</li></ul></div></section>')
 fam_faq = [("What family games are coming out in 2027?", f"We list {len(_fam)}: " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _fam) + "."),
            ("When do Pokémon Winds and Waves come out?", "In 2027 on Nintendo Switch 2 only, with one worldwide launch day. No month has been announced."),
-           ("When does Kirby and the World Beyond come out?", "In spring 2027, only on Switch 2. No exact day yet."),
+           ("When does Kirby and the World Beyond come out?", "On 4 March 2027, only on Switch 2."),
            ("When does Spyro: A Realm Beyond come out?", "In spring 2027 on PS5, Xbox Series X|S, PC and Switch 2, and on Game Pass from day one."),
            ("What 2027 games can families play together?", ", ".join(g["title"] for g in _fam_t("together")) + ".")]
 if _fam_p["Switch 2"]:

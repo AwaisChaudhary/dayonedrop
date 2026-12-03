@@ -414,6 +414,19 @@ URL:https://getdayonedrop.com/games/wo-long-2
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:kirby-and-the-world-beyond-switch-2@getdayonedrop.com
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Kirby and the World Beyond launches (Switch 2)
+DESCRIPTION:Kirby and the World Beyond launches on Switch 2. The second fu
+ ll 3D Kirby adventure after Kirby and the Forgotten Land\, with free explo
+ ration of a large world\, out on Switch 2 on 4 March 2027. Latest date: ht
+ tps://getdayonedrop.com/games/kirby-and-the-world-beyond
+URL:https://getdayonedrop.com/games/kirby-and-the-world-beyond
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:petal-runner-switch-2@getdayonedrop.com
 DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20270308

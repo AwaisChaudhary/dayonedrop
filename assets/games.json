@@ -3122,9 +3122,12 @@
    "genre": "3D platformer",
    "page": true,
    "facts": [
-    "Kirby and the World Beyond is set for spring 2027. Nintendo has not given an exact day yet.",
+    "Kirby and the World Beyond launches on 4 March 2027 on Nintendo Switch 2. Nintendo announced the date in a new trailer on the Nintendo Today app on 1 December 2026 (Nintendo Life, GamesRadar, Kotaku).",
     "It is only announced for Nintendo Switch 2. No version for the original Switch has been announced.",
     "Nintendo revealed it as the final announcement of the Nintendo Direct on 9 September 2026.",
+    "It is a Game-Key Card release: the box holds a key, and the game downloads to the console. GamesRadar calls it the first game Nintendo publishes worldwide on Switch 2 in that format (Nintendo Life, GamesRadar).",
+    "Kirby-themed pink Joy-Con 2 controllers launch alongside the game (Nintendo Life, GamesRadar, Kotaku).",
+    "The December trailer shows new moves: Kirby rides Cutter and Spark, swings with a grappling hook as Ranger, rolls as Wheel, and Stone turns into a giant rolling rock (GamesRadar, Kotaku).",
     "It is the second full 3D Kirby game, after Kirby and the Forgotten Land (Switch, 2022).",
     "Nintendo describes it as free exploration of a large world. You can roam open areas instead of only following set levels.",
     "Copy Abilities are back and are used to get around: bomb jumps, climbing trees with a sword and racing across fields are all shown.",
@@ -3136,20 +3139,32 @@
     {
      "when": "9 Sep 2026",
      "text": "Revealed at the end of the Nintendo Direct for spring 2027 on Switch 2."
+    },
+    {
+     "when": "1 Dec 2026",
+     "text": "Release date of 4 March 2027 revealed in a new trailer on the Nintendo Today app, with Kirby pink Joy-Con 2 controllers."
     }
    ],
-   "date": null,
-   "window": "Spring 2027",
-   "month": 4,
-   "status": "window",
-   "about": "The second full 3D Kirby adventure after Kirby and the Forgotten Land, with free exploration of a large world, coming to Switch 2 in spring 2027.",
+   "date": "2027-03-04",
+   "window": "",
+   "month": 3,
+   "status": "dated",
+   "about": "The second full 3D Kirby adventure after Kirby and the Forgotten Land, with free exploration of a large world, out on Switch 2 on 4 March 2027.",
    "seo_title": "Kirby and the World Beyond Release Date, Switch 2 and Story",
    "qa_note": "It is only announced for Switch 2, not the original Switch.",
-   "sources": "Nintendo via Gematsu (9 Sep 2026), Nintendo Life, VGC, GamesRadar, Game Informer",
+   "sources": "Nintendo via Gematsu (9 Sep 2026), Nintendo Today trailer (1 Dec 2026) via Nintendo Life, GamesRadar and Kotaku; VGC, Game Informer",
    "faq": [
+    [
+     "When does Kirby and the World Beyond come out?",
+     "On 4 March 2027, only on Nintendo Switch 2. Nintendo confirmed the date on 1 December 2026."
+    ],
     [
      "Is Kirby and the World Beyond on the original Switch?",
      "No. It is only announced for Nintendo Switch 2."
+    ],
+    [
+     "Is Kirby and the World Beyond a Game-Key Card?",
+     "Yes. The physical version is a Game-Key Card, so the game downloads from the eShop when you insert it."
     ],
     [
      "Is Kirby and the World Beyond open world?",
@@ -3158,10 +3173,6 @@
     [
      "Is it a sequel to Kirby and the Forgotten Land?",
      "It is a new game, not a direct sequel. It is the second full 3D Kirby adventure after Forgotten Land."
-    ],
-    [
-     "How much will Kirby and the World Beyond cost?",
-     "Nintendo has not announced a price yet. We add it here as soon as it is official."
     ]
    ]
   },
