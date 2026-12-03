@@ -1,0 +1,26 @@
+# DayOneDrop
+> Independent tracker of 2027 video game release dates: a month-by-month 2027 release calendar (subscribable), per-console lists for PS5, Switch 2, Xbox Series X|S and PC, delays and release clashes. Every date is confirmed by the publisher or two trusted outlets and re-checked daily.
+
+## Most useful pages
+- [2027 Video Game Release Calendar, Month by Month](https://getdayonedrop.com/calendar)
+- [New Games Coming Out This Week and Next (Week by Week)](https://getdayonedrop.com/new-games-this-week)
+- [Games Coming Out in December 2026: All 28 Releases](https://getdayonedrop.com/games-december-2026)
+- [The Biggest Games of 2027: Dates and Consoles (23 Games)](https://getdayonedrop.com/biggest-games-2027)
+- [PS5 Game Release Dates 2027: All 97 Games | DayOneDrop](https://getdayonedrop.com/platforms/ps5)
+- [Nintendo Switch 2 Game Release Dates 2027: All 69 Games](https://getdayonedrop.com/platforms/switch-2)
+- [Xbox Series X|S Game Release Dates 2027: All 78 Games](https://getdayonedrop.com/platforms/xbox-series)
+- [PC Game Release Dates 2027: All 121 Games | DayOneDrop](https://getdayonedrop.com/platforms/pc)
+- [Games Coming Out in January 2027: All 30 Release Dates](https://getdayonedrop.com/months/january-2027)
+- [Games Coming Out in February 2027: All 24 Release Dates](https://getdayonedrop.com/months/february-2027)
+- [Games Coming Out in March 2027: All 24 Release Dates](https://getdayonedrop.com/months/march-2027)
+- [Games Delayed to 2027: Every Delay and New Date (34)](https://getdayonedrop.com/delayed-games-2027)
+- [2027 Console Exclusives: PS5, Xbox, Switch 2, PC](https://getdayonedrop.com/exclusives-2027)
+- [2027 Release Clashes: Games Launching the Same Week](https://getdayonedrop.com/release-clashes-2027)
+- [Xbox Game Pass 2027: Every Confirmed Game (17) | DayOneDrop](https://getdayonedrop.com/game-pass-2027)
+- [Games Like GTA 6: Best Picks for PS5, PC, Android and Roblox](https://getdayonedrop.com/games-like-gta-6)
+- [What to Play After GTA 6: The Next Big Games (2027)](https://getdayonedrop.com/after-gta-6)
+- [GTA 6 PC Release Date: Is GTA 6 on PC? (Nov 2026)](https://getdayonedrop.com/gta-6-pc-release-date)
+- [Game Release Countdown 2027: Live Timers for Every Game](https://getdayonedrop.com/countdown)
+
+## Full page list
+- [Sitemap](https://getdayonedrop.com/sitemap.xml)
