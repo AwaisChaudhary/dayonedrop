@@ -3265,8 +3265,8 @@ _tga_rows = "".join(
 _w4 = TGA_EXTRA["the-witcher-4"]
 _tga_rows += f'<div class="row"><span><strong>The Witcher 4</strong><br><span class="muted">{e(_w4["dev"])} · {e(_w4["note"])}</span></span><b>{e(_w4["when"])}</b></div>'
 _tga_names = [g["title"] for g in _tga_g]
-_tga_quick = (f"The Game Awards 2026 starts at 7:30pm ET / 4:30pm PT on Thursday 10 December 2026 (12:30am UK time on Friday 11 December), live from the Peacock Theater in Los Angeles. "
-              f"It streams free on YouTube and Twitch and, for the first time, on Disney+. "
+_tga_quick = (f"The Game Awards 2026 starts at 7:30pm ET / 4:30pm PT on Thursday 10 December 2026 (12:30am UK time on Friday 11 December) with a 30-minute Opening Act, and the main show follows at about 8pm ET / 5pm PT (1am UK). It is live from the Peacock Theater in Los Angeles and should run about 3 to 3.5 hours. "
+              f"It streams free on YouTube, Twitch and other platforms and, for the first time, on Disney+. "
               f"Four of the five Most Anticipated Game nominees are 2027 games: "
               + ", ".join(f"{g['title']} ({nice_date(g) if g['date'] else 'no date yet'})" for g in sorted(_tga_g, key=lambda g: g["date"] or "9999"))
               + ". The fifth, The Witcher 4, is targeting 2028. Grand Theft Auto 6 leads the nominations with 8, and fan voting closes on " + TGA_VOTE_END + ".")
@@ -3314,9 +3314,11 @@ tga_body = (f'<header class="hero"><div class="wrap"><span class="kicker">The Ga
     f'<div class="sec-head"><h2>When is The Game Awards 2026 and how can I watch it?</h2></div><div class="out" style="margin-bottom:28px">'
     f'<div class="row"><span>Date</span><b>Thu 10 Dec 2026</b></div>'
     f'<div class="row"><span>Venue</span><b>Peacock Theater, Los Angeles</b></div>'
-    f'<div class="row"><span>Start time</span><b>7:30pm ET / 4:30pm PT</b></div>'
-    f'<div class="row"><span>UK start time</span><b>12:30am Fri 11 Dec</b></div>'
-    f'<div class="row"><span>Free streams</span><b>YouTube, Twitch</b></div>'
+    f'<div class="row"><span>Opening Act (pre-show) starts</span><b>7:30pm ET / 4:30pm PT</b></div>'
+    f'<div class="row"><span>Main show starts<br><span class="muted">About 30 minutes after the Opening Act</span></span><b>8pm ET / 5pm PT</b></div>'
+    f'<div class="row"><span>UK start time</span><b>12:30am Fri 11 Dec (main show 1am)</b></div>'
+    f'<div class="row"><span>Expected length<br><span class="muted">No official runtime. Past shows ran about three and a half hours.</span></span><b>3 to 3.5 hours</b></div>'
+    f'<div class="row"><span>Free streams<br><span class="muted">Also TikTok, Steam, X and the PS5 live TV hub</span></span><b>YouTube, Twitch</b></div>'
     f'<div class="row"><span>Disney+<br><span class="muted">New this year. For Disney+ subscribers, in North America and some other countries.</span></span><b>Live</b></div>'
     f'<div class="row"><span>Roblox<br><span class="muted">Reported by Shacknews from the show\'s own post. 18 and over only.</span></span><b>Live</b></div>'
     f'<div class="row"><span>Nominees announced</span><b>17 Nov 2026</b></div>'
@@ -3326,7 +3328,13 @@ tga_body = (f'<header class="hero"><div class="wrap"><span class="kicker">The Ga
     f'<div class="out" id="tga-tz-out" aria-live="polite" style="margin-bottom:14px"><div class="row hot" style="flex-wrap:wrap;gap:6px"><span>Start time where you are</span><b style="white-space:normal;min-width:0" data-tga-local="{TGA_START_UTC}">7:30pm ET</b></div></div>'
     f'<div class="out">' + "".join(f'<div class="row"><span>{e(z)}</span><b>{e(t)}</b></div>' for z, t in TGA_ZONES) + '</div>'
     f'<div class="btns" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" rel="noopener" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The%20Game%20Awards%202026&amp;dates=20261211T003000Z/20261211T040000Z&amp;details=Live%20on%20YouTube%2C%20Twitch%20and%20Disney%2B.%20Nominees%3A%20https%3A%2F%2Fgetdayonedrop.com%2Fgame-awards-2026&amp;location=Peacock%20Theater%2C%20Los%20Angeles">Add to Google Calendar</a></div>'
-    f'<p class="muted" style="margin:10px 0 0">The calendar entry is 3.5 hours long as a placeholder. The show has not said how long it runs.</p></div>'
+    f'<p class="muted" style="margin:10px 0 0">The calendar entry starts with the Opening Act and lasts 3.5 hours. The show has not given an official runtime; Push Square and Nintendo Life expect about 3 to 4 hours.</p></div>'
+    f'<div class="sec-head"><h2>Which games are confirmed to appear at The Game Awards 2026?</h2><span class="muted">as of {e(UPDATED)}</span></div>'
+    f'<p>Very few so far. Geoff Keighley has not published a list of games for the show, and Push Square and Pure Xbox both say no reveals are confirmed yet. '
+    f'The one named appearance: Toys for Bob says it will be at the show to talk more about <a href="{href("games/spyro-a-realm-beyond.html", 0)}">Spyro: A Realm Beyond</a> (reported by Nintendo Life and Pure Xbox), which is due in spring 2027 with no exact date yet. '
+    f'Talk of Persona 6 is a rumour only. Disney has also promised news from its own games without naming them. We add each confirmed appearance here as it is announced, and any new 2027 date to the <a href="{href("calendar.html", 0)}">2027 calendar</a> on the night.</p>'
+    f'<div class="sec-head" style="margin-top:22px"><h2>How long is The Game Awards 2026?</h2></div>'
+    f'<p style="margin-bottom:28px">There is no official runtime. The 30-minute Opening Act starts at 7:30pm ET and the main show at about 8pm ET; recent shows have run about three and a half hours in total, so expect it to end around 11pm ET / 8pm PT (about 4am UK time). Push Square expects "roughly three and a half hours" and Nintendo Life "about 3-4 hours".</p>'
     f'<div class="sec-head"><h2>Do I need Disney+ to watch The Game Awards 2026?</h2></div>'
     f'<p style="margin-bottom:28px">No. Disney+ is an extra way to watch this year, not the only one. The show still streams free on YouTube and Twitch. Watching on Disney+ needs a Disney+ subscription, and Disney says it is available in North America and selected other markets. Disney also says to expect "major announcements and surprises" from its own upcoming games, but it has not named them.</p>'
     f'<div class="sec-head"><h2>Which game has the most nominations at The Game Awards 2026?</h2><span class="muted">4 or more</span></div>'
@@ -3365,7 +3373,10 @@ tga_body = (f'<header class="hero"><div class="wrap"><span class="kicker">The Ga
     f'<li><a href="{href("fighting-games-2027.html", 0)}">Fighting games of 2027</a>: what comes after this year\'s Best Fighting Game nominees</li></ul></div></section>')
 tga_faq = [
     ("When is The Game Awards 2026?", "Thursday 10 December 2026, live from the Peacock Theater in Los Angeles."),
-    ("How can I watch The Game Awards 2026?", "It streams free on YouTube and Twitch, and for the first time on Disney+ (for subscribers, in North America and selected other markets). Shacknews also reports a Roblox stream for players 18 and over."),
+    ("Is there a pre-show at The Game Awards 2026?", "Yes. A 30-minute Opening Act starts at 7:30pm ET / 4:30pm PT (12:30am UK), and the main show follows at about 8pm ET / 5pm PT (1am UK)."),
+    ("How long is The Game Awards 2026?", "There is no official runtime. Outlets expect about 3 to 3.5 hours including the 30-minute Opening Act, so it should end around 11pm ET / 8pm PT."),
+    ("Which games will be at The Game Awards 2026?", "The show has not published a list yet. Toys for Bob says it will appear to talk about Spyro: A Realm Beyond (spring 2027). Other reveals, such as Persona 6, are rumours only."),
+    ("How can I watch The Game Awards 2026?", "It streams free on YouTube, Twitch, TikTok, Steam and X, and for the first time on Disney+ (for subscribers, in North America and selected other markets). Shacknews also reports a Roblox stream for players 18 and over."),
     ("What time does The Game Awards 2026 start?", "7:30pm ET / 4:30pm PT on Thursday 10 December 2026. That is 12:30am UK time, 5:30am in Pakistan, 6am in India and 11:30am in Sydney on Friday 11 December."),
     ("What time is The Game Awards 2026 in the UK?", "12:30am GMT on Friday 11 December 2026 (7:30pm ET on 10 December)."),
     ("Is The Game Awards 2026 on Disney+?", "Yes, live, for the first time. You need a Disney+ subscription to watch there. It is still free on YouTube and Twitch."),
@@ -3378,7 +3389,7 @@ tga_faq = [
     ("Is Forza Horizon 6 nominated at The Game Awards 2026?", "Yes, twice: Best Sports / Racing Game and Innovation in Accessibility. Its PS5 version comes out on " + nice_date(_gbs["forza-horizon-6"]) + "."),
 ]
 page("game-awards-2026.html", "The Game Awards 2026 Start Time, Disney+ Stream and Nominees",
-     "The Game Awards 2026 starts 7:30pm ET / 4:30pm PT on 10 Dec (12:30am UK). Your local time, Disney+, YouTube and Twitch, and every nominee (GTA 6 leads with 8).",
+     "The Game Awards 2026 starts 7:30pm ET / 4:30pm PT on 10 Dec (12:30am UK). Your local time, pre-show, runtime, Disney+ and YouTube, and every nominee.",
      tga_body, 0, tga_faq, crumbs=[("Home", DOMAIN + "/"), ("Biggest games of 2027", canon("biggest-games-2027.html")), ("The Game Awards 2026", canon("game-awards-2026.html"))])
 
 # ---------------- ABOUT / PRIVACY / 404 ----------------
@@ -4378,6 +4389,7 @@ page("games-like-elden-ring.html", "Games Like Elden Ring: Best Soulslikes Now a
 
 # ---------------- GTA 6 PC RELEASE DATE (26 Nov 2026, demand: "gta 6 pc release date", "is gta 6 on pc", "gta 6 online release date") ----------------
 # Facts: GTA 6 out 19 Nov 2026 on PS5 + Xbox Series X|S (Dexerto, Vice, VGC 20 Nov 2026). No PC version announced (VGC, Vice 20 Nov; ComicBook 11 Nov).
+# 3 Dec 2026: Take-Two 1 Dec GitHub DMCA (11 notices, ~7,855 repos, "prior to Take-Two's commercial release"): GamesRadar 2 Dec, XDA Developers, DLCompare. TGA: Opening Act 7:30pm ET, main ~8pm ET (Nintendo Life; Polygon via GameLoop); runtime 3-3.5h (Push Square, Nintendo Life, Pure Xbox); Spyro/Toys for Bob appearance (Nintendo Life, Pure Xbox).
 # Reports: GamesBeat (4 industry sources) Q1 2027 PC target, via Vice; GameGPU March 2027 claim (Shattered 25 Nov: unconfirmed). Online: Rockstar has not announced;
 # Twitch CEO Dan Clancy to Bloomberg "next year" (GTA Base 22 Nov). Zelnick TBPN quote 19 Nov via Dexerto. Past gaps: GTA V (VGC), RDR2 (Vice, Shattered), GTA IV (Rockstar 2008).
 GTA6_OUT = datetime.date(2026, 11, 19)
@@ -4394,6 +4406,7 @@ _gp_chips = ('<div class="chips" role="group" aria-label="Follow which past Rock
              + '<button class="chip" type="button" data-g6="2027-03-31" data-g6-t="the GamesBeat report (first quarter of 2027)" data-g6-g="0" aria-pressed="false">Like the Q1 2027 report</button></div>')
 _gp_pc = [x for x in LIKE_GTA if "pc" in x[3].split()]
 _gp_quick = ("GTA 6 has no PC release date. It came out on PS5 and Xbox Series X|S on 19 November 2026, and Rockstar has not announced a PC version. "
+             "The strongest sign yet came on 1 December 2026, when Take-Two's takedown notices against unofficial PC ports referred to its own future \"commercial release\" of the game. "
              f"If it follows Red Dead Redemption 2's gap, PC would land around {_gp_nice(_gp_est[1][2])}; a GamesBeat report says Rockstar is aiming for early 2027, but that is not confirmed.")
 _gp_body = (f'<header class="hero"><div class="wrap"><span class="kicker">GTA 6 on PC</span>'
             f'<h1>GTA 6 PC release date:<br><span class="amber">not announced yet.</span></h1>'
@@ -4404,6 +4417,7 @@ _gp_body = (f'<header class="hero"><div class="wrap"><span class="kicker">GTA 6 
             f'<div class="row"><span>Is GTA 6 out on PC?</span><b>No</b></div>'
             f'<div class="row"><span>PC version announced?</span><b>No</b></div>'
             f'<div class="row"><span>Out on PS5 and Xbox Series X|S</span><b>{e(_gp_nice(GTA6_OUT))}</b></div>'
+            f'<div class="row"><span>Take-Two hint at a PC release?<br><span class="muted">"Commercial release" wording in its 1 Dec 2026 takedown notices</span></span><b>Yes</b></div>'
             f'<div class="row"><span>GTA 6 Online announced?</span><b>No</b></div>'
             f'<div class="row"><span>PC players have waited</span><b class="mono" data-since="{GTA6_OUT.isoformat()}">{(_TD - GTA6_OUT).days} days</b></div></div>'
             f'<div class="tool" id="g6-tool" style="margin-bottom:24px"><h2 style="font-size:1.5rem;margin-top:0">When could GTA 6 come to PC?</h2>'
@@ -4416,8 +4430,15 @@ _gp_body = (f'<header class="hero"><div class="wrap"><span class="kicker">GTA 6 
             f'<div class="out" style="margin-bottom:28px">{_gp_rows}</div>'
             f'<div class="sec-head"><h2>Has Rockstar said anything about GTA 6 on PC?</h2></div>'
             f'<p>No. Rockstar\'s launch announcement and Take-Two\'s November 2026 earnings named only PS5 and Xbox Series X|S. Take-Two boss Strauss Zelnick has said Rockstar launches on console first because that is where the core GTA audience is. '
-            f'Rockstar has brought every big game since GTA IV to PC later, so a PC version is likely, but there is no official word.</p>'
+            f'Rockstar has brought every big game since GTA IV to PC later, so a PC version is likely, but there is no official announcement, date, store page or system requirements.</p>'
+            f'<div class="sec-head" style="margin-top:28px"><h2>Did Take-Two confirm GTA 6 for PC in its takedown notices?</h2></div>'
+            f'<p>Not in so many words, but it is the closest thing to a confirmation so far. On 1 December 2026 Take-Two filed 11 copyright takedown notices on GitHub, ten against fan projects trying to build a PC version of GTA 6, removing about 7,800 code repositories (GamesRadar, XDA Developers). '
+            f'The notices say those projects aimed to make "an unauthorized, functioning PC build" of the game "prior to Take-Two\'s commercial release". That wording implies Take-Two plans to sell GTA 6 on PC, but it gives no date and is not a platform announcement.</p>'
+            f'<div class="sec-head" style="margin-top:28px"><h2>Is there a GTA 6 PC download?</h2></div>'
+            f'<p>No official one. Any "GTA 6 PC" download, early beta or launcher you find today is an unofficial port or a fake: Take-Two is taking the port projects down, and files like these are a common way to spread malware. Do not run unsigned programs that claim to be GTA 6 for PC. '
+            f'The real version will appear on Rockstar\'s own site and its launcher first, and almost certainly on Steam and the Epic Games Store.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>What do the GTA 6 PC rumours say?</h2></div><div class="out" style="margin-bottom:12px">'
+            f'<div class="row"><span><strong>Take-Two expects a "commercial release"</strong><br><span class="muted">Wording in Take-Two\'s own takedown notices on GitHub, 1 December 2026 (GamesRadar, XDA Developers). No date.</span></span><b>Official filing</b></div>'
             f'<div class="row"><span><strong>First quarter of 2027</strong><br><span class="muted">GamesBeat, citing four industry sources (October 2026, reported by Vice). A report, not a confirmation.</span></span><b>Report</b></div>'
             f'<div class="row"><span><strong>March 2027, with GTA 6 Online the same day</strong><br><span class="muted">A GameGPU post on 25 November 2026. It reads Take-Two financial reports and names no insider source.</span></span><b>Weak</b></div></div>'
             f'<p class="muted" style="margin-bottom:28px">We will put the real date on the <a href="{href("index.html", 0)}#board">departures board</a> the day Rockstar announces it.</p>'
@@ -4435,11 +4456,13 @@ _gp_body = (f'<header class="hero"><div class="wrap"><span class="kicker">GTA 6 
             f'<li><a href="{href("countdown.html", 0)}">Game release countdown</a></li></ul></div></section>')
 gp_faq = [("Is GTA 6 out on PC?", "No. GTA 6 came out on 19 November 2026 on PS5 and Xbox Series X|S only. Rockstar has not announced a PC version."),
           ("When is the GTA 6 PC release date?", f"There is no date. A GamesBeat report says Rockstar is aiming for the first quarter of 2027. If it follows Red Dead Redemption 2's gap of just over a year, PC would arrive around {_gp_nice(_gp_est[1][2])}."),
+          ("Has Take-Two confirmed GTA 6 for PC?", "Not formally. Its 1 December 2026 takedown notices against about 7,800 unofficial PC port projects on GitHub say they wanted a PC build out before \"Take-Two's commercial release\", which implies a PC version is planned. There is still no date."),
+          ("Is there a GTA 6 PC download?", "No official one. Downloads, betas and launchers claiming to be GTA 6 for PC are unofficial ports or fakes and can carry malware. Take-Two is having the port projects removed."),
           ("Will GTA 6 come to PC?", "Rockstar has not confirmed it, but every big Rockstar game since GTA IV has reached PC later: GTA IV after 7 months, Red Dead Redemption 2 after just over a year and GTA V after about 19 months."),
           ("When does GTA 6 Online come out?", "Rockstar has not announced GTA 6 Online. Bloomberg reported that multiplayer is expected in 2027."),
           ("Is the GTA 6 March 2027 PC date real?", "No source has confirmed it. It comes from a GameGPU post that reads Take-Two's financial reports and names no insider.")]
-page("gta-6-pc-release-date.html", "GTA 6 PC Release Date: Is GTA 6 on PC? (Nov 2026) | DayOneDrop",
-     f"GTA 6 has no PC release date: it is out on PS5 and Xbox Series X|S since 19 Nov 2026. What Rockstar said, the Q1 2027 report, and a PC date estimator.",
+page("gta-6-pc-release-date.html", "GTA 6 PC Release Date: Is GTA 6 on PC? (Dec 2026) | DayOneDrop",
+     f"GTA 6 has no PC release date yet, but Take-Two's 1 Dec takedown notices mention a PC \"commercial release\". What we know, the Q1 2027 report, a date estimator.",
      _gp_body, 0, gp_faq, crumbs=[("Home", DOMAIN + "/"), ("After GTA 6", canon("after-gta-6.html")), ("GTA 6 PC release date", canon("gta-6-pc-release-date.html"))])
 
 
