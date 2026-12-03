@@ -152,6 +152,18 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:panzer-dragoon-zwei-remake-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Panzer Dragoon Zwei: Remake launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Panzer Dragoon Zwei: Remake launches on PS5\, Xbox Series X|S\
+ , PC\, Switch 2. A remake of the classic dragon-riding rail shooter\, out 
+ on 21 January 2027. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:everything-is-crab-xbox-series-xs@getdayonedrop.com
 DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20270126

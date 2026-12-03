@@ -766,3 +766,10 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - THIN PAGES: none pruned. Lowest indexable pages: about (418) and big-game guides (503+ words).
 - Checked: node --check, preview + live build, Playwright 1280/390 on 5 pages incl. both filters (0 errors, 0 overflow).
 - IndexNow pending https://getdayonedrop.com/calendar https://getdayonedrop.com/delayed-games-2027 https://getdayonedrop.com/games/kirby-and-the-world-beyond https://getdayonedrop.com/months/march-2027 https://getdayonedrop.com/months/april-2027 https://getdayonedrop.com/platforms/switch-2 https://getdayonedrop.com/games-without-release-date-2027 https://getdayonedrop.com/biggest-games-2027
+
+## 2026-12-03 (scheduled data check, evening; first data check since 30 Nov)
+- Checked: "delayed to 2027" / "pushed to 2027" news (past 2 months), Gematsu 2027 release-date posts, Game Informer /2027 (Jan-Apr compared line by line: board complete apart from items below), Lords of the Fallen II (still April 2027, exact day still due in December), earlier "left out" list.
+- Added 2 (board now 140): Panzer Dragoon Zwei: Remake, 21 Jan 2027, PS5/Xbox Series X|S/PC/Switch 2 (Switch version moved to Switch 2; Noisy Pixel, Nintendo Life, Instant Gaming, Nintendo Everything, 2 Dec). Lufia I & II The Sinistrals Saga, 22 Apr 2027, PS5/Switch 2/PC + original Switch (Gematsu 1 Dec, Game Informer).
+- Fixed order: Kirby and the World Beyond moved into March (was still sitting among spring games after Monday's date change).
+- Left out: Zaleste delayed to 2027 (Japan only; PS5/PS4/original Switch; Gematsu, Final Weapon); Skyblivion early 2027 (free fan mod, needs Skyrim + Oblivion, PC only); Final Weapon lists original Switch/PS4/Xbox One for Panzer Dragoon (other outlets say Switch 2: went with Nintendo Life + Noisy Pixel); Heroes Frontiers 28 Jan 2027 (press release only); ReVamp (25 vs 27 Mar), Polyaris, Warhammer Blood Bowl, Goodbye Seoul, Paper Shredder, Calx consoles, Pokémon Winds and Waves / Resident Evil Veronica reports: unchanged.
+- No date changes for tracked games.

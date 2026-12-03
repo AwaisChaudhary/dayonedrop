@@ -199,6 +199,18 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:panzer-dragoon-zwei-remake-pc@getdayonedrop.com
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Panzer Dragoon Zwei: Remake launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Panzer Dragoon Zwei: Remake launches on PS5\, Xbox Series X|S\
+ , PC\, Switch 2. A remake of the classic dragon-riding rail shooter\, out 
+ on 21 January 2027. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:caladrius-2-dark-element-pc@getdayonedrop.com
 DTSTAMP:20261203T000000Z
 DTSTART;VALUE=DATE:20270127
@@ -788,6 +800,18 @@ SUMMARY:Melty Blood: Twi-Lumina launches (PS5\, PC\, Switch 2)
 DESCRIPTION:Melty Blood: Twi-Lumina launches on PS5\, PC\, Switch 2. A new
   2D fighter in the Melty Blood series from Aniplex\, out on 22 April 2027.
   Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lufia-i-and-ii-the-sinistrals-saga-pc@getdayonedrop.com
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20270422
+DTEND;VALUE=DATE:20270423
+SUMMARY:Lufia I & II The Sinistrals Saga launches (PS5\, PC\, Switch 2)
+DESCRIPTION:Lufia I & II The Sinistrals Saga launches on PS5\, PC\, Switch
+  2. A collection of the first two Lufia SNES role-playing games\, out on 2
+ 2 April 2027. Latest date: https://getdayonedrop.com/calendar
 URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
