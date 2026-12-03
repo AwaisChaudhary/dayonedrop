@@ -780,3 +780,10 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - THIN PAGES: none pruned. Lowest indexable content pages: about (418) and big-game guides (513+ words); nothing under ~400 apart from /privacy (legal page, kept).
 - Checked: node --check, preview + live build, JSON-LD parses, Playwright 1280/390 on both pages (0 errors, 0 overflow).
 - IndexNow pending https://getdayonedrop.com/game-awards-2026 https://getdayonedrop.com/gta-6-pc-release-date
+
+## 2026-12-04 AUDIT (daily technical SEO pass, 04:15 PKT)
+- Found (seo_audit.py + extended checks, 146 files / 56 indexable, sitemap 56 URLs): 0 new issues. No titles over 60, descriptions outside 120-160, dup titles/descriptions, orphans, pages under 3 links in, missing canonicals/H1/breadcrumbs, FAQ JSON-LD mismatches, images missing alt/width/height, invalid JSON-LD, noindex pages in the sitemap or canonical/sitemap URL mismatches; robots.txt + sitemap.xml valid. 3 Dec quality-pass pages (/calendar, /delayed-games-2027, /game-awards-2026, /gta-6-pc-release-date) all within limits.
+- Fixed: nothing needed. Fresh build.py run matched the committed output (only cache-busting ?v= differed; not committed).
+- Remaining / acceptable: seo_audit.py flags webcal://getdayonedrop.com/feeds/*.ics on /calendar as broken; false positive (all 5 .ics files exist). 90 noindex pages are the deliberate AdSense prune.
+- Checked 390px render: /game-awards-2026, /calendar: no JS errors, no horizontal overflow.
+- IndexNow pending: none (no page changed).
