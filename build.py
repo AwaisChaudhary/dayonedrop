@@ -665,7 +665,7 @@ home = f'''<header class="hero"><div class="wrap">
 {AD.format("home-mid")}
 <section><div class="wrap">
 <div class="sec-head"><h2>Which 2027 games have a full guide?</h2><p class="muted">Release history, platforms and countdowns for the games everyone is waiting for.</p></div>
-<div class="grid">{"".join(pass_card(g, 0) for g in featured)}</div>
+<div class="grid">{"".join(pass_card(g, 0) for g in featured if ("games/" + g["slug"] + ".html") not in NOINDEX)}</div>
 </div></section>
 {_h_related}'''
 home_faq = [
