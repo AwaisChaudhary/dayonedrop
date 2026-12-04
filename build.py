@@ -944,7 +944,9 @@ BIG_WHY = {
 }
 # 2027 versions of games already out elsewhere: single-platform in our data but NOT exclusives (checked 22 Nov 2026).
 PORTS = {"forza-horizon-6": "Already out on Xbox Series X|S and PC since May 2026. This is the PS5 version.",
-         "007-first-light": "Already out on PS5, Xbox Series X|S and PC. This is the delayed Switch 2 version."}
+         "007-first-light": "Already out on PS5, Xbox Series X|S and PC. This is the delayed Switch 2 version.",
+         # 4 Dec 2026: original launched 27 Mar 2025 (Gematsu, Nintendo Life); Switch 2 version 28 Jan 2027 (Gematsu, VGChartz, Niche Gamer)
+         "gal-guardians-servants-of-the-dark-switch-2": "Already out since March 2025 on Switch 1, PC and other consoles. This is the Switch 2 version."}
 for g in featured:
     f = "games/" + g["slug"] + ".html"
     if not g["date"]:
@@ -1514,8 +1516,42 @@ if _ex_undated:
 if _ex_guides:
     _ex_next_html += ('<div class="sec-head"><h2>Which exclusives have a full release guide?</h2></div><ul style="margin-bottom:28px">'
         + "".join(f'<li>{_gname(g)}: {e(nice_date(g))}, {e(_lab[g["platforms"][0]])} only</li>' for g in _ex_guides) + '</ul>')
-if _ex_next:
-    _ex_quick += f" The next exclusive to launch is {_ex_next['title']} on {nice_date(_ex_next)}."
+# Quality pass 4 Dec 2026 (recovery mode): Xbox-studio games on PS5, one-console-first launches, why PC-only is mostly indies.
+def _and(xs): return xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' and ' + xs[-1]
+_gby_x = {g["slug"]: g for g in GAMES}
+# Xbox Game Studios games of 2027 also on PS5: Fable (same day; Xbox Wire, VGC), State of Decay 3 (PS5 added Jun 2026: Gematsu, Push Square, VGC),
+# Forza Horizon 6 PS5 version 26 Jan 2027 (already out on Xbox/PC).
+_xbox_studio = [_gby_x[s] for s in ("forza-horizon-6", "fable", "state-of-decay-3") if s in _gby_x]
+_ex_first = []
+for g in GAMES:
+    for p2, d2 in (g.get("plat_dates") or {}).items():
+        _ex_first.append((g, p2, d2))
+_ex_first.sort(key=lambda t: t[0]["date"] or "9999")
+_ex_pc = _ex["PC"]
+_ex_pc_big = [g for g in _ex_pc if g["slug"] in BIG_WHY_SLUGS or g["page"]]
+_ex_con = {p: [g for g in _ex[p]] for p in PLATS if p != "PC"}
+_ex_con_n = sum(len(v) for v in _ex_con.values())
+_ex_next_html += ('<div class="sec-head"><h2>Does Xbox have any exclusives in 2027?</h2><span class="muted">' + str(len(_ex["Xbox Series X|S"])) + '</span></div>'
+    + (f'<p>No, not on our board. Xbox now releases its own games on PlayStation too. In 2027 that means '
+       + "; ".join(f'{_gname(g)} ({e(nice_date(g))}, ' + ("PS5 version of a game already out on Xbox and PC" if g["slug"] == "forza-horizon-6" else ("PS5, Xbox and PC on the same day" if g["date"] else "PS5, Xbox and PC, no date yet")) + ')' for g in _xbox_studio)
+       + '. If you only want Xbox-made games, a PS5 or a PC now plays them too; the reasons to pick Xbox are Game Pass (see <a href="' + href("game-pass-2027.html", 0) + '">every 2027 Game Pass game</a>) and the games you already own there.</p>' if _xbox_studio else '<p>None on our board right now.</p>'))
+if _ex_first:
+    _ex_next_html += ('<div class="sec-head" style="margin-top:28px"><h2>Which 2027 games come to one console first and others later?</h2></div>'
+        '<p class="muted">Not exclusives: these launch on most systems first and reach one console months later. Late ports of games already out elsewhere are listed further down.</p><div class="out" style="margin-bottom:28px">'
+        + "".join(f'<div class="row"><span><strong>{_gname(g)}</strong><br><span class="muted">{e(", ".join(_lab[x] for x in g["platforms"] if x != p2))} on {e(nice_date(g))}; {e(_lab[p2])} later</span></span><b>{e(p2)}: {int(d2[8:])} {MONTHS[int(d2[5:7]) - 1][:3]}</b></div>' for g, p2, d2 in _ex_first)
+        + '</div>')
+_ex_next_html += ('<div class="sec-head"><h2>Why are most 2027 exclusives on PC?</h2><span class="muted">' + str(len(_ex_pc)) + ' PC only</span></div>'
+    f'<p>Because most of them are smaller studios starting on Steam. Of the {len(_ex_pc)} PC-only games on our board, '
+    + (f'only {_and([g["title"] for g in _ex_pc_big])} ' + ("is a big release we follow closely" if len(_ex_pc_big) == 1 else "are big releases we follow closely") if _ex_pc_big else "none is a big blockbuster")
+    + f'; the rest are indie, strategy, survival and early-access games. Teams that size often add console versions after launch, so read "PC only" as "PC first" unless the studio says otherwise. '
+    f'The console exclusives that decide what to buy are fewer: {_ex_con_n} in total, led by {_and([g["title"] for g in sorted([g for v in _ex_con.values() for g in v], key=lambda x: x["slug"] not in BIG_WHY_SLUGS)][:4])}. '
+    f'The <a href="{href("which-console-2027.html", 0)}">console picker</a> shows which system plays the most of the games you want.</p>')
+_ex_quick = (f"We count {_ex_n} one-console games among the {len(GAMES)} games of 2027 we track, but only {_ex_con_n} are console exclusives: "
+             + "; ".join(f"{_lab[p]}: {len(_ex[p])}" + (f" ({_and([g['title'] for g in sorted(_ex[p], key=lambda x: x['slug'] not in BIG_WHY_SLUGS)][:3])})" if _ex[p] else "") for p in PLATS if p != "PC" and (p != "Xbox Series X|S" or _ex[p]))
+             + f". The other {len(_ex_pc)} are PC-only, mostly smaller indie games. Xbox has none: Fable and State of Decay 3 also launch on PS5.")
+_ex_next_con = next((g for g in _ex_dated if g["platforms"][0] != "PC"), None)
+if _ex_next_con:
+    _ex_quick += f" The next console exclusive to launch is {_ex_next_con['title']} on {nice_date(_ex_next_con)} ({_lab[_ex_next_con['platforms'][0]]})."
 excl_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Exclusives</span>'
              f'<h1>2027 console exclusives:<br><span class="amber">which games are only on one console?</span></h1>'
              f'<p class="lead">Every confirmed 2027 game that is only coming to PS5, Xbox, PC or Switch 2, the ports that are not really exclusives, and a checker for the games your consoles will miss.</p>'
@@ -1551,7 +1587,9 @@ excl_faq = [
     ("Which 2027 exclusives have no exact release date?", (", ".join(f"{g['title']} ({nice_date(g)}, {_lab[g['platforms'][0]]})" for g in _ex_undated) + ".") if _ex_undated else "Every exclusive on our board has a date."),
     ("Will PS5 exclusives like God of War Laufey come to PC?", "Not announced. Bloomberg reported in March 2026 that Sony no longer plans PC ports of its big single-player games, naming Ghost of Yotei and Saros. Sony did not comment, so this could change."),
     ("Which console gets the most 2027 games?", "On our board: " + ", ".join(f"{_lab[p]} {_cnt[p]}" for p in sorted(PLATS, key=lambda q: -_cnt[q])) + "."),
-]
+    ("Are Xbox games coming to PS5 in 2027?", "Yes. " + "; ".join(f"{g['title']} ({nice_date(g)})" for g in _xbox_studio) + " are Xbox Game Studios games that also come to PS5. Fable launches on PS5, Xbox and PC on the same day."),
+    ("Why are so many 2027 exclusives PC only?", f"Most of the {len(_ex_pc)} PC-only games on our board are smaller indie, strategy and early-access games that start on Steam and often add consoles later. Only {_ex_con_n} 2027 games are true console exclusives."),
+] + ([("Which 2027 games come to Switch 2 later?", "; ".join(f"{g['title']}: {nice_date(g)} on other systems, {int(d2[8:])} {MONTHS[int(d2[5:7]) - 1]} {d2[:4]} on {_lab[p2]}" for g, p2, d2 in _ex_first) + ".")] if any(p2 == "Switch 2" for _g, p2, _d in _ex_first) else [])
 page("exclusives-2027.html", "2027 Console Exclusives: PS5, Xbox, Switch 2, PC | DayOneDrop",
      (f"Every 2027 console exclusive: PS5-only, Switch 2-only and PC-only games, which are late ports, and a checker for games your console misses. Checked {UPDATED}.")[:160],
      excl_body, 0, excl_faq, crumbs=[("Home", DOMAIN + "/"), ("All games", canon("games.html")), ("Console exclusives 2027", canon("exclusives-2027.html"))])
@@ -7936,9 +7974,9 @@ for _i, _a in enumerate(PLATS):
         _wc_pairs.append((_a, _b, sum(1 for g in _wc_known if _a in g["platforms"] or _b in g["platforms"]), sum(1 for g in _wc_bigset if _a in g["platforms"] or _b in g["platforms"])))
 _wc_pairs.sort(key=lambda x: (-x[3], -x[2]))
 _wc_bp = _wc_pairs[0]
-_wc_ps_not_sw = [g for g in _wc_known if "PS5" in g["platforms"] and "Switch 2" not in g["platforms"]]
-_wc_sw_not_ps = [g for g in _wc_known if "Switch 2" in g["platforms"] and "PS5" not in g["platforms"]]
-_wc_not_pc = [g for g in _wc_known if "PC" not in g["platforms"]]
+_wc_ps_not_sw = [g for g in _wc_known if g["slug"] not in PORTS and "PS5" in g["platforms"] and "Switch 2" not in g["platforms"]]
+_wc_sw_not_ps = [g for g in _wc_known if g["slug"] not in PORTS and "Switch 2" in g["platforms"] and "PS5" not in g["platforms"]]
+_wc_not_pc = [g for g in _wc_known if g["slug"] not in PORTS and "PC" not in g["platforms"]]
 _wc_quick = (f"For 2027 games, {_lab[_wc_top]} gets the most: {len(_wc_on[_wc_top])} of the {len(_wc_known)} games we track with confirmed platforms. "
              f"{_lab[_wc_exrank[0]]} has the most games you can only play there ({len(_wc_ex[_wc_exrank[0]])}, including "
              f"{_and([g['title'] for g in sorted(_wc_ex[_wc_exrank[0]], key=lambda x: x['slug'] not in BIG_WHY_SLUGS)][:3])}). "
@@ -7954,6 +7992,17 @@ _wc_tbl = ('<div style="overflow-x:auto;margin-bottom:28px"><table class="gen-ta
                      f'<td {_wc_td} class="mono" align="center">{len(_wc_on[p])}</td><td {_wc_td} class="mono" align="center">{sum(1 for g in _wc_on[p] if g["date"])}</td>'
                      f'<td {_wc_td} class="mono" align="center">{len(_wc_ex[p])}</td><td {_wc_td} class="mono" align="center">{len(_wc_big[p])} of {len(_wc_bigset)}</td></tr>' for p in _wc_rank)
            + '</tbody></table></div>')
+# Quality pass 4 Dec 2026: early-2027 counts per console (holiday buyers), PS5 vs Xbox section.
+def _wc_pdate(g, p): return (g.get("plat_dates") or {}).get(p) or g["date"]
+_wc_early = {p: sorted([g for g in _wc_on[p] if _wc_pdate(g, p) and _wc_pdate(g, p) <= "2027-03-31"], key=lambda g: _wc_pdate(g, p)) for p in PLATS}
+_wc_early_rank = sorted(PLATS, key=lambda p: -len(_wc_early[p]))
+_wc_early_tbl = ('<div class="out" style="margin-bottom:28px">' + "".join(
+    f'<div class="row"><span><a href="{href("platforms/" + _pslug[p] + ".html", 0)}">{e(_lab[p])}</a><br><span class="muted">Biggest: {e(_and([g["title"] for g in sorted(_wc_early[p], key=lambda x: x["slug"] not in BIG_WHY_SLUGS)][:4]) if _wc_early[p] else "none yet")}</span></span><b>{len(_wc_early[p])} games</b></div>'
+    for p in _wc_early_rank) + '</div>')
+_wc_ps_not_xb = [g for g in _wc_known if g["slug"] not in PORTS and "PS5" in g["platforms"] and "Xbox Series X|S" not in g["platforms"]]
+_wc_xb_not_ps = [g for g in _wc_known if g["slug"] not in PORTS and "Xbox Series X|S" in g["platforms"] and "PS5" not in g["platforms"]]
+_wc_xstudio = [g for g in _wc_known if g["slug"] in ("fable", "state-of-decay-3", "forza-horizon-6")]
+_wc_gp1 = [g for g in _wc_known if g["slug"] in GP_DAY_ONE]
 def _wc_row(g):
     return f'<div class="row"><span><strong>{_gname(g)}</strong><br><span class="muted">{e(g["genre"] or "Game")} · {e(", ".join(g["platforms"]))}</span></span><b>{e(nice_date(g))}</b></div>'
 _wc_ex_big = sorted([g for p in PLATS for g in _wc_ex[p] if g["slug"] in BIG_WHY_SLUGS], key=lambda x: (x["platforms"][0], x["month"] or 13))
@@ -7971,6 +8020,8 @@ _wc_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Consol
             + AD.format("wc-mid") +
             f'<section><div class="wrap"><div class="sec-head"><h2>Which console has the most 2027 games?</h2><span class="muted">{e(_lab[_wc_top])}</span></div>'
             f'<p class="muted">Every 2027 game we track with announced platforms. "Only here" means no other system is announced. "Big games" are the {len(_wc_bigset)} on our <a href="{href("biggest-games-2027.html", 0)}">biggest games of 2027</a> list.</p>{_wc_tbl}'
+            f'<div class="sec-head"><h2>Which console gets the most new games from January to March 2027?</h2><span class="muted">{e(_lab[_wc_early_rank[0]])}</span></div>'
+            f'<p class="muted">Buying a console for Christmas? These are the dated games each system gets in the first three months of 2027, so you know what you can play straight away.</p>{_wc_early_tbl}'
             f'<div class="sec-head"><h2>Which big 2027 games are only on one console?</h2><span class="muted">{len(_wc_ex_big)}</span></div>'
             f'<p class="muted">These are the ones that decide it for most people. No other version is announced.</p>'
             f'<div class="out" style="margin-bottom:28px">{"".join(_wc_row(g) for g in _wc_ex_big) or "<div class=empty>None right now.</div>"}</div>'
@@ -7979,10 +8030,16 @@ _wc_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Consol
             f'{len(_wc_ps_not_sw)} are on PS5 but not Switch 2, including {e(_and([g["title"] for g in sorted(_wc_ps_not_sw, key=lambda x: x["slug"] not in BIG_WHY_SLUGS)][:4]))}. '
             f'{len(_wc_sw_not_ps)} are on Switch 2 but not PS5, including {e(_and([g["title"] for g in sorted(_wc_sw_not_ps, key=lambda x: x["slug"] not in BIG_WHY_SLUGS)][:4]))}. '
             f'If Pokémon, Kirby or Metroid matter to you, only Switch 2 has them. If God of War matters, only PS5 does.</p>'
+            f'<div class="sec-head" style="margin-top:28px"><h2>PS5 or Xbox Series X|S: which is better for 2027 games?</h2></div>'
+            f'<p>For the games alone, PS5. {len(_wc_on["PS5"])} tracked 2027 games are coming to PS5 and {len(_wc_on["Xbox Series X|S"])} to Xbox Series X|S. '
+            f'{len(_wc_ps_not_xb)} are on PS5 but not Xbox, including {e(_and([g["title"] for g in sorted(_wc_ps_not_xb, key=lambda x: x["slug"] not in BIG_WHY_SLUGS)][:4]))}; '
+            + (f'{len(_wc_xb_not_ps)} are on Xbox but not PS5. ' if _wc_xb_not_ps else 'nothing is on Xbox but not PS5. ')
+            + f'Xbox\'s own 2027 games, {e(_and([g["title"] for g in _wc_xstudio]))}, all come to PS5 too. '
+            f'The case for Xbox is Game Pass: {e(_and([g["title"] for g in _wc_gp1]))} are confirmed for Game Pass on launch day, so you play them without buying each one. See <a href="{href("game-pass-2027.html", 0)}">every 2027 Game Pass game</a>.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>Is a gaming PC enough for every 2027 game?</h2></div>'
-            f'<p>Almost. {len(_wc_on["PC"])} of {len(_wc_known)} tracked games are announced for PC. The {len(_wc_not_pc)} that are not include '
+            f'<p>Almost. {len(_wc_known) - len(_wc_not_pc)} of {len(_wc_known)} tracked games are announced for PC or already out there (late console ports like Forza Horizon 6 on PS5 count, since PC has them already). The {len(_wc_not_pc)} that are not include '
             f'{e(_and([g["title"] for g in sorted(_wc_not_pc, key=lambda x: x["slug"] not in BIG_WHY_SLUGS)][:6]))}. '
-            f'Sony games usually reach PC later, but nothing is announced for God of War: Laufey yet, and Nintendo games do not come to PC. For PC sale dates, see <a href="{href("steam-sale-dates.html", 0)}">Steam sale dates</a>.</p>'
+            f'Do not count on Sony games reaching PC later: in March 2026 Bloomberg reported that Sony has stopped planning PC ports of its big single-player games (Sony did not comment), and nothing is announced for God of War: Laufey or Until Dawn 2. Nintendo games do not come to PC at all.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>Which two consoles cover the most 2027 games?</h2><span class="muted">{e(_lab[_wc_bp[0]])} + {e(_lab[_wc_bp[1]])}</span></div>'
             f'<p class="muted">Every pair, ranked by how many big 2027 games it covers.</p><div class="out" style="margin-bottom:28px">{_wc_pair_rows}</div>'
             f'<div class="sec-head"><h2>Do 2027 games still come to PS4, Xbox One and Switch 1?</h2></div>'
@@ -7994,13 +8051,15 @@ _wc_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Consol
             f'<div class="sec-head" style="margin-top:28px"><h2>Related pages and tools</h2></div><ul>'
             f'<li><a href="{href("exclusives-2027.html", 0)}">2027 console exclusives</a>: what your consoles will miss</li>'
             f'<li><a href="{href("biggest-games-2027.html", 0)}">The biggest games of 2027</a> and why each one matters</li>'
-            f'<li><a href="{href("family-games-2027.html", 0)}">Family games coming in 2027</a>: kid-friendly picks by console</li>'
-            f'<li><a href="{href("black-friday-game-sales-2026.html", 0)}">Black Friday 2026 game sales</a></li>'
+            f'<li><a href="{href("calendar.html", 0)}">2027 release calendar</a> with a console filter</li>'
+            f'<li><a href="{href("games-december-2026.html", 0)}">Games coming out in December 2026</a>: what to play on a new console now</li>'
             f'<li><a href="{href("game-pass-2027.html", 0)}">Every 2027 game on Xbox Game Pass</a></li></ul></div></section>')
 wc_faq = [("Which console has the most 2027 games?", f"{_lab[_wc_top]}, with {len(_wc_on[_wc_top])} of the {len(_wc_known)} 2027 games we track with confirmed platforms. " + ", ".join(f"{_lab[p]}: {len(_wc_on[p])}" for p in _wc_rank[1:]) + "."),
           ("Which console has the most 2027 exclusives?", f"{_lab[_wc_exrank[0]]}, with {len(_wc_ex[_wc_exrank[0]])} games no other system has announced: " + ", ".join(g["title"] for g in _wc_ex[_wc_exrank[0]][:6]) + "."),
           ("Should I buy a PS5 or a Switch 2 for 2027 games?", f"PS5 gets more 2027 games ({len(_wc_on['PS5'])} vs {len(_wc_on['Switch 2'])}), including God of War: Laufey. Switch 2 is the only place for Pokémon Winds and Waves, Kirby and the World Beyond and Metroid Ravenous. Use the picker to check the games you want."),
           ("What is the best two-console combo for 2027?", f"{_lab[_wc_bp[0]]} + {_lab[_wc_bp[1]]}: it covers {_wc_bp[3]} of the {len(_wc_bigset)} biggest 2027 games and {_wc_bp[2]} of {len(_wc_known)} tracked games."),
+          ("Which console gets the most games in early 2027?", f"{_lab[_wc_early_rank[0]]}, with {len(_wc_early[_wc_early_rank[0]])} dated games from January to March 2027. " + ", ".join(f"{_lab[p]}: {len(_wc_early[p])}" for p in _wc_early_rank[1:]) + "."),
+          ("Should I buy a PS5 or an Xbox for 2027 games?", f"PS5 gets more 2027 games ({len(_wc_on['PS5'])} vs {len(_wc_on['Xbox Series X|S'])}), and Xbox's own 2027 games ({_and([g['title'] for g in _wc_xstudio])}) also come to PS5. Xbox makes sense if you want Game Pass, where {_and([g['title'] for g in _wc_gp1])} launch on day one."),
           ("Can a PC play every 2027 game?", f"No. {len(_wc_not_pc)} tracked 2027 games are not announced for PC, including " + ", ".join(g["title"] for g in sorted(_wc_not_pc, key=lambda x: x["slug"] not in BIG_WHY_SLUGS)[:4]) + ".")]
 page("which-console-2027.html", "Which Console Should I Buy for 2027 Games? Picker",
      f"Free console picker: tick the 2027 games you want and see if PS5, Xbox, PC or Switch 2 plays most of them, each one's exclusives and the best two-console combo."[:160],

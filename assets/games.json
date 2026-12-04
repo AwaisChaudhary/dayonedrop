@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "games": [
   {
    "slug": "armatus",
@@ -2424,18 +2424,23 @@
    "slug": "super-battle-golf",
    "title": "Super Battle Golf",
    "platforms": [
+    "PS5",
+    "Xbox Series X|S",
     "Switch 2"
    ],
    "dev": "",
    "genre": "Sports",
    "page": false,
-   "facts": [],
+   "facts": [
+    "The console versions launch on 25 March 2027 on PS5, Xbox Series X|S and Switch 2.",
+    "They were first planned for summer 2026."
+   ],
    "history": [],
    "date": "2027-03-25",
    "window": "",
    "month": 3,
    "status": "dated",
-   "about": "The chaotic multiplayer golf game comes to Switch 2."
+   "about": "The chaotic multiplayer golf game, already on PC (Steam), comes to PS5, Xbox Series X|S and Switch 2."
   },
   {
    "page": false,
