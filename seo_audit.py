@@ -14,7 +14,7 @@ class P(HTMLParser):
         s.ld = []; s.in_ld = False; s.buf = ""; s.robots = ""; s.text = []; s.skip = 0
     def handle_starttag(s, t, a):
         a = dict(a)
-        if t == "title": s.in_title = True
+        if t == "title" and not s.title: s.in_title = True  # first <title> only (ignore inline SVG <title> tooltips)
         elif t == "meta":
             k = (a.get("name") or a.get("property") or "").lower()
             if k: s.meta[k] = a.get("content", "")
@@ -80,7 +80,7 @@ for name, path in files.items():
 issues = defaultdict(list)
 titles = defaultdict(list); descs = defaultdict(list)
 for name, p in pages.items():
-    if name in SKIP: continue
+    if name in SKIP or re.fullmatch(r"google[0-9a-f]+\.html", name): continue  # search-console verification file
     noindex = "noindex" in p.meta.get("robots", "")
     t = html.unescape(p.title.strip()); d = p.meta.get("description", "")
     if noindex: continue
@@ -117,4 +117,7 @@ for n, l in issues.items():
     for i in l: tally[re.sub(r"[\d]+", "N", i.split(":")[0])] += 1
 print(f"== {root} ({len(pages)} pages)")
 for k, v in tally.most_common(): print(f"  {v:4d}  {k}")
-if "--json" in sys.argv: json.dump(issues, open(sys.argv[sys.argv.index("--json") + 1], "w"), indent=1)
+if "--json" in sys.argv:
+    i = sys.argv.index("--json")
+    if i + 1 < len(sys.argv): json.dump(issues, open(sys.argv[i + 1], "w"), indent=1)
+    else: print(json.dumps(issues, indent=1))  # bare --json: print to stdout

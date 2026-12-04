@@ -822,3 +822,10 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 ## 5 Dec 2026 01:00 PKT CONSOLIDATION (Awais 4 Dec 22:xx + 5 Dec 00:54 "Do whatever is necessary")
 - GSC 4 Dec: 11 indexed / 77 not; core hubs (/games, /platforms/ps5, /exclusives-2027) "Crawled - currently not indexed"; no manual action. Site-level trust problem on a 17-day-old domain.
 - Noindex,follow 18 per-game pages under 1,000 words (their date/platform/genre rows live on /games and the month/platform hubs). Sitemap 56 -> 38. NO NEW PAGES on this site until GSC indexed count rises; improve hubs instead.
+
+## 2026-12-05 AUDIT (daily technical SEO pass, 04:15 PKT)
+- Found (seo_audit.py + extended checks incl. games/ and months/ subfolders, 146 files / 38 indexable, sitemap 38 URLs): 0 new issues. No dup titles/descriptions, orphans, pages under 3 links in, titles over 60, descriptions outside 120-160, missing canonicals/H1/breadcrumbs, invalid JSON-LD, FAQ JSON-LD/visible FAQ mismatches, images missing alt/width/height, noindex pages in the sitemap, sitemap URLs without a file; robots.txt has a Sitemap line and no Disallow-all; sitemap.xml parses; canonicals and og:url clean.
+- Fixed: no page changes needed.
+- Tooling: seo_audit.py now accepts a bare `--json` (prints JSON to stdout; it used to crash with IndexError), reads only the first <title> (inline SVG <title> tooltips ignored) and skips the google*.html Search Console verification file.
+- Remaining / acceptable: calendar webcal:// feed links reported as 'broken' by the script (they are valid subscribe links to /feeds/*.ics); 108 noindex pages are the deliberate thin-page consolidation.
+- IndexNow pending: none (no page changed).
