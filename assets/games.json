@@ -704,26 +704,130 @@
    "page": true,
    "facts": [
     "Standard and Deluxe editions launch on PS5 on 26 January 2027.",
-    "Premium Edition owners can start five days early, on 21 January 2027.",
-    "The first paid expansion arrives at the same time on all platforms.",
-    "A disc version is planned for PS5, unlike Forza Horizon 5's digital-only PS5 launch.",
-    "The game first came out on Xbox Series X|S and PC in May 2026."
+    "Premium Edition (or Premium Upgrade) owners get early access from 21 January 2027, five days earlier.",
+    "It is set in Japan and is the same game that came out on Xbox Series X|S and PC on 19 May 2026, with all 550+ cars, including those added after launch.",
+    "The PS5 version is made by Panic Button with Playground Games and Turn 10 Studios.",
+    "Cross-play and cross-save with the Xbox and Steam versions, so you can keep your progress if you switch. Player-made content (EventLab races, liveries, tuning setups, prefabs, garages and estates) is shared across platforms too.",
+    "A disc version is sold at retailers on launch day, unlike Forza Horizon 5's digital-only PS5 launch.",
+    "Two modes on a base PS5: 4K Quality at 30fps and a 60fps Performance mode. Playground has not said what the PS5 Pro adds.",
+    "The first paid expansion launches on 21 January 2027 on every platform at the same time. It is not free: it comes with the Premium Edition or can be bought separately.",
+    "Pre-ordering any edition adds a pre-tuned Ferrari J50 to your garage after the prologue.",
+    "A free content update for all players arrives around the PS5 launch; details are due closer to release."
    ],
    "history": [
     {
-     "when": "May 2026",
+     "when": "19 May 2026",
      "text": "Released on Xbox Series X|S and PC; PS5 was promised for later in 2026."
     },
     {
-     "when": "October 2026",
-     "text": "PS5 date set for 26 January 2027, moving it into 2027."
+     "when": "8 Oct 2026",
+     "text": "PS5 date set for 26 January 2027 (early access 21 January), moving it into 2027. Pre-orders opened the same day. No reason was given for the move."
     }
    ],
    "date": "2027-01-26",
    "window": "",
    "month": 1,
    "status": "delayed",
-   "about": "The PS5 version of the open-world racing game set in Japan, already out on Xbox and PC."
+   "about": "The PS5 version of the open-world racing game set in Japan, already out on Xbox and PC.",
+   "seo_title": "Forza Horizon 6 PS5 Release Date: 26 Jan 2027, Early Access",
+   "qa_note": "Premium Edition owners can start five days early, on 21 January 2027. The PS5 version has cross-play and cross-save with Xbox and Steam, and a disc version.",
+   "sections": [
+    {
+     "h": "What do you get with each Forza Horizon 6 PS5 edition?",
+     "p": "Prices differ by region; check the PlayStation Store for yours. Only the Premium Edition (or the Premium Upgrade) gets early access.",
+     "rows": [
+      [
+       "Standard Edition",
+       "The full game, 26 January 2027"
+      ],
+      [
+       "Deluxe Edition",
+       "Full game, Welcome Pack and Car Pass, 26 January 2027"
+      ],
+      [
+       "Premium Edition",
+       "Full game, VIP Membership, Welcome Pack, Car Pass, Time Attack Car Pack, Italian Passion Car Pack, Expansion 1 and Expansion 2 (later date). Play from 21 January 2027"
+      ],
+      [
+       "Premium Upgrade",
+       "The Premium extras for Standard or Deluxe owners (game sold separately), including early access"
+      ],
+      [
+       "Pre-order bonus (any edition)",
+       "Pre-tuned Ferrari J50"
+      ]
+     ]
+    },
+    {
+     "h": "Is Forza Horizon 6 on PS5 different from the Xbox and PC version?",
+     "p": "It is the same game, with the same map and cars. These are the differences we know of.",
+     "rows": [
+      [
+       "Release",
+       "PS5 26 Jan 2027; Xbox and PC 19 May 2026"
+      ],
+      [
+       "Studio",
+       "PS5 port by Panic Button with Playground Games"
+      ],
+      [
+       "Cross-play",
+       "Yes, with Xbox and Steam"
+      ],
+      [
+       "Cross-save",
+       "Yes, with Xbox and Steam"
+      ],
+      [
+       "Disc",
+       "PS5 disc at launch"
+      ],
+      [
+       "Game Pass",
+       "Xbox and PC only"
+      ],
+      [
+       "PS5 graphics modes",
+       "4K Quality 30fps, Performance 60fps"
+      ]
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "When can I play Forza Horizon 6 on PS5?",
+     "On 26 January 2027 with the Standard or Deluxe Edition. Premium Edition owners can start on 21 January 2027."
+    ],
+    [
+     "Why was Forza Horizon 6 on PS5 delayed to 2027?",
+     "Playground and Xbox had said the PS5 version would come in 2026, but on 8 October 2026 they set 26 January 2027 without giving a reason."
+    ],
+    [
+     "Does Forza Horizon 6 have cross-play between PS5 and Xbox?",
+     "Yes. PS5 has cross-play and cross-save with the Xbox and Steam versions, and player-made content such as liveries and EventLab races is shared across platforms."
+    ],
+    [
+     "Can I move my Xbox or PC save to PS5?",
+     "Yes, cross-save works with the Xbox and Steam versions, so the same account progress carries over."
+    ],
+    [
+     "Is there a Forza Horizon 6 PS5 disc?",
+     "Yes. A physical disc version is sold at retailers from launch."
+    ],
+    [
+     "Does Forza Horizon 6 run at 60fps on PS5?",
+     "Yes. A base PS5 has a 60fps Performance mode and a 4K 30fps Quality mode. PS5 Pro details have not been shared."
+    ],
+    [
+     "Is the first Forza Horizon 6 expansion free?",
+     "No. Expansion 1 launches on 21 January 2027 on all platforms and comes with the Premium Edition or can be bought separately. A separate free update for everyone is also planned."
+    ],
+    [
+     "What is the Forza Horizon 6 pre-order bonus?",
+     "A pre-tuned Ferrari J50, added to your garage after you finish the prologue."
+    ]
+   ],
+   "sources": "Forza.net PS5 pre-order announcement (8 Oct 2026); Game Informer (8 Oct 2026); GamingBolt (8 Oct 2026); God is a Geek and PSU (date, early access). Checked 4 Dec 2026"
   },
   {
    "slug": "everything-is-crab",
@@ -852,22 +956,113 @@
    "genre": "Action adventure",
    "page": true,
    "facts": [
-    "Launches 28 January 2027, only on Nintendo Switch 2.",
-    "A side-scrolling Metroid made by MercurySteam, the studio behind Metroid Dread.",
-    "Nintendo lists it at $59.99 digital in the US.",
-    "A Special Edition and new amiibo figures launch the same day."
+    "Launches 28 January 2027, only on Nintendo Switch 2. It is not coming to the original Switch.",
+    "A side-scrolling 2D Metroid, the next 2D game after Metroid Dread (2021) and just over a year after Metroid Prime 4: Beyond.",
+    "Samus is ambushed by unknown attackers and stranded on an unfamiliar moon, deep in labyrinthine ruins, and has to fight her way out.",
+    "The hook is 'eat or be eaten': Samus uses 'newly awakened Metroid instincts' to devour enemies, and can take some of their powers.",
+    "Nintendo lists it at $59.99 digital in the US (£49.99 / €59.99 in Europe).",
+    "The Special Edition includes the physical game, a SteelBook case and a Samus (Metroid Suit) amiibo.",
+    "Two more amiibo launch the same day: Samus and a larger-than-usual Chozo Statue. Nintendo says what they unlock will be explained later.",
+    "Single-player only. Estimated download size 20.2 GB. HDR and 120Hz output on compatible TVs.",
+    "Made by MercurySteam, the studio behind Metroid Dread. The studio signalled its involvement right after the reveal (Nintendo Wire, My Nintendo News, GamesRadar), though Nintendo's own store page does not name a developer."
    ],
    "history": [
     {
-     "when": "September 2026",
-     "text": "Announced and dated at a Nintendo Direct."
+     "when": "9 Sep 2026",
+     "text": "Announced and dated for 28 January 2027 at a Nintendo Direct, with pre-orders, the Special Edition and three amiibo."
     }
    ],
    "date": "2027-01-28",
    "window": "",
    "month": 1,
    "status": "dated",
-   "about": "The next 2D Metroid adventure starring Samus Aran, made for Switch 2."
+   "about": "The next 2D Metroid adventure starring Samus Aran, made for Switch 2.",
+   "seo_title": "Metroid Ravenous Release Date: 28 Jan 2027 (Switch 2)",
+   "qa_note": "It costs $59.99 digital in the US, and a Special Edition with a SteelBook case and an amiibo launches the same day.",
+   "sections": [
+    {
+     "h": "What comes with the Metroid Ravenous Special Edition and amiibo?",
+     "p": "Nintendo has not yet listed the Special Edition price or said whether the standard boxed copy is a full cartridge or a Game-Key Card.",
+     "rows": [
+      [
+       "Standard (digital)",
+       "$59.99 / £49.99 / €59.99"
+      ],
+      [
+       "Special Edition",
+       "Physical game, SteelBook case and the Samus (Metroid Suit) amiibo"
+      ],
+      [
+       "Samus amiibo",
+       "Sold separately, launch day"
+      ],
+      [
+       "Chozo Statue amiibo",
+       "Larger than a standard amiibo, sold separately, launch day"
+      ]
+     ]
+    },
+    {
+     "h": "Metroid Ravenous at a glance",
+     "rows": [
+      [
+       "Release",
+       "28 January 2027"
+      ],
+      [
+       "Platform",
+       "Switch 2 only"
+      ],
+      [
+       "Style",
+       "2D side-scrolling"
+      ],
+      [
+       "Players",
+       "1"
+      ],
+      [
+       "Download size",
+       "20.2 GB (estimate)"
+      ],
+      [
+       "ESRB rating",
+       "Animated Blood, Violence"
+      ],
+      [
+       "TV features",
+       "HDR, 120Hz output"
+      ]
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is Metroid Ravenous on the original Switch?",
+     "No. It is a Nintendo Switch 2 exclusive."
+    ],
+    [
+     "How much is Metroid Ravenous?",
+     "$59.99 digital in the US, £49.99 in the UK and €59.99 in Europe. The Special Edition price has not been listed yet."
+    ],
+    [
+     "Who is making Metroid Ravenous?",
+     "MercurySteam, the Spanish studio that made Metroid Dread, with Nintendo publishing. Nintendo's store page does not name the studio, but MercurySteam signalled its involvement right after the reveal."
+    ],
+    [
+     "Is Metroid Ravenous 2D?",
+     "Yes. It is a side-scrolling 2D Metroid, the next one after Metroid Dread."
+    ],
+    [
+     "What is in the Metroid Ravenous Special Edition?",
+     "The physical game, a SteelBook case and the Samus (Metroid Suit) amiibo."
+    ],
+    [
+     "What do the Metroid Ravenous amiibo do?",
+     "Nintendo says amiibo details will come later. Its store page says the Chozo Statues in the game offer secrets and powers to upgrade Samus's suit."
+    ]
+   ],
+   "sources": "Nintendo.com US store page (date, price, Special Edition, amiibo, file size, rating); Gematsu (9 Sep 2026 Nintendo Direct); Engadget; Wccftech; Nintendo Life eShop page (UK/EU price); Nintendo Wire, My Nintendo News, GamesRadar (MercurySteam). Checked 4 Dec 2026"
   },
   {
    "slug": "tropico-7",
