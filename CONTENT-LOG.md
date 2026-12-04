@@ -803,3 +803,11 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - THIN PAGES: none pruned. Lowest indexable content pages: about (418) and big-game guides (513+ words); /privacy is a legal page (kept).
 - Checked: node --check, preview + live build, JSON-LD parses, seo_audit (1 known false positive: webcal feed links), Playwright 1280/390 on /games (incl. console + search filter), /games/until-dawn-2, /calendar, /platforms/ps5 (0 errors, 0 overflow).
 - IndexNow pending https://getdayonedrop.com/games https://getdayonedrop.com/games/until-dawn-2
+
+## 2026-12-04 (scheduled data check, evening)
+- Checked: "delayed to 2027" news, Gematsu December 2027-date posts, earlier "left out" list, Rockbeasts (still January), Calame (still February), No Rest for the Wicked / Into the Dead: Our Darkest Days / Cassette Beasts 2002 (still March), Lords of the Fallen II (still April, exact day still due in December).
+- Added 7 (board now 147): Marvel's Iron Man, 2027, PS5/Xbox Series X|S/PC (EA press release 3 Dec, Game Informer, Gematsu; Iron Man Direct 20 Jan 2027). Maximum Thunderness, 12 Jan 2027, PC (Gematsu, PC Gamer, COGconnected). Paper Shredder, 12 Jan 2027, Xbox Series X|S/PC (Gematsu, VGChartz, games.gg). Voivod: The Nuclear Warrior, 26 Jan 2027, PS5/Xbox Series X|S/PC + original Switch (Gematsu, Blabbermouth). The Streamer's Alt Account Labyrinth, 29 Jan 2027, PC (Gematsu, Final Weapon). Prison Architect 2, spring 2027, PS5/Xbox Series X|S/PC, back after 2024 indefinite delay (Gematsu, PC Gamer, VGChartz, Paradox). Magical Girl Taboo Village, 27 Apr 2027, PC (Gematsu, Final Weapon).
+- Iron Man kept page:false for now (only window + 5 facts; build a full guide after the 20 Jan Direct).
+- Left out: Dream of Limbo (March 2027, PC; Gematsu only), KILLUMINATE (fall 2027; Gematsu only), MoonHack (summer 2027, PC; Gematsu only), Sentimental Graffiti Re, Goodbye Seoul (single source); ReVamp (25 vs 27 Mar), Warhammer Blood Bowl (early vs spring 2027); Pokémon Winds and Waves / Resident Evil Veronica dates (reports only); Zaleste (Japan only).
+- No date changes for tracked games.
+- Checked: node --check, preview + live build, Playwright on index, calendar, platforms/ps5, platforms/pc, months/january-2027, months/april-2027, later-2027 (0 page errors, all new games shown).

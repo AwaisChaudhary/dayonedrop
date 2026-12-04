@@ -215,6 +215,18 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:voivod-the-nuclear-warrior-ps5@getdayonedrop.com
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Voivod: The Nuclear Warrior launches (PS5\, Xbox\, PC)
+DESCRIPTION:Voivod: The Nuclear Warrior launches on PS5\, Xbox Series X|S\
+ , PC. A run-and-gun Metroidvania based on the Canadian metal band Voivod\,
+  out on 26 January 2027. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:caladrius-2-dark-element-ps5@getdayonedrop.com
 DTSTAMP:20261204T000000Z
 DTSTART;VALUE=DATE:20270127

@@ -33,6 +33,19 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:paper-shredder-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Paper Shredder launches (Xbox\, PC)
+DESCRIPTION:Paper Shredder launches on Xbox Series X|S\, PC. An incrementa
+ l office game where you shred mountains of paperwork and upgrade your tool
+ s\, out on 12 January 2027. Latest date: https://getdayonedrop.com/calenda
+ r
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:danganronpa-2x2-xbox-series-xs@getdayonedrop.com
 DTSTAMP:20261204T000000Z
 DTSTART;VALUE=DATE:20270114
@@ -174,6 +187,18 @@ DESCRIPTION:Everything is Crab launches on PS5\, Xbox Series X|S\, Switch
  dy out on PC\, it comes to PS5\, Xbox Series X|S and Switch 2 (plus the or
  iginal Switch) on 26 January 2027. Latest date: https://getdayonedrop.com/
  calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:voivod-the-nuclear-warrior-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Voivod: The Nuclear Warrior launches (PS5\, Xbox\, PC)
+DESCRIPTION:Voivod: The Nuclear Warrior launches on PS5\, Xbox Series X|S\
+ , PC. A run-and-gun Metroidvania based on the Canadian metal band Voivod\,
+  out on 26 January 2027. Latest date: https://getdayonedrop.com/calendar
 URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT

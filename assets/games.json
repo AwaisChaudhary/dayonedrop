@@ -101,6 +101,60 @@
    "sources": "Gematsu, RPGamer, Final Weapon (Oct 2026)"
   },
   {
+   "page": false,
+   "history": [
+    {
+     "when": "3 Dec 2026",
+     "text": "Release date set for 12 January 2027."
+    }
+   ],
+   "window": "",
+   "date": "2027-01-12",
+   "slug": "maximum-thunderness",
+   "title": "Maximum Thunderness",
+   "month": 1,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Berzerk Studio",
+   "genre": "Roguelike run-and-gun",
+   "status": "dated",
+   "about": "A cartoon-style side-scrolling roguelike shooter for up to three players, online or on one screen, out on Steam on 12 January 2027.",
+   "facts": [
+    "Out on 12 January 2027 on PC (Steam).",
+    "Co-op for up to three players, online or local.",
+    "Made by Berzerk Studio; you fight an alien crime group and unlock upgrades between runs."
+   ],
+   "sources": "Gematsu (3 Dec 2026), PC Gamer, COGconnected"
+  },
+  {
+   "page": false,
+   "history": [
+    {
+     "when": "24 Nov 2026",
+     "text": "Release date set for 12 January 2027."
+    }
+   ],
+   "window": "",
+   "date": "2027-01-12",
+   "slug": "paper-shredder",
+   "title": "Paper Shredder",
+   "month": 1,
+   "platforms": [
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Embers",
+   "genre": "Incremental",
+   "status": "dated",
+   "about": "An incremental office game where you shred mountains of paperwork and upgrade your tools, out on 12 January 2027.",
+   "facts": [
+    "Out on 12 January 2027 on Xbox Series X|S and PC (Steam and Microsoft Store).",
+    "You play a junior office worker clearing a backlog of documents to earn a big payout."
+   ],
+   "sources": "Gematsu (24 Nov 2026), VGChartz, games.gg"
+  },
+  {
    "slug": "danganronpa-2x2",
    "title": "Danganronpa 2x2",
    "platforms": [
@@ -697,6 +751,42 @@
    "sources": "VGChartz, Game Informer (Nov 2026)"
   },
   {
+   "page": false,
+   "history": [
+    {
+     "when": "Mar 2025",
+     "text": "Announced."
+    },
+    {
+     "when": "1 Dec 2026",
+     "text": "Release date set for 26 January 2027."
+    }
+   ],
+   "window": "",
+   "date": "2027-01-26",
+   "slug": "voivod-the-nuclear-warrior",
+   "title": "Voivod: The Nuclear Warrior",
+   "month": 1,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Chaosmonger Studio",
+   "genre": "Metroidvania",
+   "status": "dated",
+   "lastgen": [
+    "Switch"
+   ],
+   "about": "A run-and-gun Metroidvania based on the Canadian metal band Voivod, out on 26 January 2027.",
+   "facts": [
+    "Out on 26 January 2027 on PS5, Xbox Series X|S and PC, plus the original Switch.",
+    "Made by Chaosmonger Studio in Tallinn with the band involved; the soundtrack reworks Voivod's music.",
+    "You play the headless Voivod warrior, gathering lost pieces of his mind across a broken post-apocalyptic world."
+   ],
+   "sources": "Gematsu (1 Dec 2026), Blabbermouth"
+  },
+  {
    "slug": "caladrius-2-dark-element",
    "title": "Caladrius 2/Dark Element",
    "date": "2027-01-27",
@@ -1170,6 +1260,33 @@
     "The Switch 2 version launches on 28 January 2027."
    ],
    "history": []
+  },
+  {
+   "page": false,
+   "history": [
+    {
+     "when": "Nov 2026",
+     "text": "Delayed from 2026 to 29 January 2027."
+    }
+   ],
+   "window": "",
+   "date": "2027-01-29",
+   "slug": "the-streamers-alt-account-labyrinth",
+   "title": "The Streamer's Alt Account Labyrinth",
+   "month": 1,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Acacia (G-MODE)",
+   "genre": "Dungeon RPG / visual novel",
+   "status": "delayed",
+   "about": "A dungeon RPG and visual novel about hunting down a secret social media alt account, from the makers of Magical Girl Witch Trials. Out on Steam on 29 January 2027.",
+   "facts": [
+    "Out on 29 January 2027 on PC (Steam); an original Switch version follows later.",
+    "Developed by Acacia and published by G-MODE.",
+    "It was planned for 2026 and was delayed alongside Magical Girl Taboo Village."
+   ],
+   "sources": "Gematsu (27 Nov 2026), Final Weapon"
   },
   {
    "slug": "rockbeasts",
@@ -3116,6 +3233,37 @@
    ]
   },
   {
+   "page": false,
+   "history": [
+    {
+     "when": "Nov 2026",
+     "text": "Delayed from 2026."
+    },
+    {
+     "when": "1 Dec 2026",
+     "text": "Release date set for 27 April 2027."
+    }
+   ],
+   "window": "",
+   "date": "2027-04-27",
+   "slug": "magical-girl-taboo-village",
+   "title": "Magical Girl Taboo Village",
+   "month": 4,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Acacia (Good Smile Company)",
+   "genre": "Visual novel",
+   "status": "delayed",
+   "about": "A folk-horror visual novel from the makers of Magical Girl Witch Trials, out on Steam on 27 April 2027.",
+   "facts": [
+    "Out on 27 April 2027 on PC (Steam); an original Switch version follows later.",
+    "Developed by Acacia and published by Good Smile Company.",
+    "Ten girls wake in a village shrine where one is chosen each night for a ritual."
+   ],
+   "sources": "Gematsu (1 Dec 2026), Final Weapon"
+  },
+  {
    "slug": "lords-of-the-fallen-ii",
    "title": "Lords of the Fallen II",
    "platforms": [
@@ -3533,6 +3681,40 @@
     }
    ],
    "sources": "Gematsu (2 Jun 2026), Pure Xbox (2 Jun 2026), Car Throttle"
+  },
+  {
+   "page": false,
+   "history": [
+    {
+     "when": "2024",
+     "text": "Delayed indefinitely."
+    },
+    {
+     "when": "3 Dec 2026",
+     "text": "Back with a spring 2027 window."
+    }
+   ],
+   "window": "Spring 2027",
+   "date": null,
+   "slug": "prison-architect-2",
+   "title": "Prison Architect 2",
+   "month": 4,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Double Eleven and Mataboo (Paradox Interactive)",
+   "genre": "Management sim",
+   "status": "delayed",
+   "about": "Paradox's 3D sequel to the prison-building sim, back with a spring 2027 window after being delayed indefinitely in 2024.",
+   "facts": [
+    "Due in spring 2027 on PS5, Xbox Series X|S and PC (Steam).",
+    "Published by Paradox Interactive; made by Double Eleven with Mataboo.",
+    "Prisons are now fully 3D and can span several floors.",
+    "It was delayed indefinitely in 2024 before this new window was given in December 2026."
+   ],
+   "sources": "Gematsu (3 Dec 2026), PC Gamer, VGChartz, Paradox Interactive"
   },
   {
    "slug": "the-eminence-in-shadow-phantom-echoes",
@@ -5379,6 +5561,41 @@
      "text": "Title revealed as Gachiakuta: Breakout, set for 2027"
     }
    ]
+  },
+  {
+   "page": false,
+   "history": [
+    {
+     "when": "Sep 2022",
+     "text": "Announced by EA and Marvel Games."
+    },
+    {
+     "when": "3 Dec 2026",
+     "text": "First trailer; set for 2027."
+    }
+   ],
+   "window": "2027",
+   "date": null,
+   "slug": "marvels-iron-man",
+   "title": "Marvel's Iron Man",
+   "month": 12,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Motive Studio (EA)",
+   "genre": "Action-adventure",
+   "status": "window",
+   "about": "EA and Motive's single-player Iron Man game: an original story about Tony Stark's early years in the armour, set in Chicago and beyond.",
+   "facts": [
+    "Coming in 2027 on PS5, Xbox Series X|S and PC; no Switch 2 version has been announced.",
+    "A single-player action-adventure built by Motive Studio (Dead Space remake) with Marvel Games, published by EA.",
+    "You build and tune your own armours in Stark's lab, fly with repulsors and fight in the air and on the ground, with J.A.R.V.I.S. at your side.",
+    "First trailer shown on 3 December 2026, after the game was first announced in September 2022.",
+    "A 'Marvel's Iron Man Direct' is set for 20 January 2027 on YouTube and Disney+."
+   ],
+   "sources": "EA press release (Business Wire, 3 Dec 2026), Game Informer, Gematsu"
   }
  ]
 }

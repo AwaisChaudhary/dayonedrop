@@ -58,6 +58,32 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:maximum-thunderness-pc@getdayonedrop.com
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Maximum Thunderness launches (PC)
+DESCRIPTION:Maximum Thunderness launches on PC. A cartoon-style side-scrol
+ ling roguelike shooter for up to three players\, online or on one screen\,
+  out on Steam on 12 January 2027. Latest date: https://getdayonedrop.com/c
+ alendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:paper-shredder-pc@getdayonedrop.com
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Paper Shredder launches (Xbox\, PC)
+DESCRIPTION:Paper Shredder launches on Xbox Series X|S\, PC. An incrementa
+ l office game where you shred mountains of paperwork and upgrade your tool
+ s\, out on 12 January 2027. Latest date: https://getdayonedrop.com/calenda
+ r
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:danganronpa-2x2-pc@getdayonedrop.com
 DTSTAMP:20261204T000000Z
 DTSTART;VALUE=DATE:20270114
@@ -211,6 +237,18 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:voivod-the-nuclear-warrior-pc@getdayonedrop.com
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Voivod: The Nuclear Warrior launches (PS5\, Xbox\, PC)
+DESCRIPTION:Voivod: The Nuclear Warrior launches on PS5\, Xbox Series X|S\
+ , PC. A run-and-gun Metroidvania based on the Canadian metal band Voivod\,
+  out on 26 January 2027. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:caladrius-2-dark-element-pc@getdayonedrop.com
 DTSTAMP:20261204T000000Z
 DTSTART;VALUE=DATE:20270127
@@ -296,6 +334,20 @@ DESCRIPTION:Nioh 3: Complete Edition launches on PS5\, Xbox Series X|S\, P
  C. Team Ninja's samurai action RPG makes its Xbox debut on 28 January 2027
   with a Complete Edition\, which also releases on PS5 and PC. Latest date:
   https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:the-streamers-alt-account-labyrinth-pc@getdayonedrop.com
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:The Streamer's Alt Account Labyrinth launches (PC)
+DESCRIPTION:The Streamer's Alt Account Labyrinth launches on PC. A dungeon
+  RPG and visual novel about hunting down a secret social media alt account
+ \, from the makers of Magical Girl Witch Trials. Out on Steam on 29 Januar
+ y 2027. Delayed before: dates can move. Latest date: https://getdayonedrop
+ .com/calendar
 URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -836,6 +888,19 @@ SUMMARY:Pony Island 2: Panda Circus launches (PC)
 DESCRIPTION:Pony Island 2: Panda Circus launches on PC. The genre-twisting
   sequel to Pony Island from Daniel Mullins\, the maker of Inscryption. Out
   on PC on 27 April 2027. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:magical-girl-taboo-village-pc@getdayonedrop.com
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270427
+DTEND;VALUE=DATE:20270428
+SUMMARY:Magical Girl Taboo Village launches (PC)
+DESCRIPTION:Magical Girl Taboo Village launches on PC. A folk-horror visua
+ l novel from the makers of Magical Girl Witch Trials\, out on Steam on 27 
+ April 2027. Delayed before: dates can move. Latest date: https://getdayone
+ drop.com/calendar
 URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
