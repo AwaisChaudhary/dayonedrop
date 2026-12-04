@@ -818,3 +818,7 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - THIN PAGES: none pruned. No indexable page under ~400 words of main text apart from /privacy (legal, kept); lowest content pages about (418), games/exodus (525), FF VII Revelation (550), Metro 2039 (552), Fable (559): next quality-pass candidates (they have no FAQ yet).
 - Checked: node --check, preview + live build, seo_audit (only the known webcal false positive on /calendar), Playwright 1280/390 on both guides, /months/january-2027, /platforms/ps5 (0 errors, 0 overflow).
 - IndexNow pending https://getdayonedrop.com/games/forza-horizon-6 https://getdayonedrop.com/games/metroid-ravenous
+
+## 5 Dec 2026 01:00 PKT CONSOLIDATION (Awais 4 Dec 22:xx + 5 Dec 00:54 "Do whatever is necessary")
+- GSC 4 Dec: 11 indexed / 77 not; core hubs (/games, /platforms/ps5, /exclusives-2027) "Crawled - currently not indexed"; no manual action. Site-level trust problem on a 17-day-old domain.
+- Noindex,follow 18 per-game pages under 1,000 words (their date/platform/genre rows live on /games and the month/platform hubs). Sitemap 56 -> 38. NO NEW PAGES on this site until GSC indexed count rises; improve hubs instead.
