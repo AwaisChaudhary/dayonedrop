@@ -812,27 +812,180 @@
    "genre": "Horror",
    "page": true,
    "facts": [
-    "Launches 28 January 2027 on PS5 only.",
-    "Developed by Firesprite, with Dispatch studio AdHoc working on the story.",
-    "A new crew of ghost hunters, the Dead True team, explore an abandoned South Pacific island resort.",
-    "As in the first game, your choices decide who lives and who dies.",
-    "Standard and Digital Deluxe editions; pre-orders opened on 10 September 2026."
+    "Launches 28 January 2027 on PS5 only. It is not coming to PS4, and no PC version has been announced.",
+    "Developed by Firesprite in Liverpool (Horizon Call of the Mountain). AdHoc Studio, the team behind Dispatch, helped with the story. Supermassive Games, which made the 2015 original, is not making it.",
+    "It is a standalone story: you do not need to have played the first game.",
+    "Dead True, a crew of fake ghost-hunting YouTubers, meet a survivor called Yoona at HorrorCon in Sydney and follow her to Akishima Island, a South Pacific resort abandoned since a mysterious shutdown in the 1970s.",
+    "Eight playable characters, and any of them can live or die. Small choices and relationships between the crew set off the Butterfly Effect, and there are several endings.",
+    "Dr Hill (Peter Stormare) is the only returning character from the first game.",
+    "Single-player only: there is no online or local co-op.",
+    "PS5 Pro Enhanced: PSSR upscaling for sharper images, better post-processing and extra ray tracing for lighting and reflections.",
+    "Standard and Digital Deluxe editions. Pre-orders opened on 10 September 2026.",
+    "A gameplay showcase with a horror movie marathon takes place at the Alamo Drafthouse in Austin, Texas on 11 December 2026, and will be livestreamed."
    ],
    "history": [
     {
-     "when": "June 2026",
-     "text": "Revealed at a State of Play with a 2027 window."
+     "when": "2 Jun 2026",
+     "text": "Revealed at a State of Play with a 2027 window and a first trailer."
     },
     {
-     "when": "September 2026",
-     "text": "Dated for 28 January 2027 at a State of Play."
+     "when": "3 Sep 2026",
+     "text": "Dated for 28 January 2027 at a State of Play, with a new 'Choice and Consequence' trailer."
+    },
+    {
+     "when": "10 Sep 2026",
+     "text": "Pre-orders opened (Standard and Digital Deluxe)."
+    },
+    {
+     "when": "2 Nov 2026",
+     "text": "PlayStation announced a gameplay showcase at the Alamo Drafthouse for 11 December 2026."
     }
    ],
    "date": "2027-01-28",
    "window": "",
    "month": 1,
    "status": "dated",
-   "about": "The sequel to the choice-driven horror game Until Dawn, a PS5 exclusive from Firesprite."
+   "about": "Until Dawn 2 is a standalone sequel to the 2015 choice-driven horror game. A crew of fake ghost-hunting YouTubers heads to an abandoned island resort, and your choices decide who survives. PS5 only, from Firesprite.",
+   "seo_title": "Until Dawn 2 Release Date: 28 January 2027 (PS5 Only)",
+   "qa_note": "It is single-player only, with eight playable characters, and no PC version has been announced. A new gameplay showcase streams on 11 December 2026.",
+   "sections": [
+    {
+     "h": "Who is in the Until Dawn 2 cast?",
+     "p": "PlayStation's store page lists the full cast. The eight members of the Dead True crew are all playable.",
+     "rows": [
+      [
+       "Owen (playable)",
+       "Dacre Montgomery"
+      ],
+      [
+       "Cameron (playable)",
+       "Tanner Buchanan"
+      ],
+      [
+       "Izzy (playable)",
+       "Sarah Catherine Hook"
+      ],
+      [
+       "Mina (playable)",
+       "Camila Senna"
+      ],
+      [
+       "Nate (playable)",
+       "Spence Moore II"
+      ],
+      [
+       "Reagan (playable)",
+       "Andie Ju"
+      ],
+      [
+       "Josie (playable)",
+       "Hannah Kepple"
+      ],
+      [
+       "Luke (playable)",
+       "Gavin Leatherwood"
+      ],
+      [
+       "Dr Hill (returning)",
+       "Peter Stormare"
+      ],
+      [
+       "Sebastian, a TV network executive",
+       "Neil Newbon"
+      ],
+      [
+       "Yoona, the survivor",
+       "Gia Kim"
+      ],
+      [
+       "Anna",
+       "Janina Gavankar"
+      ]
+     ]
+    },
+    {
+     "h": "What do you get with each Until Dawn 2 edition?",
+     "p": "PlayStation has not listed a price on its store page yet. We add it when it is confirmed by two sources.",
+     "rows": [
+      [
+       "Standard Edition",
+       "The game"
+      ],
+      [
+       "Digital Deluxe Edition",
+       "The game, the Y2K Neon Vibes Pack (themed outfits for all eight playable characters) and Dioramas of Death (a gallery of every death scene)"
+      ],
+      [
+       "Pre-order bonus (any edition)",
+       "Dr Hill 'Until Dawn Classic' outfit and bobblehead, plus Dr Hill island holiday outfit and bobblehead"
+      ]
+     ]
+    },
+    {
+     "h": "How is Until Dawn 2 different from Until Dawn?",
+     "rows": [
+      [
+       "Studio",
+       "Firesprite, with story help from AdHoc Studio (the original was Supermassive Games)"
+      ],
+      [
+       "Setting",
+       "Akishima Island, an abandoned South Pacific resort (the original was a snowy mountain lodge)"
+      ],
+      [
+       "Main cast",
+       "A brand-new crew of eight playable ghost hunters; only Dr Hill returns"
+      ],
+      [
+       "Story link",
+       "Standalone, so no need to play the first game"
+      ],
+      [
+       "Platforms",
+       "PS5 only at launch (the 2024 remake of the first game is on PS5 and PC)"
+      ]
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is Until Dawn 2 coming to PC?",
+     "Not announced. Only PS5 is confirmed. The 2024 remake of the first game came to PC, but Sony has said nothing about a PC version of Until Dawn 2."
+    ],
+    [
+     "Is Until Dawn 2 on PS4?",
+     "No. It is only on PS5."
+    ],
+    [
+     "Is Until Dawn 2 multiplayer or co-op?",
+     "No. PlayStation says it is a single-player game only."
+    ],
+    [
+     "Do I need to play Until Dawn before Until Dawn 2?",
+     "No. It is a standalone story with a new cast. Dr Hill is the only returning character."
+    ],
+    [
+     "Who made Until Dawn 2?",
+     "Firesprite, a PlayStation studio in Liverpool, with AdHoc Studio (Dispatch) helping on the story. Supermassive Games, who made the original, is not involved."
+    ],
+    [
+     "Where is Until Dawn 2 set?",
+     "On Akishima Island, a remote South Pacific island with a luxury resort that shut down mysteriously in the 1970s."
+    ],
+    [
+     "How many playable characters are in Until Dawn 2?",
+     "Eight: Owen, Cameron, Izzy, Mina, Nate, Reagan, Josie and Luke. Any of them can die."
+    ],
+    [
+     "What is the Until Dawn 2 pre-order bonus?",
+     "Two Dr Hill outfits (the classic look and an island holiday outfit), each with a bobblehead collectible."
+    ],
+    [
+     "When is the Until Dawn 2 gameplay showcase?",
+     "On 11 December 2026 at the Alamo Drafthouse in Austin, Texas, with a livestream. PlayStation has not given a start time yet."
+    ]
+   ],
+   "sources": "PlayStation Blog (2 Jun and 3 Sep 2026); PlayStation Store page (cast, editions, single-player, PS5 Pro features); Gematsu, Push Square and GamesRadar (date, story); GamingBolt (single-player, Nov 2026); Dread Central and PlayStation via Instant Gaming (11 Dec showcase). Checked 4 Dec 2026"
   },
   {
    "slug": "warhammer-40-000-dark-heresy",

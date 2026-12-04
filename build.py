@@ -865,10 +865,31 @@ _gi_undated = [g for g in _gi_all if not g["date"]]
 _gi_delayed = [g for g in GAMES if g["status"] == "delayed"]
 _gi_pc = {p: sum(1 for g in GAMES if p in g["platforms"]) for p, _s, _l in PLAT_PAGES_FOOT}
 _gi_all4 = [g for g in GAMES if all(p in g["platforms"] for p, _s, _l in PLAT_PAGES_FOOT)]
+BIG_WHY_SLUGS = {"stranger-than-heaven", "forza-horizon-6", "metroid-ravenous", "until-dawn-2", "metro-2039", "tomb-raider-legacy-of-atlantis", "persona-4-revival", "fable", "wo-long-2", "exodus", "final-fantasy-vii-revelation", "lords-of-the-fallen-ii", "spyro-a-realm-beyond", "god-of-war-laufey", "squadron-42", "kingdom-hearts-iv", "kirby-and-the-world-beyond", "pokemon-winds-and-waves", "xenoblade-genesis", "resident-evil-veronica", "dragon-ball-xenoverse-3", "mega-man-dual-override", "bloodstained-the-scarlet-engagement"}
+_gi_today = datetime.date.fromisoformat(UPDATED)
+_gi_next = [g for g in sorted(_gi_dated, key=lambda x: (x["date"], x["title"])) if datetime.date.fromisoformat(g["date"]) >= _gi_today][:10]
 _gi_quick = (f"We track {len(GAMES)} games coming in 2027: {len(_gi_dated)} have an exact release date and {len(_gi_undated)} only have a season or year. "
-             f"{len(_gi_delayed)} of them were delayed at least once, and {len(_gi_all4)} are coming to all four of PS5, Xbox Series X|S, PC and Switch 2.")
+             f"{len(_gi_delayed)} of them were delayed at least once, and {len(_gi_all4)} are coming to all four of PS5, Xbox Series X|S, PC and Switch 2."
+             + (lambda n: f" The next one out is {n['title']} on {nice_date(n)}." if n else "")(_gi_next[0] if _gi_next else None))
 def _gi_link(g):
     return f'<a href="{href("games/" + g["slug"] + ".html", 0)}">{e(g["title"])}</a>' if g["page"] else e(g["title"])
+# 4 Dec 2026 quality pass (recovery): month-by-month table, next launches, all-four-consoles list; all computed from games.json.
+_gi_bym = {m: [g for g in GAMES if g["month"] == m and (g["date"] or not _yr_only(g))] for m in range(1, 13)}
+_gi_yr = [g for g in GAMES if _yr_only(g)]
+def _gi_top(gs, n=3):
+    gs = sorted(gs, key=lambda x: (0 if x["slug"] in BIG_WHY_SLUGS else 1, 0 if x["page"] else 1, x["date"] or "9999", x["title"]))
+    return ", ".join(_gi_link(g) for g in gs[:n])
+def _gi_mlink(m):
+    mf = "months/" + MONTH_SLUGS[m - 1] + ".html" if m in month_pages_list() else "later-2027.html"
+    return f'<a href="{href(mf, 0)}">{MONTHS[m - 1]} 2027</a>'
+_gi_busy = max((m for m in range(1, 13)), key=lambda m: sum(1 for g in _gi_bym[m] if g["date"]))
+_gi_mtbl = ('<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+    '<th style="text-align:left;padding:6px">Month</th><th style="padding:6px">Exact date</th><th style="padding:6px">Month or season only</th><th style="text-align:left;padding:6px">Biggest names</th></tr></thead><tbody>'
+    + "".join(f'<tr><td style="padding:6px">{_gi_mlink(m)}</td><td style="padding:6px;text-align:center">{sum(1 for g in _gi_bym[m] if g["date"]) or "–"}</td>'
+              f'<td style="padding:6px;text-align:center">{sum(1 for g in _gi_bym[m] if not g["date"]) or "–"}</td><td style="padding:6px">{_gi_top(_gi_bym[m]) or "–"}</td></tr>' for m in range(1, 13) if _gi_bym[m])
+    + f'<tr><td style="padding:6px">2027, no month yet</td><td style="padding:6px;text-align:center">–</td><td style="padding:6px;text-align:center">{len(_gi_yr)}</td><td style="padding:6px">{_gi_top(_gi_yr)}</td></tr>'
+    + '</tbody></table></div>')
+_gi_h1 = sum(1 for g in _gi_dated if g["month"] <= 6)
 def _gi_row(g):
     nm = f'<a href="{href("games/" + g["slug"] + ".html", 0)}"><strong>{e(g["title"])}</strong></a> <span class="muted mono">· guide</span>' if g["page"] else f'<strong>{e(g["title"])}</strong>'
     st = "delayed" if g["status"] == "delayed" else ("dated" if g["date"] else "window")
@@ -889,6 +910,12 @@ gi = f'''<header class="hero"><div class="wrap"><span class="kicker">All games</
 <div class="out" id="gi-list">{"".join(_gi_row(g) for g in _gi_all)}</div><div class="empty" id="gi-empty" hidden>No games match. Try another console or clear the search.</div></div></div></section>
 {AD.format("games-mid")}
 <section><div class="wrap"><div class="sec-head"><h2>Which 2027 games have a full guide?</h2><p class="muted">Countdowns, delay history, platforms and FAQs.</p></div><div class="grid">{"".join(pass_card(g, 0) for g in featured)}</div></div></section>
+<section><div class="wrap"><div class="sec-head"><h2>How many games come out each month in 2027?</h2><p class="muted">Counted from the list above. Tap a month for its full release list.</p></div>
+{_gi_mtbl}<p class="muted" style="margin-bottom:28px">{MONTHS[_gi_busy - 1]} is the busiest month so far with {sum(1 for g in _gi_bym[_gi_busy] if g["date"])} exact dates. {_gi_h1} of the {len(_gi_dated)} exact dates fall in the first half of the year: most publishers only date games a few months ahead, so the second half fills up later. {len(_gi_yr)} games only say "2027".</p>
+<div class="sec-head"><h2>What are the next 2027 games to come out?</h2><a class="btn line sm" href="{href("new-games-this-week.html", 0)}">New this week</a></div>
+<div class="out" style="margin-bottom:28px">{"".join(f'<div class="row"><span>{_gi_link(g)}<br><span class="muted">{e(plat_text(g))}</span></span><b>{e(nice_date(g))}</b></div>' for g in _gi_next)}</div>
+<div class="sec-head"><h2>Which 2027 games are coming to every console?</h2><p class="muted">Confirmed for PS5, Xbox Series X|S, PC and Switch 2, so it does not matter which one you own.</p></div>
+<div class="out" style="margin-bottom:28px">{"".join(f'<div class="row"><span>{_gi_link(g)}</span><b>{e(nice_date(g))}</b></div>' for g in sorted(_gi_all4, key=lambda x: (x["date"] or "9999", x["month"], x["title"])))}</div></div></section>
 <section><div class="wrap"><div class="sec-head"><h2>How many 2027 games are on each console?</h2></div>
 <div class="out" style="margin-bottom:28px">{"".join(f'<div class="row"><span><a href="{href("platforms/" + s + ".html", 0)}">{e(l)}</a></span><b>{_gi_pc[p]} games</b></div>' for p, s, l in PLAT_PAGES_FOOT)}<div class="row"><span>All four consoles</span><b>{len(_gi_all4)} games</b></div></div>
 <div class="sec-head"><h2>Which 2027 games still have no exact date?</h2></div>
@@ -903,6 +930,9 @@ gi_faq = [
     ("Which 2027 games have no release date yet?", (", ".join(g["title"] for g in _gi_undated[:8]) + (", and more." if len(_gi_undated) > 8 else ".")) if _gi_undated else "Every tracked game has an exact date."),
     ("Which console gets the most 2027 games?", (lambda m: f"{m}, with {_gi_pc[m]} of the {len(GAMES)} games we track.")(max(_gi_pc, key=lambda k: _gi_pc[k]))),
     ("How many 2027 games have been delayed?", f"{len(_gi_delayed)} of the games on this list were delayed at least once. The delayed games page lists each one."),
+    ("Which month of 2027 has the most game releases?", f"{MONTHS[_gi_busy - 1]} 2027 so far, with {sum(1 for g in _gi_bym[_gi_busy] if g['date'])} games on an exact date. Later months look quieter only because publishers have not dated those games yet."),
+    ("What is the next 2027 game to come out?", (f"{_gi_next[0]['title']} on {nice_date(_gi_next[0])}, then " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _gi_next[1:3]) + ".") if len(_gi_next) > 2 else "See the list above."),
+    ("Which 2027 games are on PS5, Xbox, PC and Switch 2?", f"{len(_gi_all4)} so far, including " + ", ".join(g["title"] for g in sorted(_gi_all4, key=lambda x: (0 if x["slug"] in BIG_WHY_SLUGS else 1, x["date"] or "9999"))[:4]) + "."),
     ("Where do your release dates come from?", "From publishers' own announcements, or from at least two trusted gaming news sites when there is no publisher post."),
 ]
 page("games.html", f"Upcoming Games 2027: All {len(GAMES)} Release Dates, Month by Month | DayOneDrop",
@@ -916,7 +946,6 @@ def _glink(g, depth=0):
     return f'<a href="{href("games/" + g["slug"] + ".html", depth)}">{e(g["title"])}</a>' if g["page"] else e(g["title"])
 def month_file(m):
     return "months/" + MONTH_SLUGS[m - 1] + ".html" if m in month_pages_list() else None
-BIG_WHY_SLUGS = {"stranger-than-heaven", "forza-horizon-6", "metroid-ravenous", "until-dawn-2", "metro-2039", "tomb-raider-legacy-of-atlantis", "persona-4-revival", "fable", "wo-long-2", "exodus", "final-fantasy-vii-revelation", "lords-of-the-fallen-ii", "spyro-a-realm-beyond", "god-of-war-laufey", "squadron-42", "kingdom-hearts-iv", "kirby-and-the-world-beyond", "pokemon-winds-and-waves", "xenoblade-genesis", "resident-evil-veronica", "dragon-ball-xenoverse-3", "mega-man-dual-override", "bloodstained-the-scarlet-engagement"}
 BIG_WHY = {
     "stranger-than-heaven": "A brand-new crime saga from the Like a Dragon studio, and it is in Xbox Game Pass.",
     "forza-horizon-6": "The Japan-set racer finally reaches PS5, after launching on Xbox and PC in May 2026.",
@@ -1046,6 +1075,11 @@ for g in featured:
     if g["date"]: rel.append(("backlog-planner-2027.html", f"Can I finish my backlog before {short}?"))
     rel_html = "".join(f'<li><a href="{href(rf, 1)}">{e(rn)}</a></li>' for rf, rn in rel[:6])
     src_html = f'<p class="muted" style="margin-top:14px">Sources checked: {e(g["sources"])}.</p>' if g.get("sources") else ""
+    # 4 Dec 2026: optional extra question-style H2 sections from games.json ("sections": [{"h", "p", "rows": [[label, value], ...]}]).
+    sec_html = "".join(f'<div class="sec-head" style="margin-top:8px"><h2>{e(x["h"])}</h2></div>' + (f'<p>{e(x["p"])}</p>' if x.get("p") else "")
+                       + ('<div class="out" style="margin-bottom:28px">' + "".join((f'<div class="row"><span>{e(a)}</span><b>{e(b)}</b></div>' if len(b) <= 28 else f'<div class="row"><span><strong>{e(a)}</strong><br>{e(b)}</span></div>') for a, b in x["rows"]) + '</div>' if x.get("rows") else "")
+                       for x in g.get("sections", []))
+    sec_html = f'<section><div class="wrap">{sec_html}</div></section>' if sec_html else ""
     body = f'''<header class="hero"><div class="wrap"><span class="kicker">Release guide</span>
 <div class="gp-head"><div><h1>{e(g["title"])}<br><span class="amber">release date</span></h1>
 <p class="lead">{e(g["about"])}</p><p class="muted" style="margin:0">Last checked {e(UPDATED)}</p>
@@ -1060,6 +1094,7 @@ for g in featured:
 <div><h2>Has {e(short)} been delayed?</h2><p class="muted">{"Yes. See the changes below." if g["status"] == "delayed" else "No delay so far. Here is how the date has been set."}</p><div class="hist">{"".join(f"<div><small>{e(h['when'])}</small>{e(h['text'])}</div>" for h in g["history"])}</div>
 <h3 style="margin-top:26px">Tell your friends</h3><div class="btns">{shares}</div></div>
 </div></section>
+{sec_html}
 {AD.format(g["slug"] + "-mid")}
 <section><div class="wrap"><div class="sec-head"><h2>{e(also_h)}</h2><a class="btn line sm" href="{href("calendar.html", 1)}">Full calendar</a></div>
 <div class="out">{"".join(f'<div class="row"><span>{_glink(x, 1)}</span><b>{e(nice_date(x))}</b></div>' for x in same_month) or '<div class="empty">No other launches that month yet.</div>'}</div>
