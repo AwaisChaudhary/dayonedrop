@@ -1491,9 +1491,9 @@ def _week_label(mon):
     sun = mon + datetime.timedelta(days=6)
     return f"{_dm(mon)} to {_dm(sun)} {sun.year}"
 def _cw_block(mon, gs):
-    rows = "".join(f'<div class="row"><span>{_gname(g)}<br><span class="muted">{e(", ".join(g["platforms"]) or "Platforms TBC")}</span></span><b>{e(nice_date(g))}</b></div>' for g in gs)
-    return (f'<div class="tool" style="margin-bottom:14px"><div class="sec-head" style="margin:0"><h3 style="margin:0;font-size:1.15rem">Week of {e(_week_label(mon))}</h3>'
-            f'<span class="mono amber">{len(gs)} games</span></div><div class="out">{rows}</div></div>')
+    rows = "".join(f'<div class="row" data-plat="{e("|".join(g["platforms"]))}"><span>{_gname(g)}<br><span class="muted">{e(", ".join(g["platforms"]) or "Platforms TBC")}</span></span><b>{e(nice_date(g))}</b></div>' for g in gs)
+    return (f'<div class="tool cw-week" style="margin-bottom:14px"><div class="sec-head" style="margin:0"><h3 style="margin:0;font-size:1.15rem">Week of {e(_week_label(mon))}</h3>'
+            f'<span class="mono amber cw-n">{len(gs)} games</span></div><div class="out">{rows}</div></div>')
 _top = _clash_weeks[0] if _clash_weeks else None
 _top_day = max(_same_days, key=lambda kv: len(kv[1])) if _same_days else None
 _plat_clash = []
@@ -1512,15 +1512,42 @@ _big_pairs = [(a, b2, _dd(a, b2)) for i, a in enumerate(_bigd) for b2 in _bigd[i
 _alld = sorted([g for g in GAMES if g["date"]], key=lambda x: x["date"])
 _gaps_all = sorted([(a, b2, _dd(a, b2)) for a, b2 in zip(_alld, _alld[1:])], key=lambda x: -x[2])
 _gaps_big = sorted([(a, b2, _dd(a, b2)) for a, b2 in zip(_bigd, _bigd[1:])], key=lambda x: -x[2])
+_cl_today = datetime.date.today()
+_cl_next = sorted([(m, gs) for m, gs in _clash_weeks if m + datetime.timedelta(days=6) >= _cl_today], key=lambda kv: kv[0])[:4]
+_cl_month = {}
+for _m, _gs in _clash_weeks:
+    _cl_month.setdefault(_m.month if _m.year == 2027 else 0, [0, 0])
+    _cl_month[_m.month if _m.year == 2027 else 0][0] += 1
+for _d, _gs in _same_days:
+    _mm = int(_d[5:7]) if _d.startswith("2027") else 0
+    _cl_month.setdefault(_mm, [0, 0])[1] += 1
+_cl_mcount = {}
+for _g in GAMES:
+    if _g["date"] and _g["date"].startswith("2027"):
+        _cl_mcount[_g["month"]] = _cl_mcount.get(_g["month"], 0) + 1
+_cl_mrows = sorted([k for k in _cl_month if k], key=lambda k: k)
+_cl_mtbl = ('<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+            '<th style="text-align:left;padding:6px">Month</th><th style="text-align:right;padding:6px">Dated games</th><th style="text-align:right;padding:6px">Crowded weeks</th><th style="text-align:right;padding:6px">Shared launch days</th></tr></thead><tbody>'
+            + "".join(f'<tr><td style="padding:6px;border-top:1px solid #2a2d35">{e(MONTHS[k - 1])} 2027</td><td style="text-align:right;padding:6px;border-top:1px solid #2a2d35">{_cl_mcount.get(k, 0)}</td><td style="text-align:right;padding:6px;border-top:1px solid #2a2d35">{_cl_month[k][0]}</td><td style="text-align:right;padding:6px;border-top:1px solid #2a2d35">{_cl_month[k][1]}</td></tr>' for k in _cl_mrows)
+            + '</tbody></table></div>')
+_cl_worst_m = max(_cl_mrows, key=lambda k: (_cl_month[k][0], _cl_month[k][1])) if _cl_mrows else None
+def _cl_until(mon):
+    d = (mon - _cl_today).days
+    return "this week" if d <= 0 else f"in {d} days"
+_cw_chips = ('<div class="chips" id="cw-plat" role="group" aria-label="Console" style="margin-bottom:6px"><button class="chip" type="button" data-p="all" aria-pressed="true">All consoles</button>'
+             + "".join(f'<button class="chip" type="button" data-p="{e(p)}" aria-pressed="false">{e(p)}</button>' for p in PLATS) + '</div>'
+             '<p class="mono amber" id="cw-count" aria-live="polite" style="margin:0 0 12px"></p>')
 _quick = ""
 if _top:
     _quick = (f"The most crowded week of 2027 so far is {_week_label(_top[0])}, with {len(_top[1])} launches: "
-              + ", ".join(g["title"] for g in _top[1]) + ".")
+              + ", ".join(g["title"] for g in _top[1][:5]) + (f" and {len(_top[1]) - 5} more." if len(_top[1]) > 5 else "."))
     if _top_day:
         _quick += f" The busiest single day is {nice_date(_top_day[1][0])}, when {len(_top_day[1])} games come out."
     if _big_pairs:
         _quick += f" {len(_big_pairs)} pairs of big games launch within a week of each other, such as {_big_pairs[0][0]['title']} and {_big_pairs[0][1]['title']}."
 _picker = "".join(f'<label class="clash-opt"><input type="checkbox" value="{e(g["slug"])}"> <span>{e(g["title"])}</span> <span class="muted mono">{e(short_date(g))}</span></label>' for g in sorted([g for g in GAMES if g["date"]], key=lambda x: x["date"]))
+if _cl_next:
+    _quick += f" The next crowded week starts {_dm(_cl_next[0][0])} ({_cl_until(_cl_next[0][0])}), with " + ", ".join(g["title"] for g in _cl_next[0][1][:3]) + ("." if len(_cl_next[0][1]) <= 3 else f" and {len(_cl_next[0][1]) - 3} more.")
 clash_tool = f'''<div class="tool" id="clash-tool"><h2 style="font-size:1.5rem;margin-top:0">Do my games clash?</h2>
 <p class="muted">Tick the games you plan to buy (your ★ list is ticked for you). We show which ones land close together and how many days you get between each launch.</p>
 <label for="clash-gap">Count it as a clash if games are within</label>
@@ -1535,9 +1562,14 @@ clash_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Clas
               f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_quick)}</span></div></div>'
               f'{clash_tool}</div></section>'
               + AD.format("clash-mid") +
-              f'<section><div class="wrap"><div class="sec-head"><h2>Which weeks of 2027 have the most game releases?</h2><span class="muted">{len(_clash_weeks)} weeks with 2+ games</span></div>'
-              f'<p class="muted">Weeks run Monday to Sunday, busiest first.</p>'
+              f'<section><div class="wrap"><div class="sec-head"><h2>Which crowded weeks are coming up next?</h2><span class="muted">next {len(_cl_next)}</span></div>'
+              f'<div class="out" style="margin-bottom:28px">' + ("".join(f'<div class="row"><span>Week of {e(_week_label(m))}<br><span class="muted">{", ".join(_gname(g) for g in gs)}</span></span><b>{len(gs)} · {e(_cl_until(m))}</b></div>' for m, gs in _cl_next) or '<div class="empty">No crowded weeks ahead.</div>') + '</div>'
+              f'<div class="sec-head"><h2>Which months of 2027 have the most release clashes?</h2></div>'
+              f'<p>' + (f'{e(MONTHS[_cl_worst_m - 1])} is the most crowded month so far, with {_cl_month[_cl_worst_m][0]} weeks that have two or more launches. ' if _cl_worst_m else '') + 'Months later in 2027 look quiet only because fewer exact dates are announced yet.</p>' + _cl_mtbl +
+              f'<div class="sec-head" style="margin-top:28px"><h2>Which weeks of 2027 have the most game releases?</h2><span class="muted">{len(_clash_weeks)} weeks with 2+ games</span></div>'
+              f'<p class="muted">Weeks run Monday to Sunday, busiest first. Pick your console to see only the weeks where two or more of its games clash.</p>{_cw_chips}<div id="cw-list">'
               + "".join(_cw_block(m, gs) for m, gs in _clash_weeks) +
+              f'<p class="empty" id="cw-none" hidden>No crowded weeks on this console yet.</p></div>'
               f'<div class="sec-head" style="margin-top:28px"><h2>Which 2027 games come out on the same day?</h2><span class="muted">{len(_same_days)} days</span></div>'
               f'<div class="out" style="margin-bottom:28px">'
               + "".join(f'<div class="row"><span>{", ".join(_gname(g) for g in gs)}</span><b>{e(nice_date(gs[0]))}</b></div>' for _, gs in _same_days) +
@@ -1566,6 +1598,12 @@ if _big_pairs:
     clash_faq.append(("Which big 2027 games come out in the same week?", " ".join(f"{a['title']} ({nice_date(a)}) and {b2['title']} ({nice_date(b2)})." for a, b2, d in _big_pairs)))
 if _gaps_all:
     clash_faq.append(("When is the quietest time for new games in 2027?", f"The longest wait between dated launches is {_gaps_all[0][2]} days, from {_gaps_all[0][0]['title']} ({nice_date(_gaps_all[0][0])}) to {_gaps_all[0][1]['title']} ({nice_date(_gaps_all[0][1])}). Dates later in 2027 are still being announced, so this can shrink."))
+if _cl_next:
+    clash_faq.append(("When is the next crowded week for new games?", f"The week of {_week_label(_cl_next[0][0])}, with {len(_cl_next[0][1])} launches: " + ", ".join(g["title"] for g in _cl_next[0][1]) + "."))
+if _plat_clash:
+    clash_faq.append(("What is the busiest week on PS5, Xbox, PC and Switch 2?", " ".join(f"{l}: week of {_dm(m)}, {len(gs)} games." for l, s_, m, gs in _plat_clash)))
+if _cl_worst_m:
+    clash_faq.append(("Which month of 2027 has the most release clashes?", f"{MONTHS[_cl_worst_m - 1]}, with {_cl_month[_cl_worst_m][0]} weeks that have two or more launches and {_cl_month[_cl_worst_m][1]} days when two or more games come out."))
 clash_faq.append(("Does a clash mean a game will be delayed?", "Not always. Publishers do sometimes move a date to avoid a bigger launch, but a clash on its own is not a delay. We only change a date when the publisher or two trusted outlets confirm it."))
 clash_faq.append(("How does the clash checker work?", "Tick the games you want and pick a gap, such as 7 days. The checker lists every pair of your games that launch within that gap and shows the days between each launch. It runs in your browser and nothing is sent anywhere."))
 page("release-clashes-2027.html", "2027 Release Clashes: Games Launching the Same Week | DayOneDrop",
@@ -1749,6 +1787,26 @@ _rpg_del = [g for g in _rpg if g["status"] == "delayed"]
 _rpg_gp = [g for g in _rpg if g["slug"] in GP_TRACKED_ALL]
 _rpg_lg = [g for g in _rpg if g.get("lastgen")]
 _rpg_mt = sorted([g for g in GAMES if g["slug"] in ("pokemon-winds-and-waves", "cassette-beasts-2002", "honkai-nexus-anima")], key=lambda g: (g["month"] or 13, g["date"] or "9999"))
+_rpg_today = datetime.date.today()
+_rpg_soon = [g for g in _rpg_dated if 0 <= (datetime.date.fromisoformat(g["date"]) - _rpg_today).days <= 60]
+_rpg_big = [g for g in _rpg if g["page"]]
+_rpg_all4 = [g for g in _rpg if all(p in g["platforms"] for p in PLATS)]
+_rpg_jrpg = [g for g in _rpg if g["slug"] in JRPG_SLUGS_REL or "JRPG" in (g.get("genre") or "")]
+_rpg_mcount = {}
+for _g in _rpg:
+    if _g["date"] or str(_g.get("window", "")).split(" ")[0] in MONTHS:
+        _rpg_mcount[_g["month"]] = _rpg_mcount.get(_g["month"], 0) + 1
+_rpg_topm = max(_rpg_mcount.items(), key=lambda kv: (kv[1], -kv[0])) if _rpg_mcount else None
+_dqm_past = _rpg_today >= datetime.date(2026, 12, 3)
+def _rpg_days(g):
+    d = (datetime.date.fromisoformat(g["date"]) - _rpg_today).days
+    return "today" if d == 0 else ("tomorrow" if d == 1 else f"in {d} days")
+_rpg_quick += (f" {len(_rpg_soon)} come out in the next 60 days." if _rpg_soon else "")
+if _rpg_topm:
+    _rpg_quick += f" {MONTHS[_rpg_topm[0] - 1]} is the busiest month, with {_rpg_topm[1]} RPGs."
+_rpg_big_tbl = ('<div style="overflow-x:auto;margin-bottom:28px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">Release date</th><th style="text-align:left;padding:6px">Made by</th><th style="text-align:left;padding:6px">Consoles</th></tr></thead><tbody>'
+                + "".join(f'<tr><td style="padding:6px;border-top:1px solid #2a2d35">{_gname(g)}</td><td style="padding:6px;border-top:1px solid #2a2d35">{e(nice_date(g))}</td><td style="padding:6px;border-top:1px solid #2a2d35">{e(g.get("dev") or "TBC")}</td><td style="padding:6px;border-top:1px solid #2a2d35">{e(", ".join(g["platforms"]))}</td></tr>' for g in _rpg_big)
+                + '</tbody></table></div>')
 rpg_body = (f'<header class="hero"><div class="wrap"><span class="kicker">RPGs</span>'
             f'<h1>Every RPG coming in 2027:<br><span class="amber">{len(_rpg)} games, dates and consoles.</span></h1>'
             f'<p class="lead">2027 is packed with role-playing games: Persona 4 Revival, Fable, Final Fantasy VII Revelation, Exodus, Kingdom Hearts IV and more. Here is every one we track, in release order, with a filter for your console.</p>'
@@ -1768,7 +1826,13 @@ rpg_body = (f'<header class="hero"><div class="wrap"><span class="kicker">RPGs</
             + "".join(f'<div class="row"><span><a href="{href("platforms/" + _pslug[p] + ".html", 0)}">{e(_lab[p])}</a>'
                       + (f'<br><span class="muted">Only here: {e(", ".join(g["title"] for g in _rpg_only[p]))}</span>' if _rpg_only[p] else "")
                       + f'</span><b>{len(_rpg_cnt[p])} RPGs</b></div>' for p in sorted(PLATS, key=lambda q: -len(_rpg_cnt[q]))) +
-            f'</div><div class="sec-head"><h2>Which 2027 RPGs are action RPGs?</h2></div>'
+            f'</div><div class="sec-head"><h2>What are the biggest RPGs of 2027?</h2><span class="muted">{len(_rpg_big)}</span></div>'
+            f'<p>These are the RPGs with a full DayOneDrop release guide: the big-budget and most-searched ones. Tap a name for its editions, delays and FAQ.</p>{_rpg_big_tbl}'
+            f'<div class="sec-head"><h2>Which RPGs come out in the next 60 days?</h2><span class="muted">{len(_rpg_soon)}</span></div>'
+            f'<div class="out" style="margin-bottom:28px">' + ("".join(f'<div class="row"><span>{_gname(g)}<br><span class="muted">{e(", ".join(g["platforms"]))}</span></span><b>{e(nice_date(g))} · {e(_rpg_days(g))}</b></div>' for g in _rpg_soon) or '<div class="empty">No dated RPGs in the next 60 days.</div>') + '</div>'
+            f'<div class="sec-head"><h2>Which 2027 RPGs come to every console?</h2><span class="muted">{len(_rpg_all4)}</span></div>'
+            f'<p>These {len(_rpg_all4)} are announced for PS5, Xbox Series X|S, PC and Switch 2, so you can pick the version that suits you: ' + (", ".join(_gname(g) + f" ({e(short_date(g))})" for g in _rpg_all4) if _rpg_all4 else "none yet") + '. Check each guide for later launches on one console, such as Persona 4 Revival on Switch 2.</p>'
+            f'<div class="sec-head" style="margin-top:28px"><h2>Which 2027 RPGs are action RPGs?</h2></div>'
             f'<p><strong>Action RPGs ({len(_rpg_action)}):</strong> {e(", ".join(g["title"] for g in _rpg_action))}.</p>'
             f'<p><strong>JRPG, tactical and classic RPGs ({len(_rpg_other)}):</strong> {e(", ".join(g["title"] for g in _rpg_other))}.</p>'
             f'<p class="muted">Genre labels follow how each game is announced. Star the ones you want on the <a href="{href("index.html", 0)}#board">departures board</a> to get countdowns.</p>'
@@ -1779,10 +1843,10 @@ rpg_body = (f'<header class="hero"><div class="wrap"><span class="kicker">RPGs</
             f'<div class="sec-head"><h2>Which 2027 RPGs are on PS4 or Switch 1?</h2><span class="muted">{len(_rpg_lg)}</span></div>'
             f'<div class="out" style="margin-bottom:28px">' + ("".join(f'<div class="row"><span>{_gname(g)}<br><span class="muted">Also on {e(", ".join("Switch 1" if x == "Switch" else x for x in g["lastgen"]))}</span></span><b>{e(nice_date(g))}</b></div>' for g in _rpg_lg) or '<div class="empty">None confirmed.</div>') + '</div>'
             f'<div class="sec-head" style="margin-top:28px"><h2>What JRPGs come out in 2027?</h2></div>'
-            f'<p>Thirteen Japanese RPGs are dated or windowed: Terranigma (14 January), Fate/Extra Record (28 January), Romancing SaGa 3 (4 February), Persona 4 Revival (18 February), Atelier Karia (25 February), Final Fantasy VII Revelation (8 April), Kingdom Hearts IV (late 2027), Konami\'s new <a href="{href("games/rev-noir.html", 0)}">Rev. NOiR</a> (2027), plus Pokémon Winds and Waves and Xenoblade Genesis on Switch 2. See them with a console filter on <a href="{href("jrpgs-2027.html", 0)}">every JRPG of 2027</a>.</p>'
+            f'<p>{len(_rpg_jrpg)} Japanese RPGs are dated or windowed for 2027: ' + ", ".join(_gname(g) + f" ({e(nice_date(g))})" for g in _rpg_jrpg) + f'. See them with a console filter on <a href="{href("jrpgs-2027.html", 0)}">every JRPG of 2027</a>.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>What monster-taming RPGs come out in 2027?</h2><span class="muted">{len(_rpg_mt)}</span></div>'
             f'<div class="out" style="margin-bottom:10px">' + "".join(f'<div class="row"><span>{_gname(g)}<br><span class="muted">{e(", ".join(g["platforms"]))}</span></span><b>{e(nice_date(g))}</b></div>' for g in _rpg_mt) + '</div>'
-            f'<p>Pokémon Winds and Waves has no month yet, so Cassette Beasts 2002 (March) is the first dated creature collector of 2027. Dragon Quest Monsters: The Withered World arrives before them, on 3 December 2026. For ones to play now, see <a href="{href("games-like-pokemon.html", 0)}">games like Pokémon</a>. For party CRPGs like Baldur\'s Gate 3, see <a href="{href("games-like-baldurs-gate-3.html", 0)}">games like Baldur\'s Gate 3</a>.</p>'
+            f'<p>Pokémon Winds and Waves has no month yet, so Cassette Beasts 2002 (4 March) is the first dated creature collector of 2027. ' + ('Dragon Quest Monsters: The Withered World came out on 3 December 2026. ' if _dqm_past else 'Dragon Quest Monsters: The Withered World arrives before them, on 3 December 2026. ') + f'For ones to play now, see <a href="{href("games-like-pokemon.html", 0)}">games like Pokémon</a>. For party CRPGs like Baldur\'s Gate 3, see <a href="{href("games-like-baldurs-gate-3.html", 0)}">games like Baldur\'s Gate 3</a>.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>Related pages and tools</h2></div><ul>'
             f'<li><a href="{href("games-by-genre-2027.html", 0)}">2027 games by genre</a>: horror, shooters, platformers and more</li>'
             f'<li><a href="{href("backlog-planner-2027.html", 0)}">2027 backlog planner</a>: can you finish one RPG before the next?</li>'
@@ -1804,7 +1868,12 @@ rpg_faq += [
     ("Which 2027 RPGs are on Xbox Game Pass?", (", ".join(g["title"] for g in _rpg_gp) + ".") if _rpg_gp else "None announced yet."),
     ("Which 2027 RPGs can I play on PS4 or the original Switch?", (", ".join(g["title"] + " (" + ", ".join("Switch 1" if x == "Switch" else x for x in g["lastgen"]) + ")" for g in _rpg_lg) + ".") if _rpg_lg else "None confirmed yet."),
 ]
-rpg_faq.append(("What monster-taming games come out in 2027?", ", ".join(f"{g['title']} ({nice_date(g)})" for g in _rpg_mt) + ". Dragon Quest Monsters: The Withered World comes first, on 3 December 2026."))
+rpg_faq.append(("What monster-taming games come out in 2027?", ", ".join(f"{g['title']} ({nice_date(g)})" for g in _rpg_mt) + ". " + ("Dragon Quest Monsters: The Withered World already came out on 3 December 2026." if _dqm_past else "Dragon Quest Monsters: The Withered World comes first, on 3 December 2026.")))
+rpg_faq += [
+    ("What are the biggest RPGs of 2027?", ", ".join(f"{g['title']} ({nice_date(g)})" for g in _rpg_big) + "."),
+    ("Which RPGs come out in the next two months?", (", ".join(f"{g['title']} ({nice_date(g)})" for g in _rpg_soon) + ".") if _rpg_soon else "No dated RPGs in the next 60 days."),
+    ("Which 2027 RPGs are on PS5, Xbox, PC and Switch 2?", (", ".join(g["title"] for g in _rpg_all4) + ".") if _rpg_all4 else "None announced for all four yet."),
+]
 if _ff:
     rpg_faq.append(("When does Final Fantasy VII Revelation come out?", f"{nice_date(_ff)}, on {', '.join(_ff['platforms'])}."))
 page("rpgs-2027.html", f"Every RPG Coming in 2027: Dates and Consoles ({len(_rpg)} Games) | DayOneDrop"[:90],

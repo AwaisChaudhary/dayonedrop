@@ -1206,3 +1206,26 @@
   var sv = null; try { sv = localStorage.getItem("dod-cal-p"); } catch (e) {}
   if (sv && chips.some(function (c) { return c.getAttribute("data-p") === sv; })) run(sv);
 })();
+
+/* Release clashes: crowded weeks for one console (5 Dec 2026) */
+(function () {
+  var box = document.getElementById("cw-plat"), list = document.getElementById("cw-list");
+  if (!box || !list) return;
+  var chips = Array.prototype.slice.call(box.querySelectorAll(".chip")), weeks = Array.prototype.slice.call(list.querySelectorAll(".cw-week")), cnt = document.getElementById("cw-count"), none = document.getElementById("cw-none");
+  var run = function (p) {
+    var shown = 0;
+    chips.forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-p") === p ? "true" : "false"); });
+    weeks.forEach(function (w) {
+      var rows = Array.prototype.slice.call(w.querySelectorAll(".row[data-plat]")), n = 0;
+      rows.forEach(function (r) { var ok = p === "all" || ("|" + r.getAttribute("data-plat") + "|").indexOf("|" + p + "|") > -1; r.hidden = !ok; if (ok) n++; });
+      w.hidden = n < 2; if (n >= 2) shown++;
+      var lab = w.querySelector(".cw-n"); if (lab) lab.textContent = n + " games";
+    });
+    if (cnt) cnt.textContent = p === "all" ? "" : shown + " crowded week" + (shown === 1 ? "" : "s") + " on " + p + ".";
+    if (none) none.hidden = shown > 0;
+    try { localStorage.setItem("dod-cal-p", p); } catch (e) {}
+  };
+  chips.forEach(function (c) { c.addEventListener("click", function () { run(c.getAttribute("data-p")); }); });
+  var sv = null; try { sv = localStorage.getItem("dod-cal-p"); } catch (e) {}
+  if (sv && chips.some(function (c) { return c.getAttribute("data-p") === sv; })) run(sv);
+})();
