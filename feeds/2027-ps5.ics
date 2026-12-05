@@ -590,6 +590,32 @@ URL:https://getdayonedrop.com/games/wo-long-2
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cassette-beasts-2002-ps5@getdayonedrop.com
+DTSTAMP:20261205T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Cassette Beasts 2002 launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Cassette Beasts 2002 launches on PS5\, Xbox Series X|S\, PC\, 
+ Switch 2. Bytten Studio's sequel to its monster-fusing creature collector\
+ , set in a remixed 2000s London called Nodnol\, due in March 2027. Latest 
+ date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:acornia-mirror-worlds-ps5@getdayonedrop.com
+DTSTAMP:20261205T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Acornia: Mirror Worlds launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Acornia: Mirror Worlds launches on PS5\, Xbox Series X|S\, PC\
+ , Switch 2. A squirrel runs a pastry shop by day and fights through mirror
+ -world dungeons by night in this action adventure from the Tinykin team\, 
+ out 4 March 2027. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:gundam-rogue-orbit-ps5@getdayonedrop.com
 DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270305
@@ -637,6 +663,19 @@ SUMMARY:My Arms Are Longer Now launches (PS5\, Xbox\, Switch 2 +more)
 DESCRIPTION:My Arms Are Longer Now launches on PS5\, Xbox Series X|S\, Swi
  tch 2\, PC. Game with a confirmed release date in 2027. Latest date: https
  ://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:the-talos-principle-iii-ps5@getdayonedrop.com
+DTSTAMP:20261205T000000Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:The Talos Principle III launches (PS5\, Xbox\, PC)
+DESCRIPTION:The Talos Principle III launches on PS5\, Xbox Series X|S\, PC
+ . The final chapter of Croteam's philosophical first-person puzzle trilogy
+ \, out on 11 March 2027 on PS5\, Xbox Series X|S and PC. Latest date: http
+ s://getdayonedrop.com/calendar
 URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -692,6 +731,18 @@ DESCRIPTION:Super Battle Golf launches on PS5\, Xbox Series X|S\, Switch 2
  . The chaotic multiplayer golf game\, already on PC (Steam)\, comes to PS5
  \, Xbox Series X|S and Switch 2. Latest date: https://getdayonedrop.com/ca
  lendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:erosion-ps5@getdayonedrop.com
+DTSTAMP:20261205T000000Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270403
+SUMMARY:Erosion launches (PS5\, Xbox\, PC)
+DESCRIPTION:Erosion launches on PS5\, Xbox Series X|S\, PC. A voxel Wild W
+ est open-world roguelike where every death moves the world ten years forwa
+ rd\, out on 2 April 2027. Latest date: https://getdayonedrop.com/calendar
 URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT

@@ -694,6 +694,37 @@
    "about": "A remake of the classic dragon-riding rail shooter, out on 21 January 2027."
   },
   {
+   "slug": "dungeons-and-dragons-long-rest-tavern",
+   "title": "Dungeons & Dragons: Long Rest Tavern",
+   "date": "2027-01-21",
+   "window": "",
+   "month": 1,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Dotemu (publisher)",
+   "genre": "Life sim",
+   "status": "dated",
+   "page": false,
+   "about": "A cozy tavern management sim set in the D&D Forgotten Realms: build your inn and serve adventurers between quests. Out on PC on 21 January 2027.",
+   "facts": [
+    "Cozy tavern-building and management sim in the Dungeons & Dragons world.",
+    "Published by Dotemu.",
+    "Out on 21 January 2027 on PC (Steam); a free demo is available now."
+   ],
+   "history": [
+    {
+     "when": "Aug 2026",
+     "text": "Announced for PC in 2027."
+    },
+    {
+     "when": "4 Dec 2026",
+     "text": "Release date set for 21 January 2027 at the PC Gaming Show, with a demo."
+    }
+   ],
+   "sources": "Gematsu, Game Informer, GamesRadar+ (Aug-Sep 2026); date: official Steam news, Game*Spark, 3DM (4 Dec 2026)"
+  },
+  {
    "slug": "forza-horizon-6",
    "title": "Forza Horizon 6",
    "platforms": [
@@ -1817,6 +1848,37 @@
    ]
   },
   {
+   "slug": "wardens-of-avalon",
+   "title": "Wardens of Avalon",
+   "date": "2027-02-09",
+   "window": "",
+   "month": 2,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "The Arcade Crew (publisher)",
+   "genre": "Action RPG",
+   "status": "dated",
+   "page": false,
+   "about": "A dark Arthurian top-down action RPG for one to four players about restoring a ruined Camelot, out on PC on 9 February 2027.",
+   "facts": [
+    "Top-down action RPG set in a fallen Camelot after the Knights of the Round Table have turned.",
+    "Play solo or in co-op with up to four players.",
+    "Out on 9 February 2027 on PC (Steam)."
+   ],
+   "history": [
+    {
+     "when": "Jun 2026",
+     "text": "Announced for PC in 2027."
+    },
+    {
+     "when": "3 Dec 2026",
+     "text": "Release date set for 9 February 2027."
+    }
+   ],
+   "sources": "Gematsu, RPG Site, RPGamer (3 Dec 2026)"
+  },
+  {
    "slug": "spyder-agent-8",
    "title": "Spyder: Agent 8",
    "date": "2027-02-11",
@@ -2513,6 +2575,82 @@
    ]
   },
   {
+   "slug": "cassette-beasts-2002",
+   "title": "Cassette Beasts 2002",
+   "date": "2027-03-04",
+   "window": "",
+   "month": 3,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Bytten Studio",
+   "genre": "Creature-collecting RPG",
+   "status": "dated",
+   "page": false,
+   "about": "Bytten Studio's sequel to its monster-fusing creature collector, set in a remixed 2000s London called Nodnol, due in March 2027.",
+   "facts": [
+    "Sequel to Cassette Beasts (2023), the creature collector where you record monsters onto cassettes and transform into them in battle.",
+    "Out on 4 March 2027 on PS5, Xbox Series X|S, Switch 2 and PC (Steam).",
+    "Set in Nodnol, a remixed version of 2000s London, with roughly twice as many monsters as the first game to record and fuse."
+   ],
+   "history": [
+    {
+     "when": "Jun 2026",
+     "text": "Announced for PS5, Xbox Series X|S, Switch 2 and PC."
+    },
+    {
+     "when": "Aug 2026",
+     "text": "Launch set for March 2027."
+    },
+    {
+     "when": "3 Dec 2026",
+     "text": "Release date set for 4 March 2027."
+    }
+   ],
+   "sources": "Gematsu, RPG Site, VGChartz, Niche Gamer, RPGamer; date: Raw Fury press release, Gematsu, RPG Site, Nintendo Everything (3 Dec 2026)"
+  },
+  {
+   "slug": "acornia-mirror-worlds",
+   "title": "Acornia: Mirror Worlds",
+   "date": "2027-03-04",
+   "window": "",
+   "month": 3,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Splashteam / The Arcade Crew",
+   "genre": "Action adventure / shop sim",
+   "status": "dated",
+   "page": false,
+   "about": "A squirrel runs a pastry shop by day and fights through mirror-world dungeons by night in this action adventure from the Tinykin team, out 4 March 2027.",
+   "facts": [
+    "From Splashteam, the studio behind Tinykin, published by The Arcade Crew.",
+    "Mixes shop management with action-adventure dungeon runs.",
+    "Out on 4 March 2027 on PS5, Xbox Series X|S, Switch 2 and PC; a demo is due first."
+   ],
+   "history": [
+    {
+     "when": "Aug 2026",
+     "text": "Announced for PS5, Xbox Series X|S, Switch 2 and PC."
+    },
+    {
+     "when": "Nov 2026",
+     "text": "Set for spring 2027."
+    },
+    {
+     "when": "3 Dec 2026",
+     "text": "Release date set for 4 March 2027."
+    }
+   ],
+   "sources": "Gematsu, Nintendo Everything (3 Dec 2026)"
+  },
+  {
    "slug": "gundam-rogue-orbit",
    "title": "Gundam Rogue Orbit",
    "platforms": [
@@ -2712,6 +2850,39 @@
    "month": 3,
    "status": "dated",
    "about": "Game with a confirmed release date in 2027."
+  },
+  {
+   "slug": "the-talos-principle-iii",
+   "title": "The Talos Principle III",
+   "date": "2027-03-11",
+   "window": "",
+   "month": 3,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Croteam / Devolver Digital",
+   "genre": "First-person puzzle",
+   "status": "dated",
+   "page": false,
+   "about": "The final chapter of Croteam's philosophical first-person puzzle trilogy, out on 11 March 2027 on PS5, Xbox Series X|S and PC.",
+   "facts": [
+    "Third and final game in The Talos Principle series, made by Croteam and published by Devolver Digital.",
+    "Out on 11 March 2027 on PS5, Xbox Series X|S and PC.",
+    "First announced for PS5 and PC only; the Xbox Series X|S version was added when the date was set."
+   ],
+   "history": [
+    {
+     "when": "May 2026",
+     "text": "Announced for PS5 and PC in 2027."
+    },
+    {
+     "when": "3 Dec 2026",
+     "text": "Release date set for 11 March 2027; Xbox Series X|S version added."
+    }
+   ],
+   "sources": "Gematsu, VGChartz, Croteam/Devolver press release via Cosmocover (3 Dec 2026)"
   },
   {
    "slug": "nobunagas-ambition-hishou",
@@ -2996,40 +3167,6 @@
    "about": "BECROWNED is a psychological horror game now planned for the first three months of 2027 on PC and consoles."
   },
   {
-   "slug": "cassette-beasts-2002",
-   "title": "Cassette Beasts 2002",
-   "date": null,
-   "window": "March 2027",
-   "month": 3,
-   "platforms": [
-    "PS5",
-    "Xbox Series X|S",
-    "PC",
-    "Switch 2"
-   ],
-   "dev": "Bytten Studio",
-   "genre": "Creature-collecting RPG",
-   "status": "window",
-   "page": false,
-   "about": "Bytten Studio's sequel to its monster-fusing creature collector, set in a remixed 2000s London called Nodnol, due in March 2027.",
-   "facts": [
-    "Sequel to Cassette Beasts (2023), the creature collector where you record monsters onto cassettes and transform into them in battle.",
-    "Coming to PS5, Xbox Series X|S, Switch 2 and PC (Steam) in March 2027; no exact day yet.",
-    "Set in Nodnol, a remixed version of 2000s London, with roughly twice as many monsters as the first game to record and fuse."
-   ],
-   "history": [
-    {
-     "when": "Jun 2026",
-     "text": "Announced for PS5, Xbox Series X|S, Switch 2 and PC."
-    },
-    {
-     "when": "Aug 2026",
-     "text": "Launch set for March 2027."
-    }
-   ],
-   "sources": "Gematsu, RPG Site, VGChartz, Niche Gamer, RPGamer"
-  },
-  {
    "slug": "game-of-thrones-war-for-westeros",
    "title": "Game of Thrones: War for Westeros",
    "platforms": [
@@ -3184,6 +3321,39 @@
     }
    ],
    "sources": "Gematsu, Nintendo Life (May 2026)"
+  },
+  {
+   "slug": "erosion",
+   "title": "Erosion",
+   "date": "2027-04-02",
+   "window": "",
+   "month": 4,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Plot Twist",
+   "genre": "Roguelike action",
+   "status": "dated",
+   "page": false,
+   "about": "A voxel Wild West open-world roguelike where every death moves the world ten years forward, out on 2 April 2027.",
+   "facts": [
+    "Open-world roguelike shooter set in a voxel Wild West.",
+    "Each death advances time by a decade, changing the world.",
+    "Out on 2 April 2027 on PS5, Xbox Series X|S and PC; a free Steam playtest runs until 14 December 2026."
+   ],
+   "history": [
+    {
+     "when": "Nov 2025",
+     "text": "Announced for PS5, Xbox Series X|S and PC."
+    },
+    {
+     "when": "3 Dec 2026",
+     "text": "Release date set for 2 April 2027."
+    }
+   ],
+   "sources": "Gematsu, Niche Gamer, Game*Spark (3-4 Dec 2026)"
   },
   {
    "slug": "exodus",
@@ -3910,6 +4080,43 @@
     "It was delayed indefinitely in 2024 before this new window was given in December 2026."
    ],
    "sources": "Gematsu (3 Dec 2026), PC Gamer, VGChartz, Paradox Interactive"
+  },
+  {
+   "slug": "blighted",
+   "title": "Blighted",
+   "date": null,
+   "window": "Spring 2027",
+   "month": 4,
+   "platforms": [
+    "Switch 2",
+    "PC"
+   ],
+   "dev": "DrinkBox Studios",
+   "genre": "Metroidvania action RPG",
+   "status": "delayed",
+   "page": false,
+   "about": "DrinkBox Studios' Metroidvania action RPG from the makers of Guacamelee!, playable solo or in co-op, now due in 2027 on Switch 2 and PC.",
+   "facts": [
+    "Developed and published by DrinkBox Studios, the team behind Guacamelee!.",
+    "Coming to Nintendo Switch 2 and PC (Steam).",
+    "Metroidvania action RPG that can be played alone or in co-op.",
+    "Delayed from fall 2026 to 2027, then narrowed to spring 2027; no exact date yet. A new PC demo is out on Steam."
+   ],
+   "history": [
+    {
+     "when": "Mar 2026",
+     "text": "Planned for fall 2026 on Switch 2 and PC."
+    },
+    {
+     "when": "Sep 2026",
+     "text": "Delayed from fall 2026 to 2027."
+    },
+    {
+     "when": "3 Dec 2026",
+     "text": "Release window narrowed to spring 2027; new Steam demo."
+    }
+   ],
+   "sources": "Gematsu, RPG Site, Shacknews; spring window: DrinkBox press release, Gematsu, Console Creatures (3 Dec 2026)"
   },
   {
    "slug": "the-eminence-in-shadow-phantom-echoes",
@@ -4923,38 +5130,6 @@
    ]
   },
   {
-   "slug": "blighted",
-   "title": "Blighted",
-   "date": null,
-   "window": "2027",
-   "month": 12,
-   "platforms": [
-    "Switch 2",
-    "PC"
-   ],
-   "dev": "DrinkBox Studios",
-   "genre": "Metroidvania action RPG",
-   "status": "delayed",
-   "page": false,
-   "about": "DrinkBox Studios' Metroidvania action RPG from the makers of Guacamelee!, playable solo or in co-op, now due in 2027 on Switch 2 and PC.",
-   "facts": [
-    "Developed and published by DrinkBox Studios, the team behind Guacamelee!.",
-    "Coming to Nintendo Switch 2 and PC (Steam).",
-    "Metroidvania action RPG that can be played alone or in co-op.",
-    "Delayed from fall 2026 to 2027; no exact date yet."
-   ],
-   "history": [
-    {
-     "when": "Mar 2026",
-     "text": "Planned for fall 2026 on Switch 2 and PC."
-    },
-    {
-     "when": "Sep 2026",
-     "text": "Delayed from fall 2026 to 2027."
-    }
-   ]
-  },
-  {
    "slug": "dragon-ball-xenoverse-3",
    "title": "Dragon Ball Xenoverse 3",
    "date": null,
@@ -5469,33 +5644,6 @@
     }
    ],
    "sources": "Gematsu (7 Jun 2026), Xbox Wire, GamesRadar+, Shacknews, RPG Site"
-  },
-  {
-   "slug": "dungeons-and-dragons-long-rest-tavern",
-   "title": "Dungeons & Dragons: Long Rest Tavern",
-   "date": null,
-   "window": "2027",
-   "month": 12,
-   "platforms": [
-    "PC"
-   ],
-   "dev": "Dotemu (publisher)",
-   "genre": "Life sim",
-   "status": "window",
-   "page": false,
-   "about": "A cozy tavern management sim set in the D&D Forgotten Realms: build your inn and serve adventurers between quests. Due on PC in 2027.",
-   "facts": [
-    "Cozy tavern-building and management sim in the Dungeons & Dragons world.",
-    "Published by Dotemu.",
-    "Due in 2027 on PC (Steam); no month yet."
-   ],
-   "history": [
-    {
-     "when": "Aug 2026",
-     "text": "Announced for PC in 2027."
-    }
-   ],
-   "sources": "Gematsu, Game Informer, GamesRadar+ (Aug-Sep 2026)"
   },
   {
    "slug": "crazy-taxi-world-tour",

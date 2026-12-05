@@ -439,6 +439,32 @@ URL:https://getdayonedrop.com/games/kirby-and-the-world-beyond
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cassette-beasts-2002-switch-2@getdayonedrop.com
+DTSTAMP:20261205T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Cassette Beasts 2002 launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Cassette Beasts 2002 launches on PS5\, Xbox Series X|S\, PC\, 
+ Switch 2. Bytten Studio's sequel to its monster-fusing creature collector\
+ , set in a remixed 2000s London called Nodnol\, due in March 2027. Latest 
+ date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:acornia-mirror-worlds-switch-2@getdayonedrop.com
+DTSTAMP:20261205T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Acornia: Mirror Worlds launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Acornia: Mirror Worlds launches on PS5\, Xbox Series X|S\, PC\
+ , Switch 2. A squirrel runs a pastry shop by day and fights through mirror
+ -world dungeons by night in this action adventure from the Tinykin team\, 
+ out 4 March 2027. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:petal-runner-switch-2@getdayonedrop.com
 DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270308

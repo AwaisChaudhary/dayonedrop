@@ -1,6 +1,6 @@
 {
 "about.html": [
-"9e30ce3b22897dfd",
+"89b61ca63886261b",
 "2026-12-05"
 ],
 "after-gta-6.html": [
@@ -12,7 +12,7 @@
 "2026-11-30"
 ],
 "backlog-planner-2027.html": [
-"227237f8e4307557",
+"dc4e1cd1959769a1",
 "2026-12-05"
 ],
 "biggest-games-2027.html": [
@@ -24,7 +24,7 @@
 "2026-12-03"
 ],
 "calendar.html": [
-"3ebbcdbb4c4884ca",
+"8dc8b223c6858fed",
 "2026-12-05"
 ],
 "co-op-games-2027.html": [
@@ -32,7 +32,7 @@
 "2026-12-03"
 ],
 "countdown.html": [
-"b4db299127478ea5",
+"d129f59e581b0515",
 "2026-12-05"
 ],
 "cozy-games-2027.html": [
@@ -40,7 +40,7 @@
 "2026-12-03"
 ],
 "delayed-games-2027.html": [
-"baa0e95d65b45f5d",
+"c859cf04d99777df",
 "2026-12-05"
 ],
 "disney-movies-2027.html": [
@@ -56,7 +56,7 @@
 "2026-11-27"
 ],
 "exclusives-2027.html": [
-"22b6b15edd81be4d",
+"ecf303cd531a243b",
 "2026-12-05"
 ],
 "family-games-2027.html": [
@@ -72,7 +72,7 @@
 "2026-12-05"
 ],
 "game-pass-2027.html": [
-"49cab2f193ae756a",
+"b217ab6aab143380",
 "2026-12-05"
 ],
 "games-2028.html": [
@@ -80,11 +80,11 @@
 "2026-12-03"
 ],
 "games-by-genre-2027.html": [
-"50ee122bac5818d6",
+"454d7faa12ed6896",
 "2026-12-05"
 ],
 "games-december-2026.html": [
-"d73205b0b33ace23",
+"f9f723fd76062fb9",
 "2026-12-05"
 ],
 "games-like-animal-crossing.html": [
@@ -212,11 +212,11 @@
 "2026-12-03"
 ],
 "games-without-release-date-2027.html": [
-"a48bd4ed1b8cf24c",
+"56dfc9262dd0e1dc",
 "2026-12-05"
 ],
 "games.html": [
-"f3a747caca0cd0f7",
+"7d71a5287b8dbdbc",
 "2026-12-05"
 ],
 "games/007-first-light.html": [
@@ -264,7 +264,7 @@
 "2026-12-04"
 ],
 "games/forza-horizon-6.html": [
-"4cbefad9803ee808",
+"bbb6e0f4b1cde185",
 "2026-12-05"
 ],
 "games/game-of-thrones-war-for-westeros.html": [
@@ -288,7 +288,7 @@
 "2026-11-30"
 ],
 "games/kingdom-hearts-iv.html": [
-"1b66c338290c4373",
+"ee33f6f60a522ead",
 "2026-12-05"
 ],
 "games/kirby-and-the-world-beyond.html": [
@@ -308,7 +308,7 @@
 "2026-12-04"
 ],
 "games/metroid-ravenous.html": [
-"07cc6817934ec1d1",
+"c9950b21c1a84819",
 "2026-12-05"
 ],
 "games/monster-hunter-wilds-ascendance.html": [
@@ -356,7 +356,7 @@
 "2026-12-04"
 ],
 "games/the-duskbloods.html": [
-"1540e6db3636ada7",
+"ae5fe7d4b05b020c",
 "2026-12-05"
 ],
 "games/the-witcher-3-songs-of-the-past.html": [
@@ -372,7 +372,7 @@
 "2026-12-04"
 ],
 "games/until-dawn-2.html": [
-"ea67828c350d0c31",
+"cfc3002bc7068c7a",
 "2026-12-05"
 ],
 "games/warhammer-40-000-dark-heresy.html": [
@@ -404,7 +404,7 @@
 "2026-12-03"
 ],
 "index.html": [
-"306ca6b56f218396",
+"30c81e4f2f749dbd",
 "2026-12-05"
 ],
 "indie-games-2027.html": [
@@ -424,7 +424,7 @@
 "2026-12-03"
 ],
 "later-2027.html": [
-"17007736b035dcff",
+"ad6ae60351d4b3e1",
 "2026-12-05"
 ],
 "metroidvania-games-2027.html": [
@@ -432,15 +432,15 @@
 "2026-12-03"
 ],
 "months/april-2027.html": [
-"a5779f41945ab8a3",
+"a9cdb4f6b7926ae7",
 "2026-12-05"
 ],
 "months/february-2027.html": [
-"0161fcf418a1325b",
+"071982f0a65c2899",
 "2026-12-05"
 ],
 "months/january-2027.html": [
-"9b346545789798dc",
+"ba80d47a1fdf5b93",
 "2026-12-05"
 ],
 "months/june-2027.html": [
@@ -448,7 +448,7 @@
 "2026-12-05"
 ],
 "months/march-2027.html": [
-"766596d1796080ea",
+"17c5d037b96eac5f",
 "2026-12-05"
 ],
 "movies-2027.html": [
@@ -468,7 +468,7 @@
 "2026-12-03"
 ],
 "new-games-this-week.html": [
-"fac2fe023ff3a7e6",
+"07c17f7932427cff",
 "2026-12-05"
 ],
 "new-tv-shows-december-2026.html": [
@@ -496,19 +496,19 @@
 "2026-12-03"
 ],
 "platforms/pc.html": [
-"4bae4def83459fd4",
+"60c60ad37e900b2b",
 "2026-12-05"
 ],
 "platforms/ps5.html": [
-"bbcaae1be51911e6",
+"f38756a829e959ec",
 "2026-12-05"
 ],
 "platforms/switch-2.html": [
-"fc402fc05413029c",
+"0079c6f32ed88c9b",
 "2026-12-05"
 ],
 "platforms/xbox-series.html": [
-"277760e62e4dfabf",
+"a28e6a1e9fd1e10d",
 "2026-12-05"
 ],
 "privacy.html": [
@@ -524,7 +524,7 @@
 "2026-12-03"
 ],
 "release-clashes-2027.html": [
-"231f70c716bfa7cc",
+"578f6ad5dcf8e7b2",
 "2026-12-05"
 ],
 "remakes-2027.html": [
@@ -532,7 +532,7 @@
 "2026-12-03"
 ],
 "rpgs-2027.html": [
-"dc629cf21e0ae38e",
+"820b6c30f72fa84c",
 "2026-12-05"
 ],
 "shooter-games-2027.html": [
@@ -556,11 +556,11 @@
 "2026-12-03"
 ],
 "tools.html": [
-"81cda993b6491475",
+"69eb998029187803",
 "2026-12-05"
 ],
 "which-console-2027.html": [
-"76121bddcf3e6f0e",
+"cebd1d7c8e888a79",
 "2026-12-05"
 ],
 "winter-2027-anime.html": [
