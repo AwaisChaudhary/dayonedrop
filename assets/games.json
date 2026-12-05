@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "games": [
   {
    "slug": "armatus",
@@ -4283,7 +4283,11 @@
     "Coco is the first Pixar world Sora will visit in the series.",
     "The trailer showed King Mickey, Donald, Goofy and Hades, with playable King Mickey sections.",
     "Most of the game takes place in Quadratum, a Tokyo-like city, and it opens a new story called the Lost Master Arc.",
-    "A Kingdom Hearts animated series for Disney+ and Disney Channel is also in the works, with no date yet."
+    "A Kingdom Hearts animated series for Disney+ and Disney Channel is also in the works, with no date yet.",
+    "In a Famitsu interview published on 27 August 2026, Tetsuya Nomura said development is in its final stages and the game will be ready well before release, without using the team's buffer time.",
+    "Co-director Tai Yasue said development is going more smoothly than on any earlier Kingdom Hearts game. Japanese voice recording is finished and English recording was about 60 to 70 percent done in August 2026.",
+    "It has fewer worlds than earlier games, because Nomura says each one is the most detailed the series has made. The script is roughly twice as long as Kingdom Hearts III's.",
+    "Kingdom Hearts Collection I-III, every earlier game in three bundles, launched on PS5 and Switch 2 on 8 October 2026, so new players can catch up before KH4."
    ],
    "history": [
     {
@@ -4295,15 +4299,23 @@
      "text": "First new look at the game since its reveal."
     },
     {
+     "when": "9 Jun 2026",
+     "text": "Switch 2 version shown alongside Kingdom Hearts Collection I-III for PS5 and Switch 2."
+    },
+    {
      "when": "14 Aug 2026",
      "text": "Late 2027 window and platforms revealed at D23, with a Coco world trailer."
     },
     {
      "when": "15 Aug 2026",
      "text": "Directors said at a D23 panel that it will not slip out of 2027."
+    },
+    {
+     "when": "27 Aug 2026",
+     "text": "Famitsu interview: development in its final stages, Japanese voice work done, script about twice the length of KH3."
     }
    ],
-   "sources": "Shacknews, PC Gamer, Kotaku, Beebom",
+   "sources": "Shacknews, PC Gamer, Kotaku, Beebom, GamesRadar, Nintendo Everything, VGC, Wccftech",
    "faq": [
     [
      "What is the Kingdom Hearts 4 release date?",
@@ -4328,10 +4340,90 @@
     [
      "Will Kingdom Hearts 4 be at The Game Awards 2026?",
      "Not confirmed. Disney has promised announcements from its games at the show without naming them, so a date reveal is possible but unannounced."
+    ],
+    [
+     "How many worlds are in Kingdom Hearts 4?",
+     "Square Enix has not given a number. Nomura says there are fewer worlds than in earlier games because each one is far more detailed."
+    ],
+    [
+     "Do I need to play the other Kingdom Hearts games before Kingdom Hearts 4?",
+     "Square Enix has not said. KH4 starts a new story arc, but it follows on from the earlier games. Kingdom Hearts Collection I-III (PS5 and Switch 2, October 2026) is the easiest way to catch up."
+    ],
+    [
+     "Is Kingdom Hearts 1-3 on Switch 2?",
+     "Yes. Kingdom Hearts Collection I-III launched on Switch 2 and PS5 on 8 October 2026. The Switch 2 physical version is a Game-Key Card."
     ]
    ],
    "seo_title": "Kingdom Hearts 4 Release Date: Late 2027 (PS5, Xbox, PC)",
-   "qa_note": "Kingdom Hearts 4 (Square Enix writes it as Kingdom Hearts IV) is the next main game in the series, and its directors have said it will not slip out of 2027."
+   "qa_note": "Kingdom Hearts 4 (Square Enix writes it as Kingdom Hearts IV) is the next main game in the series. Its directors say development is in its final stages and it will not slip out of 2027.",
+   "sections": [
+    {
+     "h": "Is Kingdom Hearts 4 still on track for late 2027?",
+     "p": "Yes, as far as Square Enix has said. These are the latest official comments, from the D23 panel and a Famitsu interview with the directors.",
+     "rows": [
+      [
+       "15 Aug 2026 (D23 panel)",
+       "Tai Yasue called a 2027 launch \"a 100 percent thing\"; Tetsuya Nomura said another delay \"is not happening\""
+      ],
+      [
+       "27 Aug 2026 (Famitsu)",
+       "Development is in its final stages and should be ready well before release, without using buffer time"
+      ],
+      [
+       "Voice recording",
+       "Japanese finished; English about 60 to 70 percent done as of August 2026"
+      ],
+      [
+       "Next news",
+       "Nomura said there would probably be a gap before the next information. No date reveal is confirmed for The Game Awards"
+      ]
+     ]
+    },
+    {
+     "h": "How big is Kingdom Hearts 4?",
+     "p": "Nomura told Famitsu that Kingdom Hearts 4 has fewer worlds than earlier games, because each one is the most detailed and polished in the series. He has not given a number.",
+     "rows": [
+      [
+       "Worlds",
+       "Fewer than Kingdom Hearts III, but more detailed; Coco is the only Disney or Pixar world named so far"
+      ],
+      [
+       "Main setting",
+       "Quadratum, a Tokyo-like city where most of the game takes place"
+      ],
+      [
+       "Story",
+       "Opens the Lost Master Arc, a new story for the series"
+      ],
+      [
+       "Script",
+       "Roughly twice as long as Kingdom Hearts III's"
+      ],
+      [
+       "Engine",
+       "Unreal Engine 5, as shown in the 2022 reveal"
+      ]
+     ]
+    },
+    {
+     "h": "How can I play the Kingdom Hearts games before Kingdom Hearts 4?",
+     "p": "Kingdom Hearts Collection I-III came out on 8 October 2026 for PS5 and Switch 2 (physical and digital). It holds the three bundles below, which are also sold on their own. The same bundles were already on PS4, Xbox One and PC.",
+     "rows": [
+      [
+       "Kingdom Hearts HD 1.5+2.5 ReMIX",
+       "Kingdom Hearts Final Mix, Re:Chain of Memories, Kingdom Hearts II Final Mix, Birth by Sleep Final Mix, plus 358/2 Days and Re:coded as HD cutscene movies"
+      ],
+      [
+       "Kingdom Hearts HD 2.8 Final Chapter Prologue",
+       "Dream Drop Distance HD, 0.2 Birth by Sleep and the χ Back Cover movie"
+      ],
+      [
+       "Kingdom Hearts III + Re Mind",
+       "Kingdom Hearts III and its Re Mind DLC"
+      ]
+     ]
+    }
+   ]
   },
   {
    "slug": "canyons",

@@ -1189,3 +1189,20 @@
     });
   });
 })();
+
+/* Later 2027: show one console (5 Dec 2026) */
+(function () {
+  var box = document.getElementById("lt-plat"), list = document.getElementById("lt-list");
+  if (!box || !list) return;
+  var chips = Array.prototype.slice.call(box.querySelectorAll(".chip")), rows = Array.prototype.slice.call(list.querySelectorAll(".row[data-plat]")), cnt = document.getElementById("lt-count");
+  var run = function (p) {
+    var n = 0;
+    chips.forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-p") === p ? "true" : "false"); });
+    rows.forEach(function (r) { var ok = p === "all" || ("|" + r.getAttribute("data-plat") + "|").indexOf("|" + p + "|") > -1; r.hidden = !ok; if (ok) n++; });
+    if (cnt) cnt.textContent = p === "all" ? "" : "Showing " + n + " later-2027 game" + (n === 1 ? "" : "s") + " on " + p + ".";
+    try { localStorage.setItem("dod-cal-p", p); } catch (e) {}
+  };
+  chips.forEach(function (c) { c.addEventListener("click", function () { run(c.getAttribute("data-p")); }); });
+  var sv = null; try { sv = localStorage.getItem("dod-cal-p"); } catch (e) {}
+  if (sv && chips.some(function (c) { return c.getAttribute("data-p") === sv; })) run(sv);
+})();
