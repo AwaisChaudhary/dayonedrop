@@ -3057,11 +3057,48 @@ _gp_mtbl = ('<div style="overflow-x:auto"><table class="gen-table" style="width:
             + '</tbody></table></div>')
 _gp_del = [g for g in _gp if g["status"] == "delayed" or any("elay" in h.get("text", "") for h in g.get("history") or [])]
 _gp_extra = (f'<div class="sec-head" style="margin-top:28px"><h2>When does each Game Pass game arrive in 2027?</h2></div>{_gp_mtbl}'
-             f'<p class="muted" style="margin-top:8px">The eight announced games without even a month (Senua, Vivarium and others) are listed above under "What other games are coming".</p>'
+             f'<p class="muted" style="margin-top:8px">The {len(GP_OTHER)} other announced games ({e(", ".join(t for t, _ in GP_OTHER[:3]))} and more) are listed above under "What other games are coming".</p>'
              f'<div class="sec-head" style="margin-top:28px"><h2>Which 2027 Game Pass games were delayed?</h2><span class="muted">{len(_gp_del)}</span></div>'
              + (f'<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row"><span><strong>{_gname(g)}</strong><br><span class="muted">{e(next((h["text"] for h in reversed(g.get("history") or []) if "elay" in h.get("text", "")), "Delayed"))}</span></span><b>{e(nice_date(g))}</b></div>' for g in _gp_del) + '</div>' if _gp_del else '<p>None so far.</p>')
              + f'<p class="muted">A delay does not take a game off Game Pass. Every game above is still announced for the service. Full delay history: <a href="{href("delayed-games-2027.html", 0)}">games delayed to 2027</a>.</p>')
 def _and_list(xs): return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+# --- Game Pass quality pass 5 Dec 2026 (recovery): plans + prices, December 2026 wave 1 ---
+# Plans/prices: Xbox Wire 21 Apr 2026 via Pure Xbox (21 Apr 2026), PC Gamer, Tom's Hardware, GamesRadar (Ultimate $22.99, PC $13.99, CoD no longer day one).
+# Tier structure (Essential/Premium/Ultimate, Premium = Xbox-published games within about a year): Gematsu + Game Informer (1 Oct 2025).
+GP_PLANS = [
+    ("Ultimate", "$22.99 / £16.99", "Yes", "Console, PC and cloud. New Xbox-published games on launch day, plus partner day-one games like Wo Long 2 and Armatus."),
+    ("PC Game Pass", "$13.99 / £10.99", "Yes (PC only)", "Day-one games on PC. No console play."),
+    ("Premium", "$14.99 / £10.99", "No", "Xbox-published games arrive within about a year of launch. Some partner games join on day one."),
+    ("Essential", "$9.99 / £6.99", "No", "Online multiplayer and a smaller library of older games."),
+]
+# December 2026 wave 1 (Xbox Wire 1 Dec 2026, via Insider Gaming + Noisy Pixel; both agree on every date and tier)
+GP_DEC26 = [("2026-12-01", "The Outlast Trials", "Ultimate, Premium, PC"), ("2026-12-01", "Hela: of Mice & Magic", "Ultimate, PC"),
+            ("2026-12-02", "Crashout Crew", "Ultimate, Premium, PC"), ("2026-12-02", "inKonbini: One Store. Many Stories", "Ultimate, Premium, PC"),
+            ("2026-12-02", "The Outer Worlds 2", "Now on Premium too (already on Ultimate, PC)"), ("2026-12-03", "FreeStyle Football 2", "Ultimate, PC"),
+            ("2026-12-04", "A Game About Digging A Hole Together", "Ultimate, PC"), ("2026-12-08", "The Grinch 2: Saving Christmas", "Ultimate, Premium, PC"),
+            ("2026-12-08", "The Precinct", "Ultimate, Premium, PC"), ("2026-12-09", "There Are No Ghosts at the Grand (Game Preview)", "Ultimate, PC (PC only)"),
+            ("2026-12-10", "Schedule I", "Ultimate, Premium, PC"), ("2026-12-15", "Doki Doki Literature Club Plus!", "Ultimate, Premium, PC"),
+            ("2026-12-15", "Luna Abyss", "Ultimate, Premium, PC"), ("2026-12-17", "Echo Generation 2", "Ultimate, Premium, PC")]
+_GPC = 'style="padding:6px;border-top:1px solid var(--rule);vertical-align:top"'
+def _gpd(d): return f"{int(d[8:])} Dec"
+_gp_dec_left = [x for x in GP_DEC26 if x[0] >= UPDATED]
+_gp_plan_tbl = ('<div style="overflow-x:auto"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Plan</th>'
+                '<th style="text-align:left;padding:6px">Price a month (US / UK)</th><th style="text-align:left;padding:6px">New games on launch day?</th><th style="text-align:left;padding:6px">What you get</th></tr></thead><tbody>'
+                + "".join(f'<tr><td {_GPC}><strong>{e(a)}</strong></td><td {_GPC} class="mono">{e(b)}</td><td {_GPC}>{e(c)}</td><td {_GPC}>{e(d)}</td></tr>' for a, b, c, d in GP_PLANS)
+                + '</tbody></table></div>')
+_gp_plans_html = (f'<div class="sec-head" style="margin-top:28px"><h2>Which Game Pass plan gets 2027 games on day one?</h2></div>'
+                  f'<p>Ultimate on console, or PC Game Pass on PC. Those are the only plans that get new games the day they launch, so they are the ones that cover '
+                  f'{e(_and_list([g["title"] for g in _gp if g["slug"] in GP_DAY_ONE]))} at launch. '
+                  f'Premium gets Xbox-published games like Fable later, within about a year. Prices since Xbox\'s 21 April 2026 change:</p>{_gp_plan_tbl}'
+                  f'<p class="muted" style="margin-top:8px">Call of Duty is the exception: since April 2026, new Call of Duty games join Game Pass about a year after launch, not on day one. '
+                  f'Existing Ultimate and PC subscribers get the lower price from their next renewal. Sources: Xbox Wire via Pure Xbox, PC Gamer, Tom\'s Hardware, GamesRadar; tier rules from Gematsu and Game Informer. Prices change, so check Xbox\'s own page before you pay.</p>')
+_gp_dec_html = ""
+if UPDATED <= "2026-12-31":
+    _gp_dec_html = (f'<div class="sec-head" style="margin-top:28px"><h2>What is coming to Game Pass in December 2026?</h2><span class="muted">{len(GP_DEC26)}</span></div>'
+                    f'<p>Xbox named {len(GP_DEC26)} games for the first half of December on 1 December 2026' + (f'; {len(_gp_dec_left)} of them are still to come' if _gp_dec_left else '') + '. '
+                    'None of them are 2027 games: the first 2027 Game Pass launch is on the list above.</p>'
+                    '<div class="out" style="margin-bottom:10px">' + "".join(f'<div class="row"><span><strong>{e(t)}</strong><br><span class="muted">{e(tr)}</span></span><b class="mono">{e(_gpd(d))}{"" if d >= UPDATED else " · out"}</b></div>' for d, t, tr in GP_DEC26) + '</div>'
+                    '<p class="muted">On 17 December Bethesda add-ons also join Game Pass for its 40th anniversary, including Starfield: Shattered Space (Insider Gaming). Sources: Xbox Wire (1 Dec 2026) via Insider Gaming and Noisy Pixel.</p>')
 _gp_quick = (f"{_gp_total} games are announced for Xbox Game Pass in 2027 so far. The first ones are "
              + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _gp_dated[:2]) + (f" and {_gp_dated[2]['title']} ({nice_date(_gp_dated[2])})" if len(_gp_dated) > 2 else "")
              + ". " + _and_list([g["title"] for g in _gp if g["slug"] in GP_DAY_ONE]) + " are confirmed for Game Pass on launch day."
@@ -3092,7 +3129,7 @@ gp_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Xbox Ga
            f'<p>These tracked 2027 games are coming to Xbox or PC but are not announced for Game Pass, so plan to buy them: '
            f'{e(", ".join(g["title"] for g in _xb_buy[:14]))}{" and more" if len(_xb_buy) > 14 else ""}. Publishers can add games to Game Pass later.</p>'
            f'<p class="muted">Which Game Pass plan gets new games on launch day can change, so check Xbox\'s own Game Pass page before you subscribe.</p>'
-           + _gp_extra +
+           + _gp_plans_html + _gp_extra + _gp_dec_html +
            f'<div class="sec-head" style="margin-top:28px"><h2>Related pages and tools</h2></div><ul>'
            f'<li><a href="{href("new-games-this-week.html", 0)}">New games this week</a>, week by week, with an Xbox filter</li>'
            f'<li><a href="{href("platforms/xbox-series.html", 0)}">Every Xbox Series X|S game coming in 2027</a></li>'
@@ -3106,10 +3143,13 @@ gp_faq = [
     ("What is the first Game Pass game of 2027?", f"{_gp_dated[0]['title']}, on {nice_date(_gp_dated[0])}, is the first dated one we track." if _gp_dated else "None are dated yet."),
     ("Is At Fate's End on Game Pass?", "Yes. Thunder Lotus's At Fate's End is still coming to Game Pass after its delay to 2027. It has no exact date yet."),
     ("Which Game Pass game comes out next?", (f"{_gp_n['title']} on {nice_date(_gp_n)}." + (" After that: " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _gp_up[1:3]) + "." if len(_gp_up) > 1 else "")) if _gp_n else "None are dated yet."),
+    ("Which Game Pass plan gets new games on day one?", "Game Pass Ultimate ($22.99 / £16.99 a month) on Xbox, PC and cloud, and PC Game Pass ($13.99 / £10.99) on PC only. Premium gets Xbox-published games within about a year, and Essential gets no new releases."),
+    ("Is Call of Duty on Game Pass on day one?", "Not any more. Since Xbox's April 2026 change, new Call of Duty games join Game Pass about a year after launch. Other Xbox-published games, like Fable in 2027, still arrive on day one for Ultimate and PC Game Pass."),
+    ("What games are coming to Game Pass in December 2026?", f"{len(GP_DEC26)} in the first wave, including The Outer Worlds 2 on Premium (2 Dec), The Precinct (8 Dec), Schedule I (10 Dec) and Doki Doki Literature Club Plus! (15 Dec)."),
     ("Are Game Pass games also on PS5?", f"Many are. {', '.join(g['title'] for g in _gp_ps5)} are also coming to PS5, where you buy them."),
 ]
 page("game-pass-2027.html", f"Xbox Game Pass 2027: Every Confirmed Game ({_gp_total}) | DayOneDrop"[:90],
-     f"All {_gp_total} games announced for Xbox Game Pass in 2027, with dates: Fable, Persona 4 Revival, Wo Long 2, Spyro and more. Plus a Game Pass or buy checker."[:160],
+     f"All {_gp_total} games announced for Xbox Game Pass in 2027, with dates, which plan gets them on day one and current prices. Plus a Game Pass or buy checker."[:160],
      gp_body, 0, gp_faq, crumbs=[("Home", DOMAIN + "/"), ("All games", canon("games.html")), ("Game Pass 2027", canon("game-pass-2027.html"))])
 
 
@@ -3964,9 +4004,30 @@ def _tbrow(g):
     return (f'<div class="row" data-plat="{e("|".join(g["platforms"]))}" data-bk="{_nd_bk(g)}" data-slug="{e(g["slug"])}"><span><strong>{_gname(g)}</strong>'
             f'<br><span class="muted">{e(", ".join(g["platforms"]))} · {e(g.get("genre") or "")} · {e(g.get("dev") or "Studio TBC")}'
             + (' · delayed' if g["status"] == "delayed" else "") + f'</span></span><b>{e(g.get("window") or "2027")}</b></div>')
+# --- quality pass 5 Dec 2026 (recovery): computed biggest names, recently dated games, longest waits, Game Pass overlap ---
+_TB_BIG = ["kingdom-hearts-iv", "pokemon-winds-and-waves", "resident-evil-veronica", "state-of-decay-3", "the-duskbloods", "xenoblade-genesis", "spyro-a-realm-beyond", "lords-of-the-fallen-ii", "squadron-42"]
+_tb_bigs = [g for s_ in _TB_BIG for g in _nd_g if g["slug"] == s_][:6] or sorted(_nd_big, key=lambda g: (g["month"], g["title"]))[:6]
+_tb_dated = []   # games that now HAVE a date and got it recently (history entry in the last 60 days that sets a date)
+_tb_from = _TD - datetime.timedelta(days=60)
+for _g in GAMES:
+    if not _g["date"]: continue
+    for _h in reversed(_g.get("history") or []):
+        _hd = _hist_date(_h.get("when", ""))
+        _tx = _h.get("text", "")
+        if _hd and _hd[2] and datetime.date(*_hd) >= _tb_from and datetime.date(*_hd) <= _TD and _cre.search(r"\b(dated|release date|date (was )?(set|confirmed|announced|revealed)|set for|launches on|announced for \d)", _tx, _cre.I) and not _cre.search(r"delay", _tx, _cre.I):
+            _tb_dated.append((_hd, _g, _h)); break
+_tb_dated.sort(key=lambda x: (x[0], x[1]["title"]), reverse=True)
+_tb_dated = _tb_dated[:10]
+def _tb_first(g):
+    ds = [d for d in (_hist_date(h.get("when", "")) for h in g.get("history") or []) if d]
+    return min(ds) if ds else None
+_tb_wait = sorted([(d, g) for g in _nd_g if (d := _tb_first(g))], key=lambda x: (x[0], x[1]["title"]))[:8]
+def _tb_months(d): return (_TD.year - d[0]) * 12 + (_TD.month - d[1])
+_tb_gp = [g for g in _nd_g if g["slug"] in GP_TRACKED_ALL]
 _tb_quick = (f"{len(_nd_g)} of the {len(GAMES)} games we track for 2027 have no exact release date yet. "
              f"{len(_nd_by['spring'])} are due in spring (January to April), {len(_nd_by['mid'])} around mid-2027, {len(_nd_by['late'])} late in 2027 and {len(_nd_by['any'])} just say “2027”. "
-             "The biggest without a day are Kingdom Hearts IV (late 2027), Pokémon Winds and Waves, Resident Evil Veronica, State of Decay 3, The Duskbloods and Xenoblade Genesis.")
+             "The biggest without a day include " + _and_list([f"{g['title']} ({g.get('window') or '2027'})" for g in _tb_bigs]) + "."
+             + (f" The latest game to get an exact date was {_tb_dated[0][1]['title']} ({nice_date(_tb_dated[0][1])}), announced on {_hist_lbl(_tb_dated[0][0])}." if _tb_dated else ""))
 _tb_chips = ('<div class="chips" role="group" aria-label="Console" style="margin-bottom:8px"><button class="chip" type="button" data-tb-p="" aria-pressed="true">All consoles</button>'
              + "".join(f'<button class="chip" type="button" data-tb-p="{e(p)}" aria-pressed="false">{e(p)}</button>' for p in PLATS) + '</div>'
              '<div class="chips" role="group" aria-label="Timing"><button class="chip" type="button" data-tb-b="" aria-pressed="true">Any time</button>'
@@ -4012,6 +4073,18 @@ tb_body = (f'<header class="hero"><div class="wrap"><span class="kicker">No date
            + f'<div class="sec-head" style="margin-top:28px"><h2>Which undated 2027 games have been delayed?</h2><span class="muted">{len(_nd_del)}</span></div>'
            f'<div class="out" style="margin-bottom:10px">{"".join(_tbrow(g) for g in _nd_del)}</div>'
            f'<p class="muted">Every slip, with dates and sources, is on the <a href="{href("delayed-games-2027.html", 0)}">delayed games of 2027</a> page.</p>'
+           + (f'<div class="sec-head" style="margin-top:28px"><h2>Which 2027 games got an exact release date recently?</h2><span class="muted">{len(_tb_dated)}</span></div>'
+              f'<p>These left this list in the last two months because the publisher gave a day. They are now on the <a href="{href("calendar.html", 0)}">2027 calendar</a>.</p>'
+              '<div class="out" style="margin-bottom:10px">' + "".join(f'<div class="row"><span><strong>{_gname(g)}</strong><br><span class="muted">{e(h["text"])}</span></span><b class="mono" style="white-space:nowrap">{e(nice_date(g))}</b></div>' for hd, g, h in _tb_dated) + '</div>'
+              if _tb_dated else "")
+           + (f'<div class="sec-head" style="margin-top:28px"><h2>Which undated 2027 games have been waiting longest?</h2></div>'
+              f'<p>Counted from the first dated news we track for each game (usually its reveal). A long wait is not a bad sign on its own, but games that have already slipped once are the likeliest to slip again.</p>'
+              '<div style="overflow-x:auto"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">First news</th><th style="padding:6px">Months waiting</th><th style="text-align:left;padding:6px">Window now</th></tr></thead><tbody>'
+              + "".join(f'<tr><td {_tc}>{_gname(g)}' + (' <span class="muted">(delayed)</span>' if g["status"] == "delayed" else "") + f'</td><td {_tc} class="mono">{e(_hist_lbl(d))}</td><td class="mono" {_tc[:-1]};text-align:center">{_tb_months(d)}</td><td {_tc}>{e(g.get("window") or "2027")}</td></tr>' for d, g in _tb_wait)
+              + '</tbody></table></div>' if _tb_wait else "")
+           + (f'<div class="sec-head" style="margin-top:28px"><h2>Which undated 2027 games are coming to Game Pass?</h2><span class="muted">{len(_tb_gp)}</span></div>'
+              f'<p>{e(_and_list([g["title"] + " (" + (g.get("window") or "2027") + ")" for g in _tb_gp]))} are announced for Xbox Game Pass but have no day yet. See <a href="{href("game-pass-2027.html", 0)}">every 2027 Game Pass game</a> and which plan gets them on launch day.</p>'
+              if _tb_gp else "") +
            f'<div class="sec-head" style="margin-top:28px"><h2>How many undated 2027 games are on each console?</h2></div>{_tb_tbl}'
            f'<div class="sec-head" style="margin-top:28px"><h2>When does MLB The Show 27 come out?</h2></div>'
            f'<p>Not announced yet. Sony and San Diego Studio confirmed MLB The Show 27 on the PlayStation Blog on 17 November 2026, but gave no release date and no console list. They did confirm that the Tech Test returns for the first time since MLB The Show 23, with details "in the new year", and that Now and Later Packs earned in MLB The Show 26 Diamond Dynasty turn into The Show Packs when you sign in to MLB The Show 27 on the same console account. Recent games in the series launched in March, so some outlets expect March 2027, but that is a guess, not a date. We add it to the board as soon as Sony confirms a date and consoles.</p>'
@@ -4028,6 +4101,9 @@ tb_body = (f'<header class="hero"><div class="wrap"><span class="kicker">No date
            f'<li><a href="{href("game-awards-2026.html", 0)}">The Game Awards 2026</a>, the next show where 2027 dates could drop</li></ul></div></section>')
 tb_faq = [
     ("Which 2027 games don't have a release date yet?", _tb_quick),
+    ("Which 2027 game got a release date most recently?", (f"{_tb_dated[0][1]['title']}: {_tb_dated[0][2]['text']} It now launches on {nice_date(_tb_dated[0][1])}." if _tb_dated else "None in the last two months.")),
+    ("Which undated 2027 game has been waiting longest?", (f"{_tb_wait[0][1]['title']}, first shown in {_hist_lbl(_tb_wait[0][0])} ({_tb_months(_tb_wait[0][0])} months ago). It is still listed for {_tb_wait[0][1].get('window') or '2027'}." if _tb_wait else "We do not have enough history yet.")),
+    ("Are any undated 2027 games on Game Pass?", (f"Yes: {_and_list([g['title'] for g in _tb_gp])}. They are announced for Xbox Game Pass but have no exact day yet." if _tb_gp else "None right now.")),
     ("Does Kingdom Hearts 4 have a release date?", "No. Square Enix has said late 2027 but has not given a day."),
     ("Does Dragon Ball Xenoverse 3 have a release date?", "No. Bandai Namco says 2027 on PS5, Xbox Series X|S and PC, and its European site lists late 2027."),
     ("When does The Wolf Among Us 2 come out?", "In 2027. Telltale has not given an exact date. It is coming to PS5, Xbox Series X|S, Switch 2, PC, Xbox One and Switch."),
