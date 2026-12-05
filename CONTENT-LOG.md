@@ -861,3 +861,9 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - THIN PAGES: none pruned. Same 38 indexable pages as earlier today; all over ~400 words except /privacy and /about (excluded by rule).
 - Checked: node --check, preview + live build (sitemap 38), Playwright 1280/390 on both pages incl. Switch 2 filters (0 errors, 0 overflow).
 - IndexNow pending https://getdayonedrop.com/rpgs-2027 https://getdayonedrop.com/release-clashes-2027
+
+## 2026-12-06 AUDIT (daily technical SEO pass, 04:20 PKT)
+- Found (seo_audit.py + extended checks, 94 top-level + game/platform/month files / 38 indexable, sitemap 38 URLs): 0 new issues. No descriptions outside 120-160, pages under 3 internal links in (indexable sources only). No dup titles/descriptions, orphans, titles over 60, missing canonicals/H1/breadcrumbs, invalid JSON-LD, FAQ JSON-LD/visible FAQ mismatches, images missing alt/width/height, noindex pages in the sitemap, sitemap URLs without a file, og:url/canonical mismatches; robots.txt has a Sitemap line and no Disallow-all; sitemap.xml parses; canonicals clean and match sitemap URLs.
+- Fixed: no page changes needed (no rebuild, so no date-only churn committed).
+- Remaining / acceptable: /calendar webcal:// subscribe links show as 'broken' in the static audit (feeds exist under /feeds/; webcal is the calendar-app scheme). Other noindex pages are the deliberate recovery mode (page:false).
+- IndexNow pending: none (no page changed).
