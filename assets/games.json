@@ -101,6 +101,33 @@
    "sources": "Gematsu, RPGamer, Final Weapon (Oct 2026)"
   },
   {
+   "slug": "bad-house",
+   "title": "Bad House",
+   "date": "2027-01-11",
+   "window": "",
+   "month": 1,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Dotemu (publisher)",
+   "genre": "Auto-battler dungeon crawler",
+   "status": "dated",
+   "page": false,
+   "about": "An auto-battler dungeon crawler set in an ever-changing basement under your new house, out on PC (Steam) on 11 January 2027.",
+   "facts": [
+    "Out on 11 January 2027 on PC (Steam).",
+    "Published by Dotemu.",
+    "Mixes dungeon crawling with automatic battles: you explore a shifting basement full of monsters and try to get out with your loot."
+   ],
+   "history": [
+    {
+     "when": "Nov 2026",
+     "text": "Release date set for 11 January 2027."
+    }
+   ],
+   "sources": "Gematsu (Nov 2026), Dotemu press release (Gamespress), Turn Based Lovers"
+  },
+  {
    "page": false,
    "history": [
     {
@@ -3549,6 +3576,41 @@
    "about": "A collection of the first two Lufia SNES role-playing games, out on 22 April 2027."
   },
   {
+   "slug": "kitaria-fables-2",
+   "title": "Kitaria Fables 2",
+   "date": "2027-04-22",
+   "window": "",
+   "month": 4,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "PQube (publisher)",
+   "genre": "Action RPG / farming",
+   "status": "dated",
+   "page": false,
+   "about": "The sequel to the cosy action RPG Kitaria Fables, with new heroes, bigger areas, farming and co-op, out on 22 April 2027 on PS5, Xbox Series X|S, Switch 2 and PC.",
+   "facts": [
+    "Out on 22 April 2027 on PS5, Xbox Series X|S, Nintendo Switch 2 and PC (Steam).",
+    "Published by PQube.",
+    "New protagonists, larger areas, farm restoration and co-op play.",
+    "A physical release and a demo were announced in October 2026."
+   ],
+   "history": [
+    {
+     "when": "Apr 2026",
+     "text": "Announced for PS5, Xbox Series, Switch 2 and PC."
+    },
+    {
+     "when": "Dec 2026",
+     "text": "Release date set for 22 April 2027."
+    }
+   ],
+   "sources": "Gematsu (5 Dec 2026), RPG Site, Noisy Pixel, Nintendo Everything, RPGamer"
+  },
+  {
    "slug": "mariachi-legends",
    "title": "Mariachi Legends",
    "date": "2027-04-27",
@@ -4433,6 +4495,38 @@
     }
    ],
    "sources": "Gematsu, RPGamer, VGChartz (Nov 2026)"
+  },
+  {
+   "slug": "holstin",
+   "title": "Holstin",
+   "date": null,
+   "window": "Summer 2027",
+   "month": 7,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Sonka (Team17, publisher)",
+   "genre": "Psychological survival horror",
+   "status": "window",
+   "page": false,
+   "about": "A psychological survival horror game set in a rural Polish lakeside town, due in summer 2027 on PS5, Xbox Series X|S, Switch 2 and PC.",
+   "facts": [
+    "Due in summer 2027; no exact day yet.",
+    "Coming to PS5, Xbox Series X|S, Nintendo Switch 2 and PC, with an original Switch version too.",
+    "Developed by Sonka and published by Team17.",
+    "You play Tomasz Wolanski, searching for a missing journalist friend in the town of Jeziorne-Kolonia while scavenging to survive.",
+    "A demo is out on Steam."
+   ],
+   "history": [
+    {
+     "when": "3 Dec 2026",
+     "text": "Release window set for summer 2027; Switch 2 version added."
+    }
+   ],
+   "sources": "Gematsu (3 Dec 2026), Final Weapon (3 Dec 2026)"
   },
   {
    "slug": "showa-american-story",

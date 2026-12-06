@@ -594,6 +594,19 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:kitaria-fables-2-switch-2@getdayonedrop.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20270422
+DTEND;VALUE=DATE:20270423
+SUMMARY:Kitaria Fables 2 launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Kitaria Fables 2 launches on PS5\, Xbox Series X|S\, PC\, Swit
+ ch 2. The sequel to the cosy action RPG Kitaria Fables\, with new heroes\,
+  bigger areas\, farming and co-op\, out on 22 April 2027 on PS5\, Xbox Ser
+ ies X|S\, Switch 2 and PC. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:the-eminence-in-shadow-phantom-echoes-switch-2@getdayonedrop.com
 DTSTAMP:20261206T000000Z
 DTSTART;VALUE=DATE:20270513

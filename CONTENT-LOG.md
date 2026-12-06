@@ -875,3 +875,10 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - THIN PAGES: none pruned. All 38 indexable pages are over 700 words of main text except /about (418) and /privacy (excluded by rule).
 - Checked: node --check, preview + live build (sitemap 38), Playwright 1280/390 on both pages incl. Switch 2 genre filter (0 errors, 0 overflow).
 - IndexNow pending https://getdayonedrop.com/games/the-duskbloods https://getdayonedrop.com/games-by-genre-2027
+
+## 2026-12-06 (scheduled data check, RECOVERY MODE: all new games page:false)
+- Checked: Gematsu release-date posts 3-5 Dec, "delayed to 2027" news (nothing new: only older Duskbloods, Fable, Lords of the Fallen II, Blighted stories), earlier "left out" list, Lords of the Fallen II (still April 2027, exact day still not announced), Rockbeasts (still January 2027).
+- Added 3 (board now 154, all page:false): Bad House, 11 Jan 2027, PC (Gematsu, Dotemu press release via Gamespress, Turn Based Lovers). Kitaria Fables 2, 22 Apr 2027, PS5/Xbox Series X|S/Switch 2/PC (Gematsu 5 Dec, RPG Site, Noisy Pixel, Nintendo Everything). Holstin, summer 2027, PS5/Xbox Series X|S/Switch 2/PC + original Switch (Gematsu 3 Dec, Final Weapon 3 Dec).
+- Left out: Holstin Game Pass claim (Gematsu only); Kitaria Fables 2 developer (not confirmed for the sequel, publisher PQube listed); Shadowstone and God Save Birmingham (Early Access, Gematsu only); Dream of Limbo, KILLUMINATE, MoonHack, Sentimental Graffiti Re, Goodbye Seoul (single source); ReVamp (25 vs 27 Mar), Warhammer Blood Bowl (early vs spring 2027); Pokémon Winds and Waves / Resident Evil Veronica dates (reports only); Zaleste (Japan only). Gematsu release-date tag page 2 (1-2 Dec) could not be fetched.
+- No date changes for tracked games.
+- Checked: node --check, preview + live build (sitemap still 38, no noindex changes), Playwright on index, calendar, platforms/ps5, months/january-2027, months/april-2027, later-2027 (0 page errors, new games shown where expected).
