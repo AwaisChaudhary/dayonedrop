@@ -3727,7 +3727,7 @@ page("about.html", "About DayOneDrop: How We Track 2027 Release Dates | DayOneDr
      f"DayOneDrop is an independent tracker of {_ab_n} games coming in 2027. How we check every date, update delays, pick sources and fix mistakes.",
      f'''<section><div class="wrap" style="max-width:760px"><h1>About <span class="amber">DayOneDrop</span></h1>
 <p>DayOneDrop is an independent website that tracks release dates for the games coming out in 2027. Right now we follow <strong>{_ab_n} games</strong>: {_ab_d} with an exact date, the rest with a season or year, and {_ab_del} that have already been delayed. Every game has its own page with the date, platforms, developer, a live countdown and its full date history.</p>
-<h2>Who runs DayOneDrop</h2><p>DayOneDrop is a small independent publisher that also runs the GTA 6 guide <a href="https://neoncoast.org/" rel="noopener">NeonCoast</a>. We are not owned by, paid by or linked to any game publisher, platform holder or store.</p>
+<h2>Who runs DayOneDrop</h2><p>DayOneDrop is built and run by <a href="https://www.zawntechnologies.com/work-our-content-sites.html" rel="noopener">ZAWN Technologies</a>, a software company in Lahore, Pakistan, that has been building websites and apps since 2014. The same team runs the GTA 6 guide <a href="https://neoncoast.org/" rel="noopener">NeonCoast</a>. We are not owned by, paid by or linked to any game publisher, platform holder or store.</p>
 <h2 id="editorial">How we check every date (editorial policy)</h2>
 <ul>
 <li><strong>Two-source rule.</strong> A date goes on the site only when the publisher or developer announces it, or at least two trusted gaming news outlets report it.</li>
