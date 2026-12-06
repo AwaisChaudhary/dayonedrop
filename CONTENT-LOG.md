@@ -890,3 +890,10 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - THIN PAGES: none pruned. All 38 indexable pages are over 700 words of main text except /about and /privacy (excluded by rule).
 - Checked: node --check, preview + live build (sitemap 38), Playwright 1280/390 on /after-gta-6 (console + taste filters), /countdown (Switch 2 filter), /games-like-gta-6 (shares _arow), /tools: 0 errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/after-gta-6 https://getdayonedrop.com/countdown
+
+## 2026-12-07 AUDIT (daily technical SEO pass, 04:25 PKT; Monday weekly CWV check)
+- Found (seo_audit.py + extended checks, 146 files incl. games/, months/, platforms/ / 38 indexable, sitemap 38 URLs): 0 issues. No dup titles/descriptions, titles over 60, descriptions outside 120-160, pages under 3 internal links in, orphans, missing canonicals/H1/breadcrumbs, invalid JSON-LD, FAQ JSON-LD/visible FAQ mismatches, images missing alt/width/height, noindex pages in the sitemap, sitemap URLs without a file, og:url/canonical mismatches; robots.txt has a Sitemap line and no Disallow-all; sitemap.xml parses; canonicals clean and match sitemap URLs. Note: seo_audit.py only scans top-level and */index.html files; the extended check covered the 52 subfolder pages too (clean).
+- Fixed: no page changes needed.
+- Weekly 10 heaviest HTML incl. inline (KB): /calendar 225, /games 201, /games-without-release-date-2027 194, /games-by-genre-2027 193, / 191, /new-games-this-week 175, /platforms/pc 171, /rpgs-2027 163, /release-clashes-2027 163, /platforms/ps5 154. None over 300 KB: no trim needed.
+- Remaining / acceptable: /calendar webcal:// subscribe links show as 'broken' in the static audit (calendar feed protocol, files exist under feeds/).
+- IndexNow pending: none (no page changed).
