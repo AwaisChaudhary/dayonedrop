@@ -1229,3 +1229,51 @@
   var sv = null; try { sv = localStorage.getItem("dod-cal-p"); } catch (e) {}
   if (sv && chips.some(function (c) { return c.getAttribute("data-p") === sv; })) run(sv);
 })();
+
+/* After GTA 6: console + taste filter, countdown to the next matching pick (6 Dec 2026) */
+(function () {
+  var t = document.getElementById("ag-tool"), list = document.getElementById("ag-list");
+  if (!t || !list) return;
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var rows = $$(".row[data-plat]", list), sel = { p: "", m: "" };
+  var cnt = document.getElementById("ag-count"), none = document.getElementById("ag-none"), nx = document.getElementById("ag-next"), cd = document.getElementById("ag-cd"), cdw = document.getElementById("ag-cdw");
+  var run = function () {
+    var n = 0, first = null;
+    $$("#ag-plat .chip").forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-p") === sel.p ? "true" : "false"); });
+    $$("#ag-mood .chip").forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-m") === sel.m ? "true" : "false"); });
+    rows.forEach(function (r) {
+      var ok = (!sel.p || ("|" + r.getAttribute("data-plat") + "|").indexOf("|" + sel.p + "|") > -1) && (!sel.m || ("|" + r.getAttribute("data-mood") + "|").indexOf("|" + sel.m + "|") > -1);
+      r.hidden = !ok;
+      if (ok) { n++; if (!first && r.getAttribute("data-date")) first = r; }
+    });
+    if (cnt) cnt.textContent = n + (n === 1 ? " game" : " games");
+    if (none) none.hidden = n > 0;
+    if (cdw) cdw.hidden = !first;
+    if (first && nx) nx.textContent = first.getAttribute("data-title");
+    if (first && cd && window.DODcd) window.DODcd(cd, first.getAttribute("data-date"));
+  };
+  $$("#ag-plat .chip").forEach(function (c) { c.addEventListener("click", function () { sel.p = c.getAttribute("data-p"); try { localStorage.setItem("dod-cal-p", sel.p || "all"); } catch (e) {} run(); }); });
+  $$("#ag-mood .chip").forEach(function (c) { c.addEventListener("click", function () { sel.m = c.getAttribute("data-m"); run(); }); });
+  var sv = null; try { sv = localStorage.getItem("dod-cal-p"); } catch (e) {}
+  if (sv && sv !== "all" && $$("#ag-plat .chip").some(function (c) { return c.getAttribute("data-p") === sv; })) { sel.p = sv; run(); }
+})();
+
+/* Countdown: next 8 dated launches on one console (6 Dec 2026) */
+(function () {
+  var box = document.getElementById("cd-plat"), list = document.getElementById("cd-next-list");
+  if (!box || !list) return;
+  var chips = Array.prototype.slice.call(box.querySelectorAll(".chip")), rows = Array.prototype.slice.call(list.querySelectorAll(".row[data-plat]")), cnt = document.getElementById("cd-plat-count");
+  var run = function (p) {
+    var n = 0;
+    chips.forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-p") === p ? "true" : "false"); });
+    rows.forEach(function (r) {
+      var ok = (p === "all" || ("|" + r.getAttribute("data-plat") + "|").indexOf("|" + p + "|") > -1) && r.querySelector(".cd-days") && r.querySelector(".cd-days").textContent !== "Out now";
+      r.hidden = !(ok && n < 8); if (ok) n++;
+    });
+    if (cnt) cnt.textContent = p === "all" ? "" : (n ? "Next " + Math.min(n, 8) + " of " + n + " " + p + " launches in the next 90 days." : "No dated " + p + " launches in the next 90 days.");
+    try { localStorage.setItem("dod-cal-p", p); } catch (e) {}
+  };
+  chips.forEach(function (c) { c.addEventListener("click", function () { run(c.getAttribute("data-p")); }); });
+  var sv = null; try { sv = localStorage.getItem("dod-cal-p"); } catch (e) {}
+  run(sv && chips.some(function (c) { return c.getAttribute("data-p") === sv; }) ? sv : "all");
+})();

@@ -2792,41 +2792,86 @@ page("games-december-2026.html", f"Games Coming Out in December 2026: All {len(D
 # GTA 6 launched 19 Nov 2026 and is the biggest search topic in gaming; this page catches "what to play after GTA 6" / "games coming after GTA 6"
 # and points GTA players at the 2027 board. Built only from games.json facts (dates/platforms already 2-source checked). Sister site: neoncoast.org.
 AFTER_PICKS = [
-    ("stranger-than-heaven", "If you love GTA's crime stories"),
-    ("forza-horizon-6", "If you love driving around an open world"),
-    ("metro-2039", "If you want a tense shooter"),
-    ("tomb-raider-legacy-of-atlantis", "If you want a big action adventure"),
-    ("persona-4-revival", "If you want a long story with a mystery"),
-    ("fable", "If you want another huge world full of choices"),
-    ("exodus", "If you want a story-heavy sci-fi RPG"),
-    ("final-fantasy-vii-revelation", "If you want the year's biggest RPG finale"),
-    ("god-of-war-laufey", "If you want a blockbuster PlayStation exclusive"),
-    ("kingdom-hearts-iv", "If you want the long-awaited sequel"),
+    ("stranger-than-heaven", "If you love GTA's crime stories", "story"),
+    ("forza-horizon-6", "If you love driving around an open world", "world"),
+    ("until-dawn-2", "If you want a cinematic story where your choices decide who lives", "story"),
+    ("metro-2039", "If you want a tense shooter", "action"),
+    ("tomb-raider-legacy-of-atlantis", "If you want a big action adventure", "action"),
+    ("persona-4-revival", "If you want a long story with a mystery", "rpg"),
+    ("fable", "If you want another huge world full of choices", "world|rpg"),
+    ("007-first-light", "If you play on Switch 2 and want a cinematic spy story", "action|story"),
+    ("exodus", "If you want a story-heavy sci-fi RPG", "rpg"),
+    ("final-fantasy-vii-revelation", "If you want the year's biggest RPG finale", "rpg"),
+    ("god-of-war-laufey", "If you want a blockbuster PlayStation exclusive", "action"),
+    ("kingdom-hearts-iv", "If you want the long-awaited sequel", "rpg"),
 ]
+# Recovery quality pass 6 Dec 2026: console + taste filter, countdown to the next pick, wait table, date-aware December block.
+_AG_MOODS = [("", "Anything"), ("story", "Crime and story"), ("world", "Open world and driving"), ("action", "Action and shooting"), ("rpg", "Long RPGs")]
+_GTA6 = datetime.date(2026, 11, 19)
+_AG_TODAY = datetime.date.fromisoformat(UPDATED)
 _gby = {g["slug"]: g for g in GAMES}
-_picks = [(_gby[s], why) for s, why in AFTER_PICKS if s in _gby]
-def _arow(g, why):
+_picks_all = [(_gby[s], why, m) for s, why, m in AFTER_PICKS if s in _gby]
+_picks = [(g, why) for g, why, m in _picks_all if not g["date"] or g["date"] >= UPDATED]
+_ag_out = [g for g, why, m in _picks_all if g["date"] and g["date"] < UPDATED]
+_ag_dated = [g for g, _ in _picks if g["date"]]
+def _agd(g): return datetime.date.fromisoformat(g["date"])
+def _arow(g, why, m=""):
     t = f'<a href="{href("games/" + g["slug"] + ".html", 0)}">{e(g["title"])}</a>' if g["page"] else e(g["title"])
     plats = ", ".join(g["platforms"]) or "Platforms TBC"
-    return (f'<div class="row"><span><strong>{t}</strong><br><span class="muted">{e(why)}. {e(g.get("about") or "")}</span>'
+    return (f'<div class="row" data-plat="{e("|".join(g["platforms"]))}" data-mood="{m}" data-date="{g["date"] or ""}" data-title="{e(g["title"])}"><span><strong>{t}</strong><br><span class="muted">{e(why)}. {e(g.get("about") or "")}</span>'
             f'<br><span class="muted">{e(g.get("genre") or "")} · {e(plats)}</span></span><b>{e(nice_date(g))}</b></div>')
-_first = next((g for g, _ in _picks if g["date"]), None)
+_first = _ag_dated[0] if _ag_dated else None
+_ag_gap = (f'<div style="overflow-x:auto"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+           f'<th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">Release date</th><th style="padding:6px">Weeks after GTA 6</th><th style="padding:6px">Days from {e(nice_date({"date": UPDATED, "window": ""}))}</th></tr></thead><tbody>'
+           + "".join(f'<tr><td style="padding:6px;border-top:1px solid var(--rule)">{_gname(g)}</td><td style="padding:6px;border-top:1px solid var(--rule)">{e(nice_date(g))}</td>'
+                     f'<td class="mono" style="padding:6px;text-align:center;border-top:1px solid var(--rule)">{(_agd(g) - _GTA6).days // 7}</td>'
+                     f'<td class="mono" style="padding:6px;text-align:center;border-top:1px solid var(--rule)">{(_agd(g) - _AG_TODAY).days}</td></tr>' for g in _ag_dated)
+           + '</tbody></table></div>')
+_ag_feb = [g for g in _ag_dated if g["date"][:7] == "2027-02"]
+_ag_sw = [g for g, _ in _picks if "Switch 2" in g["platforms"]]
+_ag_ps = [g for g, _ in _picks if g["platforms"] == ["PS5"]]
+_dleft = [x for x in DEC26 if x[0] >= UPDATED]
+_dbig_left = [x for x in _dbig if x[0] >= UPDATED]
+_dbig_out = [x for x in _dbig if x[0] < UPDATED]
+_ag_quick = ((f"The next big game after GTA 6 is {_first['title']} on {nice_date(_first)}, {(_agd(_first) - _AG_TODAY).days} days away, then "
+              + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _ag_dated[1:4]) + ". " if _first else "")
+             + (f"February 2027 is the busiest stretch, with {len(_ag_feb)} of our picks in one month. " if len(_ag_feb) > 1 else "")
+             + (f"Before then, {len(_dleft)} more games still launch in December 2026" + (", led by " + " and ".join(x[1] for x in _dbig_left[:2]) if _dbig_left else "") + "." if _dleft else ""))
+_ag_chips = ('<div class="chips" id="ag-plat" role="group" aria-label="Console"><button class="chip" type="button" data-p="" aria-pressed="true">All consoles</button>'
+             + "".join(f'<button class="chip" type="button" data-p="{e(p)}" aria-pressed="false">{e(p)}</button>' for p in PLATS) + '</div>'
+             '<div class="chips" id="ag-mood" role="group" aria-label="What you liked" style="margin-top:10px">'
+             + "".join(f'<button class="chip" type="button" data-m="{k}" aria-pressed="{"true" if not k else "false"}">{e(l)}</button>' for k, l in _AG_MOODS) + '</div>')
+_ag_cd = ('<div class="cdw" id="ag-cdw"><span class="lbl">Countdown to <span id="ag-next">' + (e(_first["title"]) if _first else "") + '</span></span><div class="cd" id="ag-cd"' + (f' data-countdown="{_first["date"]}"' if _first else "") + '>'
+          '<div class="cd-unit"><span class="flaps" data-u="0"></span><span>Days</span></div><div class="cd-unit"><span class="flaps" data-u="1"></span><span>Hrs</span></div>'
+          '<div class="cd-unit"><span class="flaps" data-u="2"></span><span>Min</span></div><div class="cd-unit"><span class="flaps" data-u="3"></span><span>Sec</span></div></div></div>')
 after_body = (f'<header class="hero"><div class="wrap"><span class="kicker">After GTA 6</span>'
               f'<h1>What to play after GTA 6:<br><span class="amber">the big games of 2027.</span></h1>'
-              f'<p class="lead">Finished Leonida, or need a break? These are the biggest confirmed games coming next, in release order, with consoles and dates.</p>'
-              f'<p class="muted" style="margin:0">Last checked {e(UPDATED)}</p></div></header>'
-              f'<section><div class="wrap"><div class="out" style="margin-bottom:12px"><div class="row"><span><strong>Quick answer:</strong> the next big releases after GTA 6 are '
-              + ", ".join(f"{g['title']} ({nice_date(g)})" for g, _ in _picks[:4]) +
-              f'. The busiest stretch is February 2027. Before that, December 2026 brings {len(DEC26)} smaller launches, led by Monster Hunter Wilds on Switch 2 and Professor Layton.</span></div></div>'
-              f'<div class="sec-head"><h2>What are the next big games after GTA 6?</h2><span class="muted">{len(_picks)} picks</span></div>'
-              f'<div class="out" style="margin-bottom:28px">{"".join(_arow(g, w) for g, w in _picks)}</div>'
-              f'<div class="sec-head"><h2>Which of these can I play on my console?</h2></div><div class="out" style="margin-bottom:28px">'
+              f'<p class="lead">Finished Leonida, or need a break? These are the biggest confirmed games coming next, in release order. Filter by your console and by what you enjoyed most in GTA 6.</p>'
+              f'<p class="muted" style="margin:0">Last checked {e(UPDATED)} · {len(_picks)} picks · dates from publishers or two trusted outlets</p></div></header>'
+              f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_ag_quick)}</span></div></div>'
+              f'<div class="tool" id="ag-tool"><h2 style="font-size:1.5rem;margin-top:0">What should I play after GTA 6 on my console?</h2>'
+              f'<p class="muted">Tap your console, then what you liked most about GTA 6. The list and the countdown update, and your console is remembered on this device.</p>{_ag_chips}'
+              f'<p class="mono amber" id="ag-count" aria-live="polite" style="margin:12px 0 0">{len(_picks)} games</p>{_ag_cd}</div>'
+              f'<div class="sec-head" style="margin-top:28px"><h2>What are the next big games after GTA 6?</h2><span class="muted">{len(_picks)} picks</span></div>'
+              f'<div class="out" id="ag-list" style="margin-bottom:10px">{"".join(_arow(g, w, m) for g, w, m in _picks_all if g in [x for x, _ in _picks])}</div>'
+              f'<p class="empty" id="ag-none" hidden>None of our picks match that mix yet. Try another console or "Anything".</p>'
+              + (f'<p class="muted">Already out from this list: {", ".join(e(g["title"]) for g in _ag_out)}.</p>' if _ag_out else "")
+              + f'<div class="sec-head" style="margin-top:28px"><h2>How long is the wait after GTA 6 for each big game?</h2></div>'
+              f'<p>GTA 6 launched on 19 November 2026. The table counts the weeks from that day to each pick, and the days left from our last check. Games with only a window, like {e(", ".join(g["title"] for g, _ in _picks if not g["date"]) or "none")}, have no count yet.</p>{_ag_gap}'
+              f'<div class="sec-head" style="margin-top:28px"><h2>Which of these can I play on my console?</h2></div><div class="out" style="margin-bottom:12px">'
               + "".join(f'<div class="row"><span><a href="{href("platforms/" + s2 + ".html", 0)}">{e(l2)}</a><br><span class="muted">{e(", ".join(g["title"] for g, _ in _picks if p2 in g["platforms"]))}</span></span>'
                         f'<b>{sum(1 for g, _ in _picks if p2 in g["platforms"])} of {len(_picks)}</b></div>' for p2, s2, l2 in PLAT_PAGES_FOOT) +
-              f'</div><div class="sec-head"><h2>What comes out before 2027, in December 2026?</h2><span class="muted">{len(_dbig)} big ones</span></div>'
-              f'<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row"><span><strong>{e(x[1])}</strong><br><span class="muted">{e(", ".join(x[2]))}</span></span><b>{e(_dnice(x[0]))}</b></div>' for x in _dbig) + '</div>'
-              f'<p class="muted" style="margin-bottom:28px">All {len(DEC26)} December launches, with a console filter: <a href="{href("games-december-2026.html", 0)}">games coming out in December 2026</a>.</p>'
-              f'<div class="sec-head"><h2>Will there be a GTA 7?</h2></div>'
+              '</div>'
+              + (f'<p>Only on PS5 from this list: {", ".join(_gname(g) + " (" + e(nice_date(g)) + ")" for g in _ag_ps)}. ' if _ag_ps else "<p>")
+              + f'Forza Horizon 6 is already out on Xbox Series X|S and PC, so the date above is the PS5 version.</p>'
+              f'<div class="sec-head" style="margin-top:28px"><h2>What should I play after GTA 6 on Switch 2?</h2></div>'
+              f'<p>GTA 6 is not on Switch 2, but {len(_ag_sw)} of these picks are: {", ".join(_gname(g) + " (" + e(nice_date(g)) + ")" for g in _ag_sw)}. '
+              f'For the full Switch 2 lineup, see the <a href="{href("platforms/switch-2.html", 0)}">Switch 2 games of 2027</a>.</p>'
+              f'<div class="sec-head" style="margin-top:28px"><h2>What comes out before 2027, in December 2026?</h2><span class="muted">{len(_dbig_left)} big ones left</span></div>'
+              + (f'<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row" data-plat="{e("|".join(x[2]))}"><span><strong>{e(x[1])}</strong><br><span class="muted">{e(", ".join(x[2]))}</span></span><b>{e(_dnice(x[0]))}</b></div>' for x in _dbig_left) + '</div>' if _dbig_left else '<p>The big December 2026 launches are all out now.</p>')
+              + (f'<p class="muted">Already out this month: {", ".join(e(x[1]) + " (" + e(_dnice(x[0])) + ")" for x in _dbig_out)}.</p>' if _dbig_out else "")
+              + f'<p class="muted" style="margin-bottom:28px">All {len(DEC26)} December launches, with a console filter: <a href="{href("games-december-2026.html", 0)}">games coming out in December 2026</a>.</p>'
+              f'<div class="sec-head" style="margin-top:28px"><h2>Will there be a GTA 7?</h2></div>'
               f'<p>Not announced. Rockstar and Take-Two have not named a GTA 7, a date or a setting. GTA 6 itself took over ten years after GTA 5 (2013), so any sequel is many years away. '
               f'Asked about GTA 7 on GTA 6\'s launch day (19 November 2026), Take-Two boss Strauss Zelnick said: "Once you get through several hundred hours of the most incredible fun you\'ve ever heard, ask the question again." '
               f'Anything you read about GTA 7 right now is a rumour.</p>'
@@ -2857,18 +2902,20 @@ after_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Afte
               f'<li><a href="{href("calendar.html", 0)}">2027 release calendar</a> and the <a href="{href("index.html", 0)}#board">departures board</a> for countdowns</li></ul></div></section>')
 after_faq = [
     ("What should I play after GTA 6?", "If you liked the crime story, look at Stranger Than Heaven from the makers of Like a Dragon. For open-world driving, Forza Horizon 6 comes to PS5. For a huge world full of choices, Fable. The full list with dates is above."),
-    ("What is the next big game after GTA 6?", (f"{_first['title']}, on {nice_date(_first)}, is the first big release on our list." if _first else "See the list above for dates.")),
+    ("What is the next big game after GTA 6?", (f"{_first['title']}, on {nice_date(_first)}, is the next big release on our list, {(_agd(_first) - _AG_TODAY).days} days from {nice_date({'date': UPDATED, 'window': ''})}." if _first else "See the list above for dates.")),
+    ("How long do I have to wait after GTA 6 for the next big game?", (f"GTA 6 launched on 19 November 2026 and {_first['title']} follows on {nice_date(_first)}, {(_agd(_first) - _GTA6).days // 7} weeks later. " if _first else "") + (f"February 2027 then brings {len(_ag_feb)} big launches: " + ", ".join(g['title'] for g in _ag_feb) + "." if _ag_feb else "")),
+    ("What should I play after GTA 6 on Switch 2?", "GTA 6 is not on Switch 2. From our list, these are: " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _ag_sw) + "."),
     ("Which games after GTA 6 are coming to PS5?", ", ".join(f"{g['title']} ({nice_date(g)})" for g, _ in _picks if "PS5" in g["platforms"]) + "."),
     ("Is there a crime game like GTA coming in 2027?", "Stranger Than Heaven, from the Like a Dragon studio, is a crime drama dated " + (nice_date(_gby["stranger-than-heaven"]) if "stranger-than-heaven" in _gby else "for 2027") + ". It is the closest story match to GTA on our 2027 list."),
     ("Will there be a GTA 7?", "Rockstar has not announced GTA 7. There is no date, setting or official confirmation, so any GTA 7 news right now is a rumour."),
     ("What is Rockstar's next game after GTA 6?", "Rockstar has not announced one. Red Dead Redemption 3 and other sequels are unconfirmed. GTA 6's online mode is not announced either; Bloomberg reported it is expected in 2027."),
     ("When does GTA 6 Online come out?", "Rockstar has not announced GTA 6 Online. Bloomberg reported that multiplayer is expected in 2027."),
-    ("What games come out after GTA 6 in December 2026?", f"{len(DEC26)} confirmed games, including Dragon Quest Monsters: The Withered World (3 December), Monster Hunter Wilds on Switch 2 (4 December), Professor Layton and the New World of Steam (10 December) and the Path of Exile 2 1.0 launch (11 December)."),
+    ("What games come out after GTA 6 in December 2026?", (f"{len(_dleft)} confirmed games still launch in December 2026 after {nice_date({'date': UPDATED, 'window': ''})}" + (", including " + ", ".join(f"{x[1]} ({_dnice(x[0])})" for x in _dbig_left) if _dbig_left else "") + "." if _dleft else f"All {len(DEC26)} December 2026 games are out now.")),
     ("Is GTA 6 coming to PC?", "Not yet. Rockstar has not announced a PC version or date. GTA 6 launched on PS5 and Xbox Series X|S on 19 November 2026."),
     ("Can you still play GTA 5 after GTA 6 comes out?", "Yes. GTA 5 is still on sale and GTA Online is still online. Take-Two has said it will keep supporting GTA Online after GTA 6, and no shutdown date has been announced."),
 ]
-page("after-gta-6.html", "What to Play After GTA 6: The Next Big Games (2027) | DayOneDrop",
-     "Finished GTA 6? The big games coming next, from December 2026 into 2027, plus: will there be a GTA 7, what Rockstar does next and GTA 6 on PC.",
+page("after-gta-6.html", "What to Play After GTA 6: Next Big Games by Console (2027)",
+     (f"Finished GTA 6? {len(_picks)} big games coming next, filtered by console and taste, with a countdown to {_first['title']}. Plus GTA 7 and GTA 6 Online news." if _first else "Finished GTA 6? The big games coming next, by console.")[:160],
      after_body, 0, after_faq, crumbs=[("Home", DOMAIN + "/"), ("After GTA 6", canon("after-gta-6.html"))])
 
 
@@ -4222,7 +4269,7 @@ _cd_quick = (f"The next 2027 game on our board is {_cd_first['title']} on {nice_
              f"The next big one is {_cd_firstbig['title']} on {nice_date(_cd_firstbig)} ({_cd_days(_cd_firstbig)} days). Pick any game below for a live timer to launch day in your own time zone.")
 _cd_opts = "".join(f'<option value="{e(g["slug"])}">{e(g["title"])} ({e(short_date(g))})</option>' for g in _cd_up)
 def _cdrow(g):
-    return (f'<div class="row" data-cd-date="{g["date"]}"><span><strong>{_gname(g)}</strong><br><span class="muted">{e(nice_date(g))} · {e(", ".join(g["platforms"]))}</span></span>'
+    return (f'<div class="row" data-cd-date="{g["date"]}" data-plat="{e("|".join(g["platforms"]))}"><span><strong>{_gname(g)}</strong><br><span class="muted">{e(nice_date(g))} · {e(", ".join(g["platforms"]))}</span></span>'
             f'<b class="cd-days">{_cd_days(g)} days</b></div>')
 _cd_ms = collections.OrderedDict()
 for g in _cd_up: _cd_ms.setdefault(g["date"][:7], []).append(g)
@@ -4230,6 +4277,20 @@ _cd_mtbl = ('<div style="overflow-x:auto"><table class="gen-table" style="width:
             '<th style="padding:6px">Games</th><th style="text-align:left;padding:6px">First launch</th><th style="padding:6px">Days to go</th></tr></thead><tbody>'
             + "".join(f'<tr><td {_tc}>{e(MONTHS[int(k[5:]) - 1])} {k[:4]}</td><td class="mono" {_tc[:-1]};text-align:center">{len(v)}</td><td {_tc}>{e(v[0]["title"])}</td><td class="mono" {_tc[:-1]};text-align:center">{_cd_days(v[0])}</td></tr>' for k, v in _cd_ms.items())
             + '</tbody></table></div>')
+# Recovery quality pass 6 Dec 2026: console filter on "next game", per-console next-launch table, launches in the next 30/90 days.
+_cd_pn = {p: [g for g in _cd_up if p in g["platforms"]] for p in PLATS}
+_cd_30 = [g for g in _cd_up if _cd_days(g) <= 60]
+_cd_90 = [g for g in _cd_up if _cd_days(g) <= 90]
+_cd_ptbl = ('<div style="overflow-x:auto"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Console</th>'
+            '<th style="text-align:left;padding:6px">Next game</th><th style="padding:6px">Days to go</th><th style="padding:6px">Next 60 days</th><th style="padding:6px">Next 90 days</th></tr></thead><tbody>'
+            + "".join(f'<tr><td {_tc}><a href="{href("platforms/" + s2 + ".html", 0)}">{e(l2)}</a></td><td {_tc}>' + (f'{_gname(_cd_pn[p][0])} ({e(nice_date(_cd_pn[p][0]))})' if _cd_pn[p] else "None dated") + '</td>'
+                      f'<td class="mono" {_tc[:-1]};text-align:center">{_cd_days(_cd_pn[p][0]) if _cd_pn[p] else "-"}</td>'
+                      f'<td class="mono" {_tc[:-1]};text-align:center">{sum(1 for g in _cd_pn[p] if _cd_days(g) <= 60)}</td>'
+                      f'<td class="mono" {_tc[:-1]};text-align:center">{sum(1 for g in _cd_pn[p] if _cd_days(g) <= 90)}</td></tr>' for p, s2, l2 in PLAT_PAGES_FOOT)
+            + '</tbody></table></div>')
+_cd_chips = ('<div class="chips" id="cd-plat" role="group" aria-label="Console"><button class="chip" type="button" data-p="all" aria-pressed="true">All consoles</button>'
+             + "".join(f'<button class="chip" type="button" data-p="{e(p)}" aria-pressed="false">{e(p)}</button>' for p in PLATS) + '</div>')
+_cd_quick += f" {len(_cd_30)} dated games launch in the next 60 days and {len(_cd_90)} in the next 90."
 cd_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Tool · live countdown</span>'
            f'<h1>Game release countdown:<br><span class="amber">how long until launch day?</span></h1>'
            f'<p class="lead">A live split-flap timer for any dated game of 2027, down to the second, in your own time zone. Pick a game, then copy the link to share that countdown.</p>'
@@ -4246,8 +4307,12 @@ cd_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Tool ·
            f'<a class="btn line sm" id="cd-guide" href="#" hidden data-base="{"games/" if PREVIEW else "/games/"}" data-ext="{".html" if PREVIEW else ""}">Game guide</a>'
            f'<button class="btn line sm" type="button" id="cd-star">☆ Add to my list</button></div></div></div></div></section>'
            + AD.format("cd-mid") +
-           f'<section><div class="wrap"><div class="sec-head"><h2>What is the next game coming out?</h2></div>'
-           f'<div class="out" style="margin-bottom:10px">{"".join(_cdrow(g) for g in _cd_up[:8])}</div>'
+           f'<section><div class="wrap"><div class="sec-head"><h2>What is the next game coming out on my console?</h2></div>'
+           f'<p class="muted">Tap your console to see the next 8 dated launches you can play. Your choice is remembered on this device.</p>{_cd_chips}'
+           f'<div class="out" id="cd-next-list" style="margin:14px 0 10px">{"".join(_cdrow(g) for g in _cd_90 or _cd_up[:8])}</div>'
+           f'<p class="mono amber" id="cd-plat-count" aria-live="polite" style="margin:0 0 10px"></p>'
+           f'<div class="sec-head" style="margin-top:28px"><h2>When is the next PS5, Xbox, PC and Switch 2 game?</h2></div>'
+           f'<p>Day counts from {e(nice_date({"date": UPDATED, "window": ""}))}. Each console page has the full 2027 list with a month table.</p>{_cd_ptbl}'
            f'<div class="sec-head" style="margin-top:28px"><h2>How many days until the big games of 2027?</h2><span class="muted">{len(_cd_big)}</span></div>'
            f'<div class="out" style="margin-bottom:10px">{"".join(_cdrow(g) for g in _cd_big)}</div>'
            f'<p class="muted">Day counts update live on this page. Games with only a season or “2027” have no timer yet: see <a href="{href("games-without-release-date-2027.html", 0)}">2027 games with no release date</a>.</p>'
@@ -4264,6 +4329,9 @@ cd_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Tool ·
 cd_faq = [
     ("What is the next game coming out?", f"{_cd_first['title']} on {nice_date(_cd_first)}."),
     ("How many days until the next big 2027 game?", f"{_cd_days(_cd_firstbig)} days from {nice_date({'date': UPDATED, 'window': ''})}: {_cd_firstbig['title']} launches on {nice_date(_cd_firstbig)}."),
+    ("When is the next PS5 game coming out?", (f"{_cd_pn['PS5'][0]['title']} on {nice_date(_cd_pn['PS5'][0])}, {_cd_days(_cd_pn['PS5'][0])} days from {nice_date({'date': UPDATED, 'window': ''})}." if _cd_pn['PS5'] else "No dated PS5 game yet.")),
+    ("When is the next Switch 2 game coming out?", (f"{_cd_pn['Switch 2'][0]['title']} on {nice_date(_cd_pn['Switch 2'][0])}, {_cd_days(_cd_pn['Switch 2'][0])} days from {nice_date({'date': UPDATED, 'window': ''})}." if _cd_pn['Switch 2'] else "No dated Switch 2 game yet.")),
+    ("How many games come out in the next 90 days?", f"{len(_cd_90)} dated games on our board launch within 90 days of {nice_date({'date': UPDATED, 'window': ''})}, {len(_cd_30)} of them within 60 days."),
     ("When does the countdown end?", "At midnight on release day in your own time zone. Some games unlock at a fixed global time instead; the game guide says when the publisher confirms one."),
     ("Can I share a game countdown?", "Yes. Pick the game and tap 'Copy link to this countdown'. The link opens with that game selected."),
     ("Is there a countdown for games without a date?", "No. A timer starts only when the publisher confirms an exact day. Undated 2027 games are listed on our 'no release date yet' page."),
