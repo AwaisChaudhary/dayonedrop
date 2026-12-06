@@ -1937,6 +1937,25 @@ _gen_und = {k: [g for g in _gen[k] if not g["date"]] for k in _gen}
 _race = [g for g in GAMES if "racing" in (g.get("genre") or "").lower() or "truck" in (g.get("genre") or "").lower()]
 _sport_race = ("we track " + _and([f'{_gname(g)} ({e(nice_date(g))}, {e(", ".join(g["platforms"]))})' for g in _race]) + ".") if _race else "nothing is dated yet."
 _gen_quick += f" No yearly sports series (FC, Madden, NBA 2K) has a 2027 date yet."
+# 6 Dec 2026 quality pass: computed sports / cozy lines (were hand-written and went stale) + genre-by-month table.
+_GS = {g["slug"]: g for g in GAMES}
+_sports = [g for g in GAMES if "sport" in (g.get("genre") or "").lower()]
+_sports_txt = _and([f'{_gname(g)} ({e(nice_date(g))}, {e(", ".join(g["platforms"]))})' for g in sorted(_sports, key=_gsort)]) if _sports else "none yet"
+_sports_plain = "; ".join(f'{g["title"]} ({nice_date(g)}, {", ".join(g["platforms"])})' for g in sorted(_sports, key=_gsort))
+_COZY = ["emberville", "dungeons-and-dragons-long-rest-tavern", "witchbrook", "lets-build-a-dungeon", "atelier-karia", "acornia-mirror-worlds", "grave-seasons", "everbloom", "neverway"]
+_cozy = sorted([_GS[s] for s in _COZY if s in _GS], key=_gsort)
+_cozy_txt = _and([f'{_gname(g)} ({e(nice_date(g))}, {e(", ".join(g["platforms"]))})' for g in _cozy])
+_cozy_plain = ", ".join(f'{g["title"]} ({nice_date(g)})' for g in _cozy)
+_gm_months = [m for m in range(1, 13) if sum(1 for g in GAMES if g["date"] and g["month"] == m) >= 3][:6]
+_gm_cnt = {k: {m: sum(1 for g in _gen[k] if g["date"] and g["month"] == m) for m in _gm_months} for k in _gen}
+_gm_tbl = ('<div style="overflow-x:auto"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Genre</th>'
+           + "".join(f'<th style="padding:6px">{MONTHS[m-1][:3]}</th>' for m in _gm_months) + '</tr></thead><tbody>'
+           + "".join(f'<tr><td style="padding:6px;border-top:1px solid var(--rule)"><a href="#{k}">{e(_gen_meta[k][0])}</a></td>'
+                     + "".join(f'<td style="padding:6px;text-align:center;border-top:1px solid var(--rule)" class="mono">{_gm_cnt[k][m] or "-"}</td>' for m in _gm_months) + '</tr>' for k in _gen)
+           + '</tbody></table></div>') if _gm_months else ""
+_gm_best = {m: max(_gen, key=lambda k: _gm_cnt[k][m]) for m in _gm_months}
+_gm_line = "; ".join(f'{MONTHS[m-1]}: {_gen_meta[_gm_best[m]][1]} ({_gm_cnt[_gm_best[m]][m]})' for m in _gm_months if _gm_cnt[_gm_best[m]][m])
+_gm_ex = {k: max(((p, sum(1 for g in _gen[k] if g["platforms"] == [p])) for p in PLATS), key=lambda t: t[1]) for k in _gen}
 gen_body = (f'<header class="hero"><div class="wrap"><span class="kicker">By genre</span>'
             f'<h1>2027 games by genre:<br><span class="amber">horror, shooters, RPGs and more.</span></h1>'
             f'<p class="lead">Looking for a scary game, a new shooter or a platformer to play in 2027? Every game we track, sorted by genre, in release order, with a filter for your console.</p>'
@@ -1958,10 +1977,15 @@ gen_body = (f'<header class="hero"><div class="wrap"><span class="kicker">By gen
             f'<div class="sec-head" style="margin-top:28px"><h2>Which 2027 games have no exact date yet, by genre?</h2></div><ul>'
             + "".join(f'<li>{e(_gen_meta[k][0])}: {", ".join(_gname(g) for g in _gen_und[k])}</li>' for k in _gen if _gen_und[k]) + '</ul>'
             f'<div class="sec-head" style="margin-top:28px"><h2>Are there any sports games coming out in 2027?</h2></div>'
-            f'<p>Only party golf so far: Super Battle Golf comes to Switch 2 on 25 March 2027, and Golf With Your Friends 2 is due in 2027 with no date. No yearly sports series (football, soccer, basketball) has a 2027 edition dated yet. Football Manager 27 already came out on 10 November 2026. EA\'s current editions came out in 2026: College Football 27 on 9 July 2026 (PS5, Xbox Series X|S, PC) and EA Sports FC 27 on 25 September 2026 (also on Switch 2). The yearly 2027 editions are normally revealed a few months before launch, so expect news in spring and summer 2027.</p>'
+            f'<p>Only party sports games so far: {_sports_txt}. No yearly sports series (football, soccer, basketball) has a 2027 edition dated yet. Football Manager 27 already came out on 10 November 2026. EA\'s current editions came out in 2026: College Football 27 on 9 July 2026 (PS5, Xbox Series X|S, PC) and EA Sports FC 27 on 25 September 2026 (also on Switch 2). The yearly 2027 editions are normally revealed a few months before launch, so expect news in spring and summer 2027.</p>'
             f'<p>For racing and driving games, {_sport_race} See <a href="{href("racing-games-2027.html", 0)}">every racing game of 2027</a>, or <a href="{href("games-like-forza-horizon.html", 0)}">games like Forza Horizon</a> to play now.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>What cozy games come out in 2027?</h2></div>'
-            f'<p>Emberville (7 January, PC Early Access), Witchbrook (28 January, every platform and Game Pass), Atelier Karia (25 February) and Grave Seasons (9 March), with the horror life sim Neverway later in 2027. Stardew Valley\'s 1.7 update is expected in 2027 with no date. Everbloom (spring) and a D&amp;D tavern sim are due too: see <a href="{href("cozy-games-2027.html", 0)}">every cozy game of 2027</a>, or <a href="{href("games-like-stardew-valley.html", 0)}">games like Stardew Valley</a> for a cozy game finder.</p>'
+            f'<p>The calmer life, farming and building games of 2027, in release order: {_cozy_txt}. Emberville starts in PC Early Access, Witchbrook is also on Game Pass on day one, and Neverway is a horror twist on the life sim. Stardew Valley\'s 1.7 update is expected in 2027 with no date. For more, see <a href="{href("cozy-games-2027.html", 0)}">every cozy game of 2027</a>, or <a href="{href("games-like-stardew-valley.html", 0)}">games like Stardew Valley</a> for a cozy game finder.</p>'
+            + (f'<div class="sec-head" style="margin-top:28px"><h2>Which genres are busiest in each month of 2027?</h2></div>'
+               f'<p class="muted">Games with an exact date, per genre and month (months with three or more dated games). Biggest genre each month: {e(_gm_line)}.</p>{_gm_tbl}' if _gm_tbl else "")
+            + f'<div class="sec-head" style="margin-top:28px"><h2>Which genres are only on one console in 2027?</h2></div>'
+            f'<p>Most 2027 games launch on several consoles at once. For each genre, this is the console with the most games that are announced only for it so far (mostly PC-only indies and Switch 2 exclusives): '
+            + "; ".join(f'{e(_gen_meta[k][0])}: {n} only on {e(p)}' for k, (p, n) in _gm_ex.items() if n) + f'. See <a href="{href("exclusives-2027.html", 0)}">every 2027 console exclusive</a> for the full list.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>Related pages and tools</h2></div><ul>'
             f'<li><a href="{href("horror-games-2027.html", 0)}">Every horror game of 2027</a>, with a console filter and countdown</li>'
             f'<li><a href="{href("fighting-games-2027.html", 0)}">Every fighting game of 2027</a>: Melty Blood, Xenoverse 3, Virtua Fighter</li>'
@@ -2008,8 +2032,9 @@ gen_faq = [("What genre has the most games in 2027?", _gen_quick)]
 for _k in _gen:
     _n, _low = _gen_meta[_k]
     gen_faq.append((f"What {_low} are coming out in 2027?", f"We track {len(_gen[_k])}: " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _gen[_k]) + "."))
-gen_faq.append(("Are there any sports games coming out in 2027?", "Only party golf so far: Super Battle Golf (25 March 2027, Switch 2) and Golf With Your Friends 2 (2027). The 2027 editions of EA Sports FC, Madden and NBA 2K have not been announced."))
-gen_faq.append(("What cozy games come out in 2027?", "Emberville (7 January, PC Early Access), Witchbrook (28 January), Atelier Karia (25 February), Grave Seasons (9 March) and Neverway (2027)."))
+gen_faq.append(("Are there any sports games coming out in 2027?", f"Only party sports games so far: {_sports_plain}. The 2027 editions of EA Sports FC, Madden and NBA 2K have not been announced; EA Sports FC 27 already came out on 25 September 2026."))
+gen_faq.append(("What cozy games come out in 2027?", f"{_cozy_plain}."))
+if _gm_line: gen_faq.append(("Which genre has the most games in each month of 2027?", _gm_line + "."))
 gen_faq.append(("What is the next 2027 game in each genre?", "; ".join(f"{_gen_meta[k][0]}: {_gen_next[k]['title']} ({nice_date(_gen_next[k])})" for k in _gen if _gen_next[k]) + "."))
 gen_faq.append(("Which genre has the most 2027 games on Switch 2?", f"{_gen_meta[_gen_top['Switch 2']][0]}, with {sum(1 for g in _gen[_gen_top['Switch 2']] if 'Switch 2' in g['platforms'])} games."))
 page("games-by-genre-2027.html", "Upcoming Games 2027 by Genre: Horror, Shooters, RPGs, Sports | DayOneDrop",

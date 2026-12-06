@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "games": [
   {
    "slug": "armatus",
@@ -4949,13 +4949,17 @@
      "text": "Closed Network Test on Switch 2 for selected Nintendo Switch Online members."
     },
     {
+     "when": "24 Aug 2026",
+     "text": "Previews from the network test (Nintendo Life, GamesRadar, PC Gamer) report lag, disconnections and balance problems."
+    },
+    {
      "when": "29 Oct 2026",
      "text": "Delayed from 2026 to 2027 for final adjustments to rules and balancing."
     }
    ],
    "seo_title": "The Duskbloods Release Date, 2027 Delay and Switch 2",
    "qa_note": "It was planned for 2026, but FromSoftware moved it to 2027 on 29 October 2026 to finish adjusting its game rules and balance. It is an online PvPvE game for up to 8 players.",
-   "sources": "FromSoftware (official X post, via Shacknews 29 Oct 2026), Nintendo Creator's Voice interview (via RPG Site), VGC, Game Informer, GamingBolt, Kotaku",
+   "sources": "FromSoftware (official X post, via Shacknews 29 Oct 2026), Nintendo Creator's Voice interview (via RPG Site), VGC, Game Informer, GamingBolt, Kotaku, Nintendo Life, GamesRadar, PC Gamer (network test previews, Aug 2026)",
    "faq": [
     [
      "Why was The Duskbloods delayed?",
@@ -4980,7 +4984,95 @@
     [
      "Do I need Nintendo Switch Online to play The Duskbloods?",
      "The 2026 network test needed Nintendo Switch Online. Nintendo has not said yet whether the full game will, but online play on Switch 2 normally does."
+    ],
+    [
+     "What was in The Duskbloods network test?",
+     "Six playable Bloodsworn, one map (Lowarno City) and online matches of up to 8 players that ended in a last-player-standing final between three players."
+    ],
+    [
+     "Did The Duskbloods network test have problems?",
+     "Yes. Previews reported disconnections, slow matchmaking, frame rate dips and input lag, and called the final player-versus-player round unbalanced. FromSoftware later delayed the game to 2027 for balancing."
     ]
+   ],
+   "sections": [
+    {
+     "h": "What was in The Duskbloods network test?",
+     "p": "The Closed Network Test on Switch 2 in August 2026 was a small slice of the game. Previews from Game Informer, Nintendo Life, GamesRadar and PC Gamer describe the same build.",
+     "rows": [
+      [
+       "Bloodsworn",
+       "6 playable characters (more are promised at launch)"
+      ],
+      [
+       "Map",
+       "1 map, Lowarno City"
+      ],
+      [
+       "Match size",
+       "Up to 8 players"
+      ],
+      [
+       "How a match runs",
+       "Timed rounds that knock players out, then a final arena between the last three, where the last player standing wins"
+      ],
+      [
+       "Teaming up",
+       "Players could form short alliances in the early rounds; alliances end before the final fight"
+      ],
+      [
+       "Combat",
+       "Every Bloodsworn has a close-range and a ranged attack, plus blood powers to heal and turn enemies"
+      ],
+      [
+       "Build options",
+       "None in the test: each character had fixed skills"
+      ]
+     ]
+    },
+    {
+     "h": "Why was The Duskbloods delayed to 2027?",
+     "p": "FromSoftware's own reason was final adjustments to game rules and balancing. The delay came about two months after the network test, where previews reported connection and balance problems.",
+     "rows": [
+      [
+       "Network",
+       "Disconnections and slow matchmaking were reported (Nintendo Life)"
+      ],
+      [
+       "Performance",
+       "Frame rate dips and hit registration problems from latency (GamesRadar); input lag in docked and handheld play (PC Gamer)"
+      ],
+      [
+       "Balance",
+       "Reviewers found the final player-versus-player round messy and the risk of fighting other players high for little reward (GamesRadar, PC Gamer)"
+      ],
+      [
+       "Official reason",
+       "\"Final adjustments to game rules and balancing\" (FromSoftware, 29 Oct 2026)"
+      ]
+     ]
+    },
+    {
+     "h": "When will The Duskbloods get a release date?",
+     "p": "Not yet. FromSoftware and Nintendo only say 2027, with no month. Nintendo usually gives Switch 2 dates in a Nintendo Direct, so a date is most likely to arrive there; nothing has been confirmed for The Game Awards on 10 December 2026. We update this page the day a date is announced.",
+     "rows": [
+      [
+       "Release window",
+       "2027"
+      ],
+      [
+       "Last official update",
+       "29 Oct 2026 (delay)"
+      ],
+      [
+       "Price",
+       "Not announced"
+      ],
+      [
+       "Pre-orders",
+       "Not open"
+      ]
+     ]
+    }
    ]
   },
   {
