@@ -921,3 +921,9 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - THIN PAGES: none pruned (indexable set unchanged since this morning's check: all over ~400 words except /about and /privacy, which are excluded).
 - Checks: node --check OK; Playwright 1280/390 on index + tools: 0 page errors, 0 overflow. Sitemap still 38 URLs.
 - IndexNow pending https://getdayonedrop.com/ https://getdayonedrop.com/tools
+
+## 2026-12-08 AUDIT (daily technical SEO pass, 04:15 PKT)
+- Found (seo_audit.py + extended checks, 94 files / 38 indexable, sitemap 38 URLs): 0 new issues. No duplicate titles/descriptions, no titles over 60, no pages with fewer than 3 internal links in, no images missing alt/width/height, FAQPage JSON-LD questions all visible, BreadcrumbList on every indexable page except home, robots.txt + sitemap.xml valid, no noindex on a sitemap URL, every indexable page in the sitemap, canonicals clean and on the right host.
+- Fixed: nothing needed.
+- Remaining / acceptable: /calendar webcal:// subscribe links show as 'broken' in the static audit (feeds exist under /feeds/). Other noindex pages are the deliberate recovery mode.
+- Checks: Playwright 390px / and /calendar: no page errors, no horizontal overflow.
