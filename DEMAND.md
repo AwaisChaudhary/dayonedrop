@@ -1,3 +1,10 @@
+## COMPETITOR WATCH 7 Dec 2026 (daily; vs Shacknews 2027 video games list (updated 6 Dec: 19 January + 13 February entries), Game Informer Jan-Mar gaps from 30 Nov re-checked)
+We have 154 tracked games (was 135 on 30 Nov), 94 html pages. Of Shacknews' 32 Jan-Feb 2027 entries we carry all but 4.
+1. GAP: Shacknews Jan 2027 titles we don't have: Broken Shell (14 Jan), Polyaris (19 Jan), Cat Secretary (20 Jan), Fallgrade (27 Jan). Plan: calendar rows in games.json only, each with a 2nd source (Steam or publisher page); no own pages (recovery mode).
+2. GAP: Game Informer Jan-Mar list still open from 30 Nov: Sovereign Tower, Grindworm, Calx, Fool King, ReVamp missing (Paper Shredder and Mr Magpie now added). Plan: same as 1.
+3. GAP: freshness signal. Shacknews shows 'Updated 6 Dec' at the top; /calendar should show a dated 'changed this week' line (WEEKLY FOCUS) so Google and AI tools see it is current.
+4. BETTER-THAN-THEM: Shacknews and Game Informer are long single lists with no filters, no calendar feed, no wishlist; we already have the .ics feeds. Next: 'My 2027' wishlist on /calendar that exports only the games you starred to your calendar (one tap), which nobody else offers.
+
 ## WEEKLY FOCUS 2026-12-07 (Monday scorecard) - READ FIRST
 Goal (Awais 7 Dec): >= 5,000 visitors a month on every site (see /home/claude/GOALS.md).
 Make /calendar the best 2027 release calendar page: verify every date against 2 sources, add 'changed this week' notes, and pitch it in the daily link batch; no new pages.
