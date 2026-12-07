@@ -609,6 +609,7 @@ def pass_card(g, depth):
 
 
 # ---------------- HOME ----------------
+BIG_WHY_SLUGS = {"stranger-than-heaven", "forza-horizon-6", "metroid-ravenous", "until-dawn-2", "metro-2039", "tomb-raider-legacy-of-atlantis", "persona-4-revival", "fable", "wo-long-2", "exodus", "final-fantasy-vii-revelation", "lords-of-the-fallen-ii", "spyro-a-realm-beyond", "god-of-war-laufey", "squadron-42", "kingdom-hearts-iv", "kirby-and-the-world-beyond", "pokemon-winds-and-waves", "xenoblade-genesis", "resident-evil-veronica", "dragon-ball-xenoverse-3", "mega-man-dual-override", "bloodstained-the-scarlet-engagement"}
 featured = [g for g in GAMES if g["page"]]
 def _hlink(g):
     return f'<a href="{href("games/" + g["slug"] + ".html", 0)}">{e(g["title"])}</a>' if g["page"] else e(g["title"])
@@ -622,6 +623,69 @@ _h_quick = (f"We track {len(GAMES)} games launching in 2027. The first is {_h_ne
 _h_quick += (f". {MONTHS[_h_busy]} is the busiest month with {_h_mc[_h_busy]} dated launches, {len(_h_delayed)} games have been delayed and "
              f"{len(_h_undated)} still have only a season or year.")
 _h_plat = [(p, sl, lg, sum(1 for g in GAMES if p in g["platforms"])) for p, sl, lg in PLAT_PAGES_FOOT]
+# --- home quality pass 7 Dec 2026 (recovery): "what changed this week", biggest-games table, FAQs computed from games.json ---
+import re as _hre
+_H_MON3 = {x[:3].lower(): i + 1 for i, x in enumerate(MONTHS)}
+def _h_hd(w):
+    """'3 Dec 2026' -> date; month-only or vaguer -> None (only exact days count for 'this week')."""
+    p = str(w).replace(",", " ").split()
+    try:
+        if len(p) == 3 and p[1][:3].lower() in _H_MON3: return datetime.date(int(p[2]), _H_MON3[p[1][:3].lower()], int(p[0]))
+    except ValueError:
+        return None
+    return None
+_h_today = datetime.date.fromisoformat(UPDATED)
+def _h_changes(days):
+    out = []
+    for g in GAMES:
+        for h in g.get("history") or []:
+            d = _h_hd(h.get("when", ""))
+            tx = h.get("text", "")
+            if d and _h_today - datetime.timedelta(days=days) <= d <= _h_today and _hre.search(r"delay|dated|date|window|moved|set for|brought forward|announced for", tx, _hre.I) \
+                    and not _hre.search(r"^(still|pre-order|nominated)|beta|showcase", tx, _hre.I):
+                out.append((d, g, h))
+    return sorted(out, key=lambda x: (x[0], x[1]["title"]), reverse=True)
+_h_days = 7
+_h_week = _h_changes(7)
+if len(_h_week) < 3:
+    _h_days, _h_week = 14, _h_changes(14)
+_h_wk_delays = [x for x in _h_week if "delay" in x[2]["text"].lower()]
+_h_wk_from = _h_today - datetime.timedelta(days=_h_days)
+_h_wk_lbl = f"{_h_wk_from.day} {MONTHS[_h_wk_from.month - 1][:3]} to {_h_today.day} {MONTHS[_h_today.month - 1][:3]} {_h_today.year}"
+_h_week_html = (f'<div class="sec-head" id="this-week"><h2>What changed on the 2027 release board this week?</h2>'
+    f'<p class="muted">{len(_h_week)} date changes from {e(_h_wk_lbl)}: {len(_h_week) - len(_h_wk_delays)} new dates or windows and {len(_h_wk_delays)} delays. Newest first.</p></div>'
+    f'<div class="out" style="margin-bottom:12px">'
+    + "".join(f'<div class="row"><span><strong>{_hlink(g)}</strong> <span class="muted">· {e(_plat_short(g))}</span><br><span class="muted">{e(h["text"])}</span></span>'
+              f'<b class="mono" style="white-space:nowrap">{d.day} {MONTHS[d.month - 1][:3]}</b></div>' for d, g, h in _h_week[:10])
+    + '</div>'
+    + (f'<p class="muted">Plus {len(_h_week) - 10} more. ' if len(_h_week) > 10 else '<p class="muted">')
+    + f'Every change from the last five weeks is on the <a href="{href("calendar.html", 0)}#changes">2027 calendar</a>, and delays are on the <a href="{href("delayed-games-2027.html", 0)}">delayed games list</a>.</p>') if _h_week else ""
+_h_big = sorted([g for g in GAMES if g["slug"] in BIG_WHY_SLUGS], key=lambda g: (g["date"] or "9999", g["month"] or 99, g["title"]))
+_h_big_d = [g for g in _h_big if g["date"] and g["date"] >= UPDATED]
+_h_big_u = [g for g in _h_big if not g["date"]]
+def _h_left(g):
+    n = (datetime.date.fromisoformat(g["date"]) - _h_today).days
+    return "today" if n == 0 else f"{n}d"
+_h_big_html = (f'<div class="sec-head" style="margin-top:28px"><h2>When do the biggest games of 2027 come out?</h2>'
+    f'<p class="muted">{len(_h_big_d)} of the {len(_h_big)} biggest 2027 games have an exact date (all 2027). Days left are counted from {e(UPDATED)}.</p></div>'
+    f'<div style="overflow-x:auto"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.95rem"><thead><tr>'
+    f'<th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">Consoles</th><th style="text-align:left;padding:6px">Date</th><th style="text-align:right;padding:6px">Left</th></tr></thead><tbody>'
+    + "".join(f'<tr><td style="padding:6px">{_hlink(g)}</td><td style="padding:6px">{e(_plat_short(g))}</td><td style="padding:6px;white-space:nowrap">{int(g["date"][8:])} {MONTHS[int(g["date"][5:7]) - 1][:3]}</td>'
+              f'<td style="padding:6px;text-align:right;white-space:nowrap">{_h_left(g)}</td></tr>' for g in _h_big_d)
+    + '</tbody></table></div>'
+    + (f'<p class="muted">Still without an exact date: ' + ", ".join(f'{_hlink(g)} ({e(g["window"])})' for g in _h_big_u) + '. ' if _h_big_u else '<p class="muted">')
+    + f'Rank your own top 10 on the <a href="{href("biggest-games-2027.html", 0)}">biggest games of 2027</a> page.</p>')
+_h_m2 = sorted(range(12), key=lambda i: -_h_mc[i])[:3]
+_h_busy_big = [g for g in _h_big_d if g["month"] == _h_busy + 1]
+_h_last_delay = None
+for _g in GAMES:
+    for _h in _g.get("history") or []:
+        _d = _h_hd(_h.get("when", ""))
+        if _d and _d <= _h_today and "delay" in _h.get("text", "").lower() and (_h_last_delay is None or _d > _h_last_delay[0]):
+            _h_last_delay = (_d, _g, _h)
+_h_next_big = _h_big_d[0] if _h_big_d else None
+if _h_next_big and _h_next and _h_next_big is not _h_next[0]:
+    _h_quick += f" The next big release is {_h_next_big['title']} on {nice_date(_h_next_big)}."
 _h_section = (f'<section><div class="wrap">'
     f'<div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_h_quick)}</span></div></div>'
     f'<p class="muted" style="margin:0 0 18px">Last checked {e(UPDATED)}</p>'
@@ -631,7 +695,7 @@ _h_section = (f'<section><div class="wrap">'
     + "".join(f'<div class="row"><span><a href="{href("platforms/" + sl + ".html", 0)}">{e(lg)}</a></span><b>{n} games</b></div>' for p, sl, lg, n in _h_plat)
     + f'<div class="row"><span><a href="{href("months/" + MONTH_SLUGS[_h_busy] + ".html", 0) if (_h_busy + 1) in month_pages_list() else href("calendar.html", 0)}">Busiest month: {MONTHS[_h_busy]} 2027</a></span><b>{_h_mc[_h_busy]} games</b></div>'
     + f'<div class="row"><span><a href="{href("delayed-games-2027.html", 0)}">Delayed so far</a></span><b>{len(_h_delayed)} games</b></div>'
-    + '</div></div></div></div></section>')
+    + '</div></div></div>' + _h_week_html + _h_big_html + '</div></section>')
 _h_related = (f'<section><div class="wrap"><div class="sec-head"><h2>Which tools help me plan 2027?</h2></div><ul>'
     f'<li><a href="{href("biggest-games-2027.html", 0)}">The biggest games of 2027, with a shareable top-10 maker</a></li>'
     f'<li><a href="{href("release-clashes-2027.html", 0)}">Release clash finder: which of my games land the same week?</a></li>'
@@ -670,15 +734,16 @@ home = f'''<header class="hero"><div class="wrap">
 {_h_related}'''
 home_faq = [
     ("How many games come out in 2027?", _h_quick),
-    ("What is the next big game release?", (f"The next game on our 2027 board is {_h_next[0]['title']} on {nice_date(_h_next[0])}, followed by " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _h_next[1:4]) + ".") if len(_h_next) > 3 else "See the departures board for the next launch."),
+    ("What is the next big game release?", ((f"The next big 2027 game is {_h_big_d[0]['title']} on {nice_date(_h_big_d[0])}, then " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _h_big_d[1:4]) + ". ") if len(_h_big_d) > 3 else "") + ((f"The first 2027 launch of any size on our board is {_h_next[0]['title']} on {nice_date(_h_next[0])}.") if _h_next else "See the departures board for the next launch.")),
     ("How many 2027 games are on PS5, Xbox, PC and Switch 2?", "So far: " + ", ".join(f"{n} on {lg}" for p, sl, lg, n in _h_plat) + ". Each console has its own page with the full list."),
-    ("What are the biggest games coming in 2027?", "The big names so far include Fable (23 February), Final Fantasy VII Revelation (8 April), God of War: Laufey (20 May), Tomb Raider: Legacy of Atlantis (12 February), Persona 4 Revival (18 February) and Exodus (7 April)."),
-    ("Why is February 2027 so busy?", "Many publishers picked February 2027, so Metro 2039, Tomb Raider: Legacy of Atlantis, Persona 4 Revival, Fable and more all land within a few weeks of each other."),
-    ("Can release dates change?", "Yes. God of War: Laufey already moved from February to May. We mark every game as on time, delayed or scheduled, and update the board when publishers announce changes."),
+    ("What are the biggest games coming in 2027?", "The biggest dated 2027 games are " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _h_big_d[:8]) + (". Still waiting for an exact date: " + ", ".join(g["title"] for g in _h_big_u[:4]) if _h_big_u else "") + "."),
+    ("What changed on the 2027 release calendar this week?", (f"{len(_h_week)} date changes from {_h_wk_lbl}, including " + "; ".join(f"{g['title']}: {h['text'].rstrip('.')}" for d, g, h in _h_week[:3]) + ".") if _h_week else "No release dates changed this week."),
+    ("Which month of 2027 has the most game releases?", f"{MONTHS[_h_busy]} 2027, with {_h_mc[_h_busy]} games on an exact date, then " + " and ".join(f"{MONTHS[i]} ({_h_mc[i]})" for i in _h_m2[1:]) + "." + (f" The biggest {MONTHS[_h_busy]} launches are " + (", ".join(g["title"] for g in _h_busy_big[:3]) + " and " + _h_busy_big[3]["title"] if len(_h_busy_big) > 3 else ", ".join(g["title"] for g in _h_busy_big)) + "." if _h_busy_big else "")),
+    ("Can release dates change?", f"Yes. {len(_h_delayed)} games on our board have been delayed so far, including God of War: Laufey, which moved from 16 February to 20 May 2027." + (f" The latest delay we logged: {_h_last_delay[1]['title']} ({_h_last_delay[0].day} {MONTHS[_h_last_delay[0].month - 1][:3]}), {_h_last_delay[2]['text'][0].lower() + _h_last_delay[2]['text'][1:].rstrip('.')}." if _h_last_delay else "") + " We update the board when publishers announce changes."),
     ("What time do games unlock?", "Most console games unlock at midnight local time on release day, but some publishers use one worldwide time. We add exact unlock times as soon as publishers share them."),
 ]
 page("index.html", "2027 Game Release Dates: Live Launch Board | DayOneDrop",
-     "Every big 2027 game release date on one live board: Fable, Final Fantasy VII Revelation, God of War Laufey and more, with countdowns and delay tracking.",
+     f"Every 2027 game release date on one live board: {len(GAMES)} games with countdowns, delays and what changed this week. Fable, FF7 Revelation, God of War Laufey."[:160],
      home, 0, home_faq,
      extra_ld={"@context": "https://schema.org", "@type": "ItemList", "name": "2027 game release dates",
                "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": g["title"] + " (" + nice_date(g) + ")"} for i, g in enumerate(GAMES)]})
@@ -867,7 +932,6 @@ _gi_undated = [g for g in _gi_all if not g["date"]]
 _gi_delayed = [g for g in GAMES if g["status"] == "delayed"]
 _gi_pc = {p: sum(1 for g in GAMES if p in g["platforms"]) for p, _s, _l in PLAT_PAGES_FOOT}
 _gi_all4 = [g for g in GAMES if all(p in g["platforms"] for p, _s, _l in PLAT_PAGES_FOOT)]
-BIG_WHY_SLUGS = {"stranger-than-heaven", "forza-horizon-6", "metroid-ravenous", "until-dawn-2", "metro-2039", "tomb-raider-legacy-of-atlantis", "persona-4-revival", "fable", "wo-long-2", "exodus", "final-fantasy-vii-revelation", "lords-of-the-fallen-ii", "spyro-a-realm-beyond", "god-of-war-laufey", "squadron-42", "kingdom-hearts-iv", "kirby-and-the-world-beyond", "pokemon-winds-and-waves", "xenoblade-genesis", "resident-evil-veronica", "dragon-ball-xenoverse-3", "mega-man-dual-override", "bloodstained-the-scarlet-engagement"}
 _gi_today = datetime.date.fromisoformat(UPDATED)
 _gi_next = [g for g in sorted(_gi_dated, key=lambda x: (x["date"], x["title"])) if datetime.date.fromisoformat(g["date"]) >= _gi_today][:10]
 _gi_quick = (f"We track {len(GAMES)} games coming in 2027: {len(_gi_dated)} have an exact release date and {len(_gi_undated)} only have a season or year. "
@@ -2586,7 +2650,7 @@ _busy_n = sum(1 for g in GAMES if g["month"] == _busy_m)
 tools = f'''<header class="hero"><div class="wrap"><span class="kicker">Tools</span><h1>Plan your<br><span class="amber">2027 gaming year.</span></h1>
 <p class="lead">Free tools to see what's coming to your console, keep track of the games you want, spot release clashes and find the busiest months.</p>
 <p class="muted" style="margin:0">Last checked {e(UPDATED)} · Full lists: {plat_links0}</p></div></header>
-<section><div class="wrap"><div class="out" style="margin-bottom:20px"><div class="row"><span><strong>Quick answer:</strong> we track {len(GAMES)} games for 2027. {MONTHS[_busy_m - 1]} is the busiest month with {_busy_n} launches. Pick your console below to see only your games, or use the <a href="{href("release-clashes-2027.html", 0)}">clash finder</a> to see which of them land the same week.</span></div></div></div></section>
+<section><div class="wrap"><div class="out" style="margin-bottom:20px"><div class="row"><span><strong>Quick answer:</strong> DayOneDrop's free tools cover the {len(GAMES)} games we track for 2027: pick your console below to see only your games, star games for a launch list with countdowns, check which of them land the same week in the <a href="{href("release-clashes-2027.html", 0)}">clash finder</a>, or add every date to your phone with the <a href="{href("calendar.html", 0)}#subscribe">calendar feeds</a>. {MONTHS[_busy_m - 1]} is the busiest month with {_busy_n} launches.</span></div></div></div></section>
 <section><div class="wrap grid" style="grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))">
 <div class="tool"><h2 style="font-size:1.5rem">What's coming to my console?</h2><label for="console-pick">Your console</label>
 <select id="console-pick">{"".join(f'<option>{e(p)}</option>' for p in PLATS)}</select><div class="out" id="console-out"></div></div>
@@ -2607,90 +2671,44 @@ tools = f'''<header class="hero"><div class="wrap"><span class="kicker">Tools</s
 <div class="out">{"".join(f'<div class="row"><span>{e(_gen_meta[k][0])}</span><b>{len(_gen[k])} games</b></div>' for k in _gen_rank[:3])}</div>
 <div class="btns" style="margin-top:12px"><a class="btn sm" href="{href("games-by-genre-2027.html", 0)}">Open the genre finder</a></div></div>
 </div></section>
-<section><div class="wrap"><div class="sec-head"><h2>More ways to plan</h2></div><ul>
-<li><a href="{href("which-console-2027.html", 0)}">Which console should I buy for 2027 games?</a> Tick the games you want, get the best console and combo</li>
-<li><a href="{href("countdown.html", 0)}">Game release countdown</a>: a live, shareable timer for any dated 2027 game</li>
-<li><a href="{href("games-without-release-date-2027.html", 0)}">2027 games with no release date yet</a>, by console and season</li>
-<li><a href="{href("release-clashes-2027.html", 0)}">2027 release clashes</a>: every crowded week</li>
-<li><a href="{href("backlog-planner-2027.html", 0)}">2027 backlog planner</a>: finish each game before the next launch</li>
-<li><a href="{href("delayed-games-2027.html", 0)}">Games delayed to 2027</a></li>
-<li><a href="{href("exclusives-2027.html", 0)}">2027 console exclusives</a> and which games your consoles will miss</li>
-<li><a href="{href("rpgs-2027.html", 0)}">Every RPG coming in 2027</a> with a console filter</li>
-<li><a href="{href("games-by-genre-2027.html", 0)}">2027 games by genre</a>: horror, shooters, platformers and more</li>
-<li><a href="{href("horror-games-2027.html", 0)}">Every horror game of 2027</a>, with a console filter and countdown</li>
-<li><a href="{href("fighting-games-2027.html", 0)}">Every fighting game of 2027</a>, with a console filter and countdown</li>
-<li><a href="{href("game-pass-2027.html", 0)}">Every 2027 game on Xbox Game Pass</a>, with a Game Pass or buy checker</li>
-<li><a href="{href("biggest-games-2027.html", 0)}">The biggest games of 2027</a>, with a shareable top list maker</li>
-<li><a href="{href("last-gen-games-2027.html", 0)}">2027 games on PS4, Xbox One and Switch 1</a>, with a do-I-need-to-upgrade check</li>
-<li><a href="{href("game-awards-2026.html", 0)}">The Game Awards 2026</a>: Most Anticipated nominees, their 2027 dates and a winner predictor</li>
-<li><a href="{href("new-games-this-week.html", 0)}">New games coming out this week</a>: every launch grouped Monday to Sunday, with a console filter</li>
-<li><a href="{href("games-december-2026.html", 0)}">Games coming out in December 2026</a>, with a console filter and live "out now" marks</li>
-<li><a href="{href("steam-sale-dates.html", 0)}">Steam sale dates</a>: countdown to the next Steam sale, every 2027 sale and fest</li>
-<li><a href="{href("nintendo-direct.html", 0)}">Next Nintendo Direct</a>: every 2026 Direct and the Switch 2 games still without a date</li>
-<li><a href="{href("movies-2027.html", 0)}">Upcoming movies 2027</a>: every big release date with type and month filters and calendar reminders</li>
-<li><a href="{href("horror-movies-2027.html", 0)}">Horror movies 2027</a>, <a href="{href("disney-movies-2027.html", 0)}">Disney movies 2027</a> and <a href="{href("kids-movies-2027.html", 0)}">kids movies 2027</a>: filtered lists with countdowns</li>
-<li><a href="{href("new-tv-shows-december-2026.html", 0)}">New TV shows December 2026</a>: every premiere with a streaming-service filter</li>
-<li><a href="{href("new-tv-shows-january-2027.html", 0)}">New TV shows January 2027</a>: ABC and Fox midseason premieres with times and reminders</li>
-<li><a href="{href("movies-december-2026.html", 0)}">Movies coming out in December 2026</a>: filter by type and week, countdown to Avengers: Doomsday</li>
-<li><a href="{href("movies-january-2027.html", 0)}">Movies coming out in January 2027</a>: Children of Blood and Bone, The Beekeeper 2, Animal Friends</li>
-<li><a href="{href("games-like-hollow-knight.html", 0)}">Games like Hollow Knight</a>: metroidvania finder by platform, plus the 2027 metroidvanias</li>
-<li><a href="{href("games-like-stardew-valley.html", 0)}">Games like Stardew Valley</a>: cozy game finder by platform, plus Witchbrook and the 2027 farm sims</li>
-<li><a href="{href("games-like-animal-crossing.html", 0)}">Games like Animal Crossing</a>: cozy life-sim finder by platform</li>
-<li><a href="{href("games-like-fortnite.html", 0)}">Games like Fortnite</a>: battle royale and shooter finder by platform, most free</li>
-<li><a href="{href("games-like-baldurs-gate-3.html", 0)}">Games like Baldur's Gate 3</a>: CRPG finder by platform, plus Dark Heresy and Larian's Divinity</li>
-<li><a href="{href("games-like-zelda.html", 0)}">Games like Zelda</a>: adventure finder by platform, plus Hyrule Warriors and the Zelda movie in 2027</li>
-<li><a href="{href("games-like-pokemon.html", 0)}">Games like Pokémon</a>: creature-collector finder by platform, plus Winds and Waves and Cassette Beasts 2002</li>
-<li><a href="{href("games-like-minecraft.html", 0)}">Games like Minecraft</a>: sandbox and survival finder, plus the Minecraft movie 2 countdown</li>
-<li><a href="{href("games-like-palworld.html", 0)}">Games like Palworld</a>: creature survival finder by platform, plus the 2027 creature collectors</li>
-<li><a href="{href("games-like-skyrim.html", 0)}">Games like Skyrim</a>: open-world RPG finder by platform, plus Fable and the Elder Scrolls 6 news</li>
-<li><a href="{href("games-like-hogwarts-legacy.html", 0)}">Games like Hogwarts Legacy</a>: magic RPG and wizard-school finder by platform, plus Hogwarts Legacy 2 news</li>
-<li><a href="{href("games-like-the-witcher-3.html", 0)}">Games like The Witcher 3</a>: story RPG finder by platform, plus Songs of the Past and The Witcher 4 dates</li>
-<li><a href="{href("games-like-hades.html", 0)}">Games like Hades</a>: roguelite finder by platform, plus the 2027 roguelites and Hades 3 news</li>
-<li><a href="{href("games-like-red-dead-redemption-2.html", 0)}">Games like Red Dead Redemption 2</a>: open-world finder by platform, plus RDR3 news</li>
-<li><a href="{href("games-like-cyberpunk-2077.html", 0)}">Games like Cyberpunk 2077</a>: sci-fi RPG finder, plus 2027 sci-fi games and the Cyberpunk 2 timeline</li>
-<li><a href="{href("games-like-persona.html", 0)}">Games like Persona 5</a>: JRPG finder, plus the Persona 4 Revival countdown</li>
-<li><a href="{href("games-like-expedition-33.html", 0)}">Games like Clair Obscur: Expedition 33</a>: parry and turn-based RPG finder, plus 2027 turn-based RPGs</li>
-<li><a href="{href("games-like-final-fantasy.html", 0)}">Games like Final Fantasy</a>: JRPG finder by battle style, plus the FF7 Revelation countdown</li>
-<li><a href="{href("games-like-resident-evil.html", 0)}">Games like Resident Evil</a>: survival horror finder, plus Resident Evil Veronica and RE10 news</li>
-<li><a href="{href("games-like-silent-hill.html", 0)}">Games like Silent Hill</a>: psychological horror finder, plus the Silent Hill 1 remake news</li>
-<li><a href="{href("games-like-mass-effect.html", 0)}">Games like Mass Effect</a>: space RPG finder, plus the Exodus countdown and Mass Effect 5 news</li>
-<li><a href="{href("games-like-god-of-war.html", 0)}">Games like God of War</a>: action game finder, plus the God of War Laufey countdown</li>
-<li><a href="{href("games-like-ghost-of-tsushima.html", 0)}">Games like Ghost of Tsushima</a>: samurai game finder, plus 2027 sword games and Ghost of Yotei on PC</li>
-<li><a href="{href("games-like-assassins-creed.html", 0)}">Games like Assassin's Creed</a>: stealth and parkour finder, 2027 stealth games and the Hexe date</li>
-<li><a href="{href("strategy-games-2027.html", 0)}">Strategy games of 2027</a>: RTS, 4X and tactics list with a console filter</li>
-<li><a href="{href("shooter-games-2027.html", 0)}">Shooter games of 2027</a>: every FPS and TPS with a console filter and countdown</li>
-<li><a href="{href("racing-games-2027.html", 0)}">Racing games of 2027</a>: Forza Horizon 6 on PS5, Clutch, IndyCar and Crazy Taxi, with a console filter</li>
-<li><a href="{href("games-like-forza-horizon.html", 0)}">Games like Forza Horizon</a>: open-world racing finder by platform and style, plus the 2027 racers</li>
-<li><a href="{href("games-2028.html", 0)}">Games coming out in 2028</a>: what has already moved past 2027</li>
-<li><a href="{href("remakes-2027.html", 0)}">Remakes and remasters of 2027</a>: every remake with a console filter, plus the undated ones</li>
-<li><a href="{href("dlc-2027.html", 0)}">DLC coming in 2027</a>: every announced expansion with a console filter</li>
-<li><a href="{href("games-like-hitman.html", 0)}">Games like Hitman</a>: stealth sandbox finder, plus the Hitman trilogy remaster and Hitman 4 news</li>
-<li><a href="{href("games-like-death-stranding.html", 0)}">Games like Death Stranding</a>: delivery and lonely-exploration finder by platform, plus Death Stranding 2 on PC and OD news</li>
-<li><a href="{href("calendar.html", 0)}#subscribe">Subscribe to the 2027 release calendar</a>: free auto-updating feeds for Google, Apple and Outlook, by console</li>
-<li><a href="{href("games-like-horizon.html", 0)}">Games like Horizon</a>: machine-hunt finder by platform, plus Steel Frontiers and Horizon 3 news</li>
-<li><a href="{href("cozy-games-2027.html", 0)}">Cozy games of 2027</a>: every farm and life sim date with a console filter</li>
-<li><a href="{href("open-world-games-2027.html", 0)}">Open-world games of 2027</a>: every open world with a console filter and countdown</li>
-<li><a href="{href("co-op-games-2027.html", 0)}">Co-op games of 2027</a>: every co-op and multiplayer game, how you play together, console filter</li>
-<li><a href="{href("jrpgs-2027.html", 0)}">JRPGs of 2027</a>: Persona 4 Revival, FF7 Revelation, Kingdom Hearts IV, with a console filter</li>
-<li><a href="{href("survival-games-2027.html", 0)}">Survival games of 2027</a>: Outward 2, State of Decay 3, Craftopia 1.0, with co-op notes</li>
-<li><a href="{href("indie-games-2027.html", 0)}">Indie games of 2027</a>: every indie date with a console filter and countdown</li>
-<li><a href="{href("metroidvania-games-2027.html", 0)}">Metroidvania games of 2027</a>: every metroidvania date with a console filter and countdown</li>
-<li><a href="{href("platformer-games-2027.html", 0)}">Platformer games of 2027</a>: 2D and 3D platformers by console, with a countdown</li>
-<li><a href="{href("games-like-monster-hunter.html", 0)}">Games like Monster Hunter</a>: hunting game finder, plus the Wilds Ascendance expansion and 2027 co-op games</li>
-<li><a href="{href("winter-2027-anime.html", 0)}">Winter 2027 anime</a>: new shows and new seasons, Netflix filter</li>
-<li><a href="{href("black-friday-game-sales-2026.html", 0)}">Black Friday 2026 game sales</a>: live "ends in" timers for PS Store, Xbox, Nintendo and Epic</li>
-<li><a href="{href("gta-6-pc-release-date.html", 0)}">GTA 6 PC release date estimator</a>: when GTA 6 could reach PC, based on Rockstar's past games</li>
-<li><a href="{href("after-gta-6.html", 0)}">What to play after GTA 6</a></li></ul></div></section>'''
+<section><div class="wrap"><div class="sec-head"><h2>Which tool answers my question?</h2><p class="muted">Pick the question, open the tool. All free, no sign-up.</p></div>
+<div style="overflow-x:auto;margin-bottom:28px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.95rem"><thead><tr><th style="text-align:left;padding:6px">Your question</th><th style="text-align:left;padding:6px">Use this</th></tr></thead><tbody>
+<tr><td style="padding:6px">What is coming to my console in 2027?</td><td style="padding:6px"><a href="{href("platforms/ps5.html", 0)}">PS5</a>, <a href="{href("platforms/xbox-series.html", 0)}">Xbox</a>, <a href="{href("platforms/pc.html", 0)}">PC</a> and <a href="{href("platforms/switch-2.html", 0)}">Switch 2</a> lists</td></tr>
+<tr><td style="padding:6px">When is the next game on my console?</td><td style="padding:6px"><a href="{href("countdown.html", 0)}">Release countdown</a></td></tr>
+<tr><td style="padding:6px">What comes out this week?</td><td style="padding:6px"><a href="{href("new-games-this-week.html", 0)}">New games this week</a></td></tr>
+<tr><td style="padding:6px">Can I get release dates in my calendar app?</td><td style="padding:6px"><a href="{href("calendar.html#subscribe", 0)}">Calendar feeds</a> (Google, Apple, Outlook)</td></tr>
+<tr><td style="padding:6px">Do the games I want launch the same week?</td><td style="padding:6px"><a href="{href("release-clashes-2027.html", 0)}">Release clash finder</a></td></tr>
+<tr><td style="padding:6px">Can I finish my backlog before the next big game?</td><td style="padding:6px"><a href="{href("backlog-planner-2027.html", 0)}">Backlog planner</a></td></tr>
+<tr><td style="padding:6px">Which console should I buy for 2027?</td><td style="padding:6px"><a href="{href("which-console-2027.html", 0)}">Console picker</a></td></tr>
+<tr><td style="padding:6px">Which 2027 games will my console miss?</td><td style="padding:6px"><a href="{href("exclusives-2027.html", 0)}">Exclusives checker</a></td></tr>
+<tr><td style="padding:6px">Is it on Game Pass, or should I buy it?</td><td style="padding:6px"><a href="{href("game-pass-2027.html", 0)}">Game Pass 2027 checker</a></td></tr>
+<tr><td style="padding:6px">Which 2027 games have no release date yet?</td><td style="padding:6px"><a href="{href("games-without-release-date-2027.html", 0)}">Undated games list</a></td></tr>
+<tr><td style="padding:6px">Which games were delayed?</td><td style="padding:6px"><a href="{href("delayed-games-2027.html", 0)}">Delayed games tracker</a></td></tr>
+<tr><td style="padding:6px">When could GTA 6 come to PC?</td><td style="padding:6px"><a href="{href("gta-6-pc-release-date.html", 0)}">GTA 6 PC estimator</a></td></tr>
+<tr><td style="padding:6px">What should I play after GTA 6?</td><td style="padding:6px"><a href="{href("after-gta-6.html", 0)}">After GTA 6 picker</a> and <a href="{href("games-like-gta-6.html", 0)}">games like GTA 6</a></td></tr>
+<tr><td style="padding:6px">What are the top games of 2027?</td><td style="padding:6px"><a href="{href("biggest-games-2027.html", 0)}">Biggest games + top-10 maker</a></td></tr>
+<tr><td style="padding:6px">What 2027 games match my taste?</td><td style="padding:6px"><a href="{href("games-by-genre-2027.html", 0)}">Genre finder</a> and <a href="{href("rpgs-2027.html", 0)}">RPGs of 2027</a></td></tr>
+</tbody></table></div>
+<div class="sec-head"><h2>Where do my starred games and settings go?</h2></div>
+<p>Your launch list, console choice and filter settings are saved in this browser on this device only. Nothing is sent to us and there is no account. To move your list to another phone or computer, use <strong>Share my list</strong>: it makes a link that opens the same games. Clearing your browser data clears the list, so share it to yourself first if you want a backup.</p>
+<div class="sec-head" style="margin-top:28px"><h2>Where are the 2027 lists by genre?</h2></div><p><a href="{href("horror-games-2027.html", 0)}">Horror</a> · <a href="{href("shooter-games-2027.html", 0)}">Shooters</a> · <a href="{href("fighting-games-2027.html", 0)}">Fighting</a> · <a href="{href("strategy-games-2027.html", 0)}">Strategy</a> · <a href="{href("racing-games-2027.html", 0)}">Racing</a> · <a href="{href("open-world-games-2027.html", 0)}">Open world</a> · <a href="{href("co-op-games-2027.html", 0)}">Co-op</a> · <a href="{href("jrpgs-2027.html", 0)}">JRPGs</a> · <a href="{href("survival-games-2027.html", 0)}">Survival</a> · <a href="{href("indie-games-2027.html", 0)}">Indie</a> · <a href="{href("metroidvania-games-2027.html", 0)}">Metroidvania</a> · <a href="{href("platformer-games-2027.html", 0)}">Platformers</a> · <a href="{href("cozy-games-2027.html", 0)}">Cozy</a> · <a href="{href("family-games-2027.html", 0)}">Family</a> · <a href="{href("remakes-2027.html", 0)}">Remakes</a> · <a href="{href("dlc-2027.html", 0)}">DLC</a> · <a href="{href("last-gen-games-2027.html", 0)}">PS4, Xbox One and Switch 1</a> · <a href="{href("games-2028.html", 0)}">Games of 2028</a></p>
+<div class="sec-head" style="margin-top:28px"><h2>Where are the "games like" finders?</h2><p class="muted">Each one filters by platform and adds the matching 2027 games.</p></div><p><a href="{href("games-like-hollow-knight.html", 0)}">Hollow Knight</a> · <a href="{href("games-like-stardew-valley.html", 0)}">Stardew Valley</a> · <a href="{href("games-like-animal-crossing.html", 0)}">Animal Crossing</a> · <a href="{href("games-like-fortnite.html", 0)}">Fortnite</a> · <a href="{href("games-like-baldurs-gate-3.html", 0)}">Baldur's Gate 3</a> · <a href="{href("games-like-zelda.html", 0)}">Zelda</a> · <a href="{href("games-like-pokemon.html", 0)}">Pokémon</a> · <a href="{href("games-like-minecraft.html", 0)}">Minecraft</a> · <a href="{href("games-like-palworld.html", 0)}">Palworld</a> · <a href="{href("games-like-skyrim.html", 0)}">Skyrim</a> · <a href="{href("games-like-hogwarts-legacy.html", 0)}">Hogwarts Legacy</a> · <a href="{href("games-like-the-witcher-3.html", 0)}">The Witcher 3</a> · <a href="{href("games-like-hades.html", 0)}">Hades</a> · <a href="{href("games-like-red-dead-redemption-2.html", 0)}">Red Dead Redemption 2</a> · <a href="{href("games-like-cyberpunk-2077.html", 0)}">Cyberpunk 2077</a> · <a href="{href("games-like-persona.html", 0)}">Persona</a> · <a href="{href("games-like-expedition-33.html", 0)}">Expedition 33</a> · <a href="{href("games-like-final-fantasy.html", 0)}">Final Fantasy</a> · <a href="{href("games-like-resident-evil.html", 0)}">Resident Evil</a> · <a href="{href("games-like-silent-hill.html", 0)}">Silent Hill</a> · <a href="{href("games-like-mass-effect.html", 0)}">Mass Effect</a> · <a href="{href("games-like-god-of-war.html", 0)}">God of War</a> · <a href="{href("games-like-ghost-of-tsushima.html", 0)}">Ghost of Tsushima</a> · <a href="{href("games-like-assassins-creed.html", 0)}">Assassin's Creed</a> · <a href="{href("games-like-forza-horizon.html", 0)}">Forza Horizon</a> · <a href="{href("games-like-hitman.html", 0)}">Hitman</a> · <a href="{href("games-like-death-stranding.html", 0)}">Death Stranding</a> · <a href="{href("games-like-horizon.html", 0)}">Horizon</a> · <a href="{href("games-like-monster-hunter.html", 0)}">Monster Hunter</a> · <a href="{href("games-like-elden-ring.html", 0)}">Elden Ring</a></p>
+<div class="sec-head" style="margin-top:28px"><h2>Where are events, sales and free games?</h2></div><p><a href="{href("game-awards-2026.html", 0)}">The Game Awards 2026</a> · <a href="{href("nintendo-direct.html", 0)}">Next Nintendo Direct</a> · <a href="{href("xbox-games-showcase-2027.html", 0)}">Xbox Games Showcase 2027</a> · <a href="{href("steam-sale-dates.html", 0)}">Steam sale dates</a> · <a href="{href("ps-plus-monthly-games.html", 0)}">PS Plus monthly games</a> · <a href="{href("epic-free-games.html", 0)}">Epic free games</a> · <a href="{href("games-december-2026.html", 0)}">Games out in December 2026</a></p>
+<div class="sec-head" style="margin-top:28px"><h2>Are there movie and TV release lists too?</h2></div><p><a href="{href("movies-2027.html", 0)}">Movies 2027</a> · <a href="{href("movies-december-2026.html", 0)}">December 2026 movies</a> · <a href="{href("movies-january-2027.html", 0)}">January 2027 movies</a> · <a href="{href("movies-february-2027.html", 0)}">February 2027 movies</a> · <a href="{href("horror-movies-2027.html", 0)}">Horror movies</a> · <a href="{href("disney-movies-2027.html", 0)}">Disney movies</a> · <a href="{href("kids-movies-2027.html", 0)}">Kids movies</a> · <a href="{href("new-tv-shows.html", 0)}">New TV shows</a> · <a href="{href("winter-2027-anime.html", 0)}">Winter 2027 anime</a> · <a href="{href("spring-2027-anime.html", 0)}">Spring 2027 anime</a></p>
+</div></section>'''
 sw2 = [g["title"] for g in GAMES if "Switch 2" in g["platforms"]]
 both = [g["title"] for g in GAMES if "PS5" in g["platforms"] and "Xbox Series X|S" in g["platforms"]]
 tools_faq = [
     ("Which 2027 games are coming to Switch 2?", f"{len(sw2)} tracked 2027 games are confirmed for Switch 2, including {', '.join(sw2[:4])}. See the full Switch 2 list or use the console tool above."),
     ("Which 2027 games are on PS5 and Xbox?", f"{len(both)} tracked games are confirmed for both, including {', '.join(both[:4])}. The platform pages list them all."),
     ("Is my launch list saved?", "Yes, on this device and browser. Use Share my list to send it to a friend or open it on another device."),
+    ("Can I add 2027 game release dates to my calendar?", "Yes. The 2027 calendar page has free feeds for every game or for one console (PS5, Xbox, PC or Switch 2). Add one to Google Calendar, Apple Calendar or Outlook and new or changed dates appear on their own."),
+    ("Which tool shows the next game on my console?", "The release countdown. Pick your console and it shows the next dated launches on it, with a live timer you can share."),
+    ("Are DayOneDrop tools free?", "Yes. Every tool is free with no sign-up. Your starred games and settings stay in your browser on this device."),
     ("Which week of 2027 has the most game releases?", _quick or "See the clash finder for every crowded week."),
 ]
 page("tools.html", "2027 Game Release Tools: Console Lineup and Launch List | DayOneDrop",
-     "Free 2027 gaming tools: see every game coming to PS5, Xbox, PC or Switch 2, build a launch list with countdowns, and find the busiest release months.",
+     "Free 2027 game tools: console lineups, launch list countdowns, release clash finder, backlog planner and calendar feeds for PS5, Xbox, PC and Switch 2.",
      tools, 0, tools_faq, crumbs=[("Home", DOMAIN + "/"), ("Tools", canon("tools.html"))])
 
 
