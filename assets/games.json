@@ -752,6 +752,41 @@
    "sources": "Gematsu, Game Informer, GamesRadar+ (Aug-Sep 2026); date: official Steam news, Game*Spark, 3DM (4 Dec 2026)"
   },
   {
+   "slug": "broken-sword-the-smoking-mirror-reforged",
+   "title": "Broken Sword: The Smoking Mirror – Reforged",
+   "date": "2027-01-21",
+   "window": "21 January 2027",
+   "month": 1,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Revolution Software",
+   "genre": "Point-and-click adventure",
+   "status": "dated",
+   "page": false,
+   "about": "Revolution Software's remake of the 1997 point-and-click adventure Broken Sword II, out 21 January 2027 on PS5, Xbox Series X|S, Switch 2 and PC.",
+   "facts": [
+    "Out 21 January 2027.",
+    "Coming to PS5, Xbox Series X|S, Nintendo Switch 2 and PC (Steam), plus Xbox One and the original Switch.",
+    "A remake of Broken Sword II: The Smoking Mirror (1997) by its original studio, Revolution Software.",
+    "George Stobbart and Nico Collard return for a mystery built around Mayan mythology, with repainted backgrounds and 4K cutscenes."
+   ],
+   "history": [
+    {
+     "when": "Oct 2025",
+     "text": "Announced."
+    },
+    {
+     "when": "3 Dec 2026",
+     "text": "Release date set for 21 January 2027."
+    }
+   ],
+   "sources": "Gematsu (3 Dec 2026), Time Extension (3 Dec 2026), Pure Xbox (4 Dec 2026)"
+  },
+  {
    "slug": "forza-horizon-6",
    "title": "Forza Horizon 6",
    "platforms": [
@@ -1513,6 +1548,40 @@
     "The Switch 2 version launches on 28 January 2027."
    ],
    "history": []
+  },
+  {
+   "slug": "mirth-island",
+   "title": "Mirth Island",
+   "date": "2027-01-28",
+   "window": "28 January 2027",
+   "month": 1,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Clay Game Studio (SOEDESCO, publisher)",
+   "genre": "Cozy rhythm adventure",
+   "status": "dated",
+   "page": false,
+   "about": "A cozy rhythm adventure about rebuilding an old island theatre, out 28 January 2027 on PS5, Xbox Series X|S and PC.",
+   "facts": [
+    "Out 28 January 2027.",
+    "Coming to PS5, Xbox Series X|S and PC (Steam), plus PS4 and the original Switch. No Switch 2 version has been announced.",
+    "Developed by Clay Game Studio and published by SOEDESCO.",
+    "You play Dodo, a duck whose acting dreams fall apart, who goes home and restores a run-down community theatre with old friends."
+   ],
+   "history": [
+    {
+     "when": "May 2026",
+     "text": "Announced."
+    },
+    {
+     "when": "2 Dec 2026",
+     "text": "Release date set for 28 January 2027."
+    }
+   ],
+   "sources": "Gematsu (2 Dec 2026), VGChartz (2 Dec 2026), Critical Hits"
   },
   {
    "page": false,
@@ -4181,6 +4250,69 @@
    "sources": "Gematsu, RPG Site, Shacknews; spring window: DrinkBox press release, Gematsu, Console Creatures (3 Dec 2026)"
   },
   {
+   "slug": "acts-of-blood",
+   "title": "Acts of Blood",
+   "date": null,
+   "window": "Spring 2027",
+   "month": 4,
+   "platforms": [
+    "PC",
+    "PS5",
+    "Xbox Series X|S"
+   ],
+   "dev": "Eksil Team (Big Fan Games, publisher)",
+   "genre": "Beat 'em up",
+   "status": "delayed",
+   "page": false,
+   "about": "A martial arts beat 'em up from Eksil Team, delayed on PC from December 2026 to spring 2027, with PS5 and Xbox Series X|S versions also due in 2027.",
+   "facts": [
+    "PC version (Steam, Microsoft Store) delayed from 4 December 2026 to spring 2027; no exact day yet.",
+    "PS5 and Xbox Series X|S versions are due in 2027, with no season given.",
+    "Developed by Eksil Team and published by Big Fan Games."
+   ],
+   "history": [
+    {
+     "when": "Oct 2026",
+     "text": "PC date set for 4 December 2026; consoles in 2027."
+    },
+    {
+     "when": "23 Nov 2026",
+     "text": "Delayed on PC from 4 December 2026 to spring 2027."
+    }
+   ],
+   "sources": "Gematsu (23 Nov 2026), KeenGamer (23 Nov 2026), GamingBolt"
+  },
+  {
+   "slug": "sea-of-solitude-the-directors-cut",
+   "title": "Sea of Solitude: The Director's Cut",
+   "date": null,
+   "window": "Spring 2027",
+   "month": 4,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Jo-Mei (PQube, publisher)",
+   "genre": "Adventure",
+   "status": "window",
+   "page": false,
+   "about": "The enhanced cut of Jo-Mei's emotional adventure, until now on Switch only, coming to PS5, Xbox Series X|S and PC in spring 2027.",
+   "facts": [
+    "Due in spring 2027 on PS5, Xbox Series X|S and PC (Steam); no exact day yet.",
+    "Published by PQube; a physical PS5 edition is planned.",
+    "The Director's Cut has a rewritten script and updated visuals; it was previously only on Switch.",
+    "You play Kay, exploring a flooded city shaped by her loneliness."
+   ],
+   "history": [
+    {
+     "when": "3 Dec 2026",
+     "text": "Announced for PS5, Xbox Series X|S and PC in spring 2027."
+    }
+   ],
+   "sources": "Gematsu (3 Dec 2026), Critical Hits (3 Dec 2026), PlayStation Store listing"
+  },
+  {
    "slug": "the-eminence-in-shadow-phantom-echoes",
    "title": "The Eminence in Shadow: Phantom Echoes",
    "date": "2027-05-13",
@@ -4558,6 +4690,36 @@
      "text": "Delayed from 2026 to 28 October 2027"
     }
    ]
+  },
+  {
+   "slug": "killuminate",
+   "title": "KILLUMINATE",
+   "date": null,
+   "window": "Fall 2027",
+   "month": 10,
+   "platforms": [
+    "PS5",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "NOVECT (Aniplex, publisher; Aksys Games in North America)",
+   "genre": "Mystery adventure",
+   "status": "window",
+   "page": false,
+   "about": "A long-form mystery adventure from NOVECT, the studio behind The House in Fata Morgana, due in fall 2027 on PS5, Switch 2 and PC.",
+   "facts": [
+    "Due in fall 2027; no exact day yet.",
+    "Coming to PS5, Nintendo Switch 2 and PC (Steam), plus the original Switch. No Xbox version has been announced.",
+    "Formerly known as Project Code M; developed by NOVECT, published by Aniplex, with Aksys Games publishing in North America.",
+    "Set in modern Tokyo: a part-time crime-scene cleaner is framed for murder."
+   ],
+   "history": [
+    {
+     "when": "1 Dec 2026",
+     "text": "Named KILLUMINATE (was Project Code M); release window set for fall 2027."
+    }
+   ],
+   "sources": "Gematsu (1 Dec 2026), RPG Site (1 Dec 2026), VGChartz"
   },
   {
    "slug": "kingdom-hearts-iv",

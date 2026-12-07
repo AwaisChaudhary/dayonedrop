@@ -125,6 +125,21 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:broken-sword-the-smoking-mirror-reforged-switch-2@getdayonedrop.com
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Broken Sword: The Smoking Mirror – Reforged launches (PS5\, Xbox
+ \, PC +more)
+DESCRIPTION:Broken Sword: The Smoking Mirror – Reforged launches on PS5\
+ , Xbox Series X|S\, PC\, Switch 2. Revolution Software's remake of the 199
+ 7 point-and-click adventure Broken Sword II\, out 21 January 2027 on PS5\,
+  Xbox Series X|S\, Switch 2 and PC. Latest date: https://getdayonedrop.com
+ /calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:everything-is-crab-switch-2@getdayonedrop.com
 DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20270126
