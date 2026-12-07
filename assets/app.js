@@ -266,7 +266,22 @@
     var bbig = $("#bl-big");
     if (bbig) bbig.addEventListener("click", function () { bopts.forEach(function (o) { $("input[type=checkbox]", o).checked = o.hasAttribute("data-big"); }); drawBl(); });
     markW();
+    var bq = $("#bl-q"), bps = $$("[data-blp]", bt), bshown = $("#bl-shown"), bpf = store.get("dod-bl-p", "");
+    var filtBl = function () {
+      var q = bq ? (bq.value || "").trim().toLowerCase() : "", n = 0;
+      bopts.forEach(function (o) {
+        var cb = $("input[type=checkbox]", o);
+        var ok = cb.checked || ((!q || o.getAttribute("data-bl-t").indexOf(q) > -1) && (!bpf || o.getAttribute("data-bl-p").split("|").indexOf(bpf) > -1));
+        o.hidden = !ok; if (ok) n++;
+      });
+      bps.forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute("data-blp") === bpf)); });
+      if (bshown) bshown.textContent = "Showing " + n + " of " + bopts.length + " dated games" + (bpf ? " on " + bpf : "") + ". Ticked games always stay visible.";
+    };
+    bps.forEach(function (c) { c.addEventListener("click", function () { bpf = c.getAttribute("data-blp"); store.set("dod-bl-p", bpf); filtBl(); }); });
+    if (bq) bq.addEventListener("input", function (ev) { ev.stopPropagation(); filtBl(); });
+    ["#bl-star", "#bl-big", "#bl-clear"].forEach(function (id) { var x = $(id); if (x) x.addEventListener("click", filtBl); });
     bUseStars();
+    filtBl();
   }
 
   /* exclusives: which games will I miss? */
@@ -827,6 +842,25 @@
     };
     $$("[data-dec-p]", dct).forEach(function (c) { c.addEventListener("click", function () { dp = c.getAttribute("data-dec-p"); store.set("dod-dec", dp); drawDec(); }); });
     drawDec();
+  }
+
+  /* platform pages: search + filter the month lists (7 Dec 2026) */
+  var pft = $("#pf-tool"), pfl = $("#pf-list");
+  if (pft && pfl) {
+    var pfq = $("#pf-q", pft), pfc = $("#pf-count", pft), pfn = $("#pf-none"), pfchips = $$("[data-pf-f]", pft);
+    var pfrows = $$(".row[data-pf]", pfl), pfms = $$(".pf-m", pfl), pff = "all";
+    var drawPf = function () {
+      var q = (pfq.value || "").trim().toLowerCase(), shown = 0;
+      pfrows.forEach(function (r) {
+        var ok = (!q || r.getAttribute("data-pf").indexOf(q) > -1) && (pff === "all" || r.getAttribute("data-pf-" + pff) === "1");
+        r.hidden = !ok; if (ok) shown++;
+      });
+      pfms.forEach(function (m) { m.hidden = !$$(".row[data-pf]", m).some(function (r) { return !r.hidden; }); });
+      pfc.textContent = shown + " of " + pfrows.length + " games";
+      pfn.hidden = shown > 0;
+    };
+    pfchips.forEach(function (c) { c.addEventListener("click", function () { pff = c.getAttribute("data-pf-f"); pfchips.forEach(function (x) { x.setAttribute("aria-pressed", String(x === c)); }); drawPf(); }); });
+    pfq.addEventListener("input", drawPf);
   }
 
   /* month pages: console filter, next launch, add matches to the star list */

@@ -1169,6 +1169,17 @@ def _plat_extra(plat, long, games, excl):
         out += (f'<div class="sec-head"><h2>When is the next Xbox Games Showcase?</h2></div>'
                 f'<p>Microsoft has not announced the 2027 show yet. Every showcase since 2023 aired on a Sunday in early June. See <a href="{href("xbox-games-showcase-2027.html", 1)}">Xbox Games Showcase 2027</a> for past dates and the Xbox games still waiting for a release date.</p>')
     if plat == "PC":
+        _pgp = [g for g in games if g["slug"] in GP_TRACKED_ALL]
+        out += (f'<div class="sec-head"><h2>Is GTA 6 coming to PC?</h2></div>'
+                f'<p>Not yet. GTA 6 came out on PS5 and Xbox Series X|S on 19 November 2026, and Rockstar has not announced a PC version or date. '
+                f'Take-Two\'s 1 December 2026 takedown notices against unofficial PC ports refer to its own future "commercial release", the clearest hint so far. '
+                f'Red Dead Redemption 2 reached PC just over a year after consoles (October 2018 to November 2019); the same gap would mean late 2027. '
+                f'See the <a href="{href("gta-6-pc-release-date.html", 1)}">GTA 6 PC release date</a> page for every report, and <a href="{href("after-gta-6.html", 1)}">what to play after GTA 6</a> in the meantime.</p>')
+        if _pgp:
+            out += (f'<div class="sec-head"><h2>Which 2027 PC games are on PC Game Pass?</h2><span class="muted">{len(_pgp)}</span></div>'
+                    f'<p class="muted">2027 games that Microsoft or the publisher confirmed for Game Pass and that are also coming to PC. PC Game Pass and Game Pass Ultimate get new Game Pass games on day one.</p>'
+                    f'<div class="out" style="margin-bottom:12px">{"".join(plat_row(g, 1, plat) for g in _pgp)}</div>'
+                    f'<p class="muted" style="margin-bottom:28px">Plans and prices: <a href="{href("game-pass-2027.html", 1)}">every 2027 game on Game Pass</a>.</p>')
         out += (f'<div class="sec-head"><h2>When is the next Steam sale?</h2></div>'
                 f'<p>The Steam Winter Sale 2026 runs 17 December 2026 to 4 January 2027, then the Spring Sale is 18 to 25 March and the Summer Sale 24 June to 8 July 2027. See <a href="{href("steam-sale-dates.html", 1)}">every Steam sale date</a> with a live countdown and the 2027 PC games that launch during a sale.</p>')
     if plat == "Switch 2" and datetime.date.today() <= datetime.date(2026, 12, 5):  # time-limited (DEMAND R1 'switch 2 games black friday deals'); drops out after 5 Dec
@@ -1200,6 +1211,25 @@ def plat_row(g, depth, plat):
     return f'<div class="row"><span><strong>{t}</strong><br><span class="muted">{genre}{e(also)}</span></span><b>{e(nice_date(g))}</b></div>'
 
 
+def _pf_row(g, plat):
+    """Platform list row with filter data (7 Dec 2026 recovery pass: search + filter tool on platform pages)."""
+    key = " ".join([g["title"], g.get("genre") or "", g.get("dev") or ""]).lower()
+    attrs = (f' data-pf="{e(key)}" data-pf-d="{1 if g["date"] else 0}" data-pf-x="{1 if is_excl(g, plat) else 0}"'
+             f' data-pf-b="{1 if g["slug"] in BIG_WHY_SLUGS else 0}"')
+    return plat_row(g, 1, plat).replace('<div class="row">', '<div class="row"' + attrs + '>', 1)
+
+
+def _pf_tool(plat, long, games):
+    nx = sum(1 for g in games if is_excl(g, plat))
+    chips = [("all", "All games"), ("d", "Exact date only"), ("b", "Big games")] + ([("x", f"Only on {long}")] if nx else [])
+    return (f'<div class="tool" id="pf-tool" style="margin-bottom:24px"><h2 style="font-size:1.4rem;margin-top:0">Which {e(long)} games of 2027 match what I want?</h2>'
+            f'<p class="muted">Type a game, genre or studio (for example "RPG", "horror" or "Capcom"), or tap a filter. The month lists below update as you type.</p>'
+            f'<label for="pf-q" class="muted" style="font-size:.85rem">Search {e(long)} games</label>'
+            f'<input id="pf-q" type="search" autocomplete="off" placeholder="Game, genre or studio" style="width:100%;max-width:420px;margin:6px 0 10px">'
+            '<div class="chips" role="group" aria-label="Filter">' + "".join(f'<button class="chip" type="button" data-pf-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{e(l)}</button>' for k, l in chips) + '</div>'
+            f'<p class="mono amber" id="pf-count" aria-live="polite" style="margin:12px 0 0">{len(games)} games</p></div>')
+
+
 for plat, slug, long in PLAT_PAGES:
     f = "platforms/" + slug + ".html"
     plat_urls.append(f)
@@ -1213,8 +1243,9 @@ for plat, slug, long in PLAT_PAGES:
     for m, gs in sorted(by_month.items()):
         head = f"Which {long} games have no exact date yet?" if m == 13 else f"What is coming to {long} in {MONTHS[m - 1]} 2027?"
         n = f'{len(gs)} game{"s" if len(gs) != 1 else ""}'
-        rows = "".join(plat_row(g, 1, plat) for g in gs)
-        blocks += f'<div class="sec-head" id="m{m}"><h2>{head}</h2><span class="muted">{n}</span></div><div class="out" style="margin-bottom:28px">{rows}</div>'
+        rows = "".join(_pf_row(g, plat) for g in gs)
+        blocks += f'<div class="pf-m"><div class="sec-head" id="m{m}"><h2>{head}</h2><span class="muted">{n}</span></div><div class="out" style="margin-bottom:28px">{rows}</div></div>'
+    blocks = f'<div id="pf-list">{blocks}<p class="empty" id="pf-none" hidden>No {e(long)} game matches that. Clear the search or pick another filter.</p></div>'
     cd = ""
     if dated:
         nxt = dated[0]
@@ -1232,9 +1263,11 @@ for plat, slug, long in PLAT_PAGES:
             f'<p class="muted" style="margin:0">Last checked {e(UPDATED)} · Other consoles: {other_links}</p>{cd}</div></header>'
             f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {len(games)} confirmed 2027 games are coming to {e(long)}'
             + (f', and the next one is {e(dated[0]["title"])} on {e(nice_date(dated[0]))}' if dated else '')
-            + (f'. Only on {e(long)}: {e(", ".join(g["title"] for g in excl))}.' if excl else f'. None of them are {e(long)} exclusives right now.')
+            + ((f'. Only on {e(long)}: {e(", ".join(g["title"] for g in excl))}.' if len(excl) <= 8 else
+                f'. {len(excl)} are only on {e(long)}, mostly indie and strategy games; the best known are {e(", ".join(g["title"] for g in sorted(excl, key=lambda x: (x["slug"] not in BIG_WHY_SLUGS, not x["page"]))[:4]))} (full list below).')
+               if excl else f'. None of them are {e(long)} exclusives right now.')
             + f'</span></div></div>'
-            + _plat_glance(plat, long, games) + _plat_big(plat, long, games)
+            + _plat_glance(plat, long, games) + _plat_big(plat, long, games) + _pf_tool(plat, long, games)
             + ('<nav class="chips" aria-label="Jump to month" style="margin-bottom:22px">' + "".join(f'<a class="chip" style="text-decoration:none" href="#m{m}">{"No date yet" if m == 13 else MONTHS[m - 1][:3] + " 2027"}</a>' for m in sorted(by_month)) + '</nav>')
             + f'{blocks}'
             + _plat_extra(plat, long, games, excl) +
@@ -1262,6 +1295,7 @@ for plat, slug, long in PLAT_PAGES:
         (f"What is the next big {long} game in 2027?", (f"{first['title']} is the first dated {long} game on our list, launching {nice_date(first)}." if first else "No exact dates are confirmed yet.")),
         (f"Which 2027 games are only on {long}?", ex),
         (f"What is the busiest month for {long} games in 2027?", (lambda bm: f"{MONTHS[bm[0] - 1]} 2027, with {bm[1]} dated {long} launches so far." if bm[0] else "No month has an exact date yet.")(_plat_busiest(games))),
+        *([("Is GTA 6 coming to PC in 2027?", "Rockstar has not announced a PC version yet. GTA 6 launched on PS5 and Xbox Series X|S on 19 November 2026. Take-Two's 1 December 2026 takedown notices against unofficial PC ports mention a future commercial release, and Red Dead Redemption 2's gap of just over a year would point to late 2027, but there is no official date.")] if plat == "PC" else []),
         (f"Which 2027 games are not coming to {long}?", (f"{len(skip)} tracked games are not announced for {long}, including " + ", ".join(g["title"] for g in skip[:5]) + ". See our 2027 console exclusives page for the full list.") if skip else f"Every 2027 game we track is announced for {long}."),
     ]
     page(f, f"{long} Game Release Dates 2027: All {len(games)} Games | DayOneDrop",
@@ -2380,7 +2414,7 @@ _gap_rows = "".join(
     f'<br><span class="muted">At 5 h/week: {_hrs(dd, 5)} h · 10 h/week: {_hrs(dd, 10)} h · 20 h/week: {_hrs(dd, 20)} h</span></span><b>{dd} day{"s" if dd != 1 else ""}</b></div>'
     for a, b, dd in _gaps)
 _bl_pick = "".join(
-    f'<label class="clash-opt"{" data-big" if g["page"] else ""}><input type="checkbox" value="{e(g["slug"])}"> <span>{e(g["title"])}</span> <span class="muted mono">{e(short_date(g))}</span>'
+    f'<label class="clash-opt"{" data-big" if g["page"] else ""} data-bl-p="{e("|".join(g["platforms"]))}" data-bl-t="{e(g["title"].lower())}"><input type="checkbox" value="{e(g["slug"])}"> <span>{e(g["title"])}</span> <span class="muted mono">{e(short_date(g))}</span>'
     f'<input class="bl-h" type="number" min="1" max="500" step="1" value="30" inputmode="numeric" aria-label="Hours you expect to spend on {e(g["title"])}" style="width:72px !important;padding:6px 8px"></label>'
     for g in sorted([g for g in GAMES if g["date"]], key=lambda x: x["date"]))
 # Refresh 25 Nov 2026: time before the first big launch, big games per month, undated guides, presets.
@@ -2406,12 +2440,22 @@ bl_tool = f'''<div class="tool" id="bl-tool"><h2 style="font-size:1.5rem;margin-
 <div class="bl-grid"><div><label for="bl-week">Hours you play per week</label><input id="bl-week" type="number" min="1" max="100" value="10" inputmode="numeric">
 <div class="chips" role="group" aria-label="Quick weekly hours" style="margin-top:8px">{"".join(f'<button class="chip" type="button" data-blw="{h}" aria-pressed="false">{h} h ({lab})</button>' for h, lab in ((5, "light"), (10, "regular"), (20, "heavy")))}</div></div>
 <div><label for="bl-start">Start playing from</label><select id="bl-start"><option value="now" selected>Today</option><option value="first">The first game I tick</option></select></div></div>
+<div style="margin-top:14px"><label for="bl-q">Find games to tick</label><input id="bl-q" type="search" autocomplete="off" placeholder="Search a 2027 game" style="width:100%;max-width:360px;margin:6px 0 8px">
+<div class="chips" role="group" aria-label="Show games on">{"".join(f'<button class="chip" type="button" data-blp="{e(p)}" aria-pressed="{"true" if not p else "false"}">{e(p or "All consoles")}</button>' for p in [""] + list(PLATS))}</div>
+<p class="muted" id="bl-shown" aria-live="polite" style="font-size:.85rem;margin:6px 0 0"></p></div>
 <div class="clash-list" role="group" aria-label="Pick games and hours">{_bl_pick}</div>
 <p class="muted" style="font-size:.85rem;margin:8px 0 0">Hours start at 30 as a placeholder. Change them to your own guess; we do not publish playtimes.</p>
 <div class="btns" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" type="button" id="bl-star">Use my ★ list</button><button class="btn line sm" type="button" id="bl-big">Tick the {len(_big)} big games</button><button class="btn line sm" type="button" id="bl-clear">Clear</button></div>
 <div class="out" id="bl-out" aria-live="polite"></div></div>'''
 if _bl_first_up and _bl_quick:
-    _bl_quick += f" You have {_bl_wait} days before {_bl_first_up['title']}, the first big launch."
+    _bl_quick = (f"You have {_bl_wait} days (about {_hrs(_bl_wait, 10)} hours at 10 hours a week) to clear your backlog before {_bl_first_up['title']}, the first big 2027 launch on {nice_date(_bl_first_up)}. "
+                 + _bl_quick.replace("At 10 hours a week, a 30-hour game takes 3 weeks, so playing them back to back means launches will overlap.", "Most big launches are a week or less apart, so a 30-hour game at 10 hours a week (3 weeks) will overlap the next one."))
+# 7 Dec 2026 recovery pass: best catch-up windows (longest upcoming gaps between big launches)
+_bl_win = sorted([x for x in _gaps if x[1]["date"] > UPDATED and x[2] > 7], key=lambda x: -x[2])[:4]
+def _bl_pn(g):
+    v = _cre.search(r"This is the (?:delayed )?(\S+(?: \d)?) version", PORTS.get(g["slug"], ""))
+    return _gname(g) + (f' <span class="muted">({e(v.group(1))} version)</span>' if v else "")
+_bl_short = sum(1 for x in _gaps if x[2] <= 7)
 if _bl_busy and _bl_quick:
     _bl_quick += f" {MONTHS[_bl_busy[0] - 1]} is the busiest month, with {len(_bl_busy[1])} big games."
 bl_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Backlog planner</span>'
@@ -2429,6 +2473,11 @@ bl_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Backlog
               f'<div class="cdw"><span class="lbl">Countdown to launch</span><div class="cd" data-countdown="{_bl_first_up["date"]}">'
               '<div class="cd-unit"><span class="flaps" data-u="0"></span><span>Days</span></div><div class="cd-unit"><span class="flaps" data-u="1"></span><span>Hrs</span></div>'
               '<div class="cd-unit"><span class="flaps" data-u="2"></span><span>Min</span></div><div class="cd-unit"><span class="flaps" data-u="3"></span><span>Sec</span></div></div></div></div>' if _bl_first_up else '')
+           + (f'<div class="sec-head"><h2>When are the best weeks in 2027 to catch up on my backlog?</h2><span class="muted">{len(_bl_win)} windows</span></div>'
+              f'<p class="muted">The longest stretches between one big dated launch and the next. {_bl_short} of the {len(_gaps)} gaps between big games are a week or less, so these are the windows to finish a long game. Dates are the main launch day; late console versions are marked.</p>'
+              '<div class="out" style="margin-bottom:28px">' + "".join(
+                  f'<div class="row"><span>After {_bl_pn(a)} <span class="muted mono">{e(short_date(a))}</span>, before {_bl_pn(b)} <span class="muted mono">{e(short_date(b))}</span>'
+                  f'<br><span class="muted">About {_hrs(dd, 5)} h at 5 h/week, {_hrs(dd, 10)} h at 10 h/week, {_hrs(dd, 20)} h at 20 h/week</span></span><b>{dd} days</b></div>' for a, b, dd in _bl_win) + '</div>' if _bl_win else '')
            + (f'<div class="sec-head"><h2>Which month of 2027 has the most big games?</h2><span class="muted">{e(MONTHS[_bl_busy[0] - 1])}: {len(_bl_busy[1])}</span></div>'
               f'<p class="muted">Big dated games per month, the play time a 10-hour-a-week player has that month, and how much of it each game gets if you play them all.</p>{_bl_month_html}'
               f'<p style="margin-bottom:28px">Every dated game, big or small, is in the <a href="{href("calendar.html", 0)}">2027 calendar</a>, and the <a href="{href("new-games-this-week.html", 0)}">week-by-week list</a> shows what lands next.</p>' if _bl_busy else '')
@@ -2455,6 +2504,8 @@ if _tight:
     bl_faq.append(("Which big 2027 games launch closest together?", f"{_tight[0]['title']} ({nice_date(_tight[0])}) and {_tight[1]['title']} ({nice_date(_tight[1])}), {_tight[2]} day{'s' if _tight[2] != 1 else ''} apart."))
 if _first_big:
     bl_faq.append(("What is the first big game of 2027?", f"{_first_big['title']}, on {nice_date(_first_big)}."))
+if _bl_win:
+    bl_faq.append(("When is the best time in 2027 to catch up on my backlog?", f"The longest quiet stretch between big launches is {_bl_win[0][2]} days, from {_bl_win[0][0]['title']} ({nice_date(_bl_win[0][0])}) to {_bl_win[0][1]['title']} ({nice_date(_bl_win[0][1])}). That is about {_hrs(_bl_win[0][2], 10)} hours of play at 10 hours a week. Most other gaps between big games are a week or less."))
 bl_faq += [
     ("How does the backlog planner work?", "It puts your games in launch order and assumes you play one at a time. Each game starts when it launches or when you finish the one before, whichever is later. Your weekly hours decide how long each takes. It runs in your browser and saves your hours on this device only."),
     ("Where do the hours per game come from?", "From you. Every game starts at 30 hours as a placeholder. We only list release dates we can confirm, so we do not publish playtime estimates."),
