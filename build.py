@@ -609,7 +609,7 @@ def pass_card(g, depth):
 
 
 # ---------------- HOME ----------------
-BIG_WHY_SLUGS = {"stranger-than-heaven", "forza-horizon-6", "metroid-ravenous", "until-dawn-2", "metro-2039", "tomb-raider-legacy-of-atlantis", "persona-4-revival", "fable", "wo-long-2", "exodus", "final-fantasy-vii-revelation", "lords-of-the-fallen-ii", "spyro-a-realm-beyond", "god-of-war-laufey", "squadron-42", "kingdom-hearts-iv", "kirby-and-the-world-beyond", "pokemon-winds-and-waves", "xenoblade-genesis", "resident-evil-veronica", "dragon-ball-xenoverse-3", "mega-man-dual-override", "bloodstained-the-scarlet-engagement"}
+BIG_WHY_SLUGS = {"stranger-than-heaven", "forza-horizon-6", "metroid-ravenous", "until-dawn-2", "metro-2039", "tomb-raider-legacy-of-atlantis", "persona-4-revival", "fable", "wo-long-2", "exodus", "final-fantasy-vii-revelation", "lords-of-the-fallen-ii", "spyro-a-realm-beyond", "god-of-war-laufey", "squadron-42", "kingdom-hearts-iv", "kirby-and-the-world-beyond", "pokemon-winds-and-waves", "xenoblade-genesis", "resident-evil-veronica", "dragon-ball-xenoverse-3", "mega-man-dual-override", "bloodstained-the-scarlet-engagement", "marvels-iron-man"}
 featured = [g for g in GAMES if g["page"]]
 def _hlink(g):
     return f'<a href="{href("games/" + g["slug"] + ".html", 0)}">{e(g["title"])}</a>' if g["page"] else e(g["title"])
@@ -1036,6 +1036,8 @@ BIG_WHY = {
     "mega-man-dual-override": "The first mainline Mega Man since 2018, with Proto Man playable, for the 40th anniversary.",
     "dragon-ball-xenoverse-3": "The first new Xenoverse in ten years, set in Age 1000 with a hero you create. PS5, Xbox and PC.",
     "bloodstained-the-scarlet-engagement": "Koji Igarashi's Bloodstained prequel with two swappable heroes, delayed from 2026. PS5, Xbox and PC.",
+    # 8 Dec 2026: first trailer 3 Dec, 2027 window (EA press release, Game Informer, Gamereactor, God is a Geek)
+    "marvels-iron-man": "EA and Motive's single-player Iron Man game (the Dead Space remake team), finally shown on 3 December 2026 after four years. PS5, Xbox and PC.",
 }
 # 2027 versions of games already out elsewhere: single-platform in our data but NOT exclusives (checked 22 Nov 2026).
 PORTS = {"forza-horizon-6": "Already out on Xbox Series X|S and PC since May 2026. This is the PS5 version.",
@@ -1412,7 +1414,7 @@ for m in month_pages_list():
     _mbig = [g for g in games if g["slug"] in BIG_WHY_SLUGS]
     first = dated[0] if dated else None
     _mq = (f"{len(games)} games are set for {mname} 2027 ({len(dated)} with an exact date)"
-           + (f", starting with {first['title']} on {nice_date(first)}" if first else "")
+           + (f", starting with {first['title']} on {nice_date(first)}" + (f" ({(datetime.date.fromisoformat(first['date']) - datetime.date.fromisoformat(UPDATED)).days} days away)" if first['date'] > UPDATED else "") if first else "")
            + (". The big ones are " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _mbig[:5]) + "." if _mbig else "."))
     _mwk = ""
     if len(busiest) > 1:
@@ -1431,6 +1433,28 @@ for m in month_pages_list():
             + (f'<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row"><span>{_glink(x, 1)}<br><span class="muted">Also on {e(_lgn(x))}</span></span><b>{e(nice_date(x))}</b></div>' for x in _mlgs) + '</div>'
                if _mlgs else f'<p>None of the {mname} 2027 games we track are confirmed for a last-gen console.</p>')
             + f'<p class="muted" style="margin-bottom:28px">Still on an older console? See every <a href="{href("last-gen-games-2027.html", 1)}">2027 game on PS4 and Switch 1</a>.</p>')
+    # 8 Dec 2026 recovery quality pass: recent changes, launch-day table, weekday answer, countdown in quick answer
+    _mtoday = datetime.date.fromisoformat(UPDATED)
+    _mchg = sorted([(d, g, h) for g in games for h in (g.get("history") or []) for d in [_h_hd(h.get("when", ""))]
+                    if d and _mtoday - datetime.timedelta(days=45) <= d <= _mtoday], key=lambda x: (x[0], x[1]["title"]), reverse=True)
+    _mchg_html = (f'<div class="sec-head"><h2>What changed for {mname} 2027 games recently?</h2><span class="muted">last 45 days</span></div>'
+        + (f'<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row"><span><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(h["text"])}</span></span><b class="mono" style="white-space:nowrap">{d.day} {MONTHS[d.month - 1][:3]}</b></div>' for d, g, h in _mchg[:10]) + '</div>'
+           + (f'<p class="muted" style="margin-bottom:28px">Showing the newest 10 of {len(_mchg)} updates.</p>' if len(_mchg) > 10 else '<p style="margin-bottom:28px"></p>')
+           if _mchg else f'<p style="margin-bottom:28px">No new dates, delays or reveals for {mname} 2027 games in the last 45 days.</p>'))
+    _mdays = {}
+    for g in dated: _mdays.setdefault(g["date"], []).append(g)
+    _WD = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    _mwd = {}
+    for g in dated: _mwd[datetime.date.fromisoformat(g["date"]).weekday()] = _mwd.get(datetime.date.fromisoformat(g["date"]).weekday(), 0) + 1
+    _mwd_top = sorted(_mwd.items(), key=lambda x: (-x[1], x[0]))
+    _mwd_txt = ((f"Most {mname} 2027 games launch on a {_WD[_mwd_top[0][0]]} ({_mwd_top[0][1]} of {len(dated)} dated games)"
+                 + (f", then {_WD[_mwd_top[1][0]]} ({_mwd_top[1][1]})" if len(_mwd_top) > 1 else "") + ". Digital versions usually unlock at midnight local time or at one worldwide time set by the publisher, so check the game's store page for the exact hour.")
+                if dated else f"No {mname} 2027 game has an exact date yet.")
+    _mday_rows = "".join(f'<tr><td {_TD}><strong>{datetime.date.fromisoformat(d).day} {mname[:3]}</strong><br><span class="muted">{_WD[datetime.date.fromisoformat(d).weekday()]}</span></td><td {_TD}>{len(gs)}</td><td {_TD}>{", ".join(_glink(x, 1) for x in gs)}</td></tr>' for d, gs in sorted(_mdays.items()))
+    _mday_html = ((f'<div class="sec-head"><h2>Which days in {mname} 2027 have game launches?</h2><span class="muted">{len(_mdays)} launch days</span></div>'
+        f'<p>{e(_mwd_txt)}</p>'
+        f'<div style="overflow-x:auto;margin-bottom:28px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Day</th><th {_TH}>Games</th><th {_TH}>Which ones</th></tr></thead><tbody>{_mday_rows}</tbody></table></div>')
+        if _mdays else "")
     prev_next = []
     ml = month_pages_list(); i = ml.index(m)
     if m == 1: prev_next.append(f'<a class="btn line sm" href="{href("games-december-2026.html", 1)}">← December 2026</a>')
@@ -1441,7 +1465,7 @@ for m in month_pages_list():
             f'<p class="lead">Every video game launching in {mname} 2027 on PS5, Xbox Series X|S, PC and Switch 2, in date order. '
             f'Each date is checked against the publisher or two trusted outlets, and we mark delays as they happen.</p>'
             f'<p class="muted" style="margin:0">Last checked {e(UPDATED)} · Games per console: {platline}</p></div></header>'
-            f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_mq)}</span></div></div>{_motool}{blocks}{_mwk}{_mextra}'
+            f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_mq)}</span></div></div>{_motool}{blocks}{_mwk}{_mday_html}{_mchg_html}{_mextra}'
             f'<div class="sec-head"><h2>How many {mname} 2027 games are on each console?</h2></div><div class="out" style="margin-bottom:28px">{_mpl}</div>'
             f'{_mexcl}{_mlg}'
             f'<p class="muted">See which weeks clash in the <a href="{href("release-clashes-2027.html", 1)}">2027 release clash finder</a>. Add any date to your calendar from the <a href="{href("calendar.html", 1)}">2027 calendar</a>, or star games on the <a href="{href("index.html", 1)}#board">departures board</a>.</p>'
@@ -1457,6 +1481,7 @@ for m in month_pages_list():
         (f"What games come out in {mname} 2027?", f"{len(games)} games are on our list for {mname} 2027, including " + ", ".join(g["title"] for g in games[:5]) + ". The full list with dates and consoles is above."),
         (f"What is the first game out in {mname} 2027?", (f"{first['title']}, on {nice_date(first)}." if first else "No exact dates are confirmed yet.")),
         (f"What is the busiest week of {mname} 2027?", big_week),
+        (f"What day of the week do {mname} 2027 games come out?", _mwd_txt),
         (f"Which {mname} 2027 games were delayed?", (f"{len(_mdel)}: " + ", ".join(g["title"] for g in _mdel) + ".") if _mdel else f"None of the {mname} 2027 games we track have been delayed so far."),
         (f"Are any {mname} 2027 games on Xbox Game Pass?", ("Yes: " + ", ".join(g["title"] for g in _mgp) + ".") if _mgp else f"None of the {mname} 2027 games we track are confirmed for Game Pass yet."),
         (f"Which {mname} 2027 games are console exclusives?", (f"{len(_mone)} launch on only one platform: " + ", ".join(f"{g['title']} ({g['platforms'][0]})" for g in _mone) + ".") if _mone else f"None. Every {mname} 2027 game we track launches on at least two platforms."),
@@ -3568,13 +3593,48 @@ def _bgrow(g, i=None):
     return (f'<div class="row" data-plat="{e("|".join(g["platforms"]))}"><span><strong>{_gname(g)}</strong>{flag}'
             f'<br><span class="muted">{e(BIG_WHY[g["slug"]])}</span><br><span class="muted">{e(plats)}</span></span><b>{e(nice_date(g))}</b></div>')
 _bg_secs = "".join(
-    f'<div class="sec-head"><h3 style="margin:0;font-size:1.2rem">{e(_bg_qlab[q])}</h3><span class="muted">{len(_bg_q[q])}</span></div>'
-    f'<div class="out" style="margin-bottom:22px">{"".join(_bgrow(g) for g in _bg_q[q])}</div>' for q in sorted(_bg_q))
+    f'<div class="bg-q"><div class="sec-head"><h3 style="margin:0;font-size:1.2rem">{e(_bg_qlab[q])}</h3><span class="muted">{len(_bg_q[q])}</span></div>'
+    f'<div class="out" style="margin-bottom:22px">{"".join(_bgrow(g) for g in _bg_q[q])}</div></div>' for q in sorted(_bg_q))
 _bg_q1 = len(_bg_q.get(1, []))
-_bg_quick = (f"The biggest games of 2027 include Persona 4 Revival ({nice_date(_gbs['persona-4-revival'])}), Fable ({nice_date(_gbs['fable'])}), "
-             f"Final Fantasy VII Revelation ({nice_date(_gbs['final-fantasy-vii-revelation'])}), God of War Laufey ({nice_date(_gbs['god-of-war-laufey'])}) "
-             f"and Pokémon Winds and Waves (2027, no date yet). {_bg_q1} of our {len(_bg)} picks land in January to March, so the first quarter is the most crowded. "
-             f"Four of them are up for Most Anticipated Game at The Game Awards on 10 December 2026.")
+# --- 8 Dec 2026 recovery quality pass: computed quick answer, what's next, recent changes, console filter ---
+_bg_today = datetime.date.fromisoformat(UPDATED)
+_bg_days = lambda g: (datetime.date.fromisoformat(g["date"]) - _bg_today).days
+_bg_up = [g for g in _bg_dated if _bg_days(g) >= 0]
+_bg_next = _bg_up[0] if _bg_up else None
+_bg_tga_live = _bg_today <= datetime.date(2026, 12, 10)
+_bg_quick = ((f"{len(_bg)} big games are confirmed for 2027. The first is {_bg_next['title']} on {nice_date(_bg_next)} ({_bg_days(_bg_next)} days away), then "
+              + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _bg_up[1:5]) + ". ") if _bg_next else f"{len(_bg)} big games are confirmed for 2027. ") \
+    + f"{_bg_q1} of them land in January to March, the most crowded stretch, and {len(_bg_open)} still have only a season or year, including " \
+    + (lambda xs: ", ".join(xs[:-1]) + " and " + xs[-1] if len(xs) > 1 else "".join(xs))([g["title"] for g in _bg_open if g["slug"] in ("pokemon-winds-and-waves", "resident-evil-veronica", "marvels-iron-man")]) + "." \
+    + (" Four of them are up for Most Anticipated Game at The Game Awards on 10 December 2026." if _bg_tga_live else "")
+# Upcoming dated events for the big games (each from the publisher or 2+ outlets; already in games.json facts). Passed events drop off.
+_BG_EVENTS = [
+    ("2026-12-10", None, f'<a href="{href("game-awards-2026.html", 0)}">The Game Awards 2026</a>: Fable, Final Fantasy VII Revelation, God of War Laufey and Resident Evil Veronica are up for Most Anticipated Game. Big shows like this are where new dates usually appear.'),
+    ("2026-12-11", "until-dawn-2", "Until Dawn 2 gameplay showcase at the Alamo Drafthouse in Austin, Texas, streamed live, seven weeks before the 28 January launch."),
+    ("2026-12-31", "lords-of-the-fallen-ii", "CI Games has promised the exact April 2027 day for Lords of the Fallen II during December."),
+    ("2027-01-20", "marvels-iron-man", "Marvel's Iron Man Direct on YouTube and Disney+, the first deep look after the 3 December trailer."),
+]
+_bg_ev = [(datetime.date.fromisoformat(d), sl, t) for d, sl, t in _BG_EVENTS if datetime.date.fromisoformat(d) >= _bg_today
+          and not (sl == "lords-of-the-fallen-ii" and _gbs[sl]["date"])]
+_bg_ev_html = ((f'<div class="sec-head"><h2>What is coming up next for the biggest 2027 games?</h2><span class="muted">{len(_bg_ev)}</span></div>'
+    f'<div class="out" style="margin-bottom:12px">'
+    + "".join(f'<div class="row"><span>{(("<strong>" + _gname(_gbs[sl]) + "</strong><br>") if sl else "")}<span class="muted">{t}</span></span>'
+              f'<b class="mono" style="white-space:nowrap">{"By 31 Dec" if sl == "lords-of-the-fallen-ii" else f"{d.day} {MONTHS[d.month - 1][:3]}"}</b></div>' for d, sl, t in _bg_ev)
+    + f'</div><p class="muted" style="margin-bottom:28px">We update dates on this page the day they are confirmed. Add the dated ones to your calendar from the <a href="{href("calendar.html", 0)}">2027 release calendar</a>.</p>') if _bg_ev else "")
+_bg_chg = []
+for _g in _bg:
+    for _h in _g.get("history") or []:
+        _d = _h_hd(_h.get("when", ""))
+        if _d and _bg_today - datetime.timedelta(days=45) <= _d <= _bg_today:
+            _bg_chg.append((_d, _g, _h))
+_bg_chg.sort(key=lambda x: x[0], reverse=True)
+_bg_chg_html = (f'<div class="sec-head"><h2>What changed for the biggest 2027 games recently?</h2><span class="muted">last 45 days</span></div>'
+    + (f'<div class="out" style="margin-bottom:28px">' + "".join(f'<div class="row"><span><strong>{_gname(g)}</strong><br><span class="muted">{e(h["text"])}</span></span><b class="mono" style="white-space:nowrap">{d.day} {MONTHS[d.month - 1][:3]}</b></div>' for d, g, h in _bg_chg[:8]) + '</div>'
+       if _bg_chg else '<p style="margin-bottom:28px">No dates, delays or reveals for these games in the last 45 days.</p>'))
+_bg_chips = ('<div class="tool" id="bg-filter" style="margin-bottom:22px"><h2 style="font-size:1.3rem;margin-top:0">Which of the biggest 2027 games are on my console?</h2>'
+    '<div class="chips" role="group" aria-label="Show one console"><button class="chip" type="button" data-p="all" aria-pressed="true">All consoles</button>'
+    + "".join(f'<button class="chip" type="button" data-p="{e(p)}" aria-pressed="false">{e(p)}</button>' for p in PLATS)
+    + f'</div><p class="mono amber" id="bg-count" aria-live="polite" style="margin:12px 0 0">{len(_bg)} games</p></div>')
 _bg_tga = [_gbs[x] for x in TGA_ANTICIPATED if x in _gbs]
 _bg_tga_html = (f'<div class="sec-head"><h2>Which 2027 games are up for Most Anticipated Game at The Game Awards 2026?</h2><span class="muted">{len(_bg_tga)} of 5</span></div>'
     f'<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row"><span>{_gname(g)}<br><span class="muted">{e(", ".join(g["platforms"]))}</span></span><b>{e(nice_date(g))}</b></div>' for g in _bg_tga)
@@ -3612,10 +3672,10 @@ _bg_tool = f'''<div class="tool" id="top-tool"><h2 style="font-size:1.5rem;margi
 <div class="out" id="top-out" aria-live="polite"><div class="empty">Tick a game to start your list.</div></div></div>'''
 bg_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Biggest games</span>'
            f'<h1>The biggest games of 2027:<br><span class="amber">{len(_bg)} launches to plan for.</span></h1>'
-           f'<p class="lead">The 2027 games from the biggest series and studios, in release order, with the date, the consoles and one line on why each one matters. Then make your own top list and share it.</p>'
+           f'<p class="lead">The 2027 games from the biggest series and studios, in release order, with the date, the consoles and one line on why each one matters. Filter by your console, see what is coming up next, then make your own top list and share it.</p>'
            f'<p class="muted" style="margin:0">Last checked {e(UPDATED)} · dates confirmed by publishers or two trusted outlets · our picks, not a sales forecast</p></div></header>'
            f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_bg_quick)}</span></div></div>'
-           f'<div class="sec-head"><h2>When do the biggest games of 2027 come out?</h2><span class="muted">{len(_bg_dated)} dated · {len(_bg_open)} season or year only</span></div>{_bg_secs}{_bg_tga_html}{_bg_plan}</div></section>'
+           f'<div class="sec-head"><h2>When do the biggest games of 2027 come out?</h2><span class="muted">{len(_bg_dated)} dated · {len(_bg_open)} season or year only</span></div>{_bg_chips}<div id="bg-list">{_bg_secs}</div>{_bg_ev_html}{_bg_chg_html}{_bg_tga_html if _bg_tga_live else ""}{_bg_plan}</div></section>'
            + AD.format("big-mid") +
            f'<section><div class="wrap">{_bg_tool}</div></section>'
            f'<section><div class="wrap">'
@@ -3634,17 +3694,20 @@ bg_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Biggest
 bg_faq = [
     ("What are the biggest games coming out in 2027?", "Our picks, in release order: " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _bg) + "."),
     ("What is the first big game of 2027?", f"{_bg_dated[0]['title']}, on {nice_date(_bg_dated[0])}." if _bg_dated else "None are dated yet."),
+    ("When is the next big game coming out?", (f"{_bg_next['title']} on {nice_date(_bg_next)}, {_bg_days(_bg_next)} days from {nice_date({'date': UPDATED})}. After that: " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _bg_up[1:4]) + ".") if _bg_next else "Every dated big game on our list is already out."),
+    ("Is Marvel's Iron Man coming out in 2027?", "Yes. EA and Motive Studio showed the first trailer on 3 December 2026 and set it for 2027 on PS5, Xbox Series X|S and PC, with no month or date yet. A Marvel's Iron Man Direct is set for 20 January 2027 on YouTube and Disney+."),
+    ("Which big 2027 games are on Xbox Game Pass?", "Confirmed so far: " + ", ".join(g["title"] for g in _bg if g["slug"] in GP_TRACKED_ALL) + ". See our Game Pass 2027 page for every confirmed game."),
     ("Is GTA 6 a 2027 game?", "No. Rockstar launched GTA 6 on 19 November 2026 for PS5 and Xbox Series X|S, so it is not on our 2027 list. See our page on what to play after GTA 6."),
     ("Which big 2027 games are on Switch 2?", f"{len(_bg_cnt['Switch 2'])} of our picks: " + ", ".join(g["title"] for g in _bg_cnt["Switch 2"]) + "."),
     ("Which big 2027 games are PS5 exclusives?", "From our picks: " + (", ".join(g["title"] for g in _bg if g["platforms"] == ["PS5"] and g["slug"] != "forza-horizon-6") or "none") + ". Forza Horizon 6 on PS5 is a late port, not an exclusive."),
     ("Which month has the most big games in 2027?", _bg_bm_txt + " " + " ".join(f"{MONTHS[m - 1]}: " + ", ".join(g["title"] for g in _bg_mc[m]) + "." for m in _bg_top)),
     ("When does Persona 4 Revival come out on Switch 2?", "On 20 May 2027. PS5, Xbox Series X|S and PC get it first, on 18 February 2027."),
     ("When does Pokémon Winds and Waves come out?", "Sometime in 2027 on Switch 2. No month or exact date has been announced yet."),
-    ("Which 2027 games are nominated for Most Anticipated Game at The Game Awards 2026?", "Fable, Final Fantasy VII Revelation, God of War Laufey and Resident Evil Veronica. The fifth nominee, The Witcher 4, is targeting 2028. The winner is named on 10 December 2026."),
+    ("Which 2027 games are nominated for Most Anticipated Game at The Game Awards 2026?", "Fable, Final Fantasy VII Revelation, God of War Laufey and Resident Evil Veronica. The fifth nominee, The Witcher 4, is targeting 2028. The winner " + ("is named on 10 December 2026." if _bg_tga_live else "was named on 10 December 2026; see our Game Awards 2026 page.")),
     ("When does Resident Evil Veronica come out?", "Sometime in 2027 on PS5, Xbox Series X|S, PC and Switch 2. Capcom has not announced a month or date yet."),
 ]
 page("biggest-games-2027.html", f"The Biggest Games of 2027: Dates and Consoles ({len(_bg)} Games) | DayOneDrop"[:90],
-     f"The {len(_bg)} biggest games of 2027 in release order: Fable, Final Fantasy VII Revelation, God of War Laufey, Resident Evil Veronica and more. Share your top list."[:160],
+     f"The {len(_bg)} biggest games of 2027 in release order: Fable, FF VII Revelation, God of War Laufey, Marvel's Iron Man and more. Filter by console, share a top 10."[:160],
      bg_body, 0, bg_faq, crumbs=[("Home", DOMAIN + "/"), ("All games", canon("games.html")), ("Biggest games of 2027", canon("biggest-games-2027.html"))],
      extra_ld={"@context": "https://schema.org", "@type": "ItemList", "name": "The biggest games of 2027",
                "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": g["title"] + " (" + nice_date(g) + ")"} for i, g in enumerate(_bg)]})

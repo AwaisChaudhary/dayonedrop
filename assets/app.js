@@ -1311,3 +1311,22 @@
   var sv = null; try { sv = localStorage.getItem("dod-cal-p"); } catch (e) {}
   run(sv && chips.some(function (c) { return c.getAttribute("data-p") === sv; }) ? sv : "all");
 })();
+
+/* Biggest games: console filter on the release list (8 Dec 2026) */
+(function () {
+  var box = document.getElementById("bg-filter"), list = document.getElementById("bg-list");
+  if (!box || !list) return;
+  var chips = Array.prototype.slice.call(box.querySelectorAll(".chip")), cnt = document.getElementById("bg-count");
+  var rows = Array.prototype.slice.call(list.querySelectorAll(".row[data-plat]")), secs = Array.prototype.slice.call(list.querySelectorAll(".bg-q"));
+  var run = function (p) {
+    var n = 0;
+    chips.forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-p") === p ? "true" : "false"); });
+    rows.forEach(function (r) { var ok = p === "all" || ("|" + r.getAttribute("data-plat") + "|").indexOf("|" + p + "|") > -1; r.hidden = !ok; if (ok) n++; });
+    secs.forEach(function (s) { s.hidden = !s.querySelector(".row[data-plat]:not([hidden])"); });
+    if (cnt) cnt.textContent = p === "all" ? rows.length + " games" : n + " of " + rows.length + " big 2027 games are announced for " + p;
+    try { localStorage.setItem("dod-cal-p", p); } catch (e) {}
+  };
+  chips.forEach(function (c) { c.addEventListener("click", function () { run(c.getAttribute("data-p")); }); });
+  var sv = null; try { sv = localStorage.getItem("dod-cal-p"); } catch (e) {}
+  if (sv && chips.some(function (c) { return c.getAttribute("data-p") === sv; })) run(sv);
+})();
