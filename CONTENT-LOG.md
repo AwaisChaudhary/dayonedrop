@@ -952,3 +952,9 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - THIN PAGES: none pruned. Indexable set unchanged (38); all over ~400 words of main text except /about and /privacy (excluded by rule).
 - Checked: node --check, preview + live build (sitemap 38), Playwright 1280/390 on all 4 platform pages incl. PS5 search filter ('horror': 9 of 116): 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/platforms/ps5 https://getdayonedrop.com/platforms/switch-2 https://getdayonedrop.com/platforms/xbox-series https://getdayonedrop.com/platforms/pc
+
+## 2026-12-09 AUDIT (daily technical SEO pass, 04:30 PKT)
+- Found (seo_audit.py + extended checks, 146 files incl. subfolders / 38 indexable, sitemap 38 URLs): 0 new issues. No duplicate titles/descriptions, no titles over 60, no pages with fewer than 3 internal links in, no images missing alt/width/height, FAQPage JSON-LD questions all visible, BreadcrumbList on every indexable page except home, robots.txt + sitemap.xml valid, no noindex on a sitemap URL, canonicals clean and on the right host, no broken internal links (incl. subfolders).
+- Fixed: nothing needed.
+- Remaining / acceptable: /calendar webcal:// subscribe links show as 'broken' in the static audit (feeds exist under /feeds/). Other noindex pages are the deliberate recovery mode.
+- Checks: Playwright 390px / and /calendar: no page errors, no horizontal overflow.
