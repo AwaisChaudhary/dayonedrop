@@ -8,6 +8,7 @@ We have 154 tracked games (was 135 on 30 Nov), 94 html pages. Of Shacknews' 32 J
 ## WEEKLY FOCUS 2026-12-07 (Monday scorecard) - READ FIRST
 Goal (Awais 7 Dec): >= 5,000 visitors a month on every site (see /home/claude/GOALS.md).
 Make /calendar the best 2027 release calendar page: verify every date against 2 sources, add 'changed this week' notes, and pitch it in the daily link batch; no new pages.
+INDEXING FIX (8 Dec, GSC Page indexing): 11 indexed, 50 'Crawled - currently not indexed', 21 blocked by robots.txt. Google sees the game pages as near-duplicates of the calendar. This week every SEO run: (a) pick 3 game pages with GSC impressions and make each unique (what's confirmed vs rumour with dated sources, platforms/editions table, 'what changed' log, 3 FAQs) and cut repeated boilerplate blocks shared across game pages; (b) noindex+drop from sitemap game pages with no unique info (log PRUNED, max 5/run); (c) check robots.txt: confirm the 21 blocked URLs are meant to be blocked (no real pages blocked).
 
 ## PERMANENT QUALITY RULES (Awais 30 Nov 2026 18:40: "Make sure anything like this doesn't happen again") - apply to EVERY run, on top of anything below
 Why: NeonCoast, DayOneDrop and Pitchside lost ~99% of Google impressions from 25 Nov 2026 after publishing dozens of fast, thin pages a day; the slower, tool-based sites kept growing.
