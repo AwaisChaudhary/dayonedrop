@@ -1266,6 +1266,76 @@ def _plat_extra(plat, long, games, excl):
     return out
 
 
+_PLAT_LG = {"PS5": ("PS4", "PS4"), "Switch 2": ("Switch", "the original Switch"), "Xbox Series X|S": ("Xbox One", "Xbox One")}
+def _plat_soon(plat, long, games):
+    """Next-60-days table for a platform page (8 Dec 2026 recovery quality pass)."""
+    t0 = datetime.date.fromisoformat(UPDATED)
+    soon = [(datetime.date.fromisoformat(g["date"]), g) for g in games if g["date"]]
+    soon = [(d, g) for d, g in soon if t0 <= d <= t0 + datetime.timedelta(days=60)]
+    if not soon:
+        return "", soon
+    rows = "".join(f'<tr><td {_TD} class="mono">{d.day} {MONTHS[d.month - 1][:3]}</td><td {_TD}><strong>{_glink(g, 1)}</strong>{" <span class=muted>(big release)</span>" if g["slug"] in BIG_WHY_SLUGS else ""}<br><span class="muted">{e(g["genre"] or "")}</span></td><td {_TD} class="mono">{(d - t0).days}</td></tr>' for d, g in soon[:15])
+    more = f' Showing the first 15 of {len(soon)}; the month lists below have the rest.' if len(soon) > 15 else ''
+    return (f'<div class="sec-head"><h2>Which {e(long)} games come out in the next 60 days?</h2><span class="muted">{len(soon)} games</span></div>'
+            f'<div style="overflow-x:auto;margin-bottom:8px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem">'
+            f'<thead><tr><th {_TH}>Date</th><th {_TH}>Game</th><th {_TH}>Days left</th></tr></thead><tbody>{rows}</tbody></table></div>'
+            f'<p class="muted" style="margin-bottom:28px">Counted from {e(UPDATED)}, the day this list was last checked. Days left update each time the list is rebuilt.{more}</p>'), soon
+
+
+def _plat_more(plat, long, games):
+    """Recent changes, last-gen versions, console comparison and showcase answers (8 Dec 2026 recovery quality pass).
+    Returns (html, faqs)."""
+    t0 = datetime.date.fromisoformat(UPDATED)
+    out, faqs = "", []
+    chg = sorted([(d, g, h) for g in games for h in (g.get("history") or []) for d in [_h_hd(h.get("when", ""))]
+                  if d and t0 - datetime.timedelta(days=45) <= d <= t0], key=lambda x: (x[0], x[1]["title"]), reverse=True)
+    out += f'<div class="sec-head"><h2>What changed for {e(long)} 2027 games recently?</h2><span class="muted">last 45 days</span></div>'
+    if chg:
+        out += ('<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row"><span><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(h["text"])}</span></span><b class="mono" style="white-space:nowrap">{d.day} {MONTHS[d.month - 1][:3]}</b></div>' for d, g, h in chg[:10]) + '</div>'
+                + (f'<p class="muted" style="margin-bottom:28px">Newest 10 of {len(chg)} updates. Every date change across all consoles is on the <a href="{href("calendar.html", 1)}#changes">2027 calendar</a>.</p>' if len(chg) > 10 else f'<p class="muted" style="margin-bottom:28px">Every date change across all consoles is on the <a href="{href("calendar.html", 1)}#changes">2027 calendar</a>.</p>'))
+        d0, g0, h0 = chg[0]
+        faqs.append((f"What is the latest {long} release date news?", f"The most recent update we logged is {g0['title']} ({d0.day} {MONTHS[d0.month - 1]} {d0.year}): {h0['text']} We logged {len(chg)} updates for {long} 2027 games in the last 45 days."))
+    else:
+        out += f'<p style="margin-bottom:28px">No new dates, delays or reveals for {e(long)} 2027 games in the last 45 days.</p>'
+    if plat in _PLAT_LG:
+        lg, lglong = _PLAT_LG[plat]
+        lgg = [g for g in games if lg in (g.get("lastgen") or [])]
+        out += f'<div class="sec-head"><h2>Which 2027 {e(long)} games are also coming to {e(lglong)}?</h2><span class="muted">{len(lgg)}</span></div>'
+        if lgg:
+            out += ('<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row"><span><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(g["genre"] or "")}</span></span><b>{e(nice_date(g))}</b></div>' for g in lgg) + '</div>'
+                    f'<p class="muted" style="margin-bottom:28px">Only games whose publisher has confirmed a {e(lglong)} version. Everything else on this page needs a {e(long)}. More on the <a href="{href("last-gen-games-2027.html", 1)}">2027 games still coming to PS4 and Switch 1</a> page.</p>')
+            faqs.append((f"Which 2027 {long} games also come out on {lglong}?", f"{len(lgg)} so far: " + ", ".join(g["title"] for g in lgg[:8]) + (" and more" if len(lgg) > 8 else "") + f". Most 2027 games are {long} only, with no {lglong} version."))
+        else:
+            out += f'<p style="margin-bottom:28px">None of the 2027 {e(long)} games we track have a confirmed {e(lglong)} version. You need a {e(long)} for all of them.</p>'
+            faqs.append((f"Are any 2027 {long} games coming to {lglong}?", f"Not that we track. No 2027 {long} game on our list has a confirmed {lglong} version."))
+    # console comparison
+    cnt = {p2: [g for g in GAMES if p2 in g["platforms"]] for p2, _s, _l in PLAT_PAGES}
+    rows = ""
+    for p2, s2, l2 in PLAT_PAGES:
+        gs = cnt[p2]
+        nd = sum(1 for g in gs if g["date"]); nx = sum(1 for g in gs if is_excl(g, p2)); nb = sum(1 for g in gs if g["slug"] in BIG_WHY_SLUGS)
+        lab = f'<strong>{e(l2)}</strong>' if p2 == plat else f'<a href="{href("platforms/" + s2 + ".html", 1)}">{e(l2)}</a>'
+        rows += f'<tr><td {_TD}>{lab}</td><td {_TD}>{len(gs)}</td><td {_TD}>{nd}</td><td {_TD}>{nb}</td><td {_TD}>{nx}</td></tr>'
+    rank = sorted(cnt, key=lambda k: -len(cnt[k]))
+    pos = rank.index(plat) + 1
+    ordw = {1: "the most", 2: "the second most", 3: "the third most", 4: "the fewest"}[pos]
+    out += (f'<div class="sec-head"><h2>Does {e(long)} get more 2027 games than other consoles?</h2></div>'
+            f'<p>{e(long)} has {ordw} confirmed 2027 games of the four systems we track ({len(cnt[plat])}). Big releases are the picks from our <a href="{href("biggest-games-2027.html", 1)}">biggest games of 2027</a>; "only here" means no other platform is announced.</p>'
+            f'<div style="overflow-x:auto;margin-bottom:8px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem">'
+            f'<thead><tr><th {_TH}>Platform</th><th {_TH}>2027 games</th><th {_TH}>Exact date</th><th {_TH}>Big releases</th><th {_TH}>Only here</th></tr></thead><tbody>{rows}</tbody></table></div>'
+            f'<p class="muted" style="margin-bottom:28px">Choosing a console? See <a href="{href("which-console-2027.html", 1)}">which console to buy for 2027 games</a>.</p>')
+    faqs.append((f"Does {long} get more 2027 games than other consoles?", f"{long} has {ordw} confirmed 2027 games of PS5, Xbox Series X|S, PC and Switch 2 on our list: {len(cnt[plat])}. " + ", ".join(f"{l2}: {len(cnt[p2])}" for p2, _s, l2 in PLAT_PAGES if p2 != plat) + "."))
+    if plat == "PS5":
+        out += (f'<div class="sec-head"><h2>When is the next State of Play?</h2></div>'
+                f'<p>Sony has not announced one yet. The last full State of Play aired on 3 September 2026, alongside a State of Play Japan, and dated Until Dawn 2 for 28 January 2027. '
+                f'There were four State of Play shows in 2026 (February, June, a Phantom Blade Zero special in August, and September). The next new PS5 game news on our list is the Until Dawn 2 gameplay showcase on 11 December 2026. '
+                f'We add new PS5 dates here as soon as they are announced.</p>')
+        faqs.append(("When is the next State of Play in 2027?", "Sony has not announced it. The last full State of Play aired on 3 September 2026, and in 2026 the shows ran in February, June, August (a Phantom Blade Zero special) and September."))
+    if plat == "Switch 2":
+        faqs.append(("When is the next Nintendo Direct?", "Nintendo has not announced one. The last full Nintendo Direct aired on 9 September 2026 and revealed Metroid Ravenous for 28 January 2027. Nintendo usually announces a Direct only a day or two before it airs."))
+    return out, faqs
+
+
 def plat_row(g, depth, plat):
     t = f'<a href="{href("games/" + g["slug"] + ".html", depth)}">{e(g["title"])}</a>' if g["page"] else e(g["title"])
     others = [x for x in g["platforms"] if x != plat]
@@ -1322,6 +1392,9 @@ for plat, slug, long in PLAT_PAGES:
               '<div class="cd-unit"><span class="flaps" data-u="2"></span><span>Min</span></div>'
               '<div class="cd-unit"><span class="flaps" data-u="3"></span><span>Sec</span></div></div></div>')
     other_links = " · ".join(f'<a href="{href("platforms/" + s2 + ".html", 1)}">{e(l2)}</a>' for p2, s2, l2 in PLAT_PAGES if p2 != plat)
+    _soon_html, _soon = _plat_soon(plat, long, games)
+    _more_html, _more_faqs = _plat_more(plat, long, games)
+    _nbig = next((g for g in dated if g["slug"] in BIG_WHY_SLUGS and g["date"] >= UPDATED), None)
     body = (f'<header class="hero"><div class="wrap"><span class="kicker">{e(long)} lineup</span>'
             f'<h1>Upcoming {e(long)} games 2027:<br><span class="amber">every release date.</span></h1>'
             f'<p class="lead">{len(games)} confirmed {e(long)} launches so far, {len(dated)} with an exact date. '
@@ -1332,11 +1405,13 @@ for plat, slug, long in PLAT_PAGES:
             + ((f'. Only on {e(long)}: {e(", ".join(g["title"] for g in excl))}.' if len(excl) <= 8 else
                 f'. {len(excl)} are only on {e(long)}, mostly indie and strategy games; the best known are {e(", ".join(g["title"] for g in sorted(excl, key=lambda x: (x["slug"] not in BIG_WHY_SLUGS, not x["page"]))[:4]))} (full list below).')
                if excl else f'. None of them are {e(long)} exclusives right now.')
+            + (f' {len(_soon)} {e(long)} games launch in the next 60 days.' if _soon else '')
+            + (f' The next big {e(long)} release is {_glink(_nbig, 1)} on {e(nice_date(_nbig))} ({(datetime.date.fromisoformat(_nbig["date"]) - datetime.date.fromisoformat(UPDATED)).days} days).' if _nbig else '')
             + f'</span></div></div>'
-            + _plat_glance(plat, long, games) + _plat_big(plat, long, games) + _pf_tool(plat, long, games)
+            + _plat_glance(plat, long, games) + _plat_big(plat, long, games) + _soon_html + _pf_tool(plat, long, games)
             + ('<nav class="chips" aria-label="Jump to month" style="margin-bottom:22px">' + "".join(f'<a class="chip" style="text-decoration:none" href="#m{m}">{"No date yet" if m == 13 else MONTHS[m - 1][:3] + " 2027"}</a>' for m in sorted(by_month)) + '</nav>')
             + f'{blocks}'
-            + _plat_extra(plat, long, games, excl) +
+            + _plat_extra(plat, long, games, excl) + _more_html +
             f'<div class="sec-head"><h2>Can I get {e(long)} release dates in my calendar?</h2></div>'
             f'<p>Yes. Subscribe free to the {e(long)} feed ({_feed_n[{"ps5": "2027-ps5", "xbox-series": "2027-xbox", "pc": "2027-pc", "switch-2": "2027-switch-2"}[slug]]} dates) and every launch shows up in Google Calendar, Apple Calendar or Outlook, updating itself when a game moves. <a href="{href("calendar.html", 1)}#subscribe">Subscribe on the calendar page</a>.</p>'
             f'<div class="sec-head"><h2>What else helps plan my {e(long)} year?</h2></div><ul>'
@@ -1362,6 +1437,9 @@ for plat, slug, long in PLAT_PAGES:
         (f"Which 2027 games are only on {long}?", ex),
         (f"What is the busiest month for {long} games in 2027?", (lambda bm: f"{MONTHS[bm[0] - 1]} 2027, with {bm[1]} dated {long} launches so far." if bm[0] else "No month has an exact date yet.")(_plat_busiest(games))),
         *([("Is GTA 6 coming to PC in 2027?", "Rockstar has not announced a PC version yet. GTA 6 launched on PS5 and Xbox Series X|S on 19 November 2026. Take-Two's 1 December 2026 takedown notices against unofficial PC ports mention a future commercial release, and Red Dead Redemption 2's gap of just over a year would point to late 2027, but there is no official date.")] if plat == "PC" else []),
+        *([(f"What is the next big {long} release?", f"{_nbig['title']} on {nice_date(_nbig)}, from our biggest-games-of-2027 picks.")] if _nbig else []),
+        (f"How many {long} games come out in the next 60 days?", f"{len(_soon)} dated {long} games launch in the 60 days from {UPDATED}" + (f", starting with {_soon[0][1]['title']} on {nice_date(_soon[0][1])}." if _soon else ".")),
+        *_more_faqs,
         (f"Which 2027 games are not coming to {long}?", (f"{len(skip)} tracked games are not announced for {long}, including " + ", ".join(g["title"] for g in skip[:5]) + ". See our 2027 console exclusives page for the full list.") if skip else f"Every 2027 game we track is announced for {long}."),
     ]
     page(f, f"{long} Game Release Dates 2027: All {len(games)} Games | DayOneDrop",
