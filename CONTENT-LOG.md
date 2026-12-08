@@ -937,3 +937,11 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - games.json updated -> 2026-12-08.
 - Checked: node --check, preview + live build (sitemap 38), seo_audit (only the known webcal false positive), Playwright 1280/390 on biggest games (incl. Switch 2 filter: 13 of 24), January, February, June, home, calendar: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/biggest-games-2027 https://getdayonedrop.com/months/january-2027 https://getdayonedrop.com/months/february-2027 https://getdayonedrop.com/months/march-2027 https://getdayonedrop.com/months/april-2027 https://getdayonedrop.com/months/june-2027
+
+## 2026-12-08 (scheduled data check, RECOVERY MODE: all new games page:false)
+- Checked: Gematsu release-dates tag (posts 5-8 Dec), "delayed to 2027" news, Gaming Route 7 Dec news roundup, earlier "left out" list, Lords of the Fallen II (still April 2027; CI Games says exact day comes in December, not out yet).
+- Added 2 (board now 161, all page:false): Nitro Kid, consoles 19 Jan 2027, PS5/Xbox Series X|S + original Switch, PC out since 2022 (Gematsu 7 Dec, VGChartz, Gaming Route). Kena: Scars of Kosmora, delayed from 2026 to 2027, PS5/PC, Ember Lab (PlayStation Blog 1 Oct, Game Informer, Gematsu, VGC); was missing from the board.
+- Updated: Everbloom adds PS5 and Xbox Series X|S, still spring 2027 (Gematsu, Explosion, Critical Hits); was left out yesterday.
+- Left out: Everbloom day-one Game Pass (Explosion only); Lenin Street Geek Shop 22 Jan 2027 PC (Gematsu only); Funghi Days 22 Apr 2027 Switch 2 (games.gg does not confirm the day); Arkham Horror: The Card Game digital 2027 (PC Gamer only, via roundup); There Are No Ghosts at the Grand final chapters 2027 (game already out); Shadowstone, God Save Birmingham, Dream of Limbo, MoonHack, Sentimental Graffiti Re, Goodbye Seoul (single source/Early Access); ReVamp (25 vs 27 Mar), Warhammer Blood Bowl (early vs spring); Pokémon Winds and Waves / Resident Evil Veronica dates (reports only); Zaleste (Japan only); Skyblivion (fan mod).
+- No date changes for tracked games.
+- Checked: node --check, preview + live build (sitemap still 38, no noindex changes), Playwright on index, calendar, platforms/ps5, months/january-2027 (0 page errors, new games shown).

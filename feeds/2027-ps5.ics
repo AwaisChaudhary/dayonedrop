@@ -110,6 +110,19 @@ URL:https://getdayonedrop.com/games/titan-quest-ii
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:nitro-kid-ps5@getdayonedrop.com
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Nitro Kid launches (PS5\, Xbox)
+DESCRIPTION:Nitro Kid launches on PS5\, Xbox Series X|S. A neon 1980s-styl
+ ed roguelike deckbuilder from Wildboy Studios\, coming to consoles on 19 J
+ anuary 2027 after its 2022 PC launch. Latest date: https://getdayonedrop.c
+ om/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:arizona-sunshine-ps5@getdayonedrop.com
 DTSTAMP:20261208T000000Z
 DTSTART;VALUE=DATE:20270121

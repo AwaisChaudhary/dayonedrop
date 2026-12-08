@@ -491,6 +491,39 @@
    ]
   },
   {
+   "slug": "nitro-kid",
+   "title": "Nitro Kid",
+   "date": "2027-01-19",
+   "window": "19 January 2027",
+   "month": 1,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S"
+   ],
+   "dev": "Wildboy Studios (tinyBuild, publisher)",
+   "genre": "Roguelike deckbuilder",
+   "status": "dated",
+   "page": false,
+   "about": "A neon 1980s-styled roguelike deckbuilder from Wildboy Studios, coming to consoles on 19 January 2027 after its 2022 PC launch.",
+   "facts": [
+    "Console versions out 19 January 2027.",
+    "Coming to PS5 and Xbox Series X|S, plus the original Switch. No Switch 2 version has been announced.",
+    "Already out on PC (Steam) since October 2022; a Microsoft Store PC version arrives with the console launch.",
+    "Developed by Wildboy Studios and published by tinyBuild."
+   ],
+   "history": [
+    {
+     "when": "Oct 2022",
+     "text": "Launched on PC."
+    },
+    {
+     "when": "7 Dec 2026",
+     "text": "Console release date set for 19 January 2027."
+    }
+   ],
+   "sources": "Gematsu (7 Dec 2026), VGChartz (7 Dec 2026), Gaming Route"
+  },
+  {
    "slug": "usual-june",
    "title": "Usual June",
    "platforms": [
@@ -4121,6 +4154,8 @@
    "window": "Spring 2027",
    "month": 4,
    "platforms": [
+    "PS5",
+    "Xbox Series X|S",
     "PC",
     "Switch 2"
    ],
@@ -4128,12 +4163,12 @@
    "genre": "Farming sim",
    "status": "window",
    "page": false,
-   "about": "A cozy open-world farming and social sim with animal villagers, from former Astroneer developers. Due in spring 2027 on PC and Switch 2.",
+   "about": "A cozy open-world farming and social sim with animal villagers, from former Astroneer developers. Due in spring 2027 on PS5, Xbox Series X|S, PC and Switch 2.",
    "facts": [
     "A cozy open-world farming and life sim with animal villagers.",
     "Made by a team of former Astroneer developers.",
     "Due in spring 2027; no exact day yet.",
-    "Coming to PC (Steam) and Nintendo Switch 2."
+    "Coming to PS5, Xbox Series X|S, PC (Steam) and Nintendo Switch 2."
    ],
    "history": [
     {
@@ -4143,9 +4178,13 @@
     {
      "when": "Jun 2026",
      "text": "Switch 2 version added and a spring 2027 window set."
+    },
+    {
+     "when": "Dec 2026",
+     "text": "PS5 and Xbox Series X|S versions added, still for spring 2027."
     }
    ],
-   "sources": "Gematsu, Final Weapon, Nintendo Everything (Jun 2026)"
+   "sources": "Gematsu, Final Weapon, Nintendo Everything (Jun 2026); Gematsu, Explosion, Critical Hits (Dec 2026)"
   },
   {
    "slug": "clutch",
@@ -6379,6 +6418,39 @@
     "A 'Marvel's Iron Man Direct' is set for 20 January 2027 on YouTube and Disney+."
    ],
    "sources": "EA press release (Business Wire, 3 Dec 2026), Game Informer, Gematsu"
+  },
+  {
+   "slug": "kena-scars-of-kosmora",
+   "title": "Kena: Scars of Kosmora",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PS5",
+    "PC"
+   ],
+   "dev": "Ember Lab",
+   "genre": "Action adventure",
+   "status": "delayed",
+   "page": false,
+   "about": "The follow-up to Kena: Bridge of Spirits from Ember Lab, delayed from 2026 into 2027 on PS5 and PC.",
+   "facts": [
+    "Due in 2027; no season or exact day yet.",
+    "Coming to PS5 and PC.",
+    "Developed and published by Ember Lab, the studio behind Kena: Bridge of Spirits.",
+    "Ember Lab said the extra time is to polish a larger game than first planned."
+   ],
+   "history": [
+    {
+     "when": "2026",
+     "text": "Announced for 2026."
+    },
+    {
+     "when": "1 Oct 2026",
+     "text": "Delayed from 2026 to 2027."
+    }
+   ],
+   "sources": "PlayStation Blog (Ember Lab, 1 Oct 2026), Game Informer, Gematsu, VGC (1 Oct 2026)"
   }
  ]
 }
