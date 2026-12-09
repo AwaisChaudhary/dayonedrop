@@ -888,6 +888,20 @@ _cal_quick = (f"We track {len(GAMES)} games for 2027: {len(_cal_dated)} with an 
               + (f", and the first dated game is {_cal_dated[0]['title']} on {nice_date(_cal_dated[0])}." if _cal_dated else ".")
               + (f" Latest change ({_hist_lbl(_cal_recent[0][0])}): {_cal_recent[0][1]['title']}. {_cal_recent[0][2]['text'].rstrip('.')}." if _cal_recent else ""))
 _cal_mrows = "".join(f'<div class="row"><span>{(f'<a href="{href("months/" + MONTH_SLUGS[m - 1] + ".html", 0)}">{MONTHS[m - 1]} 2027</a>') if m in month_pages_list() else MONTHS[m - 1] + " 2027"}</span><b>{_cal_counts[m]} game{"s" if _cal_counts[m] != 1 else ""}</b></div>' for m in range(1, 13)) + (f'<div class="row"><span>2027, no month yet</span><b>{_cal_yearonly} games</b></div>' if _cal_yearonly else "")
+# --- calendar quality pass 9 Dec 2026 (recovery): "My 2027 calendar" builder. Tick only the games you want, download one .ics (competitor gap: no other 2027 list lets you export just your games) ---
+_mycal_rows = "".join(
+    f'<label class="clash-opt" data-p="{e("|".join(g["platforms"]))}" data-t="{e(g["title"].lower())}"><input type="checkbox" value="{e(g["slug"])}"> <span>{e(g["title"])}</span><span class="muted mono" style="font-size:.8rem;white-space:nowrap">{e(short_date(g))}</span></label>'
+    for g in _cal_dated)
+_mycal_tool = (f'<div class="tool" id="mycal" style="margin-bottom:28px"><h2 style="font-size:1.5rem;margin-top:0">Can I make a calendar with only the games I want?</h2>'
+    f'<p class="muted">Yes. Tick the games you care about (your ★ list from the departures board is ticked for you), then download one calendar file with just those launch days. It opens in Apple Calendar, Outlook and Google Calendar (Google: Settings, Import). No sign-up.</p>'
+    f'<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px"><div style="flex:1 1 200px;min-width:0"><label for="mycal-q">Find a game</label><input id="mycal-q" type="search" placeholder="e.g. Fable, Persona" autocomplete="off" style="width:100%"></div>'
+    f'<div style="flex:0 1 180px;min-width:0"><label for="mycal-p">Console</label><select id="mycal-p" style="width:100%"><option value="">All consoles</option>'
+    + "".join(f'<option value="{e(p)}">{e(lbl)}</option>' for p, lbl in CAL_PLATS) + '</select></div></div>'
+    f'<div class="clash-list" id="mycal-list" role="group" aria-label="Pick games for your calendar" style="max-height:320px;overflow-y:auto">{_mycal_rows}</div>'
+    f'<div class="btns" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn line sm" type="button" id="mycal-star">Use my ★ list</button><button class="btn line sm" type="button" id="mycal-shown">Tick all shown</button><button class="btn line sm" type="button" id="mycal-clear">Clear</button></div>'
+    f'<div class="out" id="mycal-out" aria-live="polite" style="margin-top:12px"><div class="empty">Tick at least one game.</div></div>'
+    f'<div class="btns" style="margin-top:10px"><button class="btn sm" type="button" id="mycal-dl" disabled>Download my calendar (.ics)</button></div>'
+    f'<p class="muted" style="margin:10px 0 0;font-size:.88rem">A downloaded file is a snapshot: if a game is delayed, its old date stays in your calendar. To get date changes automatically, use a subscription above instead (all games or one console). Only games with an exact day can go in a calendar; the {len(_cal_window)} games with a season or year only are on the <a href="{href("games-without-release-date-2027.html", 0)}">no-date list</a>.</p></div>')
 cal = f'''<header class="hero"><div class="wrap"><span class="kicker">2027 calendar</span><h1>The 2027 game<br><span class="amber">release calendar.</span></h1>
 <p class="lead">Every confirmed date, month by month. Highlighted days have a launch. Games with only a season or year are listed in their likely month.</p>
 <p class="muted" style="margin:0">Last checked {e(UPDATED)} · {len(_cal_dated)} exact dates</p></div></header>
@@ -902,8 +916,10 @@ cal = f'''<header class="hero"><div class="wrap"><span class="kicker">2027 calen
 <p class="muted" style="margin-bottom:28px">Exact dates by quarter: {_cal_q[0]} in January to March, {_cal_q[1]} in April to June, {_cal_q[2]} in July to September and {_cal_q[3]} in October to December. The back half of 2027 fills up as publishers announce dates, usually at summer showcases.</p>
 {_cal_recent_sec}
 {_feed_sec}
+{_mycal_tool}
 <div class="sec-head"><h2>How do I add one 2027 release date to my calendar?</h2><p class="muted">One tap, and your phone reminds you on launch day.</p></div>
-<div class="out">{"".join(f'<div class="row"><span>{e(g["title"])} · <span class="muted">{e(nice_date(g))}</span></span><span class="btns"><a class="btn sm" href="{gcal(g)}" rel="nofollow noopener" target="_blank">Google Calendar</a><a class="btn line sm" href="{ics(g)}" download="{g["slug"]}.ics">Apple / Outlook</a></span></div>' for g in _cal_dated)}</div>
+<details style="margin-bottom:8px"><summary style="cursor:pointer;font-weight:600">Show all {len(_cal_dated)} dated games with Google and Apple / Outlook buttons</summary>
+<div class="out" style="margin-top:10px">{"".join(f'<div class="row"><span>{e(g["title"])} · <span class="muted">{e(nice_date(g))}</span></span><span class="btns"><a class="btn sm" href="{gcal(g)}" rel="nofollow noopener" target="_blank">Google Calendar</a><a class="btn line sm" href="{ics(g)}" download="{g["slug"]}.ics">Apple / Outlook</a></span></div>' for g in _cal_dated)}</div></details>
 <div class="sec-head" style="margin-top:28px"><h2>Related pages and tools</h2></div><ul>
 <li><a href="{href("backlog-planner-2027.html", 0)}">2027 backlog planner</a>: will you finish each game before the next launch?</li>
 <li><a href="{href("release-clashes-2027.html", 0)}">2027 release clashes</a>: which games land the same week</li>
@@ -914,6 +930,7 @@ cal_faq = [
     ("What is the first game of 2027?", (f"{_cal_dated[0]['title']}, on {nice_date(_cal_dated[0])}." if _cal_dated else "No exact dates yet.")),
     ("How many 2027 games have a release date?", f"{len(_cal_dated)} of the {len(GAMES)} games we track have an exact day. The rest have a season or year, such as spring 2027."),
     ("Can I subscribe to the 2027 game release calendar?", f"Yes. Subscribe free in Google Calendar, Apple Calendar or Outlook to all {_feed_n['2027-games']} dated 2027 games, or to only PS5, Xbox, PC or Switch 2. It updates itself when a date changes."),
+    ("Can I make a calendar with only the 2027 games I want?", "Yes. In the 'Can I make a calendar with only the games I want?' tool on this page, tick your games (or load your starred list), then download one .ics file for Apple Calendar, Outlook or Google Calendar. It is a one-off file, so use a subscription if you want delays to update automatically."),
     ("How do I get a reminder for a release date?", "Use the Google Calendar or Apple / Outlook buttons on this page. They add the launch day to your calendar for free."),
     ("Which console has the most 2027 games?", f"{_cal_pm_top[1]}, with {_cal_ptot[_cal_pm_top[0]]} of the {len(GAMES)} games we track. " + ", ".join(f"{s}: {_cal_ptot[p]}" for p, s in CAL_PLATS if p != _cal_pm_top[0]) + "."),
     ("Can I see only PS5, Xbox, PC or Switch 2 games on the calendar?", "Yes. Tap a console above the month grid and the calendar shows only that console's launch days and games. Your choice is remembered on this device."),
@@ -3881,7 +3898,7 @@ _tga_quick = (f"The Game Awards 2026 starts at 7:30pm ET / 4:30pm PT on Thursday
               f"It streams free on YouTube, Twitch and other platforms and, for the first time, on Disney+. "
               f"Four of the five Most Anticipated Game nominees are 2027 games: "
               + ", ".join(f"{g['title']} ({nice_date(g) if g['date'] else 'no date yet'})" for g in sorted(_tga_g, key=lambda g: g["date"] or "9999"))
-              + ". The fifth, The Witcher 4, is targeting 2028. Grand Theft Auto 6 leads the nominations with 8, and fan voting closes on " + TGA_VOTE_END + ".")
+              + ". The fifth, The Witcher 4, is targeting 2028. Grand Theft Auto 6 leads the nominations with 8, and fan voting closes on " + TGA_VOTE_END + ". Confirmed for the show: Resident Evil Veronica, Tomb Raider: Legacy of Atlantis, Spyro: A Realm Beyond and a Witcher 4 tease, among others.")
 _tga_plat = {p: [g["title"] for g in _tga_g if p in g["platforms"]] for p in PLATS}
 _tga_opts_a = "".join(f'<label class="clash-opt"><input type="radio" name="tga-a" value="{e(n)}"> <span>{e(n)}</span></label>' for n in _tga_names + ["The Witcher 4"])
 _tga_opts_g = "".join(f'<label class="clash-opt"><input type="radio" name="tga-g" value="{e(n)}"> <span>{e(n)}</span></label>' for n in TGA_GOTY)
@@ -3915,6 +3932,28 @@ _tga_find = (f'<div class="tool" id="tga-find"><h2 style="font-size:1.5rem;margi
     f'<label for="tga-q">Search the nominees</label><input id="tga-q" type="search" placeholder="e.g. Forza, Big Walk, Wolverine" autocomplete="off" style="width:100%;max-width:420px">'
     f'<p class="muted" id="tga-find-out" aria-live="polite" style="margin:10px 0 0">{len(TGA_CATS)} categories · {sum(len(ns) for _, ns in TGA_CATS)} nominations</p>'
     f'<div id="tga-cats">{_tga_all}</div></div>')
+# --- TGA quality pass 9 Dec 2026: confirmed appearances (Gematsu event page, modified 9 Dec, links each official post; GamesRadar 6 Dec for RE Veronica; Nintendo Life + Pure Xbox for Spyro) ---
+TGA_CONFIRMED = [  # (name, what, who confirmed, slug on our board or None)
+    ("Resident Evil Veronica", "A new look at Capcom's Code Veronica remake (\"you're cordially invited to Rockfort Island\")", "The Game Awards' own post; GamesRadar, Gematsu, Push Square", "resident-evil-veronica"),
+    ("Tomb Raider: Legacy of Atlantis", "New trailer", "Official Tomb Raider account, via Gematsu", "tomb-raider-legacy-of-atlantis"),
+    ("EXODUS", "New look at the sci-fi RPG", "Official EXODUS account, via Gematsu", "exodus"),
+    ("Spyro: A Realm Beyond", "More details from Toys for Bob", "Toys for Bob; Nintendo Life, Pure Xbox", "spyro-a-realm-beyond"),
+    ("The Witcher 4", "An appearance teased (CD Projekt targets 2028)", "Geoff Keighley's post, via Gematsu; GamesRadar", None),
+    ("Guilty Gear Strive", "Next guest DLC character", "Arc System Works' official account, via Gematsu", None),
+    ("Fortnite", "An \"exciting announcement\"", "Geoff Keighley's post, via Gematsu", None),
+    ("Marvel Rivals", "News (not detailed)", "Official Marvel Rivals account, via Gematsu", None),
+    ("Atomic Heart: The CUBE", "World premiere new look", "Geoff Keighley's post, via Gematsu", None),
+    ("Vindictus: Defying Fate", "Appearance confirmed", "Official game account, via Gematsu", None),
+    ("NAKWON: Last Paradise", "New trailer and next playtest dates", "Official trailer post, via Gematsu", None),
+    ("Crossfire", "Teaser: \"What does the sea remember?\"", "Official teaser, via Gematsu", None),
+]
+_tga_conf_on = [x for x in TGA_CONFIRMED if x[3] and x[3] in _gbs]
+def _tga_conf_when(x):
+    if x[3] and x[3] in _gbs: return nice_date(_gbs[x[3]]) if _gbs[x[3]]["date"] else (_gbs[x[3]]["window"] or "2027")
+    return "2028 target" if x[0] == "The Witcher 4" else "Out now"
+_tga_conf_rows = "".join(
+    f'<div class="row"><span><strong>{_gname(_gbs[x[3]]) if x[3] and x[3] in _gbs else e(x[0])}</strong><br><span class="muted">{e(x[1])}. Confirmed by: {e(x[2])}</span></span><b>{e(_tga_conf_when(x))}</b></div>'
+    for x in sorted(TGA_CONFIRMED, key=lambda x: (0 if x[3] and x[3] in _gbs else 1)))
 tga_body = (f'<header class="hero"><div class="wrap"><span class="kicker">The Game Awards 2026</span>'
     f'<h1>The Game Awards 2026:<br><span class="amber">the 2027 games up for Most Anticipated.</span></h1>'
     f'<p class="lead">When the show is, how to watch it, and when every Most Anticipated Game nominee actually comes out. Then pick your winners and share them.</p>'
@@ -3942,9 +3981,9 @@ tga_body = (f'<header class="hero"><div class="wrap"><span class="kicker">The Ga
     f'<div class="btns" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" rel="noopener" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The%20Game%20Awards%202026&amp;dates=20261211T003000Z/20261211T040000Z&amp;details=Live%20on%20YouTube%2C%20Twitch%20and%20Disney%2B.%20Nominees%3A%20https%3A%2F%2Fgetdayonedrop.com%2Fgame-awards-2026&amp;location=Peacock%20Theater%2C%20Los%20Angeles">Add to Google Calendar</a></div>'
     f'<p class="muted" style="margin:10px 0 0">The calendar entry starts with the Opening Act and lasts 3.5 hours. The show has not given an official runtime; Push Square and Nintendo Life expect about 3 to 4 hours.</p></div>'
     f'<div class="sec-head"><h2>Which games are confirmed to appear at The Game Awards 2026?</h2><span class="muted">as of {e(UPDATED)}</span></div>'
-    f'<p>Very few so far. Geoff Keighley has not published a list of games for the show, and Push Square and Pure Xbox both say no reveals are confirmed yet. '
-    f'The one named appearance: Toys for Bob says it will be at the show to talk more about <a href="{href("games/spyro-a-realm-beyond.html", 0)}">Spyro: A Realm Beyond</a> (reported by Nintendo Life and Pure Xbox), which is due in spring 2027 with no exact date yet. '
-    f'Talk of Persona 6 is a rumour only. Disney has also promised news from its own games without naming them. We add each confirmed appearance here as it is announced, and any new 2027 date to the <a href="{href("calendar.html", 0)}">2027 calendar</a> on the night.</p>'
+    f'<p>These are the games and companies the show or their makers have confirmed, as listed by Gematsu (which links each official post) and cross-checked with GamesRadar, Push Square, Nintendo Life and Pure Xbox. <strong>{len(_tga_conf_on)} of them are 2027 games on our board.</strong> Anything not in this list, such as Persona 6, Judas or a new FromSoftware game, is a rumour until the show confirms it.</p>'
+    f'<div class="out" style="margin-bottom:12px">{_tga_conf_rows}</div>'
+    f'<p class="muted" style="margin-bottom:22px">Also confirmed: a live performance of music from Grand Theft Auto 6, a Persona 30th anniversary performance, and presenters Donnie Yen, Hunter Schafer and Guillaume Broche (director of Clair Obscur: Expedition 33). Disney has promised news from its own games without naming them. Any new 2027 date announced on the night goes on the <a href="{href("calendar.html", 0)}">2027 calendar</a>.</p>'
     f'<div class="sec-head" style="margin-top:22px"><h2>How long is The Game Awards 2026?</h2></div>'
     f'<p style="margin-bottom:28px">There is no official runtime. The 30-minute Opening Act starts at 7:30pm ET and the main show at about 8pm ET; recent shows have run about three and a half hours in total, so expect it to end around 11pm ET / 8pm PT (about 4am UK time). Push Square expects "roughly three and a half hours" and Nintendo Life "about 3-4 hours".</p>'
     f'<div class="sec-head"><h2>Do I need Disney+ to watch The Game Awards 2026?</h2></div>'
@@ -3958,7 +3997,7 @@ tga_body = (f'<header class="hero"><div class="wrap"><span class="kicker">The Ga
     + (f'<p>{_gname(_tga_first)} on {e(nice_date(_tga_first))}, just {_tga_after(_tga_first)} days after the show. ' if _tga_first else '<p>')
     + f'Resident Evil Veronica has no month yet, so it could land anywhere in 2027. Add the dated ones to your calendar from each game\'s page.</p>'
     f'<div class="sec-head" style="margin-top:22px"><h2>Is The Witcher 4 coming out in 2027?</h2></div>'
-    f'<p>No. CD Projekt said in August 2026 that it is targeting 2028 for The Witcher 4, so it is the only Most Anticipated nominee that is not a 2027 game. It is not on our 2027 board. If that changes, we will add it. The next new Witcher story is <a href="{href("games/the-witcher-3-songs-of-the-past.html", 0)}">Songs of the Past</a>, a Witcher 3 expansion due in 2027; see <a href="{href("games-like-the-witcher-3.html", 0)}">games like The Witcher 3</a> for what to play until then.</p>'
+    f'<p>No. CD Projekt said in August 2026 that it is targeting 2028 for The Witcher 4, so it is the only Most Anticipated nominee that is not a 2027 game. It is not on our 2027 board. Geoff Keighley has teased a Witcher 4 appearance at this show, so a trailer is likely, but nobody has said it will bring a date. If it does, we will add it. The next new Witcher story is <a href="{href("games/the-witcher-3-songs-of-the-past.html", 0)}">Songs of the Past</a>, a Witcher 3 expansion due in 2027; see <a href="{href("games-like-the-witcher-3.html", 0)}">games like The Witcher 3</a> for what to play until then.</p>'
     f'<div class="sec-head" style="margin-top:22px"><h2>Who will win Game of the Year at The Game Awards 2026?</h2><span class="muted">our opinion</span></div>'
     f'<p>Our prediction (an opinion, not news): Grand Theft Auto 6. It leads the nominations with 8, it launched on 19 November 2026, and betting and prediction markets such as OLBG, Covers and Polymarket all list it as the clear favourite. The likeliest upset is Resident Evil Requiem, which has 6 nominations including Game of the Year. The jury decides 90% of the result, so fan buzz alone will not settle it. Make your own picks in the predictor below.</p></div></section>'
     + AD.format("tga-mid") +
@@ -3973,7 +4012,7 @@ tga_body = (f'<header class="hero"><div class="wrap"><span class="kicker">The Ga
     f'<div class="sec-head"><h2>Which Most Anticipated nominees can I play on my console?</h2></div><div class="out" style="margin-bottom:28px">'
     + "".join(f'<div class="row"><span><a href="{href("platforms/" + _bg_pslug[p] + ".html", 0)}">{e(_bg_plab[p])}</a><br><span class="muted">{e(", ".join(_tga_plat[p]) or "None of them")}</span></span><b>{len(_tga_plat[p])} of {len(_tga_g)}</b></div>' for p in sorted(PLATS, key=lambda q: -len(_tga_plat[q]))) +
     f'</div><div class="sec-head"><h2>Will 2027 games get new release dates at the show?</h2></div>'
-    f'<p>The Game Awards is known for world premieres and release date news, but the show has not said which games will appear. Disney has promised announcements from its own games without naming them; some fans hope that means <a href="{href("games/kingdom-hearts-iv.html", 0)}">Kingdom Hearts 4</a> (due late 2027), but nobody has confirmed it. Many 2027 games still have only a season or a year, including '
+    f'<p>The Game Awards is known for world premieres and release date news. The 2027 game most likely to get a date is <a href="{href("games/resident-evil-veronica.html", 0)}">Resident Evil Veronica</a>: it is confirmed for the show and still has only "2027". Tomb Raider: Legacy of Atlantis (12 February) and EXODUS already have dates, so their trailers should confirm them rather than set new ones. Disney has promised announcements from its own games without naming them; some fans hope that means <a href="{href("games/kingdom-hearts-iv.html", 0)}">Kingdom Hearts 4</a> (due late 2027), but nobody has confirmed it. Many 2027 games still have only a season or a year, including '
     + ", ".join(_gname(g) for g in [x for x in GAMES if not x["date"] and x["slug"] in BIG_WHY_SLUGS][:5]) +
     f'. If any of them get a date on the night, we update the <a href="{href("index.html", 0)}">departures board</a> and the <a href="{href("calendar.html", 0)}">2027 calendar</a>.</p>'
     f'<div class="sec-head" style="margin-top:28px"><h2>Related pages and tools</h2></div><ul>'
@@ -3987,7 +4026,9 @@ tga_faq = [
     ("When is The Game Awards 2026?", "Thursday 10 December 2026, live from the Peacock Theater in Los Angeles."),
     ("Is there a pre-show at The Game Awards 2026?", "Yes. A 30-minute Opening Act starts at 7:30pm ET / 4:30pm PT (12:30am UK), and the main show follows at about 8pm ET / 5pm PT (1am UK)."),
     ("How long is The Game Awards 2026?", "There is no official runtime. Outlets expect about 3 to 3.5 hours including the 30-minute Opening Act, so it should end around 11pm ET / 8pm PT."),
-    ("Which games will be at The Game Awards 2026?", "The show has not published a list yet. Toys for Bob says it will appear to talk about Spyro: A Realm Beyond (spring 2027). Other reveals, such as Persona 6, are rumours only."),
+    ("Which games will be at The Game Awards 2026?", "Confirmed so far: Resident Evil Veronica, Tomb Raider: Legacy of Atlantis, EXODUS, Spyro: A Realm Beyond, a Witcher 4 tease, Guilty Gear Strive's next guest character, Fortnite, Marvel Rivals, Atomic Heart: The CUBE, Vindictus: Defying Fate, NAKWON: Last Paradise and Crossfire, plus GTA 6 and Persona music performances. Persona 6 and other reveals are rumours only."),
+    ("Will Resident Evil Veronica be at The Game Awards 2026?", "Yes. The Game Awards' official account invited fans to 'Rockfort Island' on 10 December, the setting of the Code Veronica remake. The game is due in 2027 on PS5, Xbox Series X|S, PC and Switch 2 but has no exact date yet, so the show is a likely place for one."),
+    ("Who is presenting at The Game Awards 2026?", "Geoff Keighley hosts. Confirmed presenters include Donnie Yen, Hunter Schafer and Guillaume Broche, director of Clair Obscur: Expedition 33."),
     ("How can I watch The Game Awards 2026?", "It streams free on YouTube, Twitch, TikTok, Steam and X, and for the first time on Disney+ (for subscribers, in North America and selected other markets). Shacknews also reports a Roblox stream for players 18 and over."),
     ("What time does The Game Awards 2026 start?", "7:30pm ET / 4:30pm PT on Thursday 10 December 2026. That is 12:30am UK time, 5:30am in Pakistan, 6am in India and 11:30am in Sydney on Friday 11 December."),
     ("What time is The Game Awards 2026 in the UK?", "12:30am GMT on Friday 11 December 2026 (7:30pm ET on 10 December)."),

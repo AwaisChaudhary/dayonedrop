@@ -1330,3 +1330,69 @@
   var sv = null; try { sv = localStorage.getItem("dod-cal-p"); } catch (e) {}
   if (sv && chips.some(function (c) { return c.getAttribute("data-p") === sv; })) run(sv);
 })();
+
+/* Calendar: "My 2027 calendar" builder, download one .ics with only ticked games (9 Dec 2026) */
+(function () {
+  var box = document.getElementById("mycal");
+  if (!box) return;
+  var G = (window.DOD && window.DOD.games) || [], bySlug = {};
+  G.forEach(function (g) { bySlug[g.slug] = g; });
+  var list = document.getElementById("mycal-list"), q = document.getElementById("mycal-q"), ps = document.getElementById("mycal-p");
+  var out = document.getElementById("mycal-out"), dl = document.getElementById("mycal-dl");
+  var labs = Array.prototype.slice.call(list.querySelectorAll("label"));
+  var boxes = labs.map(function (l) { return l.querySelector("input"); });
+  function get(k) { try { return JSON.parse(localStorage.getItem(k) || "[]") || []; } catch (e) { return []; } }
+  function picked() { return boxes.filter(function (b) { return b.checked; }).map(function (b) { return bySlug[b.value]; }).filter(function (g) { return g && g.date; }); }
+  function fmt(d) { var p = d.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }); }
+  function draw() {
+    var sel = picked().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    try { localStorage.setItem("dod-mycal", JSON.stringify(sel.map(function (g) { return g.slug; }))); } catch (e) {}
+    dl.disabled = !sel.length;
+    if (!sel.length) { out.innerHTML = '<div class="empty">Tick at least one game.</div>'; return; }
+    var nx = sel.filter(function (g) { var p = g.date.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]) >= new Date(new Date().toDateString()); })[0];
+    out.innerHTML = '<div class="row hot"><span><strong>' + sel.length + ' game' + (sel.length === 1 ? '' : 's') + '</strong> in your calendar' + (nx ? '. First up: ' + nx.title.replace(/</g, "&lt;") : '') + '</span><b>' + (nx ? fmt(nx.date) : '') + '</b></div>';
+  }
+  function filter() {
+    var t = (q.value || "").trim().toLowerCase(), p = ps.value;
+    labs.forEach(function (l) {
+      var ok = (!t || l.getAttribute("data-t").indexOf(t) > -1) && (!p || ("|" + l.getAttribute("data-p") + "|").indexOf("|" + p + "|") > -1);
+      l.hidden = !ok;
+    });
+  }
+  function esc(s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); }
+  function fold(l) { var o = []; while (l.length > 73) { o.push(l.slice(0, 73)); l = " " + l.slice(73); } o.push(l); return o.join("\r\n"); }
+  function ics(sel) {
+    var now = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+    var L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DayOneDrop//My 2027 games//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:My 2027 games (DayOneDrop)"];
+    sel.forEach(function (g) {
+      var p = g.date.split("-"), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + 1));
+      var end = d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate());
+      var url = "https://getdayonedrop.com" + (g.page ? "/games/" + g.slug : "/calendar");
+      L.push("BEGIN:VEVENT", "UID:" + g.slug + "-mine@getdayonedrop.com", "DTSTAMP:" + now, "DTSTART;VALUE=DATE:" + p.join(""), "DTEND;VALUE=DATE:" + end,
+        fold("SUMMARY:" + esc(g.title + " launches")), fold("DESCRIPTION:" + esc("On " + (g.platforms.join(", ") || "platforms TBC") + ". Check the latest date: " + url)), fold("URL:" + url), "TRANSP:TRANSPARENT", "END:VEVENT");
+    });
+    L.push("END:VCALENDAR");
+    return L.join("\r\n") + "\r\n";
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  boxes.forEach(function (b) { b.addEventListener("change", draw); });
+  q.addEventListener("input", filter); ps.addEventListener("change", filter);
+  document.getElementById("mycal-star").addEventListener("click", function () {
+    var wl = get("dod-watch"), n = 0;
+    boxes.forEach(function (b) { if (wl.indexOf(b.value) > -1) { b.checked = true; n++; } });
+    draw(); if (!n && out) out.innerHTML = '<div class="empty">Your ★ list has no dated games yet. Star games on the departures board, or tick them here.</div>';
+  });
+  document.getElementById("mycal-shown").addEventListener("click", function () { labs.forEach(function (l, i) { if (!l.hidden) boxes[i].checked = true; }); draw(); });
+  document.getElementById("mycal-clear").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = false; }); draw(); });
+  dl.addEventListener("click", function () {
+    var sel = picked().sort(function (a, b) { return a.date < b.date ? -1 : 1; }); if (!sel.length) return;
+    try {
+      var url = URL.createObjectURL(new Blob([ics(sel)], { type: "text/calendar;charset=utf-8" }));
+      var a = document.createElement("a"); a.href = url; a.download = "my-2027-games.ics"; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 500);
+    } catch (e) { out.innerHTML = '<div class="empty">Your browser blocked the download. Try another browser.</div>'; }
+  });
+  var saved = get("dod-mycal"); if (!saved.length) saved = get("dod-watch");
+  boxes.forEach(function (b) { if (saved.indexOf(b.value) > -1) b.checked = true; });
+  draw();
+})();
