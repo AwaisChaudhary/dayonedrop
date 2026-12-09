@@ -981,3 +981,9 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - THIN PAGES: all 38 sitemap URLs have 900+ words of main text; nothing pruned this run.
 - Checks: node --check, preview build, Playwright 1280/390 on both pages (0 errors, 0 overflow), .ics download tested.
 - IndexNow pending https://getdayonedrop.com/calendar https://getdayonedrop.com/game-awards-2026
+
+## 2026-12-10 AUDIT (daily technical SEO pass, 04:30 PKT)
+- Found (seo_audit.py + extended checks, 146 files incl. subfolders / 38 indexable, sitemap 38 URLs): 0 new issues. No duplicate titles/descriptions, no titles over 60, no descriptions outside 120-160, no pages with fewer than 3 internal links in, no images missing alt/width/height, FAQPage JSON-LD questions all visible, BreadcrumbList on every indexable page except home, robots.txt + sitemap.xml valid, no noindex on a sitemap URL, canonicals clean and on the right host, no broken internal links (incl. subfolders).
+- Fixed: nothing needed.
+- Remaining / acceptable: /calendar webcal:// subscribe links show as 'broken' in the static audit (feeds exist under /feeds/). Other noindex pages are the deliberate recovery mode.
+- Checks: Playwright 390px / and /calendar: no page errors, no horizontal overflow.
