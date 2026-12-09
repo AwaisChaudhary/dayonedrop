@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "games": [
   {
    "slug": "armatus",
@@ -2562,6 +2562,40 @@
    "sources": "Gematsu, RPG Site, RPGamer, Worthplaying"
   },
   {
+   "slug": "memoria-wake",
+   "title": "Memoria Wake",
+   "date": null,
+   "window": "February 2027",
+   "month": 2,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Team Crescendo",
+   "genre": "Soulslike action RPG",
+   "status": "window",
+   "page": false,
+   "about": "An isometric, story-driven soulslike action RPG from Team Crescendo, due in February 2027 on PS5, Xbox Series X|S and PC.",
+   "facts": [
+    "Due in February 2027; Gematsu reports the month, and one outlet names 5 February, which is not yet confirmed elsewhere.",
+    "Coming to PS5, Xbox Series X|S and PC (Steam and Microsoft Store).",
+    "Made by Team Crescendo; an isometric soulslike with a strong story focus.",
+    "A free demo is on Steam now."
+   ],
+   "history": [
+    {
+     "when": "Jun 2026",
+     "text": "Announced for early 2027 on Xbox Series X|S and PC."
+    },
+    {
+     "when": "Dec 2026",
+     "text": "PS5 version added and a February 2027 window set."
+    }
+   ],
+   "sources": "Gematsu (Jun and Dec 2026), VGChartz, Final Weapon (Dec 2026)"
+  },
+  {
    "slug": "eternal-anima",
    "title": "Eternal Anima",
    "date": "2027-03-04",
@@ -3713,6 +3747,40 @@
    "sources": "Gematsu (5 Dec 2026), RPG Site, Noisy Pixel, Nintendo Everything, RPGamer"
   },
   {
+   "slug": "lufia-i-ii-the-sinistrals-saga",
+   "title": "Lufia I & II: The Sinistrals Saga",
+   "date": "2027-04-22",
+   "window": "22 April 2027",
+   "month": 4,
+   "platforms": [
+    "PS5",
+    "Switch 2",
+    "PC"
+   ],
+   "lastgen": [
+    "Switch"
+   ],
+   "dev": "TAITO (Clear River Games, publisher)",
+   "genre": "JRPG collection",
+   "status": "dated",
+   "page": false,
+   "about": "A collection of the two 1990s SNES role-playing games Lufia & the Fortress of Doom and Lufia II: Rise of the Sinistrals, out 22 April 2027.",
+   "facts": [
+    "Out 22 April 2027.",
+    "Coming to PS5, Switch 2 and PC (Steam), plus the original Switch. No Xbox version has been announced.",
+    "Bundles Lufia & the Fortress of Doom (1993) and Lufia II: Rise of the Sinistrals (1995).",
+    "Adds options such as an adjustable encounter rate, an EXP boost, quick save and rewind.",
+    "Made by TAITO and published by Clear River Games; physical editions for PS5 and Switch go through Limited Run Games."
+   ],
+   "history": [
+    {
+     "when": "Dec 2026",
+     "text": "Release date set for 22 April 2027."
+    }
+   ],
+   "sources": "Gematsu, Time Extension, RPGamer, VGChartz (Dec 2026)"
+  },
+  {
    "slug": "mariachi-legends",
    "title": "Mariachi Legends",
    "date": "2027-04-27",
@@ -4666,6 +4734,44 @@
     }
    ],
    "sources": "Gematsu, RPGamer, VGChartz (Nov 2026)"
+  },
+  {
+   "slug": "corpse-party-ii-darkness-distortion",
+   "title": "Corpse Party II: Darkness Distortion",
+   "date": "2027-07-22",
+   "window": "22 July 2027",
+   "month": 7,
+   "platforms": [
+    "PS5",
+    "Switch 2",
+    "PC"
+   ],
+   "lastgen": [
+    "PS4",
+    "Switch"
+   ],
+   "dev": "MAGES (XSEED Games / Marvelous Europe, publishers)",
+   "genre": "Horror adventure",
+   "status": "delayed",
+   "page": false,
+   "about": "The next Corpse Party horror adventure from MAGES, delayed from 2026 to 22 July 2027 and now also coming to Switch 2.",
+   "facts": [
+    "Out 22 July 2027 worldwide, PC included.",
+    "Coming to PS5, Switch 2 and PC (Steam), plus PS4 and the original Switch. The Switch 2 version is digital only.",
+    "Developed by MAGES; XSEED Games publishes in the Americas and Marvelous Europe in Europe.",
+    "A physical limited edition with an artbook and an LED candle is planned for PS5, PS4 and Switch."
+   ],
+   "history": [
+    {
+     "when": "2026",
+     "text": "Planned for 2026."
+    },
+    {
+     "when": "8 Dec 2026",
+     "text": "Delayed from 2026 to 22 July 2027; Switch 2 version added."
+    }
+   ],
+   "sources": "Gematsu, RPG Site, Worthplaying, Nintendo Everything (8 Dec 2026)"
   },
   {
    "slug": "holstin",
