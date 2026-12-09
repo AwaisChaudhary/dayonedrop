@@ -1221,6 +1221,57 @@ def _plat_big(plat, long, games):
             f'<p class="muted" style="margin-bottom:28px">Our picks from the <a href="{href("biggest-games-2027.html", 1)}">biggest games of 2027</a>, filtered to {e(long)}, in release order.</p>')
 
 
+# Xbox-owned studios/publishers among tracked 2027 games (9 Dec 2026 recovery pass; from each game's facts/sources in games.json:
+# Fable (Playground, Xbox Wire/Gematsu), Forza Horizon 6 PS5 (Playground + Panic Button), State of Decay 3 (Undead Labs / Xbox Game Studios),
+# Clockwork Revolution (inXile, Xbox Game Studios), Spyro: A Realm Beyond (Toys for Bob, published by Activision)
+XBOX_MADE = [("fable", "Playground Games (Xbox Game Studios)"), ("forza-horizon-6", "Playground Games (Xbox Game Studios)"),
+             ("spyro-a-realm-beyond", "Toys for Bob, published by Activision (Microsoft)"), ("state-of-decay-3", "Undead Labs, published by Xbox Game Studios"),
+             ("clockwork-revolution", "inXile Entertainment (Xbox Game Studios)")]
+def _gp_dayone(g):
+    return g["slug"] in {"fable", "wo-long-2", "armatus"} or any("Game Pass" in f and "day one" in f for f in (g.get("facts") or []))
+_xbox_faqs = []
+def _xbox_extra(games):
+    """Xbox-only answers: Game Pass, Xbox-made games on PS5, Xbox/PC-only games (9 Dec 2026 recovery quality pass)."""
+    _xbox_faqs.clear()
+    out = ""
+    gp = [g for g in games if g["slug"] in GP_TRACKED_ALL]
+    if gp:
+        rows = "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong></td><td {_TD}>{e(nice_date(g))}</td><td {_TD}>{"Day one" if _gp_dayone(g) else "Announced, day not confirmed"}</td><td {_TD}>{"Yes" if "PS5" in g["platforms"] else "No"}</td></tr>' for g in gp)
+        d1 = [g["title"] for g in gp if _gp_dayone(g)]
+        out += (f'<div class="sec-head"><h2>Which 2027 Xbox games are on Game Pass?</h2><span class="muted">{len(gp)}</span></div>'
+                f'<p>{len(gp)} of the {len(games)} Xbox Series X|S games on this page are confirmed for Xbox Game Pass' + (f', and {len(d1)} on launch day: {e(", ".join(d1))}' if d1 else '') + '. '
+                f'Game Pass Ultimate ($22.99 / £16.99 a month) gets new Game Pass games on day one; Premium gets Xbox-published games within about a year.</p>'
+                f'<div style="overflow-x:auto;margin-bottom:8px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem">'
+                f'<thead><tr><th {_TH}>Game</th><th {_TH}>Release</th><th {_TH}>On Game Pass</th><th {_TH}>Also on PS5?</th></tr></thead><tbody>{rows}</tbody></table></div>'
+                f'<p class="muted" style="margin-bottom:28px">Only games Microsoft or the publisher confirmed. Plans, prices and the full list: <a href="{href("game-pass-2027.html", 1)}">every 2027 game on Game Pass</a>.</p>')
+        _xbox_faqs.append(("Which 2027 Xbox games are on Game Pass day one?", (", ".join(d1) + " are confirmed for Game Pass on launch day. " if d1 else "") + f"In total {len(gp)} tracked 2027 Xbox games are announced for Game Pass: " + ", ".join(g["title"] for g in gp) + "."))
+    gby = {g["slug"]: g for g in games}
+    xm = [(gby[s], who) for s, who in XBOX_MADE if s in gby]
+    xm_all = [(g, who) for s, who in XBOX_MADE for g in GAMES if g["slug"] == s]
+    if xm_all:
+        def _ps(g):
+            if g["slug"] == "forza-horizon-6": return "Yes, PS5 version " + nice_date(g)
+            return ("Yes, same day" if "PS5" in g["platforms"] else "No, Xbox and PC only")
+        rows = "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(who)}</span></td><td {_TD}>{"Out now on Xbox and PC (19 May 2026)" if g["slug"] == "forza-horizon-6" else e(nice_date(g))}</td><td {_TD}>{e(_ps(g))}</td></tr>' for g, who in xm_all)
+        stay = [g["title"] for g, _w in xm_all if "PS5" not in g["platforms"]]
+        out += (f'<div class="sec-head"><h2>Are Xbox\'s own 2027 games also coming to PS5?</h2></div>'
+                f'<p>Mostly yes. Of the {len(xm_all)} 2027 games from Xbox-owned studios on our list, {len(xm_all) - len(stay)} are also coming to PS5' + (f'; only {e(", ".join(stay))} is announced for Xbox and PC alone' if stay else '') + '. '
+                f'You do not need an Xbox for most of them, but Xbox and PC players get them on Game Pass.</p>'
+                f'<div style="overflow-x:auto;margin-bottom:28px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem">'
+                f'<thead><tr><th {_TH}>Game</th><th {_TH}>Release</th><th {_TH}>On PS5?</th></tr></thead><tbody>{rows}</tbody></table></div>')
+        _xbox_faqs.append(("Are Xbox's 2027 games coming to PS5?", "Mostly. " + ", ".join(g["title"] for g, _w in xm_all if "PS5" in g["platforms"]) + " are also on PS5" + (f"; {', '.join(stay)} is Xbox and PC only." if stay else ".")))
+        if "fable" in {g["slug"] for g, _w in xm_all}:
+            fb = next(g for g, _w in xm_all if g["slug"] == "fable")
+            _xbox_faqs.append(("Is Fable coming to PS5?", f"Yes. Fable launches on {nice_date(fb)} on Xbox Series X|S, PC and PS5 on the same day, and on Game Pass from day one."))
+    xo = [g for g in games if set(g["platforms"]) <= {"Xbox Series X|S", "PC"} and "PC" in g["platforms"] and g["slug"] not in PORTS]
+    if xo:
+        out += (f'<div class="sec-head"><h2>Which 2027 games are on Xbox and PC but not PS5 or Switch 2?</h2><span class="muted">{len(xo)}</span></div>'
+                f'<p class="muted">Announced for Xbox Series X|S and PC only so far. Publishers can still add other consoles later.</p>'
+                f'<div class="out" style="margin-bottom:28px">{"".join(plat_row(g, 1, "Xbox Series X|S") for g in xo)}</div>')
+        _xbox_faqs.append(("Which 2027 games are Xbox console exclusives?", f"{len(xo)} tracked 2027 games are announced only for Xbox Series X|S and PC so far, including " + ", ".join(g["title"] for g in xo[:6]) + ". None of them are confirmed for PS5 or Switch 2."))
+    return out
+
+
 def _plat_extra(plat, long, games, excl):
     """Question-style summary blocks for a platform page (refresh 23 Nov 2026)."""
     out = ""
@@ -1232,6 +1283,7 @@ def _plat_extra(plat, long, games, excl):
                 f'<p class="muted">These are already out on other systems. The {e(long)} version lands in 2027.</p>'
                 f'<div class="out" style="margin-bottom:28px">{"".join(plat_row(g, 1, plat) for g in late)}</div>')
     if plat == "Xbox Series X|S":
+        out += _xbox_extra(games)
         out += (f'<div class="sec-head"><h2>When is the next Xbox Games Showcase?</h2></div>'
                 f'<p>Microsoft has not announced the 2027 show yet. Every showcase since 2023 aired on a Sunday in early June. See <a href="{href("xbox-games-showcase-2027.html", 1)}">Xbox Games Showcase 2027</a> for past dates and the Xbox games still waiting for a release date.</p>')
     if plat == "PC":
@@ -1406,6 +1458,7 @@ for plat, slug, long in PLAT_PAGES:
                 f'. {len(excl)} are only on {e(long)}, mostly indie and strategy games; the best known are {e(", ".join(g["title"] for g in sorted(excl, key=lambda x: (x["slug"] not in BIG_WHY_SLUGS, not x["page"]))[:4]))} (full list below).')
                if excl else f'. None of them are {e(long)} exclusives right now.')
             + (f' {len(_soon)} {e(long)} games launch in the next 60 days.' if _soon else '')
+            + (f' {sum(1 for g in games if g["slug"] in GP_TRACKED_ALL)} are confirmed for Game Pass, and most games from Xbox\'s own studios also come to PS5.' if plat == "Xbox Series X|S" else '')
             + (f' The next big {e(long)} release is {_glink(_nbig, 1)} on {e(nice_date(_nbig))} ({(datetime.date.fromisoformat(_nbig["date"]) - datetime.date.fromisoformat(UPDATED)).days} days).' if _nbig else '')
             + f'</span></div></div>'
             + _plat_glance(plat, long, games) + _plat_big(plat, long, games) + _soon_html + _pf_tool(plat, long, games)
@@ -1440,6 +1493,7 @@ for plat, slug, long in PLAT_PAGES:
         *([(f"What is the next big {long} release?", f"{_nbig['title']} on {nice_date(_nbig)}, from our biggest-games-of-2027 picks.")] if _nbig else []),
         (f"How many {long} games come out in the next 60 days?", f"{len(_soon)} dated {long} games launch in the 60 days from {UPDATED}" + (f", starting with {_soon[0][1]['title']} on {nice_date(_soon[0][1])}." if _soon else ".")),
         *_more_faqs,
+        *(list(_xbox_faqs) if plat == "Xbox Series X|S" else []),
         (f"Which 2027 games are not coming to {long}?", (f"{len(skip)} tracked games are not announced for {long}, including " + ", ".join(g["title"] for g in skip[:5]) + ". See our 2027 console exclusives page for the full list.") if skip else f"Every 2027 game we track is announced for {long}."),
     ]
     page(f, f"{long} Game Release Dates 2027: All {len(games)} Games | DayOneDrop",
@@ -3107,12 +3161,17 @@ LIKE_GTA = [
     ("L.A. Noire", "PS4, Xbox One, Switch, PC", "Rockstar-published 1940s detective game: solve crimes in a recreated Los Angeles instead of committing them.", "pc xbox switch ps4", "story detail cars"),
     ("Just Cause 3", "PS4, Xbox One, PC", "Pure open-world chaos: grappling hooks, wingsuits and explosions. Great if GTA's rampages are your favourite part.", "pc xbox ps4", "chaos"),
     ("Crimson Desert", "PS5, Xbox Series X|S, PC", "A huge 2026 open world to explore. Fantasy, not crime, but the same feeling of freedom and discovery.", "ps5 pc xbox", "detail rpg"),
+    # 9 Dec 2026 recovery pass: current-gen RDR (2 Dec 2025: Gematsu, VGC, Game Informer Nov 2025); Trilogy DE / Saints Row / Watch Dogs: Legion platforms from the official store pages
+    ("Red Dead Redemption", "PS5, Xbox Series X|S, Switch 2, PC, PS4, Switch, Android, iPhone", "Rockstar's first Western and the story that follows Red Dead 2. Native PS5, Xbox Series X|S and Switch 2 versions came out on 2 December 2025, so it now plays on almost everything.", "ps5 pc xbox switch ps4", "story detail"),
+    ("Grand Theft Auto: The Trilogy - The Definitive Edition", "PS5, Xbox Series X|S, Switch, PC, PS4, Xbox One", "GTA III, Vice City and San Andreas remastered in one pack. Vice City is the 1980s take on the Miami-style city that GTA 6 goes back to.", "ps5 pc xbox switch ps4", "crime chaos cars"),
+    ("Saints Row", "PS5, Xbox Series X|S, PC, PS4, Xbox One", "The 2022 reboot: a silly, over-the-top crime sandbox in the desert city of Santo Ileso, playable start to finish in two-player co-op.", "ps5 pc xbox ps4", "chaos crime cars"),
+    ("Watch Dogs: Legion", "PS5, Xbox Series X|S, PC, PS4, Xbox One", "A near-future London where you can recruit almost anyone on the street into your resistance, then hack, drive and fight across the city.", "ps5 pc xbox ps4", "chaos cars"),
 ]
 # 1 Dec 2026: Netflix removed GTA III + Vice City (Dec 2024, GameSpot/Pocket Gamer.biz) and San Andreas (12 Dec 2025, What's on Netflix/GTA BOOM);
 # Red Dead Redemption leaves Netflix 2 Dec 2026 but stays on sale on App Store/Google Play (What's on Netflix 3 Nov 2026; TechCrunch Dec 2025 launch).
 LIKE_MOBILE = [
     ("Grand Theft Auto: San Andreas - Definitive Edition", "Android, iPhone and iPad (paid, App Store and Google Play)", "The biggest classic GTA: a whole state with three cities, gangs, cars and planes. It left Netflix Games in December 2025 and is now bought on its own; Netflix saves do not carry over."),
-    ("Red Dead Redemption", "Android, iPhone and iPad (paid, App Store and Google Play)", "Rockstar's first Wild West outlaw story, the prequel setting of Red Dead 2. It leaves Netflix Games on 2 December 2026 but stays on sale as a standalone app."),
+    ("Red Dead Redemption", "Android, iPhone and iPad (paid, App Store and Google Play)", "Rockstar's first Wild West outlaw story, set after Red Dead 2. It left Netflix Games on 2 December 2026 but stays on sale as a standalone app."),
     ("Bully: Anniversary Edition", "Android, iPhone (paid)", "Rockstar's school-yard open world. Small, funny and full of GTA's humour."),
 ]
 LIKE_ROBLOX = [
@@ -3133,6 +3192,10 @@ LIKE_COMPARE = [
     ("L.A. Noire", "Los Angeles", "1947", "No"),
     ("Just Cause 3", "Medici, a fictional Mediterranean island", "Today", "No"),
     ("Crimson Desert", "Pywel, a fantasy continent", "Fantasy", "No"),
+    ("Red Dead Redemption", "The American West and northern Mexico (fictional states)", "1911", "No"),
+    ("Grand Theft Auto: The Trilogy - The Definitive Edition", "Liberty City, Vice City and San Andreas", "2001, 1986 and 1992", "No"),
+    ("Saints Row", "Santo Ileso, a fictional US Southwest city", "Today", "Yes: two-player co-op"),
+    ("Watch Dogs: Legion", "London", "Near future", "Yes: online co-op"),
 ]
 _LIKE_LABEL = {"crime": "Crime story", "chaos": "Open-world chaos", "cars": "Cars and chases", "story": "Big story", "detail": "Detailed world", "rpg": "RPG choices"}
 _like_rows = "".join(f'<div class="row" data-lp="{e(x[3])}" data-ll="{e(x[4])}"><span><strong>{e(x[0])}</strong><br><span class="muted">{e(x[2])}</span><br><span class="muted">{e(x[1])}</span>'
@@ -3153,12 +3216,13 @@ LIKE_BETTER = [
 ]
 _like_soon = [g for g in GAMES if g["slug"] in ("stranger-than-heaven", "forza-horizon-6", "fable", "ananta")]
 _like_soon.sort(key=lambda g: (g["date"] or "9999"))
+_like_ananta = next((g for g in _like_soon if g["slug"] == "ananta"), None)
 like_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Games like GTA 6</span>'
              f'<h1>Games like GTA 6:<br><span class="amber">what to play next.</span></h1>'
              f'<p class="lead">Open-world crime games you can play right now on PS5, Xbox, PC, phones and Roblox, plus the 2027 games coming next.</p>'
              f'<p class="muted" style="margin:0">Last checked {e(UPDATED)}</p></div></header>'
              f'<section><div class="wrap"><div class="out" style="margin-bottom:12px"><div class="row"><span><strong>Quick answer:</strong> the best games like GTA 6 are '
-             f'GTA V and Red Dead Redemption 2 (same studio), Cyberpunk 2077, Mafia: The Old Country and Sleeping Dogs. On phones, buy GTA: San Andreas or Red Dead Redemption (both left Netflix Games); '
+             f'GTA V and Red Dead Redemption 2 (same studio), Cyberpunk 2077, Mafia: The Old Country and Sleeping Dogs. For the classic Vice City, play the GTA Trilogy Definitive Edition. On Switch 2, try Cyberpunk 2077 or Red Dead Redemption. On phones, buy GTA: San Andreas or Red Dead Redemption (both left Netflix Games); '
              f'on Roblox, try Jailbreak. GTA 6 itself is not on PC yet. The next GTA-style game is Stranger Than Heaven, a crime drama due in 2027.</span></div></div>'
              f'<div class="tool" id="like-tool" style="margin-bottom:24px"><h2 style="font-size:1.5rem;margin-top:0">Which game like GTA 6 should I play?</h2>'
              f'<p class="muted">Pick your platform and the part of GTA 6 you liked most. The list below narrows to matching games, and your choice is remembered on this device.</p>{_like_chips}'
@@ -3169,6 +3233,12 @@ like_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Games
              f'<div class="sec-head"><h2>What games are like GTA 6 on PS5?</h2></div><p>{e(_plat_list("ps5"))}. The PS4 versions of {e(", ".join(x[0] for x in LIKE_GTA if "ps4" in x[3].split() and "ps5" not in x[3].split()))} also play on PS5 through backward compatibility.</p>'
              f'<div class="sec-head"><h2>What games are like GTA 6 on PC?</h2></div><p>{e(_plat_list("pc"))}. GTA 6 has no PC version or date yet, so GTA V is the closest Rockstar game you can play on PC.</p>'
              f'<div class="sec-head"><h2>What games are like GTA 6 on Xbox?</h2></div><p>{e(_plat_list("xbox"))}.</p>'
+             f'<div class="sec-head"><h2>What games are like GTA 6 on Switch 2?</h2></div><p>GTA 6 is not on any Nintendo console. On Switch 2, {e(_plat_list("switch"))} are the closest picks. '
+             f'Cyberpunk 2077, Yakuza 0 Director\'s Cut and Red Dead Redemption have native Switch 2 versions; the others are Switch 1 games that play on Switch 2 through backward compatibility. '
+             f'See every <a href="{href("platforms/switch-2.html", 0)}">Switch 2 game coming in 2027</a>.</p>'
+             f'<div class="sec-head"><h2>Are there free games like GTA 6?</h2></div><p>Yes, but none are full crime epics. On Roblox, Jailbreak, Emergency Hamburg and Southwest Florida are free city roleplay games with cars, jobs and police (details below). '
+             + (f'Ananta, a free-to-play modern open city with cars, helicopters and street fights, launches on {e(nice_date(_like_ananta))}. ' if _like_ananta else '')
+             + f'Every other pick on this page is a paid game, though most go on sale often; see the <a href="{href("steam-sale-dates.html", 0)}">next Steam sale dates</a>.</p>'
              f'<div class="sec-head"><h2>Are there games like GTA 6 for Android and iPhone?</h2></div><div class="out" style="margin-bottom:28px">'
              + "".join(f'<div class="row"><span><strong>{e(t)}</strong><br><span class="muted">{e(w)}</span><br><span class="muted">{e(pl)}</span></span></div>' for t, pl, w in LIKE_MOBILE) +
              f'</div><div class="sec-head"><h2>What are the best free Roblox games like GTA 6?</h2></div><div class="out" style="margin-bottom:28px">'
@@ -3202,16 +3272,19 @@ like_faq = [
     ("What games are like GTA 6 on PC?", _plat_list("pc") + ". GTA 6 is not on PC yet."),
     ("What games are like GTA 6 on PS5?", _plat_list("ps5") + "."),
     ("Are there games like GTA 6 for Android?", "Yes. GTA: San Andreas - Definitive Edition, Red Dead Redemption and Bully: Anniversary Edition are paid apps on Android and iPhone. The GTA Trilogy is no longer on Netflix Games: GTA III and Vice City left in December 2024 and San Andreas on 12 December 2025."),
-    ("Is the GTA Trilogy still on Netflix?", "No. GTA III and Vice City left Netflix Games in December 2024 and San Andreas left on 12 December 2025. San Andreas - Definitive Edition is still sold on the App Store and Google Play, and Netflix saves do not carry over. Red Dead Redemption leaves Netflix Games on 2 December 2026 and also stays on sale as its own app."),
+    ("Is the GTA Trilogy still on Netflix?", "No. GTA III and Vice City left Netflix Games in December 2024 and San Andreas left on 12 December 2025. San Andreas - Definitive Edition is still sold on the App Store and Google Play, and Netflix saves do not carry over. Red Dead Redemption left Netflix Games on 2 December 2026 and also stays on sale as its own app."),
+    ("Is Red Dead Redemption on PS5, Xbox Series X|S and Switch 2?", "Yes. Rockstar released native PS5, Xbox Series X|S and Switch 2 versions of the original Red Dead Redemption on 2 December 2025, alongside Android and iPhone. It was already on PS4, Switch and PC."),
+    ("Are there free games like GTA 6?", "On Roblox, Jailbreak, Emergency Hamburg and Southwest Florida are free. " + (f"Ananta, a free-to-play open city game, launches on {nice_date(_like_ananta)}. " if _like_ananta else "") + "The full open-world crime games on this page, from GTA V to Mafia, are all paid."),
+    ("Where can I play the old Vice City?", "Grand Theft Auto: The Trilogy - The Definitive Edition includes a remastered Vice City, the 1980s version of the city GTA 6 returns to. It is on PS5, Xbox Series X|S, Switch, PC, PS4 and Xbox One."),
     ("Can I play games like GTA 6 on PS5 if they are PS4 games?", "Yes. PS5 runs almost every PS4 game, so the PS4 versions of Sleeping Dogs: Definitive Edition, Watch Dogs 2, L.A. Noire and Just Cause 3 play on PS5, as do Red Dead Redemption 2 and Mafia: Definitive Edition."),
     ("What are the best Roblox games like GTA 6?", "Jailbreak, Emergency Hamburg and Southwest Florida. All three are free open-world roleplay games with cars, jobs and police."),
     ("Is there a game better than GTA 6?", "That depends on what you like. Red Dead Redemption 2 has deeper detail, Cyberpunk 2077 has more RPG choices and Yakuza 0 has more side stories. None has a bigger modern city than GTA 6's Leonida."),
     ("What upcoming games are like GTA 6?", "; ".join(f"{g['title']} ({nice_date(g)}, {', '.join(g['platforms'])})" for g in _like_soon) + ". Stranger Than Heaven, a crime drama from the Like a Dragon studio, is the closest match."),
     ("Is there a GTA-style game coming in 2027?", "Stranger Than Heaven is the closest: a 20th-century Japanese crime drama from Ryu Ga Gotoku Studio. No other open-world crime game has a 2027 date yet."),
-    ("What game like GTA 6 can I play on Switch?", _plat_list("switch") + ". GTA 6 is not on Switch 2."),
+    ("What game like GTA 6 can I play on Switch 2?", _plat_list("switch") + ". GTA 6 is not on Switch 2."),
 ]
 page("games-like-gta-6.html", "Games Like GTA 6: Best Picks for PS5, PC, Android and Roblox | DayOneDrop",
-     "Games like GTA 6 to play now, by platform and taste: GTA V, Red Dead 2, Cyberpunk 2077, Mafia. Plus: is any game better than GTA 6, and what's coming next.",
+     "Games like GTA 6 to play now on PS5, PC, Xbox, Switch 2 and phones: GTA V, Red Dead 2, Cyberpunk 2077, Mafia. Plus free picks and what's coming next.",
      like_body, 0, like_faq, crumbs=[("Home", DOMAIN + "/"), ("Games like GTA 6", canon("games-like-gta-6.html"))])
 
 
