@@ -987,3 +987,14 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - Fixed: nothing needed.
 - Remaining / acceptable: /calendar webcal:// subscribe links show as 'broken' in the static audit (feeds exist under /feeds/). Other noindex pages are the deliberate recovery mode.
 - Checks: Playwright 390px / and /calendar: no page errors, no horizontal overflow.
+
+## 2026-12-10 (scheduled SEO run, RECOVERY MODE quality pass #20; no new pages, no new sitemap URLs)
+- Picked the 2 oldest-improved pages (both last reworked 3 Dec; every other sitemap page was improved 4-9 Dec): /new-games-this-week and /delayed-games-2027.
+- FIXED stale data: Stronghold 4 (Early Access 7 Dec) and Acts of Blood (PC 4 Dec) were still in the DEC26 December list although games.json has both delayed into 2027 (2 sources each; neither is on Screen Rant's December 2026 list, published 29 Nov). DEC26 rows whose game is now marked delayed past 2026 are dropped automatically (DEC26_MOVED), which also corrects https://getdayonedrop.com/games-december-2026 (count and console totals).
+- QUALITY https://getdayonedrop.com/new-games-this-week : new H2 'Are any new games coming out over Christmas and New Year?' (computed: nothing dated 19 Dec-4 Jan on our board; last December launch Silver Palace 14 Dec; first after the break Armatus 7 Jan; Screen Rant's December list has nothing after 16 Dec). New H2 'Which games were taken off this month's schedule?' (Acts of Blood, Stronghold 4, old vs new date). Game Awards (10 Dec) note under the tool, shown only 7-13 Dec. +2 FAQs (Christmas 2026 releases, December games delayed).
+- QUALITY https://getdayonedrop.com/delayed-games-2027 : each row now leads with the history entry that explains the delay (was the latest entry, e.g. 'Pre-orders opened.' for FFXIV Evercold, 'First gameplay trailer' for War for Westeros), with 'Latest:' news underneath when it differs. New H2 'Which delayed games come out in the next 60 days?' (table with days left: 9 games, Emberville 7 Jan to Outward 2 8 Feb). New H2 'Which December 2026 games were delayed to 2027?' (Caladrius 2/Dark Element, The Road of Dust and Sorrow, Stronghold 4, Acts of Blood). +2 FAQs.
+- games.json updated -> 2026-12-10 (Last checked).
+- THIN PAGES: all 38 sitemap URLs have 700+ words of main text except /about and /privacy (excluded by rule); nothing pruned.
+- Seen, not added (data-check run to verify with a 2nd source): Riding Shotgun delayed to 2027 (Games Press 9 Dec); Haul Yeah 16 Dec (Screen Rant only); Sunsoft is Back! Retro Game Selection 2, 17 Dec (Wikipedia only).
+- Checked: node --check, preview + live build (sitemap 38), JSON-LD parses, Playwright 1280/390 on new-games-this-week (PC filter), delayed-games-2027 (PC chip), games-december-2026: 0 page errors, 0 overflow.
+- IndexNow pending https://getdayonedrop.com/new-games-this-week https://getdayonedrop.com/delayed-games-2027 https://getdayonedrop.com/games-december-2026
