@@ -3242,6 +3242,34 @@
    "about": "The chaotic multiplayer golf game, already on PC (Steam), comes to PS5, Xbox Series X|S and Switch 2."
   },
   {
+   "slug": "revamp",
+   "title": "ReVamp",
+   "date": "2027-03-25",
+   "window": "",
+   "month": 3,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Digital Sun",
+   "genre": "Roguelite tower defense",
+   "status": "dated",
+   "page": false,
+   "about": "A gothic roguelite tower defense game from Digital Sun in which you play Dracula defending his castle against invading mortals. PC (Steam) on 25 March 2027.",
+   "facts": [
+    "Out on 25 March 2027.",
+    "PC via Steam; no console versions announced.",
+    "Made by Digital Sun.",
+    "Dated at The Triple-i Initiative showcase in October 2026, with a playtest from 29 October 2026."
+   ],
+   "history": [
+    {
+     "when": "8 Oct 2026",
+     "text": "Release date set for 25 March 2027."
+    }
+   ],
+   "sources": "Gematsu (8 Oct 2026), Gamers Heroes (quoting the developer's post)"
+  },
+  {
    "page": false,
    "facts": [
     "The 1.0 release follows PC early access and brings the PS5 version.",
@@ -4418,6 +4446,49 @@
     }
    ],
    "sources": "Gematsu (3 Dec 2026), Critical Hits (3 Dec 2026), PlayStation Store listing"
+  },
+  {
+   "slug": "warhammer-blood-bowl",
+   "title": "Warhammer Blood Bowl",
+   "date": null,
+   "window": "Spring 2027",
+   "month": 4,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "lastgen": [
+    "PS4",
+    "Xbox One"
+   ],
+   "dev": "Cyanide Studio",
+   "genre": "Turn-based sports strategy",
+   "status": "delayed",
+   "page": false,
+   "about": "The next Blood Bowl fantasy football game from Cyanide, now published by Slitherine. Delayed twice, it is due in spring 2027.",
+   "facts": [
+    "Due in spring 2027; no exact day yet.",
+    "Coming to PS5, Xbox Series X|S and PC, plus PS4 and Xbox One.",
+    "Developed by Cyanide Studio; Slitherine took over the series from Nacon in July 2026.",
+    "Blood Bowl 3 purchases carry over on day one.",
+    "The Blood Bowl World Cup mode moves to after launch."
+   ],
+   "history": [
+    {
+     "when": "Mar 2026",
+     "text": "Announced for spring 2026."
+    },
+    {
+     "when": "2026",
+     "text": "Moved to Q4 2026."
+    },
+    {
+     "when": "7 Nov 2026",
+     "text": "Delayed from Q4 2026 to spring 2027."
+    }
+   ],
+   "sources": "Wargamer, God is a Geek, Exputer (Nov 2026), Gematsu (Mar 2026 platforms)"
   },
   {
    "slug": "the-eminence-in-shadow-phantom-echoes",
@@ -6557,6 +6628,68 @@
     }
    ],
    "sources": "PlayStation Blog (Ember Lab, 1 Oct 2026), Game Informer, Gematsu, VGC (1 Oct 2026)"
+  },
+  {
+   "slug": "the-lift",
+   "title": "The Lift",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Fantastic Signals",
+   "genre": "Simulation",
+   "status": "delayed",
+   "page": false,
+   "about": "A first-person supernatural handyman simulator from Fantastic Signals and publisher tinyBuild, set in a strange research institute. Moved from 2026 to 2027 when PS5 and Xbox versions were added.",
+   "facts": [
+    "Due in 2027; no season or exact day yet.",
+    "Coming to PS5, Xbox Series X|S and PC (Steam), with PS5 Pro enhancements.",
+    "Developed by Fantastic Signals, published by tinyBuild.",
+    "Narrative-driven: you repair a decaying institute where odd things happen."
+   ],
+   "history": [
+    {
+     "when": "Sep 2025",
+     "text": "Announced for PC, planned for 2026."
+    },
+    {
+     "when": "9 Apr 2026",
+     "text": "PS5 and Xbox Series X|S versions announced; delayed from 2026 to 2027."
+    }
+   ],
+   "sources": "PlayStation Blog (9 Apr 2026), Gematsu, VGChartz, Gamereactor"
+  },
+  {
+   "slug": "riding-shotgun",
+   "title": "Riding Shotgun",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Dust Devils",
+   "genre": "Racing shooter",
+   "status": "delayed",
+   "page": false,
+   "about": "A first-person shooter and racing hybrid from Dust Devils, a five-person indie team in Ontario, Canada. Pushed into 2027 on PC.",
+   "facts": [
+    "Due in 2027 on PC via Steam; no exact day yet.",
+    "No console versions announced.",
+    "Made by Dust Devils, a small team that started as a Sheridan College project.",
+    "The team said the delay is because they cannot work on the game full time."
+   ],
+   "history": [
+    {
+     "when": "9 Dec 2026",
+     "text": "New trailer; release moved to 2027."
+    }
+   ],
+   "sources": "Games Press (developer release, 9 Dec 2026), Titanquisitor, Techmash"
   }
  ]
 }

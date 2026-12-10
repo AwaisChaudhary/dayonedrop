@@ -1071,6 +1071,19 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:revamp-all@getdayonedrop.com
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:ReVamp launches (PC)
+DESCRIPTION:ReVamp launches on PC. A gothic roguelite tower defense game f
+ rom Digital Sun in which you play Dracula defending his castle against inv
+ ading mortals. PC (Steam) on 25 March 2027. Latest date: https://getdayone
+ drop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:erosion-all@getdayonedrop.com
 DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270402
