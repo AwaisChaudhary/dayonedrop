@@ -1,3 +1,8 @@
+## TRAFFIC IDEAS 10 Dec 2026 (Awais: keep finding organic-traffic ideas) - existing pages only
+1. The Game Awards 11 Dec: every newly dated/revealed 2027 game into games.json and a 'Revealed at The Game Awards 2026' table on /calendar within hours (10:30 PKT run scheduled).
+2. Subscribable 2027 release calendar (.ics / Google Calendar link) on /calendar: unique tool, people bookmark and share it; outreach target for links.
+3. Per-platform 'next 10 releases' widget at the top of each platform page (fresh every day).
+
 ## COMPETITOR WATCH 7 Dec 2026 (daily; vs Shacknews 2027 video games list (updated 6 Dec: 19 January + 13 February entries), Game Informer Jan-Mar gaps from 30 Nov re-checked)
 We have 154 tracked games (was 135 on 30 Nov), 94 html pages. Of Shacknews' 32 Jan-Feb 2027 entries we carry all but 4.
 1. GAP: Shacknews Jan 2027 titles we don't have: Broken Shell (14 Jan), Polyaris (19 Jan), Cat Secretary (20 Jan), Fallgrade (27 Jan). Plan: calendar rows in games.json only, each with a 2nd source (Steam or publisher page); no own pages (recovery mode).
