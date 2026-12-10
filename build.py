@@ -2971,11 +2971,26 @@ _dcome = [x for x in DEC26 if x[0] > UPDATED]
 _dindie = [x for x in DEC26 if not x[6] and x[7] == "new"]
 _dstatus = (f"As of {_dnice(UPDATED)[:-5]}, {len(_dout)} of the {len(DEC26)} December games {'is' if len(_dout) == 1 else 'are'} out and {len(_dcome)} {'is' if len(_dcome) == 1 else 'are'} still to come"
             + (f", starting with {_dcome[0][1]} on {_dnice(_dcome[0][0])[:-5]}." if _dcome else "."))
+# Quality pass 11 Dec 2026 (run 10 Dec): moved-out list on the December page itself + launch-day table (computed).
+_dmoved_html = ((f'<div class="sec-head"><h2>Which December 2026 games moved to 2027?</h2><span class="muted">{len(DEC26_MOVED)}</span></div>'
+                 f'<p>These were dated for December 2026 and are now off the month\'s list. Each move is confirmed by two sources on our <a href="{href("delayed-games-2027.html", 0)}">delayed games tracker</a>.</p>'
+                 f'<div class="out" style="margin-bottom:28px">' + "".join(f'<div class="row"><span><strong>{_gname(g)}</strong><br><span class="muted">Was {e(_dnice(x[0])[:-5])} · now {e(nice_date(g))} · {e(", ".join(g["platforms"]))}</span></span><b>{e(nice_date(g))}</b></div>' for x, g in DEC26_MOVED) + '</div>')
+                if DEC26_MOVED else "")
+_dwd = {}
+for _d in _dday: _dwd.setdefault(datetime.date.fromisoformat(_d).strftime("%A"), 0); _dwd[datetime.date.fromisoformat(_d).strftime("%A")] += len(_dday[_d])
+_dtopwd = max(_dwd.items(), key=lambda kv: kv[1])
+_ddays_html = ('<div class="sec-head"><h2>Which days in December 2026 have game launches?</h2>'
+               f'<span class="muted">{len(_dday)} days</span></div>'
+               f'<p>{len(DEC26)} launches fall on {len(_dday)} different days. {_dtopwd[0]} is the most common launch day this month ({_dtopwd[1]} games), and nothing is dated after {e(_dnice(_dlast[0])[:-5])}.</p>'
+               '<div style="overflow-x:auto;margin-bottom:28px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Date</th><th style="text-align:left;padding:6px">Day</th><th style="padding:6px">Games</th><th style="text-align:left;padding:6px">Launches</th></tr></thead><tbody>'
+               + "".join(f'<tr><td style="padding:6px;border-top:1px solid var(--rule);white-space:nowrap">{e(_dnice(d)[:-5])}</td><td style="padding:6px;border-top:1px solid var(--rule)">{datetime.date.fromisoformat(d).strftime("%a")}</td>'
+                         f'<td class="mono" style="padding:6px;text-align:center;border-top:1px solid var(--rule)">{len(xs)}</td><td style="padding:6px;border-top:1px solid var(--rule)">{e(", ".join(x[1] for x in xs))}</td></tr>' for d, xs in sorted(_dday.items()))
+               + '</tbody></table></div>')
 dec_body = (f'<header class="hero"><div class="wrap"><span class="kicker">December 2026</span>'
             f'<h1>Games coming out in December 2026:<br><span class="amber">{len(DEC26)} launches before 2027.</span></h1>'
             f'<p class="lead">Every confirmed video game release for December 2026 on PS5, Xbox Series X|S, PC and Switch 2, in date order. Games that are already out get marked as you scroll the month.</p>'
             f'<p class="muted" style="margin:0">Last checked {e(UPDATED)} · each date is on at least two trusted release calendars or confirmed by the publisher</p></div></header>'
-            f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_dquick)}</span></div></div>'
+            f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_dquick)} {e(_dstatus)}</span></div></div>'
             f'<div class="tool" id="dec-tool"><h2 style="font-size:1.5rem;margin-top:0">What comes out in December 2026 on my console?</h2>'
             f'<p class="muted">Tap your console. Released games are marked "Out now", and the next launch is highlighted. Your choice is remembered on this device.</p>{_dchips}'
             f'<p class="mono amber" id="dec-count" aria-live="polite" style="margin:12px 0 0">{len(DEC26)} games</p><p class="muted" id="dec-next" style="margin:6px 0 0"></p></div></div></section>'
@@ -2990,6 +3005,7 @@ dec_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Decemb
             f'<div class="sec-head" style="margin-top:28px"><h2>How many December 2026 games are on each console?</h2></div>{_dtbl}'
             f'<div class="sec-head" style="margin-top:28px"><h2>Which December 2026 games were delayed?</h2><span class="muted">{len(_ddelay)}</span></div>'
             f'<div class="out" style="margin-bottom:28px">{"".join(_drowd(x) for x in _ddelay)}</div>'
+            + _dmoved_html + _ddays_html +
             f'<div class="sec-head"><h2>Which December 2026 games are remakes or new versions?</h2><span class="muted">{len(_dremake)}</span></div>'
             f'<p>' + e(", ".join(x[1] for x in _dremake)) + '. If you already own the original, check each store for an upgrade price before you buy.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>Which December 2026 games are still to come?</h2><span class="muted">{len(_dcome)}</span></div>'
@@ -3005,9 +3021,12 @@ dec_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Decemb
             f'<div class="out" style="margin-bottom:8px">' + "".join(f'<div class="row"><span><strong>{e(x[1])}</strong><br><span class="muted">Also on {e(x[3])}</span></span><b>{e(_dnice(x[0])[:-5])}</b></div>' for x in _dold) + '</div>'
             f'<p class="muted" style="margin-bottom:28px">Still on an older console in 2027? See <a href="{href("last-gen-games-2027.html", 0)}">2027 games on PS4 and Switch 1</a>.</p>'
             f'<div class="sec-head"><h2>Are any December 2026 games free to play?</h2></div>'
-            f'<p>Yes: ' + e(", ".join(f"{x[1]} ({_dnice(x[0])[:-5]})" for x in _dfree)) + '. For free games to keep, see <a href="' + href("epic-free-games.html", 0) + '">Epic free games this week</a> (in recent years Epic has given away a free game every day over the holidays; the 2026 event is not announced yet) and the <a href="' + href("ps-plus-monthly-games.html", 0) + '">PS Plus monthly games</a>.</p>'
+            f'<p>Yes: ' + e(", ".join(f"{x[1]} ({_dnice(x[0])[:-5]})" for x in _dfree)) + '. For free games to keep, see <a href="' + href("epic-free-games.html", 0) + '">Epic free games this week</a> (its 2026 holiday mystery games started on 10 December: see the next answer) and the <a href="' + href("ps-plus-monthly-games.html", 0) + '">PS Plus monthly games</a>.</p>'
+            f'<div class="sec-head" style="margin-top:28px"><h2>Are there free PC games over Christmas 2026?</h2></div>'
+            f'<p>Yes. The Epic Games Store started its 2026 holiday "mystery game" giveaways on Thursday 10 December at 11am ET (4pm UK), the same day as The Game Awards. The first mystery game stays free for a week, until 17 December at 11am ET, and its name is only shown when it unlocks (Digital Citizen, Notebookcheck, KitGuru). '
+            f'Epic has not said how many mystery games follow or whether they turn daily, as they did in late December 2025. Epic\'s holiday sale also starts on 10 December. Track each week\'s game on our <a href="{href("epic-free-games.html", 0)}">Epic free games</a> page.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>When is the Steam Winter Sale 2026?</h2></div>'
-            f'<p>17 December 2026 to 4 January 2027, per Valve\'s published schedule, so most December PC releases will get their first discount within weeks. Live timer on our <a href="{href("steam-sale-dates.html", 0)}">Steam sale dates</a> page Before that, the console Black Friday sales end between 29 November and 5 December: <a href="{href("black-friday-game-sales-2026.html", 0)}">every end date</a>.</p>'
+            f'<p>17 December 2026 to 4 January 2027, per Valve\'s published schedule, so most December PC releases will get their first discount within weeks. Live timer on our <a href="{href("steam-sale-dates.html", 0)}">Steam sale dates</a> page. Before that, the console Black Friday sales end between 29 November and 5 December: <a href="{href("black-friday-game-sales-2026.html", 0)}">every end date</a>.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>Are there any big games out at Christmas 2026?</h2></div>'
             f'<p>No big confirmed launches land between {e(_dnice(_dlast[0])[:-5])} and the end of the year in the release calendars we checked. Publishers rarely launch in the last two weeks of December, '
             f'so the Christmas gap is the time to catch up on GTA 6 (out since 19 November 2026) and the early-December releases above.</p>'
@@ -3036,9 +3055,11 @@ dec_faq = [
     ("What games come out the first week of December 2026?", f"{len(_dwk1)} games from 1 to 6 December: " + ", ".join(f"{x[1]} ({_dnice(x[0])[:-5]})" for x in _dwk1) + "."),
     ("Are any December 2026 games on PS4 or Switch 1?", ", ".join(f"{x[1]} (also on {x[3]})" for x in _dold) + "."),
     ("Are any big games coming out at Christmas 2026?", f"No. The last notable confirmed release is {_dlast[1]} on {_dnice(_dlast[0])}. The next wave starts in January 2027."),
-]
+    ("Are there free games on Epic in December 2026?", "Yes. Epic's 2026 holiday mystery games started on 10 December at 11am ET, with the first one free until 17 December. Epic has not said how many follow."),
+    ("What day of the week do most December 2026 games come out?", f"{_dtopwd[0]}: {_dtopwd[1]} of the {len(DEC26)} December launches are on a {_dtopwd[0]}."),
+] + ([("Which December 2026 games moved to 2027?", "; ".join(f"{g['title']}: was {_dnice(x[0])[:-5]}, now {nice_date(g)}" for x, g in DEC26_MOVED) + ".")] if DEC26_MOVED else [])
 page("games-december-2026.html", f"Games Coming Out in December 2026: All {len(DEC26)} Releases",
-     f"Every confirmed game coming out in December 2026 on PS5, Xbox, PC and Switch 2: Dragon Quest Monsters, Monster Hunter Wilds Switch 2, Layton, Attack on Titan 3."[:160],
+     f"Every confirmed game coming out in December 2026 on PS5, Xbox, PC and Switch 2, what is still to come, games moved to 2027 and free Epic games at Christmas."[:160],
      dec_body, 0, dec_faq, crumbs=[("Home", DOMAIN + "/"), ("2027 calendar", canon("calendar.html")), ("December 2026 games", canon("games-december-2026.html"))])
 
 
@@ -5157,6 +5178,8 @@ page("games-like-elden-ring.html", "Games Like Elden Ring: Best Soulslikes Now a
 # ---------------- GTA 6 PC RELEASE DATE (26 Nov 2026, demand: "gta 6 pc release date", "is gta 6 on pc", "gta 6 online release date") ----------------
 # Facts: GTA 6 out 19 Nov 2026 on PS5 + Xbox Series X|S (Dexerto, Vice, VGC 20 Nov 2026). No PC version announced (VGC, Vice 20 Nov; ComicBook 11 Nov).
 # 3 Dec 2026: Take-Two 1 Dec GitHub DMCA (11 notices, ~7,855 repos, "prior to Take-Two's commercial release"): GamesRadar 2 Dec, XDA Developers, DLCompare. TGA: Opening Act 7:30pm ET, main ~8pm ET (Nintendo Life; Polygon via GameLoop); runtime 3-3.5h (Push Square, Nintendo Life, Pure Xbox); Spyro/Toys for Bob appearance (Nintendo Life, Pure Xbox).
+# 10 Dec 2026 pass: 2nd notice 3 Dec 'VIctory' port (Gamereactor 5 Dec, Hypebeast); Rockstar North ValveTestApps on SteamDB, named ones GTA IV/V (Notebookcheck 9 Dec, labelled weak).
+# Epic holiday mystery game 10 Dec 11am ET, free to 17 Dec (Digital Citizen 4 Dec, Notebookcheck 3 Dec, KitGuru). PoE2 1.0 11 Dec re-checked (RPG Site, Push Square, Game Informer).
 # Reports: GamesBeat (4 industry sources) Q1 2027 PC target, via Vice; GameGPU March 2027 claim (Shattered 25 Nov: unconfirmed). Online: Rockstar has not announced;
 # Twitch CEO Dan Clancy to Bloomberg "next year" (GTA Base 22 Nov). Zelnick TBPN quote 19 Nov via Dexerto. Past gaps: GTA V (VGC), RDR2 (Vice, Shattered), GTA IV (Rockstar 2008).
 GTA6_OUT = datetime.date(2026, 11, 19)
@@ -5173,7 +5196,7 @@ _gp_chips = ('<div class="chips" role="group" aria-label="Follow which past Rock
              + '<button class="chip" type="button" data-g6="2027-03-31" data-g6-t="the GamesBeat report (first quarter of 2027)" data-g6-g="0" aria-pressed="false">Like the Q1 2027 report</button></div>')
 _gp_pc = [x for x in LIKE_GTA if "pc" in x[3].split()]
 _gp_quick = ("GTA 6 has no PC release date. It came out on PS5 and Xbox Series X|S on 19 November 2026, and Rockstar has not announced a PC version. "
-             "The strongest sign yet came on 1 December 2026, when Take-Two's takedown notices against unofficial PC ports referred to its own future \"commercial release\" of the game. "
+             "The strongest sign yet came on 1 and 3 December 2026, when Take-Two's takedown notices against unofficial PC ports referred to its own future \"commercial release\" of the game. There is no Steam store page yet. "
              f"If it follows Red Dead Redemption 2's gap, PC would land around {_gp_nice(_gp_est[1][2])}; a GamesBeat report says Rockstar is aiming for early 2027, but that is not confirmed.")
 _gp_body = (f'<header class="hero"><div class="wrap"><span class="kicker">GTA 6 on PC</span>'
             f'<h1>GTA 6 PC release date:<br><span class="amber">not announced yet.</span></h1>'
@@ -5185,6 +5208,7 @@ _gp_body = (f'<header class="hero"><div class="wrap"><span class="kicker">GTA 6 
             f'<div class="row"><span>PC version announced?</span><b>No</b></div>'
             f'<div class="row"><span>Out on PS5 and Xbox Series X|S</span><b>{e(_gp_nice(GTA6_OUT))}</b></div>'
             f'<div class="row"><span>Take-Two hint at a PC release?<br><span class="muted">"Commercial release" wording in its 1 Dec 2026 takedown notices</span></span><b>Yes</b></div>'
+            f'<div class="row"><span>GTA 6 store page on Steam?</span><b>No</b></div>'
             f'<div class="row"><span>GTA 6 Online announced?</span><b>No</b></div>'
             f'<div class="row"><span>PC players have waited</span><b class="mono" data-since="{GTA6_OUT.isoformat()}">{(_TD - GTA6_OUT).days} days</b></div></div>'
             f'<div class="tool" id="g6-tool" style="margin-bottom:24px"><h2 style="font-size:1.5rem;margin-top:0">When could GTA 6 come to PC?</h2>'
@@ -5201,12 +5225,26 @@ _gp_body = (f'<header class="hero"><div class="wrap"><span class="kicker">GTA 6 
             f'<div class="sec-head" style="margin-top:28px"><h2>Did Take-Two confirm GTA 6 for PC in its takedown notices?</h2></div>'
             f'<p>Not in so many words, but it is the closest thing to a confirmation so far. On 1 December 2026 Take-Two filed 11 copyright takedown notices on GitHub, ten against fan projects trying to build a PC version of GTA 6, removing about 7,800 code repositories (GamesRadar, XDA Developers). '
             f'The notices say those projects aimed to make "an unauthorized, functioning PC build" of the game "prior to Take-Two\'s commercial release". That wording implies Take-Two plans to sell GTA 6 on PC, but it gives no date and is not a platform announcement.</p>'
+            f'<p>A further notice followed on 3 December 2026, aimed at another PC port project called "VIctory". It repeats the "commercial release" wording and says leaked console builds of the game were being shared from about 20 November, the day after launch (Gamereactor 5 December; Hypebeast also reports the second wave). '
+            f'Gamereactor points out the phrase may simply be standard legal wording, so treat it as a strong hint rather than an announcement.</p>'
+            f'<div class="sec-head" style="margin-top:28px"><h2>What is the latest GTA 6 PC news?</h2><span class="muted">December 2026</span></div><div class="out" style="margin-bottom:28px">'
+            f'<div class="row"><span><strong>Rockstar North test apps appear on Steam\'s back end</strong><br><span class="muted">Spotted on SteamDB and reported by Notebookcheck on 9 December. The entries that have names link to GTA IV and GTA V, not GTA 6, and test apps are often just internal builds.</span></span><b>9 Dec</b></div>'
+            f'<div class="row"><span><strong>Second takedown notice, against the "VIctory" port</strong><br><span class="muted">Same "commercial release" wording (Gamereactor, Hypebeast).</span></span><b>3 Dec</b></div>'
+            f'<div class="row"><span><strong>Take-Two removes about 7,800 PC port repositories from GitHub</strong><br><span class="muted">The first notices that mention a future "commercial release" (GamesRadar, XDA Developers).</span></span><b>1 Dec</b></div>'
+            f'<div class="row"><span><strong>GTA 6 launches on PS5 and Xbox Series X|S</strong><br><span class="muted">No PC version named at launch.</span></span><b>19 Nov</b></div></div>'
+            f'<div class="sec-head"><h2>Is GTA 6 on Steam?</h2></div>'
+            f'<p>No. There is no GTA 6 store page on Steam, the Epic Games Store or the Rockstar Games Launcher, so you cannot buy, pre-order or wishlist it on PC. '
+            f'The Rockstar North test apps that showed up on Steam\'s back end in December point to GTA IV and GTA V where they have names, so they are not evidence of a GTA 6 PC version yet (Notebookcheck, 9 December 2026). A real store page will be the first hard sign.</p>'
+            f'<div class="sec-head" style="margin-top:28px"><h2>How much warning will we get before GTA 6 comes to PC?</h2></div>'
+            f'<p>Possibly only a month. Rockstar announced Red Dead Redemption 2 for PC on 4 October 2019 and released it on 5 November 2019, with pre-orders and system requirements in between. '
+            f'GTA V was the opposite: the PC version was announced in June 2014 and slipped twice before it came out in April 2015. Either way, GTA 6 will need a store page and published PC specs before launch, and neither exists yet.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>Is there a GTA 6 PC download?</h2></div>'
             f'<p>No official one. Any "GTA 6 PC" download, early beta or launcher you find today is an unofficial port or a fake: Take-Two is taking the port projects down, and files like these are a common way to spread malware. Do not run unsigned programs that claim to be GTA 6 for PC. '
             f'The real version will appear on Rockstar\'s own site and its launcher first, and almost certainly on Steam and the Epic Games Store.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>What do the GTA 6 PC rumours say?</h2></div><div class="out" style="margin-bottom:12px">'
             f'<div class="row"><span><strong>Take-Two expects a "commercial release"</strong><br><span class="muted">Wording in Take-Two\'s own takedown notices on GitHub, 1 December 2026 (GamesRadar, XDA Developers). No date.</span></span><b>Official filing</b></div>'
             f'<div class="row"><span><strong>First quarter of 2027</strong><br><span class="muted">GamesBeat, citing four industry sources (October 2026, reported by Vice). A report, not a confirmation.</span></span><b>Report</b></div>'
+            f'<div class="row"><span><strong>Steam test apps mean a PC version is close</strong><br><span class="muted">Based on Rockstar North test apps on SteamDB (Notebookcheck, 9 December 2026). The named entries are GTA IV and GTA V, not GTA 6.</span></span><b>Weak</b></div>'
             f'<div class="row"><span><strong>March 2027, with GTA 6 Online the same day</strong><br><span class="muted">A GameGPU post on 25 November 2026. It reads Take-Two financial reports and names no insider source.</span></span><b>Weak</b></div></div>'
             f'<p class="muted" style="margin-bottom:28px">We will put the real date on the <a href="{href("index.html", 0)}#board">departures board</a> the day Rockstar announces it.</p>'
             f'<div class="sec-head"><h2>When does GTA 6 Online come out?</h2></div>'
@@ -5227,9 +5265,12 @@ gp_faq = [("Is GTA 6 out on PC?", "No. GTA 6 came out on 19 November 2026 on PS5
           ("Is there a GTA 6 PC download?", "No official one. Downloads, betas and launchers claiming to be GTA 6 for PC are unofficial ports or fakes and can carry malware. Take-Two is having the port projects removed."),
           ("Will GTA 6 come to PC?", "Rockstar has not confirmed it, but every big Rockstar game since GTA IV has reached PC later: GTA IV after 7 months, Red Dead Redemption 2 after just over a year and GTA V after about 19 months."),
           ("When does GTA 6 Online come out?", "Rockstar has not announced GTA 6 Online. Bloomberg reported that multiplayer is expected in 2027."),
+          ("Is GTA 6 on Steam?", "No. There is no GTA 6 store page on Steam, Epic or the Rockstar Games Launcher. Rockstar North test apps seen on Steam in December 2026 link to GTA IV and GTA V, not GTA 6."),
+          ("How long before release will the GTA 6 PC version be announced?", "Rockstar has not said. Red Dead Redemption 2 was announced for PC on 4 October 2019 and came out on 5 November 2019, about a month later."),
+          ("What is the latest GTA 6 PC news?", "Take-Two sent a second takedown notice on 3 December 2026 against another PC port project, again mentioning its own future \"commercial release\". There is still no PC announcement or date."),
           ("Is the GTA 6 March 2027 PC date real?", "No source has confirmed it. It comes from a GameGPU post that reads Take-Two's financial reports and names no insider.")]
 page("gta-6-pc-release-date.html", "GTA 6 PC Release Date: Is GTA 6 on PC? (Dec 2026) | DayOneDrop",
-     f"GTA 6 has no PC release date yet, but Take-Two's 1 Dec takedown notices mention a PC \"commercial release\". What we know, the Q1 2027 report, a date estimator.",
+     f"GTA 6 has no PC release date or Steam page yet, but Take-Two's December takedown notices mention a \"commercial release\". Latest news, reports, a date estimator.",
      _gp_body, 0, gp_faq, crumbs=[("Home", DOMAIN + "/"), ("After GTA 6", canon("after-gta-6.html")), ("GTA 6 PC release date", canon("gta-6-pc-release-date.html"))])
 
 
