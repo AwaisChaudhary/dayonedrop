@@ -672,6 +672,19 @@ URL:https://getdayonedrop.com/games/gundam-rogue-orbit
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:clutch-ps5@getdayonedrop.com
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:Clutch launches (PS5\, Xbox\, PC)
+DESCRIPTION:Clutch launches on PS5\, Xbox Series X|S\, PC. An open-world a
+ ction driving game with a story\, from the new studio led by former Forza 
+ Horizon creative director Mike Brown. Latest date: https://getdayonedrop.c
+ om/games/clutch
+URL:https://getdayonedrop.com/games/clutch
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:grave-seasons-ps5@getdayonedrop.com
 DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270309
@@ -788,6 +801,20 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:spyro-a-realm-beyond-ps5@getdayonedrop.com
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270403
+SUMMARY:Spyro: A Realm Beyond launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Spyro: A Realm Beyond launches on PS5\, Xbox Series X|S\, PC\,
+  Switch 2. The first brand-new Spyro the Dragon game in about 18 years\, m
+ ade by Toys for Bob and published by Activision. It is set for spring 2027
+  with full free flight. Latest date: https://getdayonedrop.com/games/spyro
+ -a-realm-beyond
+URL:https://getdayonedrop.com/games/spyro-a-realm-beyond
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:exodus-ps5@getdayonedrop.com
 DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270407
@@ -885,6 +912,19 @@ SUMMARY:Mariachi Legends launches (PS5\, Xbox\, PC)
 DESCRIPTION:Mariachi Legends launches on PS5\, Xbox Series X|S\, PC. A new
   game launching on 27 April 2027. Latest date: https://getdayonedrop.com/c
  alendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:injustice-3-ps5@getdayonedrop.com
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270427
+DTEND;VALUE=DATE:20270428
+SUMMARY:Injustice 3 launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Injustice 3 launches on PS5\, Xbox Series X|S\, PC\, Switch 2.
+  NetherRealm's DC fighting game sequel\, with Batman and Superman each lea
+ ding a roster of heroes and villains. Latest date: https://getdayonedrop.c
+ om/calendar
 URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT

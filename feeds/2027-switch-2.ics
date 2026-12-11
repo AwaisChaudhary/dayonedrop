@@ -584,6 +584,20 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:spyro-a-realm-beyond-switch-2@getdayonedrop.com
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270403
+SUMMARY:Spyro: A Realm Beyond launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Spyro: A Realm Beyond launches on PS5\, Xbox Series X|S\, PC\,
+  Switch 2. The first brand-new Spyro the Dragon game in about 18 years\, m
+ ade by Toys for Bob and published by Activision. It is set for spring 2027
+  with full free flight. Latest date: https://getdayonedrop.com/games/spyro
+ -a-realm-beyond
+URL:https://getdayonedrop.com/games/spyro-a-realm-beyond
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:final-fantasy-vii-revelation-switch-2@getdayonedrop.com
 DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270408
@@ -644,6 +658,19 @@ DESCRIPTION:Lufia I & II: The Sinistrals Saga launches on PS5\, Switch 2\,
   PC. A collection of the two 1990s SNES role-playing games Lufia & the For
  tress of Doom and Lufia II: Rise of the Sinistrals\, out 22 April 2027. La
  test date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:injustice-3-switch-2@getdayonedrop.com
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270427
+DTEND;VALUE=DATE:20270428
+SUMMARY:Injustice 3 launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Injustice 3 launches on PS5\, Xbox Series X|S\, PC\, Switch 2.
+  NetherRealm's DC fighting game sequel\, with Batman and Superman each lea
+ ding a roster of heroes and villains. Latest date: https://getdayonedrop.c
+ om/calendar
 URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT

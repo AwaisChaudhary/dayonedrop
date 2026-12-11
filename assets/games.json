@@ -2149,6 +2149,31 @@
    ]
   },
   {
+   "slug": "witchfire",
+   "title": "Witchfire (1.0)",
+   "date": "2027-02-16",
+   "window": "",
+   "month": 2,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "The Astronauts",
+   "genre": "Shooter",
+   "status": "dated",
+   "page": false,
+   "about": "The Astronauts' dark-fantasy roguelite RPG shooter leaves early access with its full 1.0 release.",
+   "facts": [
+    "Version 1.0 launches 16 February 2027, announced at The Game Awards 2026 (The Game Awards on X, MMORPG.com, Wccftech).",
+    "It is in early access on PC (Steam, Epic Games Store) now; no console versions have been announced (mxdwn)."
+   ],
+   "history": [
+    {
+     "when": "10 Dec 2026",
+     "text": "1.0 release date announced at The Game Awards 2026."
+    }
+   ]
+  },
+  {
    "slug": "among-us-story-on-guard",
    "title": "Among Us Story: On Guard",
    "date": "2027-02-17",
@@ -2905,6 +2930,43 @@
    "month": 3,
    "status": "dated",
    "about": "Platformer game launching in early 2027."
+  },
+  {
+   "slug": "clutch",
+   "title": "Clutch",
+   "date": "2027-03-08",
+   "window": "",
+   "month": 3,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Maverick Games",
+   "genre": "Racing",
+   "status": "dated",
+   "page": true,
+   "about": "An open-world action driving game with a story, from the new studio led by former Forza Horizon creative director Mike Brown.",
+   "facts": [
+    "Launches 8 March 2027, announced at The Game Awards 2026 (Game Informer, Focus Entertainment, Traxion).",
+    "Premium Edition owners can start on 3 March 2027 (Traxion).",
+    "Due in spring 2027 on PS5, Xbox Series X|S and PC.",
+    "Maverick Games was founded by Mike Brown, former creative director of Forza Horizon.",
+    "The story pits the pro R1K racing series against the underground Midnight Collective.",
+    "It uses Maverick's own physics engine and has deep car customisation.",
+    "Announced at the Xbox Games Showcase in June 2026."
+   ],
+   "history": [
+    {
+     "when": "Jun 2026",
+     "text": "Announced for spring 2027."
+    },
+    {
+     "when": "10 Dec 2026",
+     "text": "Release date announced at The Game Awards 2026: 8 March 2027 (was Spring 2027)."
+    }
+   ],
+   "sources": "Gematsu (2 Jun 2026), Pure Xbox (2 Jun 2026), Car Throttle"
   },
   {
    "slug": "grave-seasons",
@@ -3721,6 +3783,75 @@
    "sources": "Gematsu, Niche Gamer, Game*Spark (3-4 Dec 2026)"
   },
   {
+   "slug": "spyro-a-realm-beyond",
+   "title": "Spyro: A Realm Beyond",
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Toys for Bob",
+   "genre": "Platformer",
+   "page": true,
+   "facts": [
+    "Launches 2 April 2027, announced at The Game Awards 2026 (GamesRadar, TheGamer, Screen Rant).",
+    "Pre-ordering the Digital Deluxe Edition gives 3 days of early access; it is also on Xbox Game Pass (GamesRadar, TheGamer).",
+    "Release window: spring 2027. There is no exact day yet.",
+    "Announced for PS5, Xbox Series X|S, PC (Steam and Xbox app) and Nintendo Switch 2.",
+    "It will be on Xbox Game Pass Ultimate and PC Game Pass on day one.",
+    "Xbox Play Anywhere: buy it once and play on Xbox and Windows PC.",
+    "Made by Toys for Bob, the studio behind Spyro Reignited Trilogy and Skylanders. Activision publishes it.",
+    "Spyro can fly freely for the first time instead of only gliding, and still charges on the ground.",
+    "Spyro is stranded in a new world, and his trip home is blocked by an invading army called the Scavs.",
+    "Tom Kenny returns as the voice of Spyro, who gets a redesign with bigger wings.",
+    "It is the first new mainline Spyro game since The Legend of Spyro: Dawn of the Dragon in 2008."
+   ],
+   "history": [
+    {
+     "when": "7 Jun 2026",
+     "text": "Revealed at the Xbox Games Showcase with a spring 2027 window."
+    },
+    {
+     "when": "Nov 2026",
+     "text": "Still set for spring 2027. No exact date, price or editions yet."
+    },
+    {
+     "when": "10 Dec 2026",
+     "text": "Release date announced at The Game Awards 2026: 2 April 2027 (was Spring 2027)."
+    }
+   ],
+   "date": "2027-04-02",
+   "window": "",
+   "month": 4,
+   "status": "dated",
+   "about": "The first brand-new Spyro the Dragon game in about 18 years, made by Toys for Bob and published by Activision. It is set for spring 2027 with full free flight.",
+   "seo_title": "Spyro: A Realm Beyond Release Date, Platforms and Game Pass",
+   "sources": "Xbox Wire, Gematsu, VGC, Pure Xbox, Wccftech",
+   "faq": [
+    [
+     "Is Spyro: A Realm Beyond on Game Pass?",
+     "Yes. It joins Xbox Game Pass Ultimate and PC Game Pass on launch day."
+    ],
+    [
+     "Is Spyro: A Realm Beyond on PS5 and Switch 2?",
+     "Yes. It is announced for PS5, Xbox Series X|S, PC and Switch 2."
+    ],
+    [
+     "Is Spyro: A Realm Beyond on Switch 1 or PS4?",
+     "No. Only PS5, Xbox Series X|S, PC and Switch 2 are announced."
+    ],
+    [
+     "Can Spyro fly in A Realm Beyond?",
+     "Yes. It is the first Spyro game with full free flight rather than gliding."
+    ],
+    [
+     "Who is making the new Spyro game?",
+     "Toys for Bob, the studio that made Spyro Reignited Trilogy, with Activision as publisher."
+    ]
+   ]
+  },
+  {
    "slug": "exodus",
    "title": "Exodus",
    "date": "2027-04-07",
@@ -4063,6 +4194,34 @@
    "sources": "Gematsu (1 Dec 2026), Final Weapon"
   },
   {
+   "slug": "injustice-3",
+   "title": "Injustice 3",
+   "date": "2027-04-27",
+   "window": "",
+   "month": 4,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "NetherRealm Studios",
+   "genre": "Fighting",
+   "status": "dated",
+   "page": false,
+   "about": "NetherRealm's DC fighting game sequel, with Batman and Superman each leading a roster of heroes and villains.",
+   "facts": [
+    "Launches 27 April 2027 on PS5, Xbox Series X|S, Switch 2 and PC, revealed at The Game Awards 2026 (Game Informer, GamingTrend, CGMagazine via Yahoo).",
+    "Pre-orders include Harley Quinn and access to a pre-order beta in March 2027 (CGMagazine, The Outerhaven)."
+   ],
+   "history": [
+    {
+     "when": "10 Dec 2026",
+     "text": "Revealed at The Game Awards 2026 with a 27 April 2027 release date."
+    }
+   ]
+  },
+  {
    "slug": "lords-of-the-fallen-ii",
    "title": "Lords of the Fallen II",
    "platforms": [
@@ -4148,69 +4307,6 @@
     [
      "Is Lords of the Fallen 2 coming to PS4 or Xbox One?",
      "No. Only PS5, Xbox Series X|S, Switch 2 and PC have been announced."
-    ]
-   ]
-  },
-  {
-   "slug": "spyro-a-realm-beyond",
-   "title": "Spyro: A Realm Beyond",
-   "platforms": [
-    "PS5",
-    "Xbox Series X|S",
-    "PC",
-    "Switch 2"
-   ],
-   "dev": "Toys for Bob",
-   "genre": "Platformer",
-   "page": true,
-   "facts": [
-    "Release window: spring 2027. There is no exact day yet.",
-    "Announced for PS5, Xbox Series X|S, PC (Steam and Xbox app) and Nintendo Switch 2.",
-    "It will be on Xbox Game Pass Ultimate and PC Game Pass on day one.",
-    "Xbox Play Anywhere: buy it once and play on Xbox and Windows PC.",
-    "Made by Toys for Bob, the studio behind Spyro Reignited Trilogy and Skylanders. Activision publishes it.",
-    "Spyro can fly freely for the first time instead of only gliding, and still charges on the ground.",
-    "Spyro is stranded in a new world, and his trip home is blocked by an invading army called the Scavs.",
-    "Tom Kenny returns as the voice of Spyro, who gets a redesign with bigger wings.",
-    "It is the first new mainline Spyro game since The Legend of Spyro: Dawn of the Dragon in 2008."
-   ],
-   "history": [
-    {
-     "when": "7 Jun 2026",
-     "text": "Revealed at the Xbox Games Showcase with a spring 2027 window."
-    },
-    {
-     "when": "Nov 2026",
-     "text": "Still set for spring 2027. No exact date, price or editions yet."
-    }
-   ],
-   "date": null,
-   "window": "Spring 2027",
-   "month": 4,
-   "status": "window",
-   "about": "The first brand-new Spyro the Dragon game in about 18 years, made by Toys for Bob and published by Activision. It is set for spring 2027 with full free flight.",
-   "seo_title": "Spyro: A Realm Beyond Release Date, Platforms and Game Pass",
-   "sources": "Xbox Wire, Gematsu, VGC, Pure Xbox, Wccftech",
-   "faq": [
-    [
-     "Is Spyro: A Realm Beyond on Game Pass?",
-     "Yes. It joins Xbox Game Pass Ultimate and PC Game Pass on launch day."
-    ],
-    [
-     "Is Spyro: A Realm Beyond on PS5 and Switch 2?",
-     "Yes. It is announced for PS5, Xbox Series X|S, PC and Switch 2."
-    ],
-    [
-     "Is Spyro: A Realm Beyond on Switch 1 or PS4?",
-     "No. Only PS5, Xbox Series X|S, PC and Switch 2 are announced."
-    ],
-    [
-     "Can Spyro fly in A Realm Beyond?",
-     "Yes. It is the first Spyro game with full free flight rather than gliding."
-    ],
-    [
-     "Who is making the new Spyro game?",
-     "Toys for Bob, the studio that made Spyro Reignited Trilogy, with Activision as publisher."
     ]
    ]
   },
@@ -4455,37 +4551,6 @@
     }
    ],
    "sources": "Gematsu, Final Weapon, Nintendo Everything (Jun 2026); Gematsu, Explosion, Critical Hits (Dec 2026)"
-  },
-  {
-   "slug": "clutch",
-   "title": "Clutch",
-   "date": null,
-   "window": "Spring 2027",
-   "month": 4,
-   "platforms": [
-    "PS5",
-    "Xbox Series X|S",
-    "PC"
-   ],
-   "dev": "Maverick Games",
-   "genre": "Racing",
-   "status": "window",
-   "page": true,
-   "about": "An open-world action driving game with a story, from the new studio led by former Forza Horizon creative director Mike Brown.",
-   "facts": [
-    "Due in spring 2027 on PS5, Xbox Series X|S and PC.",
-    "Maverick Games was founded by Mike Brown, former creative director of Forza Horizon.",
-    "The story pits the pro R1K racing series against the underground Midnight Collective.",
-    "It uses Maverick's own physics engine and has deep car customisation.",
-    "Announced at the Xbox Games Showcase in June 2026."
-   ],
-   "history": [
-    {
-     "when": "Jun 2026",
-     "text": "Announced for spring 2027."
-    }
-   ],
-   "sources": "Gematsu (2 Jun 2026), Pure Xbox (2 Jun 2026), Car Throttle"
   },
   {
    "page": false,
