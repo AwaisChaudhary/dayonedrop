@@ -768,6 +768,21 @@
       });
     });
     giQ.addEventListener("input", giRun);
+    var giSort = $("#gi-sort");
+    if (giSort) {
+      var giDoSort = function () {
+        var k = giSort.value;
+        giRows.slice().sort(function (a, b) {
+          if (k === "az") return a.dataset.t < b.dataset.t ? -1 : a.dataset.t > b.dataset.t ? 1 : 0;
+          if (k === "upd" && a.dataset.u !== b.dataset.u) return a.dataset.u < b.dataset.u ? 1 : -1;
+          return a.dataset.sd < b.dataset.sd ? -1 : a.dataset.sd > b.dataset.sd ? 1 : (a.dataset.t < b.dataset.t ? -1 : 1);
+        }).forEach(function (r) { giList.appendChild(r); });
+        store.set("dod-gi-sort", k);
+      };
+      var giSaved = store.get("dod-gi-sort", "date");
+      if (["date", "az", "upd"].indexOf(giSaved) > -1 && giSaved !== "date") { giSort.value = giSaved; giDoSort(); }
+      giSort.addEventListener("change", giDoSort);
+    }
   }
 
 

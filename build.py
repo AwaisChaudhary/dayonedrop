@@ -979,10 +979,32 @@ _gi_mtbl = ('<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-t
     + f'<tr><td style="padding:6px">2027, no month yet</td><td style="padding:6px;text-align:center">–</td><td style="padding:6px;text-align:center">{len(_gi_yr)}</td><td style="padding:6px">{_gi_top(_gi_yr)}</td></tr>'
     + '</tbody></table></div>')
 _gi_h1 = sum(1 for g in _gi_dated if g["month"] <= 6)
+# 11 Dec 2026 quality pass (recovery): sort control, last-7-days change log, one-console games; all computed from games.json.
+def _gi_last(g):
+    ds = [datetime.date(*hd) for hd in (_hist_date(h.get("when", "")) for h in (g.get("history") or [])) if hd and hd[2]]
+    return max(ds) if ds else None
+_gi_wk_from = _gi_today - datetime.timedelta(days=7)
+_gi_week = sorted(((datetime.date(*hd), g, h) for g in GAMES for h in (g.get("history") or []) for hd in [_hist_date(h.get("when", ""))]
+                   if hd and hd[2] and _gi_wk_from <= datetime.date(*hd) <= _gi_today), key=lambda x: (x[0], x[1]["title"]), reverse=True)
+_gi_week_games = {g["slug"] for _d, g, _h in _gi_week}
+_gi_week_dated = sorted({g["slug"] for _d, g, h in _gi_week if _cre.search(r"dated|release date|set for|launches on|moved|delay", h.get("text", ""), _cre.I)})
+_gi_week_html = "".join(
+    f'<div class="row tl"><span><strong>{_gi_link(g)}</strong> <span class="muted">· {e(nice_date(g))}</span><br><span class="muted">{e(h["text"])}</span></span>'
+    f'<b class="mono" style="white-space:nowrap">{d.day} {MONTHS[d.month - 1][:3]}</b></div>' for d, g, h in _gi_week[:16])
+_gi_ports = {"forza-horizon-6", "007-first-light", "gal-guardians-servants-of-the-dark-switch-2"}  # keep in step with PORTS below: new versions of games already out elsewhere
+_gi_one = {p: sorted([g for g in GAMES if g["platforms"] == [p] and g["slug"] not in _gi_ports], key=lambda x: (0 if x["slug"] in BIG_WHY_SLUGS else 1, x["date"] or "9999", x["title"])) for p, _s, _l in PLAT_PAGES_FOOT}
+_gi_one_tbl = ('<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+    '<th style="text-align:left;padding:6px">Only on</th><th style="padding:6px">Games</th><th style="text-align:left;padding:6px">Biggest names</th></tr></thead><tbody>'
+    + "".join(f'<tr><td style="padding:6px"><a href="{href("platforms/" + sl + ".html", 0)}">{e(lb)}</a></td><td style="padding:6px;text-align:center">{len(_gi_one[p]) or "–"}</td>'
+              f'<td style="padding:6px">{", ".join(_gi_link(g) for g in _gi_one[p][:4]) or "–"}</td></tr>' for p, sl, lb in PLAT_PAGES_FOOT)
+    + '</tbody></table></div>')
+_gi_multi = sum(1 for g in GAMES if len(g["platforms"]) > 1 or g["slug"] in _gi_ports)
+if _gi_week_games:
+    _gi_quick += f" In the last 7 days {len(_gi_week_games)} games had news here, {len(_gi_week_dated)} of them a new or changed date."
 def _gi_row(g):
     nm = f'<a href="{href("games/" + g["slug"] + ".html", 0)}"><strong>{e(g["title"])}</strong></a> <span class="muted mono">· guide</span>' if g["page"] else f'<strong>{e(g["title"])}</strong>'
     st = "delayed" if g["status"] == "delayed" else ("dated" if g["date"] else "window")
-    return (f'<div class="row" data-gi data-plat="{e("|".join(g["platforms"]))}" data-st="{st}" data-dated="{1 if g["date"] else 0}" data-q="{e((g["title"] + " " + g["genre"] + " " + (g["dev"] or "")).lower())}">'
+    return (f'<div class="row" data-gi data-plat="{e("|".join(g["platforms"]))}" data-st="{st}" data-dated="{1 if g["date"] else 0}" data-sd="{e(g["date"] or "9999-%02d" % (g["month"] or 13))}" data-t="{e(g["title"].lower())}" data-u="{(_gi_last(g) or datetime.date(2000, 1, 1)).isoformat()}" data-q="{e((g["title"] + " " + g["genre"] + " " + (g["dev"] or "")).lower())}">'
             f'<span>{nm}<br><span class="muted">{e(plat_text(g))} · {e(g["genre"])}</span></span><b>{e(nice_date(g))}</b></div>')
 _gi_chips = ('<div class="chips" id="gi-plat" role="group" aria-label="Filter by console"><button class="chip" type="button" data-p="all" aria-pressed="true">All consoles</button>'
              + "".join(f'<button class="chip" type="button" data-p="{e(p)}" aria-pressed="false">{e(p)}</button>' for p, _s, _l in PLAT_PAGES_FOOT) + '</div>'
@@ -995,7 +1017,8 @@ gi = f'''<header class="hero"><div class="wrap"><span class="kicker">All games</
 <section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_gi_quick)}</span></div></div>
 <div class="sec-head"><h2>Which 2027 games are coming to my console?</h2><p class="muted">Pick a console, a date type or type a name. Results update instantly.</p></div>
 <div class="tool"><label for="gi-q" class="sr-only">Search games</label><input id="gi-q" type="search" placeholder="Search by game, genre or studio" autocomplete="off" style="margin-bottom:10px">{_gi_chips}
-<p class="muted mono" id="gi-count" aria-live="polite" style="margin:12px 0 0">{len(GAMES)} games</p>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px"><p class="muted mono" id="gi-count" aria-live="polite" style="margin:0;flex:1 1 auto">{len(GAMES)} games</p>
+<label for="gi-sort" class="muted" style="margin:0">Sort</label><select id="gi-sort" style="max-width:100%"><option value="date">Release date</option><option value="az">A to Z</option><option value="upd">Latest news first</option></select></div>
 <div class="out" id="gi-list">{"".join(_gi_row(g) for g in _gi_all)}</div><div class="empty" id="gi-empty" hidden>No games match. Try another console or clear the search.</div></div></div></section>
 {AD.format("games-mid")}
 <section><div class="wrap"><div class="sec-head"><h2>Which 2027 games have a full guide?</h2><p class="muted">Countdowns, delay history, platforms and FAQs.</p></div><div class="grid">{"".join(pass_card(g, 0) for g in featured)}</div></div></section>
@@ -1007,6 +1030,10 @@ gi = f'''<header class="hero"><div class="wrap"><span class="kicker">All games</
 <div class="out" style="margin-bottom:28px">{"".join(f'<div class="row"><span>{_gi_link(g)}</span><b>{e(nice_date(g))}</b></div>' for g in sorted(_gi_all4, key=lambda x: (x["date"] or "9999", x["month"], x["title"])))}</div></div></section>
 <section><div class="wrap"><div class="sec-head"><h2>How many 2027 games are on each console?</h2></div>
 <div class="out" style="margin-bottom:28px">{"".join(f'<div class="row"><span><a href="{href("platforms/" + s + ".html", 0)}">{e(l)}</a></span><b>{_gi_pc[p]} games</b></div>' for p, s, l in PLAT_PAGES_FOOT)}<div class="row"><span>All four consoles</span><b>{len(_gi_all4)} games</b></div></div>
+<div class="sec-head" id="this-week"><h2>What changed on this list in the last 7 days?</h2><p class="muted">New dates, delays and news from {_gi_wk_from.day} {MONTHS[_gi_wk_from.month - 1][:3]} to {_gi_today.day} {MONTHS[_gi_today.month - 1][:3]} {_gi_today.year}, newest first. The full five-week log is on the <a href="{href("calendar.html", 0)}#changes">2027 calendar</a>.</p></div>
+<div class="out" style="margin-bottom:28px">{_gi_week_html or '<div class="empty">No changes in the last 7 days.</div>'}</div>
+<div class="sec-head"><h2>Which 2027 games are only on one console?</h2><p class="muted">{_gi_multi} of the {len(GAMES)} games are on two or more of PS5, Xbox Series X|S, PC and Switch 2. These are the rest. New versions of games already out elsewhere, such as Forza Horizon 6 on PS5 and 007 First Light on Switch 2, are not counted as one-console games.</p></div>
+{_gi_one_tbl}<p class="muted" style="margin-bottom:28px">PC-only games are mostly indie and strategy games. Some may still come to other consoles later. The <a href="{href("exclusives-2027.html", 0)}">2027 console exclusives page</a> separates true exclusives from timed ones.</p>
 <div class="sec-head"><h2>Which 2027 games still have no exact date?</h2></div>
 <div class="out" style="margin-bottom:28px">{"".join(f'<div class="row"><span>{_gi_link(g)}</span><b>{e(nice_date(g))}</b></div>' for g in _gi_undated)}</div>
 <div class="sec-head"><h2>Related pages and tools</h2></div><ul>
@@ -1022,6 +1049,8 @@ gi_faq = [
     ("Which month of 2027 has the most game releases?", f"{MONTHS[_gi_busy - 1]} 2027 so far, with {sum(1 for g in _gi_bym[_gi_busy] if g['date'])} games on an exact date. Later months look quieter only because publishers have not dated those games yet."),
     ("What is the next 2027 game to come out?", (f"{_gi_next[0]['title']} on {nice_date(_gi_next[0])}, then " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _gi_next[1:3]) + ".") if len(_gi_next) > 2 else "See the list above."),
     ("Which 2027 games are on PS5, Xbox, PC and Switch 2?", f"{len(_gi_all4)} so far, including " + ", ".join(g["title"] for g in sorted(_gi_all4, key=lambda x: (0 if x["slug"] in BIG_WHY_SLUGS else 1, x["date"] or "9999"))[:4]) + "."),
+    ("What changed on the 2027 games list this week?", (f"{len(_gi_week_games)} games had news in the last 7 days. Latest: " + "; ".join(f"{g['title']}: {h['text'].rstrip('.')}" for _d, g, h in _gi_week[:3]) + ".") if _gi_week else "No changes in the last 7 days."),
+    ("Which 2027 games are only on one console?", ", ".join(f"{lb}: {len(_gi_one[p])}" for p, _sl, lb in PLAT_PAGES_FOOT) + f". The other {_gi_multi} games are on at least two of PS5, Xbox Series X|S, PC and Switch 2 (new versions of games already out elsewhere, such as Forza Horizon 6 on PS5, count as multi-platform)."),
     ("Where do your release dates come from?", "From publishers' own announcements, or from at least two trusted gaming news sites when there is no publisher post."),
 ]
 page("games.html", f"Upcoming Games 2027: All {len(GAMES)} Release Dates, Month by Month | DayOneDrop",
@@ -3897,7 +3926,7 @@ _bg_quick = ((f"{len(_bg)} big games are confirmed for 2027. The first is {_bg_n
 # Upcoming dated events for the big games (each from the publisher or 2+ outlets; already in games.json facts). Passed events drop off.
 _BG_EVENTS = [
     ("2026-12-10", None, f'<a href="{href("game-awards-2026.html", 0)}">The Game Awards 2026</a>: Fable, Final Fantasy VII Revelation, God of War Laufey and Resident Evil Veronica are up for Most Anticipated Game. Big shows like this are where new dates usually appear.'),
-    ("2026-12-11", "until-dawn-2", "Until Dawn 2 gameplay showcase at the Alamo Drafthouse in Austin, Texas, streamed live, seven weeks before the 28 January launch."),
+    ("2026-12-11", "until-dawn-2", "Until Dawn 2 75-minute gameplay showcase, 7pm PT, streamed on YouTube from the Alamo Drafthouse in Los Angeles, seven weeks before the 28 January launch."),
     ("2027-01-20", "marvels-iron-man", "Marvel's Iron Man Direct on YouTube and Disney+, the first deep look after the 3 December trailer."),
 ]
 _bg_ev = [(datetime.date.fromisoformat(d), sl, t) for d, sl, t in _BG_EVENTS if datetime.date.fromisoformat(d) >= _bg_today

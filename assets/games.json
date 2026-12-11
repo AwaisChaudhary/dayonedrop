@@ -1232,7 +1232,8 @@
     "Single-player only: there is no online or local co-op.",
     "PS5 Pro Enhanced: PSSR upscaling for sharper images, better post-processing and extra ray tracing for lighting and reflections.",
     "Standard and Digital Deluxe editions. Pre-orders opened on 10 September 2026.",
-    "A gameplay showcase with a horror movie marathon takes place at the Alamo Drafthouse in Austin, Texas on 11 December 2026, and will be livestreamed."
+    "Costs $49.99 / £44.99 for the Standard Edition and $59.99 / £49.99 for the Digital Deluxe Edition, cheaper than the usual $69.99 for a new PlayStation game.",
+    "PlayStation's 75-minute gameplay showcase streams on the PlayStation YouTube channel on Friday 11 December 2026 at 7pm PT (10pm ET, 3am GMT on 12 December), live from the Alamo Drafthouse in Los Angeles, with a Q&A with the cast and developers."
    ],
    "history": [
     {
@@ -1250,6 +1251,10 @@
     {
      "when": "2 Nov 2026",
      "text": "PlayStation announced a gameplay showcase at the Alamo Drafthouse for 11 December 2026."
+    },
+    {
+     "when": "10 Dec 2026",
+     "text": "Showcase details: 75 minutes, 7pm PT on 11 December, streamed on YouTube from the Alamo Drafthouse in Los Angeles."
     }
    ],
    "date": "2027-01-28",
@@ -1258,7 +1263,7 @@
    "status": "dated",
    "about": "Until Dawn 2 is a standalone sequel to the 2015 choice-driven horror game. A crew of fake ghost-hunting YouTubers heads to an abandoned island resort, and your choices decide who survives. PS5 only, from Firesprite.",
    "seo_title": "Until Dawn 2 Release Date: 28 January 2027 (PS5 Only)",
-   "qa_note": "It is single-player only, with eight playable characters, and no PC version has been announced. A new gameplay showcase streams on 11 December 2026.",
+   "qa_note": "It costs $49.99 (£44.99), is single-player only with eight playable characters, and no PC version has been announced. A 75-minute gameplay showcase streams on 11 December 2026 at 7pm PT.",
    "sections": [
     {
      "h": "Who is in the Until Dawn 2 cast?",
@@ -1315,15 +1320,15 @@
      ]
     },
     {
-     "h": "What do you get with each Until Dawn 2 edition?",
-     "p": "PlayStation has not listed a price on its store page yet. We add it when it is confirmed by two sources.",
+     "h": "How much does Until Dawn 2 cost, and what is in each edition?",
+     "p": "Prices from GamingBolt (US) and Push Square (UK), both from 10 September 2026 when pre-orders opened. The Standard Edition is $20 below the usual $69.99 for a new PlayStation game.",
      "rows": [
       [
-       "Standard Edition",
+       "Standard Edition: $49.99 / £44.99",
        "The game"
       ],
       [
-       "Digital Deluxe Edition",
+       "Digital Deluxe Edition: $59.99 / £49.99",
        "The game, the Y2K Neon Vibes Pack (themed outfits for all eight playable characters) and Dioramas of Death (a gallery of every death scene)"
       ],
       [
@@ -1364,6 +1369,10 @@
      "Not announced. Only PS5 is confirmed. The 2024 remake of the first game came to PC, but Sony has said nothing about a PC version of Until Dawn 2."
     ],
     [
+     "How much is Until Dawn 2?",
+     "$49.99 in the US and £44.99 in the UK for the Standard Edition. The Digital Deluxe Edition is $59.99 / £49.99 and adds the Y2K Neon Vibes outfit pack and the Dioramas of Death gallery."
+    ],
+    [
      "Is Until Dawn 2 on PS4?",
      "No. It is only on PS5."
     ],
@@ -1393,10 +1402,10 @@
     ],
     [
      "When is the Until Dawn 2 gameplay showcase?",
-     "On 11 December 2026 at the Alamo Drafthouse in Austin, Texas, with a livestream. PlayStation has not given a start time yet."
+     "Friday 11 December 2026 at 7pm PT (10pm ET, 3am GMT on Saturday 12 December). It runs about 75 minutes on PlayStation's YouTube channel, live from the Alamo Drafthouse in Los Angeles, and ends with a cast and developer Q&A."
     ]
    ],
-   "sources": "PlayStation Blog (2 Jun and 3 Sep 2026); PlayStation Store page (cast, editions, single-player, PS5 Pro features); Gematsu, Push Square and GamesRadar (date, story); GamingBolt (single-player, Nov 2026); Dread Central and PlayStation via Instant Gaming (11 Dec showcase). Checked 4 Dec 2026"
+   "sources": "PlayStation Blog (2 Jun and 3 Sep 2026); PlayStation Store page (cast, editions, single-player, PS5 Pro features); Gematsu, Push Square and GamesRadar (date, story); GamingBolt and Push Square (price, 10 Sep 2026); GamingBolt (single-player, Nov 2026); Firesprite, Rely on Horror, Insider Gaming and GamingBolt (11 Dec showcase time, length and venue). Checked 11 Dec 2026"
   },
   {
    "slug": "warhammer-40-000-dark-heresy",
