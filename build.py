@@ -1972,6 +1972,38 @@ _ex_quick = (f"We count {_ex_n} one-console games among the {len(GAMES)} games o
 _ex_next_con = next((g for g in _ex_dated if g["platforms"][0] != "PC"), None)
 if _ex_next_con:
     _ex_quick += f" The next console exclusive to launch is {_ex_next_con['title']} on {nice_date(_ex_next_con)} ({_lab[_ex_next_con['platforms'][0]]})."
+# Quality pass 11 Dec 2026 (recovery mode): exclusives in the next 90 days, who makes them, recent exclusive news.
+# Firesprite (Until Dawn 2) and Santa Monica Studio (God of War) are PlayStation Studios teams (PlayStation, VGC, Push Square).
+_EX_SONY_DEVS = ("Firesprite", "Santa Monica Studio")
+_ex_t0 = datetime.date.fromisoformat(UPDATED)
+_ex_con_all = sorted([g for v in _ex_con.values() for g in v], key=lambda x: (x["date"] or "9999", x["title"]))
+_ex_90 = [g for g in _ex_con_all if g["date"] and 0 <= (datetime.date.fromisoformat(g["date"]) - _ex_t0).days <= 90]
+_ex_90_days = {}
+for g in _ex_90: _ex_90_days.setdefault(g["date"], []).append(g)
+_ex_same = [v for v in _ex_90_days.values() if len(v) > 1]
+if _ex_90:
+    _ex_next_html += (f'<div class="sec-head"><h2>Which console exclusives come out in the next 90 days?</h2><span class="muted">{len(_ex_90)}</span></div>'
+        f'<div style="overflow-x:auto;margin-bottom:8px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem">'
+        f'<thead><tr><th {_TH}>Date</th><th {_TH}>Game</th><th {_TH}>Only on</th><th {_TH}>Days left</th></tr></thead><tbody>'
+        + "".join(f'<tr><td {_TD} class="mono">{e(short_date(g))}</td><td {_TD}><strong>{_gname(g)}</strong><br><span class="muted">{e(g["genre"] or "")}</span></td>'
+                  f'<td {_TD}>{e(_lab[g["platforms"][0]])}</td><td {_TD} class="mono">{(datetime.date.fromisoformat(g["date"]) - _ex_t0).days}</td></tr>' for g in _ex_90)
+        + '</tbody></table></div>'
+        + f'<p class="muted" style="margin-bottom:28px">Counted from {e(UPDATED)}. Late ports such as Forza Horizon 6 on PS5 are not counted here (they are below).'
+        + "".join(f' {e(_and([g["title"] for g in v]))} both launch on {e(nice_date(v[0]))}, so PS5 and Switch 2 owners get a big exclusive the same day.' for v in _ex_same if len({x["platforms"][0] for x in v}) > 1)
+        + '</p>')
+_ex_by_maker = [(g, "Sony" if any(s in (g["dev"] or "") for s in _EX_SONY_DEVS) else ("Nintendo" if "Nintendo" in (g["dev"] or "") else "Other")) for g in _ex_con_all]
+_ex_other = [g for g, m in _ex_by_maker if m == "Other"]
+_ex_next_html += ('<div class="sec-head"><h2>Who makes the 2027 console exclusives?</h2></div>'
+    f'<p>{"Every one of them" if not _ex_other else "Almost all of them"} is made or backed by the console maker itself. '
+    f'The PS5 exclusives are made by PlayStation Studios teams ({e("; ".join(g["title"] + ": " + g["dev"] for g, m in _ex_by_maker if m == "Sony"))}). '
+    f'Every Switch 2 exclusive has Nintendo as maker or partner ({e("; ".join(g["title"] + ": " + g["dev"] for g, m in _ex_by_maker if m == "Nintendo"))}). '
+    + (f'Others: {e(_and([g["title"] for g in _ex_other]))}. ' if _ex_other else 'No outside publisher has a 2027 game on just one console (PC-only indies aside). ')
+    + 'Big third-party games such as Resident Evil Veronica, Metro 2039 and Final Fantasy VII Revelation come to more than one system, so console choice mostly comes down to Sony or Nintendo\'s own games.</p>')
+_ex_chg = sorted([(d, g, h) for g in _ex_con_all + [g for g in GAMES if g["slug"] in PORTS] for h in (g.get("history") or []) for d in [_h_hd(h.get("when", ""))]
+                  if d and _ex_t0 - datetime.timedelta(days=45) <= d <= _ex_t0], key=lambda x: (x[0], x[1]["title"]), reverse=True)
+_ex_next_html += ('<div class="sec-head" style="margin-top:28px"><h2>What changed for 2027 exclusives recently?</h2><span class="muted">last 45 days</span></div>'
+    + ('<div class="out" style="margin-bottom:28px">' + "".join(f'<div class="row"><span><strong>{_gname(g)}</strong> <span class="muted">({e(_lab[g["platforms"][0]])})</span><br><span class="muted">{e(h["text"])}</span></span><b class="mono" style="white-space:nowrap">{d.day} {MONTHS[d.month - 1][:3]}</b></div>' for d, g, h in _ex_chg[:8]) + '</div>'
+       if _ex_chg else '<p style="margin-bottom:28px">No new dates, delays or reveals for exclusives in the last 45 days.</p>'))
 excl_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Exclusives</span>'
              f'<h1>2027 console exclusives:<br><span class="amber">which games are only on one console?</span></h1>'
              f'<p class="lead">Every confirmed 2027 game that is only coming to PS5, Xbox, PC or Switch 2, the ports that are not really exclusives, and a checker for the games your consoles will miss.</p>'
@@ -2008,6 +2040,9 @@ excl_faq = [
     ("Will PS5 exclusives like God of War Laufey come to PC?", "Not announced. Bloomberg reported in March 2026 that Sony no longer plans PC ports of its big single-player games, naming Ghost of Yotei and Saros. Sony did not comment, so this could change."),
     ("Which console gets the most 2027 games?", "On our board: " + ", ".join(f"{_lab[p]} {_cnt[p]}" for p in sorted(PLATS, key=lambda q: -_cnt[q])) + "."),
     ("Are Xbox games coming to PS5 in 2027?", "Yes. " + "; ".join(f"{g['title']} ({nice_date(g)})" for g in _xbox_studio) + " are Xbox Game Studios games that also come to PS5. Fable launches on PS5, Xbox and PC on the same day."),
+] + ([("Which console exclusives come out in the next 3 months?", "; ".join(f"{g['title']} ({nice_date(g)}, {_lab[g['platforms'][0]]})" for g in _ex_90) + ".")] if _ex_90 else []) + [
+    ("Who makes the 2027 console exclusives?", "Sony and Nintendo. The PS5 exclusives come from PlayStation Studios teams and every Switch 2 exclusive has Nintendo as maker or partner. Big third-party games come to several consoles."),
+] + ([("Is Metroid Ravenous a Switch 2 exclusive?", f"Yes. It launches on {nice_date(_gby_x['metroid-ravenous'])} on Switch 2 only." + (" That is the same day as the PS5 exclusive Until Dawn 2." if _gby_x.get('until-dawn-2', {}).get('date') == _gby_x['metroid-ravenous']['date'] else ""))] if is_excl(_gby_x.get("metroid-ravenous", {"platforms": [], "slug": ""}), "Switch 2") else []) + [
     ("Why are so many 2027 exclusives PC only?", f"Most of the {len(_ex_pc)} PC-only games on our board are smaller indie, strategy and early-access games that start on Steam and often add consoles later. Only {_ex_con_n} 2027 games are true console exclusives."),
 ] + ([("Which 2027 games come to Switch 2 later?", "; ".join(f"{g['title']}: {nice_date(g)} on other systems, {int(d2[8:])} {MONTHS[int(d2[5:7]) - 1]} {d2[:4]} on {_lab[p2]}" for g, p2, d2 in _ex_first) + ".")] if any(p2 == "Switch 2" for _g, p2, _d in _ex_first) else [])
 page("exclusives-2027.html", "2027 Console Exclusives: PS5, Xbox, Switch 2, PC | DayOneDrop",
@@ -8782,6 +8817,47 @@ _wc_tool = (f'<div class="tool" id="wc-tool"><h2 style="font-size:1.5rem;margin-
             f'<div class="btns" style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" type="button" id="wc-big">Tick the {len(_wc_bigset)} big games</button><button class="btn line sm" type="button" id="wc-star">Use my ★ list</button><button class="btn line sm" type="button" id="wc-clear">Clear</button></div>'
             f'<div class="clash-list" role="group" aria-label="Pick 2027 games">{_wc_pick}</div>'
             f'<div class="out" id="wc-out" aria-live="polite" style="margin-top:12px"></div></div>')
+# Quality pass 11 Dec 2026 (recovery mode): first big game per console (Christmas buyers), console x month table, backward compatibility.
+# Backward compatibility: PlayStation support page "PS4 games playable on PS5" (4,000+ PS4 games, overwhelming majority playable; 6 PS4-only titles; no PS3 discs);
+# Nintendo's Switch 2 software compatibility site + Nintendo Life guide (physical and digital Switch 1 games, a short list with issues, Labo VR kit incompatible), TechRadar;
+# Xbox backward compatibility page (all Xbox One games plus selected Xbox 360 and original Xbox games).
+_wc_t0 = datetime.date.fromisoformat(UPDATED)
+_wc_first = {}
+for p in PLATS:
+    _c = sorted([g for g in _wc_bigset if p in g["platforms"] and _wc_pdate(g, p) and _wc_pdate(g, p) >= UPDATED], key=lambda g: _wc_pdate(g, p))
+    _n30 = [g for g in _wc_on[p] if _wc_pdate(g, p) and 0 <= (datetime.date.fromisoformat(_wc_pdate(g, p)) - _wc_t0).days <= 30]
+    _wc_first[p] = (_c[0] if _c else None, _n30, _c)
+_wc_first_rows = "".join(
+    f'<tr><td {_wc_td}><a href="{href("platforms/" + _pslug[p] + ".html", 0)}">{e(_lab[p])}</a></td>'
+    + (f'<td {_wc_td}><strong>{_gname(f)}</strong>' + (f'<br><span class="muted">then {e(_and([x["title"] for x in c[1:3]]))}</span>' if len(c) > 1 else '') + f'</td><td {_wc_td} class="mono">{int(_wc_pdate(f, p)[8:])} {MONTHS[int(_wc_pdate(f, p)[5:7]) - 1][:3]}</td>'
+       f'<td {_wc_td} class="mono" align="center">{(datetime.date.fromisoformat(_wc_pdate(f, p)) - _wc_t0).days}</td>' if f else f'<td {_wc_td}>None dated yet</td><td {_wc_td}>-</td><td {_wc_td}>-</td>')
+    + f'<td {_wc_td} class="mono" align="center">{len(n30)}</td></tr>' for p in PLATS for f, n30, c in [_wc_first[p]])
+_wc_first_tbl = (f'<div style="overflow-x:auto;margin-bottom:8px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+                 f'<th style="text-align:left;padding:6px">Console</th><th style="text-align:left;padding:6px">First big 2027 game</th><th style="padding:6px">Date</th><th style="padding:6px">Days away</th><th style="padding:6px">Games in next 30 days</th></tr></thead><tbody>{_wc_first_rows}</tbody></table></div>')
+_wc_soonest = min([p for p in PLATS if _wc_first[p][0]], key=lambda p: _wc_pdate(_wc_first[p][0], p))
+_wc_mon = {p: [0] * 13 for p in PLATS}
+for p in PLATS:
+    for g in _wc_on[p]:
+        d = _wc_pdate(g, p)
+        if d and d[:4] == "2027": _wc_mon[p][int(d[5:7]) - 1] += 1
+        elif not d: _wc_mon[p][12] += 1
+_wc_mcols = [i for i in range(13) if any(_wc_mon[p][i] for p in PLATS)]
+_wc_mon_tbl = ('<div style="overflow-x:auto;margin-bottom:8px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.88rem"><thead><tr><th style="text-align:left;padding:6px">Console</th>'
+               + "".join(f'<th style="padding:6px">{"No date" if i == 12 else MONTHS[i][:3]}</th>' for i in _wc_mcols) + '</tr></thead><tbody>'
+               + "".join(f'<tr><td {_wc_td}>{e(_lab[p])}</td>' + "".join(f'<td {_wc_td} class="mono" align="center">{_wc_mon[p][i] or "-"}</td>' for i in _wc_mcols) + '</tr>' for p in _wc_rank)
+               + '</tbody></table></div>')
+_wc_mbusy = {p: max(range(12), key=lambda i: _wc_mon[p][i]) for p in PLATS}
+_wc_extra = (f'<div class="sec-head"><h2>When is the first big 2027 game on each console?</h2><span class="muted">{e(_lab[_wc_soonest])} first</span></div>'
+             f'<p class="muted">If you are buying a console now, this is how long you wait for its first big 2027 release, and how many tracked games it gets in the next 30 days. Late versions count on the day they reach that console.</p>{_wc_first_tbl}'
+             f'<p class="muted" style="margin-bottom:28px">Counted from {e(UPDATED)}. "Big" means on our <a href="{href("biggest-games-2027.html", 0)}">biggest games of 2027</a> list.</p>'
+             f'<div class="sec-head"><h2>Which console gets the most games each month of 2027?</h2></div>'
+             f'<p class="muted">Tracked 2027 games per console by launch month on that console. Games with only a season or "2027" are under No date.</p>{_wc_mon_tbl}'
+             f'<p class="muted" style="margin-bottom:28px">Busiest month so far: ' + "; ".join(f'{e(_lab[p])} {MONTHS[_wc_mbusy[p]]} ({_wc_mon[p][_wc_mbusy[p]]})' for p in _wc_rank) + f'. Month by month lists are on the <a href="{href("calendar.html", 0)}">2027 release calendar</a>.</p>'
+             f'<div class="sec-head"><h2>Can a new console play my old games?</h2></div>'
+             f'<p>Mostly, yes, which matters if you are upgrading. <strong>PS5</strong> plays the overwhelming majority of the 4,000+ PS4 games, disc or digital; PlayStation lists only a handful as PS4 only, and PS5 does not play PS3 discs (and the Digital Edition cannot use PS4 discs). '
+             f'<strong>Switch 2</strong> plays physical and digital Switch 1 games; Nintendo\'s compatibility site flags a few dozen with problems and only the Labo VR Kit as unplayable, and a few motion games need the original Joy-Con. '
+             f'<strong>Xbox Series X|S</strong> plays Xbox One games plus a selected list of Xbox 360 and original Xbox games. <strong>PC</strong> keeps your Steam and other store libraries. '
+             f'For 2027 games still coming to the older consoles, see <a href="{href("last-gen-games-2027.html", 0)}">2027 games on PS4 and Switch 1</a>.</p>')
 _wc_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Console picker</span>'
             f'<h1>Which console should I buy<br><span class="amber">for the 2027 games I want?</span></h1>'
             f'<p class="lead">PS5, Xbox Series X|S, PC or Switch 2? Pick the 2027 games you want and see which system plays the most of them, what each one misses and the best two-console combo.</p>'
@@ -8791,7 +8867,7 @@ _wc_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Consol
             f'<section><div class="wrap"><div class="sec-head"><h2>Which console has the most 2027 games?</h2><span class="muted">{e(_lab[_wc_top])}</span></div>'
             f'<p class="muted">Every 2027 game we track with announced platforms. "Only here" means no other system is announced. "Big games" are the {len(_wc_bigset)} on our <a href="{href("biggest-games-2027.html", 0)}">biggest games of 2027</a> list.</p>{_wc_tbl}'
             f'<div class="sec-head"><h2>Which console gets the most new games from January to March 2027?</h2><span class="muted">{e(_lab[_wc_early_rank[0]])}</span></div>'
-            f'<p class="muted">Buying a console for Christmas? These are the dated games each system gets in the first three months of 2027, so you know what you can play straight away.</p>{_wc_early_tbl}'
+            f'<p class="muted">Buying a console for Christmas? These are the dated games each system gets in the first three months of 2027, so you know what you can play straight away.</p>{_wc_early_tbl}{_wc_extra}'
             f'<div class="sec-head"><h2>Which big 2027 games are only on one console?</h2><span class="muted">{len(_wc_ex_big)}</span></div>'
             f'<p class="muted">These are the ones that decide it for most people. No other version is announced.</p>'
             f'<div class="out" style="margin-bottom:28px">{"".join(_wc_row(g) for g in _wc_ex_big) or "<div class=empty>None right now.</div>"}</div>'
@@ -8830,6 +8906,9 @@ wc_faq = [("Which console has the most 2027 games?", f"{_lab[_wc_top]}, with {le
           ("What is the best two-console combo for 2027?", f"{_lab[_wc_bp[0]]} + {_lab[_wc_bp[1]]}: it covers {_wc_bp[3]} of the {len(_wc_bigset)} biggest 2027 games and {_wc_bp[2]} of {len(_wc_known)} tracked games."),
           ("Which console gets the most games in early 2027?", f"{_lab[_wc_early_rank[0]]}, with {len(_wc_early[_wc_early_rank[0]])} dated games from January to March 2027. " + ", ".join(f"{_lab[p]}: {len(_wc_early[p])}" for p in _wc_early_rank[1:]) + "."),
           ("Should I buy a PS5 or an Xbox for 2027 games?", f"PS5 gets more 2027 games ({len(_wc_on['PS5'])} vs {len(_wc_on['Xbox Series X|S'])}), and Xbox's own 2027 games ({_and([g['title'] for g in _wc_xstudio])}) also come to PS5. Xbox makes sense if you want Game Pass, where {_and([g['title'] for g in _wc_gp1])} launch on day one."),
+          ("Which console gets its first big 2027 game soonest?", f"{_lab[_wc_soonest]}: {_wc_first[_wc_soonest][0]['title']} on {int(_wc_pdate(_wc_first[_wc_soonest][0], _wc_soonest)[8:])} {MONTHS[int(_wc_pdate(_wc_first[_wc_soonest][0], _wc_soonest)[5:7]) - 1]} 2027. " + "; ".join(f"{_lab[p]}: {_wc_first[p][0]['title']}" for p in PLATS if p != _wc_soonest and _wc_first[p][0]) + "."),
+          ("Does PS5 play PS4 games?", "Yes. PlayStation says the overwhelming majority of the 4,000+ PS4 games play on PS5. PS5 does not play PS3 discs."),
+          ("Does Switch 2 play Switch 1 games?", "Yes, both cartridges and digital games. Nintendo's compatibility list flags a few dozen with problems, and Nintendo Labo VR Kit cannot be played."),
           ("Can a PC play every 2027 game?", f"No. {len(_wc_not_pc)} tracked 2027 games are not announced for PC, including " + ", ".join(g["title"] for g in sorted(_wc_not_pc, key=lambda x: x["slug"] not in BIG_WHY_SLUGS)[:4]) + ".")]
 page("which-console-2027.html", "Which Console Should I Buy for 2027 Games? Picker",
      f"Free console picker: tick the 2027 games you want and see if PS5, Xbox, PC or Switch 2 plays most of them, each one's exclusives and the best two-console combo."[:160],
