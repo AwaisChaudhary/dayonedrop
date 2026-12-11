@@ -1047,3 +1047,9 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - Re-check next run: what the Until Dawn 2 showcase (12 Dec 03:00 UTC) revealed; update facts/history.
 - Checks: node --check OK; preview + live build; Playwright 1280/390 on games (sort A-Z, latest news, PS5 filter: 125), until-dawn-2, index, calendar: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/games https://getdayonedrop.com/games/until-dawn-2
+
+## 2026-12-12 AUDIT (daily technical SEO pass, 04:15 PKT)
+- Found (seo_audit.py + extended checks, 147 files incl. games/ / 39 indexable, sitemap 39 URLs): 0 issues. No duplicate titles/descriptions, no titles over 60, no descriptions outside 120-160, no pages with fewer than 3 internal links in, no images missing alt/width/height, FAQPage JSON-LD questions all visible, BreadcrumbList on every indexable page except home, robots.txt + sitemap.xml valid, no noindex on a sitemap URL, canonicals clean and on the right host, no broken internal links (incl. subfolders).
+- Fixed: nothing needed.
+- Remaining / acceptable: /calendar webcal:// feed links (flagged by seo_audit.py as broken; they are calendar subscribe links to existing feeds/*.ics). Noindexed pages are the deliberate recovery prune.
+- Checks: Playwright 390px / and /calendar: no page errors, no horizontal overflow.
