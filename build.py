@@ -906,6 +906,7 @@ cal = f'''<header class="hero"><div class="wrap"><span class="kicker">2027 calen
 <p class="lead">Every confirmed date, month by month. Highlighted days have a launch. Games with only a season or year are listed in their likely month.</p>
 <p class="muted" style="margin:0">Last checked {e(UPDATED)} · {len(_cal_dated)} exact dates</p></div></header>
 <section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_cal_quick)}</span></div></div>
+<div class="out" id="game-awards-2026" style="margin-bottom:24px"><div class="row"><span><strong>Announced at The Game Awards 2026 (10 Dec):</strong> <a href="{href("games/the-duskbloods.html", 0)}">The Duskbloods</a> got a date, 18 March 2027 on Switch 2. Back 4 Blood 2 was revealed for 27 May 2027 (PS5, Xbox Series X|S, PC). Exodus (7 April 2027) and TankRat (15 January 2027) kept their dates with new trailers. Both new dates are now in the calendar below. See the <a href="{href("game-awards-2026.html", 0)}">Game Awards 2026 page</a> for the winners.</span></div></div>
 {busy_weeks_strip()}
 <div class="sec-head"><h2>What games come out in each month of 2027?</h2></div>{_cal_chips}<div class="months" id="cal-months">{"".join(month_html(m) for m in range(1, 13))}</div></div></section>
 {AD.format("cal-mid")}
