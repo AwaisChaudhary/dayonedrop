@@ -737,6 +737,20 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:lords-of-the-fallen-ii-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270429
+DTEND;VALUE=DATE:20270430
+SUMMARY:Lords of the Fallen II launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Lords of the Fallen II launches on PS5\, Xbox Series X|S\, PC\
+ , Switch 2. Lords of the Fallen II\, the sequel to the 2023 soulslike\, la
+ unches on 29 April 2027 on PS5\, Xbox Series X|S\, Switch 2 and PC. Delaye
+ d before: dates can move. Latest date: https://getdayonedrop.com/games/lor
+ ds-of-the-fallen-ii
+URL:https://getdayonedrop.com/games/lords-of-the-fallen-ii
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:back-4-blood-2-xbox-series-xs@getdayonedrop.com
 DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270527

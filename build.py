@@ -170,8 +170,12 @@ NAV = [("index.html", "Departures"), ("calendar.html", "2027 Calendar"), ("games
 
 
 MONTH_SLUGS = [m.lower() + "-2027" for m in MONTHS]
+# RECOVERY MODE (Dec 2026): no new pages, so month pages are limited to the ones already live.
+RECOVERY_MONTH_PAGES = {1, 2, 3, 4, 5, 6}
+
+
 def month_pages_list():
-    return [m for m in range(1, 13) if sum(1 for g in GAMES if g["month"] == m and (g["date"] or (g["window"] and g["window"] != "2027"))) >= 3]
+    return [m for m in range(1, 13) if m in RECOVERY_MONTH_PAGES and sum(1 for g in GAMES if g["month"] == m and (g["date"] or (g["window"] and g["window"] != "2027"))) >= 3]
 
 
 def month_foot(depth):
@@ -1043,7 +1047,7 @@ BIG_WHY = {
     "wo-long-2": "Team Ninja's next hard-hitting action RPG, in Game Pass from day one.",
     "exodus": "A big new sci-fi RPG from a studio of veteran RPG makers, where space travel ages the world around you.",
     "final-fantasy-vii-revelation": "The last part of the Final Fantasy VII remake trilogy, now on Xbox and Switch 2 as well.",
-    "lords-of-the-fallen-ii": "The sequel to the 2023 soulslike, now set for April 2027 after two delays, and coming to Switch 2 and Steam.",
+    "lords-of-the-fallen-ii": "The sequel to the 2023 soulslike, now set for 29 April 2027 after two delays, and coming to Switch 2 and Steam.",
     "spyro-a-realm-beyond": "A new Spyro the Dragon adventure, announced for Xbox Game Pass.",
     "god-of-war-laufey": "The next main God of War, with Faye as the hero for the first time. PS5 only.",
     "squadron-42": "The single-player Star Citizen campaign with Mark Hamill and Gary Oldman, delayed from 2026 to dodge GTA 6. PC only.",
@@ -2410,7 +2414,7 @@ _hor_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Horro
              f'<div class="out" style="margin-bottom:10px">' + "".join(f'<div class="row"><span><strong>{_gname(g)}</strong><br><span class="muted">{e(g["history"][-1]["when"] + ": " + g["history"][-1]["text"]) if g.get("history") else ""}</span></span><b>{e(nice_date(g))}</b></div>' for g in _hor_delayed) + '</div>'
              f'<p class="muted">See <a href="{href("delayed-games-2027.html", 0)}">every game delayed to 2027</a> for all genres.</p>'
              f'<div class="sec-head" style="margin-top:28px"><h2>Is the Resident Evil Code: Veronica remake coming in 2027?</h2></div>'
-             f'<p>Yes. Capcom announced <a href="{href("games/resident-evil-veronica.html", 0)}">Resident Evil Veronica</a> at Summer Game Fest on 5 June 2026 for 2027 on PS5, Xbox Series X|S, Switch 2 and PC. Capcom has not given a month or day yet, so treat any exact date you see as a guess until Capcom confirms it.</p>'
+             f'<p>Yes. Capcom announced <a href="{href("games/resident-evil-veronica.html", 0)}">Resident Evil Veronica</a> at Summer Game Fest on 5 June 2026 for 2027 on PS5, Xbox Series X|S, Switch 2 and PC, and at The Game Awards 2026 narrowed it to fall 2027. Capcom has not given an exact day yet, so treat any exact date you see as a guess until Capcom confirms it.</p>'
              f'<div class="sec-head" style="margin-top:28px"><h2>Is there a new Silent Hill game in 2027?</h2></div>'
              f'<p>Not one with a date. Silent Hill: Townfall came out on 24 September 2026 on PS5 and PC, and Bloober Team is remaking the first Silent Hill, but Konami has not given it a year or platforms. Reports of a 2027 launch are leaks. Until then, see <a href="{href("games-like-silent-hill.html", 0)}">games like Silent Hill</a> to play now.</p>'
              f'<div class="sec-head" style="margin-top:28px"><h2>When does Until Dawn 2 come out?</h2></div>'
@@ -2435,7 +2439,7 @@ if _hor_next:
     hor_faq.append(("What is the first horror game of 2027?", f"{_hor_next['title']}, on {nice_date(_hor_next)} for {', '.join(_hor_next['platforms'])}."))
 for _p in PLATS:
     hor_faq.append((f"What horror games are coming to {_lab[_p]} in 2027?", (f"{len(_hor_p[_p])}: " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _hor_p[_p]) + ".") if _hor_p[_p] else "None confirmed yet."))
-hor_faq.append(("Is Resident Evil Veronica out in 2027?", "Yes, Capcom says 2027 on PS5, Xbox Series X|S, Switch 2 and PC. No month or day has been announced."))
+hor_faq.append(("Is Resident Evil Veronica out in 2027?", "Yes, Capcom says fall 2027 on PS5, Xbox Series X|S, Switch 2 and PC. No exact day has been announced."))
 if _hor_delayed:
     hor_faq.append(("Which horror games were delayed to 2027?", ", ".join(g["title"] for g in _hor_delayed) + "."))
 page("horror-games-2027.html", f"Horror Games Coming Out in 2027: All {len(_hor)} Dates and Consoles | DayOneDrop",
@@ -3894,7 +3898,6 @@ _bg_quick = ((f"{len(_bg)} big games are confirmed for 2027. The first is {_bg_n
 _BG_EVENTS = [
     ("2026-12-10", None, f'<a href="{href("game-awards-2026.html", 0)}">The Game Awards 2026</a>: Fable, Final Fantasy VII Revelation, God of War Laufey and Resident Evil Veronica are up for Most Anticipated Game. Big shows like this are where new dates usually appear.'),
     ("2026-12-11", "until-dawn-2", "Until Dawn 2 gameplay showcase at the Alamo Drafthouse in Austin, Texas, streamed live, seven weeks before the 28 January launch."),
-    ("2026-12-31", "lords-of-the-fallen-ii", "CI Games has promised the exact April 2027 day for Lords of the Fallen II during December."),
     ("2027-01-20", "marvels-iron-man", "Marvel's Iron Man Direct on YouTube and Disney+, the first deep look after the 3 December trailer."),
 ]
 _bg_ev = [(datetime.date.fromisoformat(d), sl, t) for d, sl, t in _BG_EVENTS if datetime.date.fromisoformat(d) >= _bg_today
@@ -3987,7 +3990,7 @@ bg_faq = [
     ("When does Persona 4 Revival come out on Switch 2?", "On 20 May 2027. PS5, Xbox Series X|S and PC get it first, on 18 February 2027."),
     ("When does Pokémon Winds and Waves come out?", "Sometime in 2027 on Switch 2. No month or exact date has been announced yet."),
     ("Which 2027 games are nominated for Most Anticipated Game at The Game Awards 2026?", "Fable, Final Fantasy VII Revelation, God of War Laufey and Resident Evil Veronica. The fifth nominee, The Witcher 4, is targeting 2028. The winner " + ("is named on 10 December 2026." if _bg_tga_live else "was named on 10 December 2026; see our Game Awards 2026 page.")),
-    ("When does Resident Evil Veronica come out?", "Sometime in 2027 on PS5, Xbox Series X|S, PC and Switch 2. Capcom has not announced a month or date yet."),
+    ("When does Resident Evil Veronica come out?", "Fall 2027 on PS5, Xbox Series X|S, PC and Switch 2, Capcom confirmed at The Game Awards 2026. No exact date yet."),
 ]
 page("biggest-games-2027.html", f"The Biggest Games of 2027: Dates and Consoles ({len(_bg)} Games) | DayOneDrop"[:90],
      f"The {len(_bg)} biggest games of 2027 in release order: Fable, FF VII Revelation, God of War Laufey, Marvel's Iron Man and more. Filter by console, share a top 10."[:160],
@@ -4110,7 +4113,7 @@ tga_body = (f'<header class="hero"><div class="wrap"><span class="kicker">The Ga
     f'<div class="out" style="margin-bottom:28px">{_tga_rows}</div>'
     f'<div class="sec-head"><h2>Which Most Anticipated nominee comes out first?</h2></div>'
     + (f'<p>{_gname(_tga_first)} on {e(nice_date(_tga_first))}, just {_tga_after(_tga_first)} days after the show. ' if _tga_first else '<p>')
-    + f'Resident Evil Veronica has no month yet, so it could land anywhere in 2027. Add the dated ones to your calendar from each game\'s page.</p>'
+    + f'Resident Evil Veronica has only a fall 2027 window, given at the show. Add the dated ones to your calendar from each game\'s page.</p>'
     f'<div class="sec-head" style="margin-top:22px"><h2>Is The Witcher 4 coming out in 2027?</h2></div>'
     f'<p>No. CD Projekt said in August 2026 that it is targeting 2028 for The Witcher 4, so it is the only Most Anticipated nominee that is not a 2027 game. It is not on our 2027 board. Geoff Keighley has teased a Witcher 4 appearance at this show, so a trailer is likely, but nobody has said it will bring a date. If it does, we will add it. The next new Witcher story is <a href="{href("games/the-witcher-3-songs-of-the-past.html", 0)}">Songs of the Past</a>, a Witcher 3 expansion due in 2027; see <a href="{href("games-like-the-witcher-3.html", 0)}">games like The Witcher 3</a> for what to play until then.</p>'
     f'<div class="sec-head" style="margin-top:22px"><h2>Who will win Game of the Year at The Game Awards 2026?</h2><span class="muted">our opinion</span></div>'
@@ -4619,7 +4622,6 @@ _tb_tbl = ('<div style="overflow-x:auto"><table class="gen-table" style="width:1
            + '</tbody></table></div>')
 _tb_shows = [
     ("10 December 2026", "The Game Awards 2026", "Confirmed. Publishers often use the show to give 2027 dates."),
-    ("December 2026", "Lords of the Fallen II exact date", "CI Games says the exact April 2027 day comes in December (via Gematsu, eTeknix)."),
     ("Late January 2027", "Xbox Developer Direct", "Not announced. The last two aired on 23 January 2025 and 22 January 2026."),
     ("Any time", "Nintendo Direct", "Not announced. Nintendo confirms a Direct a day or two ahead."),
     ("Early June 2027", "Xbox Games Showcase", "Not announced. Our estimate from 2023 to 2026, when every show aired on a Sunday between 7 and 11 June."),
@@ -5206,7 +5208,7 @@ er_faq = [("What games are like Elden Ring?", "Dark Souls III, Sekiro, Bloodborn
           ("What games are like Sekiro?", "Nine Sols, Lies of P, Wo Long: Fallen Dynasty, Phantom Blade Zero, Rise of the Ronin, Onimusha: Way of the Sword and Black Myth: Wukong. In 2027, Wo Long 2 (4 March). No Sekiro 2 is announced."),
           ("Will there be a Dark Souls 4?", "Not announced. FromSoftware has not revealed a new Dark Souls game since Dark Souls III in 2016."),
           ("Is Elden Ring on Switch 2?", "Yes. Elden Ring: Tarnished Edition launched on Switch 2 on 28 August 2026."),
-          ("When does Lords of the Fallen 2 come out?", "April 2027 on PS5, Xbox Series X|S, Switch 2 and PC. CI Games says the exact day is due in December 2026.")]
+          ("When does Lords of the Fallen 2 come out?", "29 April 2027 on PS5, Xbox Series X|S, Switch 2 and PC. CI Games announced the date at The Game Awards 2026.")]
 page("games-like-elden-ring.html", "Games Like Elden Ring: Best Soulslikes Now and in 2027 | DayOneDrop",
      "Games like Elden Ring on PS5, Xbox, PC and Switch 2: Lies of P, Sekiro, Wukong and more, plus 2027 soulslikes Wo Long 2, Lords of the Fallen II, Duskbloods.",
      er_body, 0, er_faq, crumbs=[("Home", DOMAIN + "/"), ("2027 games by genre", canon("games-by-genre-2027.html")), ("Games like Elden Ring", canon("games-like-elden-ring.html"))])

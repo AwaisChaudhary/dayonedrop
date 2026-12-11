@@ -624,18 +624,6 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:lufia-i-and-ii-the-sinistrals-saga-switch-2@getdayonedrop.com
-DTSTAMP:20261211T000000Z
-DTSTART;VALUE=DATE:20270422
-DTEND;VALUE=DATE:20270423
-SUMMARY:Lufia I & II The Sinistrals Saga launches (PS5\, PC\, Switch 2)
-DESCRIPTION:Lufia I & II The Sinistrals Saga launches on PS5\, PC\, Switch
-  2. A collection of the first two Lufia SNES role-playing games\, out on 2
- 2 April 2027. Latest date: https://getdayonedrop.com/calendar
-URL:https://getdayonedrop.com/calendar
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:kitaria-fables-2-switch-2@getdayonedrop.com
 DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270422
@@ -672,6 +660,20 @@ DESCRIPTION:Injustice 3 launches on PS5\, Xbox Series X|S\, PC\, Switch 2.
  ding a roster of heroes and villains. Latest date: https://getdayonedrop.c
  om/calendar
 URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lords-of-the-fallen-ii-switch-2@getdayonedrop.com
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270429
+DTEND;VALUE=DATE:20270430
+SUMMARY:Lords of the Fallen II launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Lords of the Fallen II launches on PS5\, Xbox Series X|S\, PC\
+ , Switch 2. Lords of the Fallen II\, the sequel to the 2023 soulslike\, la
+ unches on 29 April 2027 on PS5\, Xbox Series X|S\, Switch 2 and PC. Delaye
+ d before: dates can move. Latest date: https://getdayonedrop.com/games/lor
+ ds-of-the-fallen-ii
+URL:https://getdayonedrop.com/games/lords-of-the-fallen-ii
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

@@ -2839,6 +2839,32 @@
    "sources": "Gematsu, Nintendo Everything (3 Dec 2026)"
   },
   {
+   "slug": "windblown",
+   "title": "Windblown (1.0)",
+   "date": "2027-03-04",
+   "window": "",
+   "month": 3,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Motion Twin",
+   "genre": "Roguelite action",
+   "status": "dated",
+   "page": false,
+   "about": "The fast co-op action roguelite from the makers of Dead Cells leaves early access with its full 1.0 release.",
+   "facts": [
+    "Version 1.0 launches 4 March 2027, announced at The Game Awards 2026 (Game*Spark, 3DM, Fextralife).",
+    "It has been in Steam Early Access on PC since 2024; no console versions have been announced for 1.0.",
+    "Made by Motion Twin, the studio behind Dead Cells."
+   ],
+   "history": [
+    {
+     "when": "10 Dec 2026",
+     "text": "1.0 release date announced at The Game Awards 2026."
+    }
+   ]
+  },
+  {
    "slug": "gundam-rogue-orbit",
    "title": "Gundam Rogue Orbit",
    "platforms": [
@@ -3142,6 +3168,38 @@
     }
    ],
    "sources": "Gematsu, Final Weapon (Nov 2026)"
+  },
+  {
+   "slug": "humankind-ii",
+   "title": "Humankind II",
+   "date": "2027-03-16",
+   "window": "",
+   "month": 3,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Amplitude Studios",
+   "genre": "Strategy",
+   "status": "dated",
+   "page": false,
+   "about": "Amplitude's historical turn-based 4X sequel, where you lead a people from the ancient era onward and pick a new culture each era. It enters Steam Early Access on 16 March 2027.",
+   "facts": [
+    "Enters Early Access on PC (Steam) on 16 March 2027, announced at The Game Awards 2026 (Gamewatcher, Game*Spark, Instant Gaming). No console versions announced.",
+    "Each era you adopt a culture, which unlocks customs through its own progression tree.",
+    "The climate changes over a campaign and reshapes the map.",
+    "Announced in August 2026."
+   ],
+   "history": [
+    {
+     "when": "Aug 2026",
+     "text": "Announced for PC in 2027."
+    },
+    {
+     "when": "10 Dec 2026",
+     "text": "Early Access date set for 16 March 2027."
+    }
+   ],
+   "sources": "Gematsu, PCGamesN, Worthplaying, Niche Gamer, Gamewatcher, Game*Spark (Dec 2026)"
   },
   {
    "slug": "007-first-light",
@@ -3750,6 +3808,37 @@
    "sources": "Gematsu, Nintendo Life (May 2026)"
   },
   {
+   "slug": "nekome-nazi-hunter",
+   "title": "Nekome: Nazi Hunter",
+   "date": null,
+   "window": "Early 2027",
+   "month": 3,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "ProbablyMonsters",
+   "genre": "Action",
+   "status": "window",
+   "page": false,
+   "about": "A grindhouse-style action game from ProbablyMonsters, due early 2027 on PS5, Xbox Series X|S and PC.",
+   "facts": [
+    "Due early 2027 on PS5, Xbox Series X|S and PC (Steam, Epic Games Store) (Game Informer, Gamers Heroes).",
+    "A new gameplay trailer showed at The Game Awards 2026. No Switch 2 version announced."
+   ],
+   "history": [
+    {
+     "when": "Jun 2026",
+     "text": "Announced for early 2027."
+    },
+    {
+     "when": "10 Dec 2026",
+     "text": "New trailer at The Game Awards 2026; still early 2027."
+    }
+   ]
+  },
+  {
    "slug": "erosion",
    "title": "Erosion",
    "date": "2027-04-02",
@@ -4010,41 +4099,6 @@
    ]
   },
   {
-   "slug": "lufia-i-and-ii-the-sinistrals-saga",
-   "title": "Lufia I & II The Sinistrals Saga",
-   "platforms": [
-    "PS5",
-    "PC",
-    "Switch 2"
-   ],
-   "dev": "Taito (Clear River Games)",
-   "genre": "JRPG",
-   "page": false,
-   "facts": [
-    "Out on 22 April 2027 on PS5, Switch 2 and PC, plus the original Switch (Gematsu, Game Informer).",
-    "Bundles the two Super Nintendo RPGs Lufia and Lufia II: Rise of the Sinistrals in one collection.",
-    "Published by Clear River Games, digital and physical."
-   ],
-   "history": [
-    {
-     "when": "Sep 2026",
-     "text": "Announced for 2027."
-    },
-    {
-     "when": "1 Dec 2026",
-     "text": "Release date set for 22 April 2027."
-    }
-   ],
-   "date": "2027-04-22",
-   "window": "",
-   "month": 4,
-   "status": "dated",
-   "lastgen": [
-    "Switch"
-   ],
-   "about": "A collection of the first two Lufia SNES role-playing games, out on 22 April 2027."
-  },
-  {
    "slug": "kitaria-fables-2",
    "title": "Kitaria Fables 2",
    "date": "2027-04-22",
@@ -4234,7 +4288,7 @@
    "genre": "Action RPG",
    "page": true,
    "facts": [
-    "Lords of the Fallen II is set for April 2027. CI Games says the exact day will be announced in December 2026.",
+    "Lords of the Fallen II launches on 29 April 2027, a date CI Games revealed with a new trailer at The Game Awards 2026 (PlayStation Blog, GamingTrend, GamesRadar).",
     "It has been delayed twice: from fall 2026 to the first quarter of 2027 (June 2026), then to April 2027 (November 2026).",
     "It is coming to PS5, Xbox Series X|S, Switch 2 and PC. On PC it will be on both Steam and the Epic Games Store.",
     "It is no longer an Epic Games Store exclusive. CI Games ended its 2024 publishing deal with Epic in spring 2026, which opened the way to Steam.",
@@ -4243,7 +4297,7 @@
     "It is the sequel to the 2023 Lords of the Fallen. You again move between two worlds, Axiom (the living) and Umbral (the dead), using the Umbral lamp.",
     "CI Games promises faster combat, more build options, brutal executions and dismemberment, more varied areas with their own enemy groups, and bigger boss fights.",
     "Online co-op with shared progression is planned for launch.",
-    "No Xbox Game Pass deal, price, editions or pre-orders have been announced. Wishlists are open on every platform."
+    "Pre-orders are open on PC, PS5 and Xbox Series X|S; the Switch 2 version is wishlist-only for now (GamingTrend)."
    ],
    "history": [
     {
@@ -4269,24 +4323,28 @@
     {
      "when": "24 Nov 2026",
      "text": "Delayed from early 2027 (first quarter) to April 2027. Exact date due in December."
+    },
+    {
+     "when": "10 Dec 2026",
+     "text": "Release date set for 29 April 2027 at The Game Awards 2026."
     }
    ],
-   "date": null,
-   "window": "April 2027",
+   "date": "2027-04-29",
+   "window": "",
    "month": 4,
    "status": "delayed",
-   "about": "Lords of the Fallen II, the sequel to the 2023 soulslike, is now set for April 2027 on PS5, Xbox Series X|S, Switch 2 and PC, with the exact day due in December 2026.",
-   "seo_title": "Lords of the Fallen 2 Release Date: April 2027",
-   "qa_note": "CI Games says the exact day will be announced in December 2026, and on PC it is coming to Steam as well as the Epic Games Store.",
-   "sources": "CI Games CEO Marek Tyminski via Gematsu and eTeknix (24 Nov 2026), Gematsu, PC Gamer, Kotaku and Game Informer (June 2026 delay), Lords of the Fallen official site and Gematsu (Switch 2, 9 Jun 2026), GamesRadar+ and Wccftech (Epic deal ended, May 2026)",
+   "about": "Lords of the Fallen II, the sequel to the 2023 soulslike, launches on 29 April 2027 on PS5, Xbox Series X|S, Switch 2 and PC.",
+   "seo_title": "Lords of the Fallen 2 Release Date: 29 April 2027",
+   "qa_note": "CI Games revealed the 29 April 2027 date at The Game Awards 2026, and on PC it is coming to Steam as well as the Epic Games Store.",
+   "sources": "CI Games at The Game Awards 2026 via PlayStation Blog, GamingTrend, GamesRadar and Wccftech (10 Dec 2026); CI Games CEO Marek Tyminski via Gematsu and eTeknix (24 Nov 2026), Gematsu, PC Gamer, Kotaku and Game Informer (June 2026 delay), Lords of the Fallen official site and Gematsu (Switch 2, 9 Jun 2026), GamesRadar+ and Wccftech (Epic deal ended, May 2026)",
    "faq": [
     [
-     "When will Lords of the Fallen 2 get an exact release date?",
-     "CI Games says it will announce the exact day in December 2026. For now the launch is set for April 2027."
+     "What is the Lords of the Fallen 2 release date?",
+     "29 April 2027 on PS5, Xbox Series X|S, Switch 2 and PC. CI Games announced the date at The Game Awards 2026."
     ],
     [
      "Why was Lords of the Fallen 2 delayed?",
-     "In June 2026 CI Games said feedback from its test team showed ways to improve the game that needed more polishing time, and that early 2027 kept it away from a very crowded holiday season. No new reason was given for the move to April 2027."
+     "In June 2026 CI Games said feedback from its test team showed ways to improve the game that needed more polishing time, and that early 2027 kept it away from a very crowded holiday season. No new reason was given for the move to April 2027; the exact date, 29 April, followed in December 2026."
     ],
     [
      "Is Lords of the Fallen 2 on Steam?",
@@ -4855,6 +4913,32 @@
    ]
   },
   {
+   "slug": "sword-and-fairy-the-twin-blades",
+   "title": "Sword & Fairy: The Twin Blades",
+   "date": "2027-05-28",
+   "window": "",
+   "month": 5,
+   "platforms": [
+    "PS5",
+    "PC"
+   ],
+   "dev": "Up Software (Denmu Editions, CubeGame)",
+   "genre": "Action RPG",
+   "status": "dated",
+   "page": false,
+   "about": "A new entry in the long-running Chinese fantasy RPG series, out on PS5 and PC on 28 May 2027.",
+   "facts": [
+    "Out 28 May 2027 on PS5 and PC (Steam, Epic Games Store), dated at The Game Awards 2026 (RPG Site, Inven Global, VGC).",
+    "Developed by Up Software and published by Denmu Editions and CubeGame."
+   ],
+   "history": [
+    {
+     "when": "10 Dec 2026",
+     "text": "Release date set for 28 May 2027 at The Game Awards 2026."
+    }
+   ]
+  },
+  {
    "slug": "rustown",
    "title": "Rustown",
    "date": "2027-06-30",
@@ -5143,6 +5227,34 @@
    "sources": "Gematsu (3 Dec 2026), Final Weapon (3 Dec 2026)"
   },
   {
+   "slug": "the-simpsons-hit-and-run",
+   "title": "The Simpsons: Hit & Run (remaster)",
+   "date": null,
+   "window": "Summer 2027",
+   "month": 7,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Beenox (Activision)",
+   "genre": "Open-world action",
+   "status": "window",
+   "page": false,
+   "about": "Beenox's remaster of the 2003 open-world Springfield driving game, due in summer 2027.",
+   "facts": [
+    "Coming summer 2027 on Xbox Series X|S, PS5, Switch 2 and PC (Steam), per Activision and Xbox Wire.",
+    "Developed by Beenox; revealed at The Game Awards 2026."
+   ],
+   "history": [
+    {
+     "when": "10 Dec 2026",
+     "text": "Announced for summer 2027 at The Game Awards 2026."
+    }
+   ]
+  },
+  {
    "slug": "showa-american-story",
    "title": "Showa American Story",
    "date": "2027-10-28",
@@ -5202,6 +5314,73 @@
     }
    ],
    "sources": "Gematsu (1 Dec 2026), RPG Site (1 Dec 2026), VGChartz"
+  },
+  {
+   "slug": "resident-evil-veronica",
+   "title": "Resident Evil Veronica",
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Capcom",
+   "genre": "Survival horror",
+   "page": true,
+   "facts": [
+    "Resident Evil Veronica is set for fall 2027, Capcom confirmed with a new trailer at The Game Awards 2026 (Game Informer, Shacknews, GamesRadar). No exact day yet.",
+    "It is a remake of Resident Evil Code: Veronica, the 2000 survival horror game. Capcom calls it a remake of the beloved classic.",
+    "It is coming to PS5, Xbox Series X|S, Nintendo Switch 2 and PC (Steam).",
+    "Capcom announced it at Summer Game Fest on 5 June 2026.",
+    "Capcom is making and publishing it, on its own RE Engine, the same engine as the Resident Evil 2, 3 and 4 remakes.",
+    "Claire Redfield is the hero again. The story starts with her raiding an Umbrella facility in Paris while searching for her brother Chris, before she ends up on Rockfort Island.",
+    "It was nominated for Most Anticipated Game at The Game Awards 2026.",
+    "No price, editions or pre-orders have been announced yet."
+   ],
+   "history": [
+    {
+     "when": "5 Jun 2026",
+     "text": "Announced at Summer Game Fest for 2027 on PS5, Xbox Series X|S, Switch 2 and PC."
+    },
+    {
+     "when": "17 Nov 2026",
+     "text": "Nominated for Most Anticipated Game at The Game Awards 2026."
+    },
+    {
+     "when": "10 Dec 2026",
+     "text": "Release window narrowed from 2027 to fall 2027 at The Game Awards 2026."
+    }
+   ],
+   "date": null,
+   "window": "Fall 2027",
+   "month": 10,
+   "status": "window",
+   "about": "Capcom's full remake of Resident Evil Code: Veronica, with Claire Redfield back on Rockfort Island, coming to PS5, Xbox, PC and Switch 2 in fall 2027.",
+   "seo_title": "Resident Evil Veronica Release Date and Remake Details",
+   "qa_note": "It is a remake of Resident Evil Code: Veronica made by Capcom on the RE Engine.",
+   "sources": "Capcom via Gematsu (5 Jun 2026), Game Informer, Siliconera; Game Awards nomination via Kotaku, ScreenRant and Nintendo; fall 2027 window via Game Informer, Shacknews, GamesRadar (10 Dec 2026)",
+   "faq": [
+    [
+     "When does Resident Evil Veronica come out?",
+     "Fall 2027. Capcom gave the window with a new trailer at The Game Awards 2026; there is no exact day yet."
+    ],
+    [
+     "Is Resident Evil Veronica a remake of Code: Veronica?",
+     "Yes. Capcom announced it as a remake of Resident Evil Code: Veronica, with Claire Redfield as the hero."
+    ],
+    [
+     "Is Resident Evil Veronica coming to Switch 2?",
+     "Yes. Capcom confirmed Switch 2 alongside PS5, Xbox Series X|S and PC."
+    ],
+    [
+     "Is Resident Evil Veronica on PS4 or Xbox One?",
+     "No. Only PS5, Xbox Series X|S, Switch 2 and PC have been announced."
+    ],
+    [
+     "Can I pre-order Resident Evil Veronica?",
+     "Not yet. Capcom has only said fall 2027 and has not announced a price or editions."
+    ]
+   ]
   },
   {
    "slug": "kingdom-hearts-iv",
@@ -5499,65 +5678,6 @@
     [
      "Can I pre-order Xenoblade Genesis?",
      "Nintendo has not opened pre-orders or announced a price yet. It only lists the game for 2027."
-    ]
-   ]
-  },
-  {
-   "slug": "resident-evil-veronica",
-   "title": "Resident Evil Veronica",
-   "platforms": [
-    "PS5",
-    "Xbox Series X|S",
-    "PC",
-    "Switch 2"
-   ],
-   "dev": "Capcom",
-   "genre": "Survival horror",
-   "page": true,
-   "facts": [
-    "Resident Evil Veronica is set for 2027. Capcom has not given a month or day yet.",
-    "It is a remake of Resident Evil Code: Veronica, the 2000 survival horror game. Capcom calls it a remake of the beloved classic.",
-    "It is coming to PS5, Xbox Series X|S, Nintendo Switch 2 and PC (Steam).",
-    "Capcom announced it at Summer Game Fest on 5 June 2026.",
-    "Capcom is making and publishing it, on its own RE Engine, the same engine as the Resident Evil 2, 3 and 4 remakes.",
-    "Claire Redfield is the hero again. The story starts with her raiding an Umbrella facility in Paris while searching for her brother Chris, before she ends up on Rockfort Island.",
-    "It is nominated for Most Anticipated Game at The Game Awards 2026, held on 10 December 2026.",
-    "No price, editions or pre-orders have been announced yet."
-   ],
-   "history": [
-    {
-     "when": "5 Jun 2026",
-     "text": "Announced at Summer Game Fest for 2027 on PS5, Xbox Series X|S, Switch 2 and PC."
-    },
-    {
-     "when": "17 Nov 2026",
-     "text": "Nominated for Most Anticipated Game at The Game Awards 2026."
-    }
-   ],
-   "date": null,
-   "window": "2027",
-   "month": 12,
-   "status": "window",
-   "about": "Capcom's full remake of Resident Evil Code: Veronica, with Claire Redfield back on Rockfort Island, coming to PS5, Xbox, PC and Switch 2 in 2027.",
-   "seo_title": "Resident Evil Veronica Release Date and Remake Details",
-   "qa_note": "It is a remake of Resident Evil Code: Veronica made by Capcom on the RE Engine.",
-   "sources": "Capcom via Gematsu (5 Jun 2026), Game Informer, Siliconera; Game Awards nomination via Kotaku, ScreenRant and Nintendo",
-   "faq": [
-    [
-     "Is Resident Evil Veronica a remake of Code: Veronica?",
-     "Yes. Capcom announced it as a remake of Resident Evil Code: Veronica, with Claire Redfield as the hero."
-    ],
-    [
-     "Is Resident Evil Veronica coming to Switch 2?",
-     "Yes. Capcom confirmed Switch 2 alongside PS5, Xbox Series X|S and PC."
-    ],
-    [
-     "Is Resident Evil Veronica on PS4 or Xbox One?",
-     "No. Only PS5, Xbox Series X|S, Switch 2 and PC have been announced."
-    ],
-    [
-     "Can I pre-order Resident Evil Veronica?",
-     "Not yet. Capcom has only said 2027 and has not announced a price or editions."
     ]
    ]
   },
@@ -6128,34 +6248,6 @@
     }
    ],
    "sources": "Gematsu, GamesRadar+, PC Games (DE), Nintendo Everything"
-  },
-  {
-   "slug": "humankind-ii",
-   "title": "Humankind II",
-   "date": null,
-   "window": "2027",
-   "month": 12,
-   "platforms": [
-    "PC"
-   ],
-   "dev": "Amplitude Studios",
-   "genre": "Strategy",
-   "status": "window",
-   "page": false,
-   "about": "Amplitude's historical turn-based 4X sequel, where you lead a people from the ancient era onward and pick a new culture each era. Due on PC in 2027.",
-   "facts": [
-    "Coming to PC (Steam) in 2027. No console versions announced.",
-    "Each era you adopt a culture, which unlocks customs through its own progression tree.",
-    "The climate changes over a campaign and reshapes the map.",
-    "Announced in August 2026."
-   ],
-   "history": [
-    {
-     "when": "Aug 2026",
-     "text": "Announced for PC in 2027."
-    }
-   ],
-   "sources": "Gematsu, PCGamesN, Worthplaying, Niche Gamer"
   },
   {
    "slug": "hitman-classic-trilogy-remastered",

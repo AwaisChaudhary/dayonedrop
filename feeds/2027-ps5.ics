@@ -866,18 +866,6 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:lufia-i-and-ii-the-sinistrals-saga-ps5@getdayonedrop.com
-DTSTAMP:20261211T000000Z
-DTSTART;VALUE=DATE:20270422
-DTEND;VALUE=DATE:20270423
-SUMMARY:Lufia I & II The Sinistrals Saga launches (PS5\, PC\, Switch 2)
-DESCRIPTION:Lufia I & II The Sinistrals Saga launches on PS5\, PC\, Switch
-  2. A collection of the first two Lufia SNES role-playing games\, out on 2
- 2 April 2027. Latest date: https://getdayonedrop.com/calendar
-URL:https://getdayonedrop.com/calendar
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:kitaria-fables-2-ps5@getdayonedrop.com
 DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270422
@@ -929,6 +917,20 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:lords-of-the-fallen-ii-ps5@getdayonedrop.com
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270429
+DTEND;VALUE=DATE:20270430
+SUMMARY:Lords of the Fallen II launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Lords of the Fallen II launches on PS5\, Xbox Series X|S\, PC\
+ , Switch 2. Lords of the Fallen II\, the sequel to the 2023 soulslike\, la
+ unches on 29 April 2027 on PS5\, Xbox Series X|S\, Switch 2 and PC. Delaye
+ d before: dates can move. Latest date: https://getdayonedrop.com/games/lor
+ ds-of-the-fallen-ii
+URL:https://getdayonedrop.com/games/lords-of-the-fallen-ii
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:the-eminence-in-shadow-phantom-echoes-ps5@getdayonedrop.com
 DTSTAMP:20261211T000000Z
 DTSTART;VALUE=DATE:20270513
@@ -967,6 +969,18 @@ DESCRIPTION:Back 4 Blood 2 launches on PS5\, Xbox Series X|S\, PC. Turtle
  Rock's co-op zombie horde shooter sequel: make your own Cleaner and fight 
  the Ridden solo or with up to three friends. Latest date: https://getdayon
  edrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sword-and-fairy-the-twin-blades-ps5@getdayonedrop.com
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270529
+SUMMARY:Sword & Fairy: The Twin Blades launches (PS5\, PC)
+DESCRIPTION:Sword & Fairy: The Twin Blades launches on PS5\, PC. A new ent
+ ry in the long-running Chinese fantasy RPG series\, out on PS5 and PC on 2
+ 8 May 2027. Latest date: https://getdayonedrop.com/calendar
 URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
