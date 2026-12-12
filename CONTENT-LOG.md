@@ -1061,3 +1061,10 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - THIN PAGES: none pruned. Indexable set unchanged (39 sitemap URLs); per 12 Dec audit every sitemap page has 400+ words of main text except /about and /privacy (excluded by rule).
 - Checks: node --check OK; preview + live build; Playwright 1280/390 on both pages + home: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/games/forza-horizon-6 https://getdayonedrop.com/games/metroid-ravenous
+
+## 2026-12-12 DATA CHECK (daily, 17:45 UTC; RECOVERY MODE)
+- Checked: re-checked yesterday's left-out Game Awards items first (Game Informer + Dexerto full TGA roundups, publisher pages), "delayed to 2027" news, Until Dawn 2 showcase follow-up.
+- Added (all page false, window "2027", board now 180): Judas, PS5/XSX/PC, Ghost Story Games (Game Informer, Dexerto); Armored Core: Prisoner's Vigil, PS5/XSX/PC, FromSoftware/Bandai Namco (Bandai Namco EU, GamesBeat, Game Informer); Crossfire (That's No Moon single-player), PS5/XSX/PC (Game Informer, Dexerto); Tales of the Abyss Reprise, PS5/XSX/Switch 2/PC (Bandai Namco, RPG Site, Wccftech); Warrants: A Ready or Not Story, PS5/XSX/PC (Gaming Age, TheXboxHub); LUFONA: Lior's Nocturne, PS5/XSX/Switch 2/PC (Gematsu, Gamer Social Club, Outputlag).
+- No date changes for tracked games. Until Dawn 2 still 28 Jan 2027; no new facts from the 11 Dec showcase found in 2+ outlets yet.
+- Left out: The Infectious Madness of Doctor Dekker 2 delayed to 2027, PC (Gamestic only; May 19 2027 only a "potential target"); Decapolice 2027 (platforms not stated); Lost Order 2027 (PC/mobile only, one roundup); Vindictus: Defying Fate 2027 (unverified sidebar); Nautus EA 11 Mar 2027 (still Fextralife only; Worthplaying/Steam say 2027 EA); KOTOR remake (no date); Zaleste (Japan only); still out from earlier runs: Rockbeasts 27 Jan, Memoria Wake 5 Feb, Girls' Frontline Lunasia Covenant, Mercenaries Grace, Building Relationships, Skyblivion, Pokemon Winds and Waves date.
+- Checks: node --check OK; preview + live build (sitemap still 39); Playwright index, calendar, platforms/ps5: 0 page errors, new games shown.
