@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "games": [
   {
    "slug": "armatus",
@@ -831,6 +831,7 @@
    "facts": [
     "Standard and Deluxe editions launch on PS5 on 26 January 2027.",
     "Premium Edition (or Premium Upgrade) owners get early access from 21 January 2027, five days earlier.",
+    "PS5 prices in the US: Standard $69.99, Deluxe $99.99, Premium $119.99. In Europe: €69.99, €99.99 and €119.99.",
     "It is set in Japan and is the same game that came out on Xbox Series X|S and PC on 19 May 2026, with all 550+ cars, including those added after launch.",
     "The PS5 version is made by Panic Button with Playground Games and Turn 10 Studios.",
     "Cross-play and cross-save with the Xbox and Steam versions, so you can keep your progress if you switch. Player-made content (EventLab races, liveries, tuning setups, prefabs, garages and estates) is shared across platforms too.",
@@ -856,22 +857,22 @@
    "status": "delayed",
    "about": "The PS5 version of the open-world racing game set in Japan, already out on Xbox and PC.",
    "seo_title": "Forza Horizon 6 PS5 Release Date: 26 Jan 2027, Early Access",
-   "qa_note": "Premium Edition owners can start five days early, on 21 January 2027. The PS5 version has cross-play and cross-save with Xbox and Steam, and a disc version.",
+   "qa_note": "Premium Edition owners can start five days early, on 21 January 2027. PS5 prices start at $69.99 (Standard), and the PS5 version has cross-play and cross-save with Xbox and Steam, plus a disc version.",
    "sections": [
     {
-     "h": "What do you get with each Forza Horizon 6 PS5 edition?",
-     "p": "Prices differ by region; check the PlayStation Store for yours. Only the Premium Edition (or the Premium Upgrade) gets early access.",
+     "h": "How much is Forza Horizon 6 on PS5, and what is in each edition?",
+     "p": "US and euro prices as reported when PS5 pre-orders opened on 8 October 2026; check the PlayStation Store for your region. Only the Premium Edition (or the Premium Upgrade) gets early access.",
      "rows": [
       [
-       "Standard Edition",
+       "Standard Edition ($69.99 / €69.99)",
        "The full game, 26 January 2027"
       ],
       [
-       "Deluxe Edition",
+       "Deluxe Edition ($99.99 / €99.99)",
        "Full game, Welcome Pack and Car Pass, 26 January 2027"
       ],
       [
-       "Premium Edition",
+       "Premium Edition ($119.99 / €119.99)",
        "Full game, VIP Membership, Welcome Pack, Car Pass, Time Attack Car Pack, Italian Passion Car Pack, Expansion 1 and Expansion 2 (later date). Play from 21 January 2027"
       ],
       [
@@ -881,6 +882,40 @@
       [
        "Pre-order bonus (any edition)",
        "Pre-tuned Ferrari J50"
+      ]
+     ]
+    },
+    {
+     "h": "Is the Forza Horizon 6 Premium Edition worth it on PS5?",
+     "p": "Premium costs $50 more than Standard in the US ($119.99 vs $69.99) and $20 more than Deluxe. What the extra money buys:",
+     "rows": [
+      [
+       "Play 5 days early",
+       "From 21 Jan 2027"
+      ],
+      [
+       "Expansion 1",
+       "Included; launches 21 Jan 2027 on every platform"
+      ],
+      [
+       "Expansion 2",
+       "Included; date not announced"
+      ],
+      [
+       "VIP Membership",
+       "Included"
+      ],
+      [
+       "Car Pass and Welcome Pack",
+       "Included (also in Deluxe)"
+      ],
+      [
+       "Time Attack and Italian Passion car packs",
+       "Included"
+      ],
+      [
+       "If you only want the base game",
+       "Standard has the same map, cars and modes"
       ]
      ]
     },
@@ -917,9 +952,46 @@
        "4K Quality 30fps, Performance 60fps"
       ]
      ]
+    },
+    {
+     "h": "Forza Horizon 6 PS5 key dates",
+     "rows": [
+      [
+       "Out on Xbox and PC",
+       "19 May 2026"
+      ],
+      [
+       "PS5 date and pre-orders",
+       "8 Oct 2026"
+      ],
+      [
+       "PS5 early access (Premium)",
+       "21 Jan 2027"
+      ],
+      [
+       "Expansion 1, all platforms",
+       "21 Jan 2027"
+      ],
+      [
+       "PS5 launch (Standard, Deluxe)",
+       "26 Jan 2027"
+      ],
+      [
+       "Expansion 2",
+       "No date yet"
+      ]
+     ]
     }
    ],
    "faq": [
+    [
+     "How much is Forza Horizon 6 on PS5?",
+     "In the US the Standard Edition is $69.99, Deluxe is $99.99 and Premium is $119.99. In Europe they are €69.99, €99.99 and €119.99."
+    ],
+    [
+     "Is the Forza Horizon 6 Premium Edition worth it on PS5?",
+     "It costs $50 more than Standard in the US. You get five days of early access from 21 January 2027, Expansion 1 on day one, Expansion 2 later, VIP Membership and extra car packs. If you only want the base game, Standard has the same map and cars."
+    ],
     [
      "When can I play Forza Horizon 6 on PS5?",
      "On 26 January 2027 with the Standard or Deluxe Edition. Premium Edition owners can start on 21 January 2027."
@@ -953,7 +1025,7 @@
      "A pre-tuned Ferrari J50, added to your garage after you finish the prologue."
     ]
    ],
-   "sources": "Forza.net PS5 pre-order announcement (8 Oct 2026); Game Informer (8 Oct 2026); GamingBolt (8 Oct 2026); God is a Geek and PSU (date, early access). Checked 4 Dec 2026"
+   "sources": "Forza.net PS5 pre-order announcement (8 Oct 2026); Game Informer (8 Oct 2026); GamingBolt (8 Oct 2026, US prices); God is a Geek (9 Oct 2026, US and euro prices); PCQuest (14 Oct 2026, US prices); AR-PAY (euro prices); PSU (date, early access). Checked 12 Dec 2026"
   },
   {
    "slug": "everything-is-crab",
@@ -1086,8 +1158,9 @@
     "A side-scrolling 2D Metroid, the next 2D game after Metroid Dread (2021) and just over a year after Metroid Prime 4: Beyond.",
     "Samus is ambushed by unknown attackers and stranded on an unfamiliar moon, deep in labyrinthine ruins, and has to fight her way out.",
     "The hook is 'eat or be eaten': Samus uses 'newly awakened Metroid instincts' to devour enemies, and can take some of their powers.",
-    "Nintendo lists it at $59.99 digital in the US (£49.99 / €59.99 in Europe).",
+    "Prices in the US: $59.99 digital, $69.99 physical, and $119.99 for the Special Edition. UK: £49.99 digital, £58.99 physical at the Nintendo Store, £99.99 Special Edition.",
     "The Special Edition includes the physical game, a SteelBook case and a Samus (Metroid Suit) amiibo.",
+    "The Special Edition sold out at US and UK retailers within hours of pre-orders opening on 10 September 2026.",
     "Two more amiibo launch the same day: Samus and a larger-than-usual Chozo Statue. Nintendo says what they unlock will be explained later.",
     "Single-player only. Estimated download size 20.2 GB. HDR and 120Hz output on compatible TVs.",
     "Made by MercurySteam, the studio behind Metroid Dread. The studio signalled its involvement right after the reveal (Nintendo Wire, My Nintendo News, GamesRadar), though Nintendo's own store page does not name a developer."
@@ -1104,19 +1177,27 @@
    "status": "dated",
    "about": "The next 2D Metroid adventure starring Samus Aran, made for Switch 2.",
    "seo_title": "Metroid Ravenous Release Date: 28 Jan 2027 (Switch 2)",
-   "qa_note": "It costs $59.99 digital in the US, and a Special Edition with a SteelBook case and an amiibo launches the same day.",
+   "qa_note": "It costs $59.99 digital or $69.99 physical in the US. The $119.99 Special Edition with a SteelBook and an exclusive amiibo is sold out at most stores.",
    "sections": [
     {
-     "h": "What comes with the Metroid Ravenous Special Edition and amiibo?",
-     "p": "Nintendo has not yet listed the Special Edition price or said whether the standard boxed copy is a full cartridge or a Game-Key Card.",
+     "h": "How much is Metroid Ravenous, and what comes with the Special Edition?",
+     "p": "US and UK prices from Nintendo's store and major retailers. Nintendo has not said whether the boxed copy is a full game card or a Game-Key Card; early reports noted no Game-Key Card banner on the box.",
      "rows": [
       [
-       "Standard (digital)",
+       "Digital (eShop)",
        "$59.99 / £49.99 / €59.99"
       ],
       [
+       "Physical, standard",
+       "$69.99 / £58.99"
+      ],
+      [
        "Special Edition",
-       "Physical game, SteelBook case and the Samus (Metroid Suit) amiibo"
+       "$119.99 / £99.99"
+      ],
+      [
+       "Special Edition contents",
+       "Physical game, SteelBook case and the Samus (Metroid Suit) amiibo, which is not sold on its own"
       ],
       [
        "Samus amiibo",
@@ -1125,6 +1206,32 @@
       [
        "Chozo Statue amiibo",
        "Larger than a standard amiibo, sold separately, launch day"
+      ]
+     ]
+    },
+    {
+     "h": "Should you buy Metroid Ravenous digital or physical?",
+     "p": "The digital version is $10 cheaper in the US. Physical copies can be resold or lent, and the Special Edition is the only way to get the Metroid Suit Samus amiibo.",
+     "rows": [
+      [
+       "Cheapest",
+       "Digital, $59.99"
+      ],
+      [
+       "Physical, standard",
+       "$69.99 ($10 more)"
+      ],
+      [
+       "Special Edition",
+       "$119.99 ($60 more than digital)"
+      ],
+      [
+       "Download size",
+       "20.2 GB (estimate)"
+      ],
+      [
+       "Special Edition stock",
+       "Sold out at most US and UK stores"
       ]
      ]
     },
@@ -1169,7 +1276,7 @@
     ],
     [
      "How much is Metroid Ravenous?",
-     "$59.99 digital in the US, £49.99 in the UK and €59.99 in Europe. The Special Edition price has not been listed yet."
+     "$59.99 digital and $69.99 physical in the US, £49.99 digital and £58.99 physical (Nintendo Store) in the UK. The Special Edition is $119.99 / £99.99."
     ],
     [
      "Who is making Metroid Ravenous?",
@@ -1184,11 +1291,19 @@
      "The physical game, a SteelBook case and the Samus (Metroid Suit) amiibo."
     ],
     [
+     "Is the Metroid Ravenous Special Edition sold out?",
+     "Yes, at most stores. It sold out within hours when pre-orders opened on 10 September 2026, and stock has stayed scarce since; check Nintendo's store and major retailers for restocks."
+    ],
+    [
+     "Is Metroid Ravenous a Game-Key Card?",
+     "Nintendo has not said. Reports at the pre-order launch noted no Game-Key Card banner on the box art; we will update this page once it is confirmed."
+    ],
+    [
      "What do the Metroid Ravenous amiibo do?",
      "Nintendo says amiibo details will come later. Its store page says the Chozo Statues in the game offer secrets and powers to upgrade Samus's suit."
     ]
    ],
-   "sources": "Nintendo.com US store page (date, price, Special Edition, amiibo, file size, rating); Gematsu (9 Sep 2026 Nintendo Direct); Engadget; Wccftech; Nintendo Life eShop page (UK/EU price); Nintendo Wire, My Nintendo News, GamesRadar (MercurySteam). Checked 4 Dec 2026"
+   "sources": "Nintendo.com US store page (date, digital price, Special Edition, amiibo, file size, rating); Gematsu (9 Sep 2026 Nintendo Direct); GamesRadar (10 Sep 2026, prices, sell-out); Notebookcheck (10 Sep 2026, sell-out, resale); Nintendo Life (pre-order guide, prices); Engadget; Wccftech; Nintendo Wire, My Nintendo News (MercurySteam). Checked 12 Dec 2026"
   },
   {
    "slug": "tropico-7",
