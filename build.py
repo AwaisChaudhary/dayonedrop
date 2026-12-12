@@ -1058,7 +1058,7 @@ page("games.html", f"Upcoming Games 2027: All {len(GAMES)} Release Dates, Month 
      gi, 0, gi_faq, crumbs=[("Home", DOMAIN + "/"), ("All games", canon("games.html"))])
 
 # ---------------- GAME PAGES ----------------
-GP_TRACKED_ALL = {"armatus", "stranger-than-heaven", "persona-4-revival", "fable", "wo-long-2", "spyro-a-realm-beyond", "the-expanse-osiris-reborn", "state-of-decay-3", "at-fates-end", "clockwork-revolution"}
+GP_TRACKED_ALL = {"armatus", "stranger-than-heaven", "persona-4-revival", "fable", "wo-long-2", "spyro-a-realm-beyond", "the-expanse-osiris-reborn", "state-of-decay-3", "at-fates-end", "clockwork-revolution", "grave-seasons", "erosion", "holstin"}
 PLAT_LINKS = [("platforms/" + s2 + ".html", p2) for p2, s2, l2 in PLAT_PAGES_FOOT]
 def _glink(g, depth=0):
     return f'<a href="{href("games/" + g["slug"] + ".html", depth)}">{e(g["title"])}</a>' if g["page"] else e(g["title"])
@@ -3546,7 +3546,10 @@ page("delayed-games-2027.html", f"Games Delayed to 2027: Every Delay and New Dat
 # Day one wording only where confirmed: Fable (Gematsu, RPG Site, VGChartz), Wo Long 2 (games.json fact), Armatus (added 1 Dec 2026: Xbox Wire Nov 2025 Partner Preview + Pure Xbox + VGChartz).
 # Tropico 7 day one Game Pass reported by VGChartz/LevelUp only: recheck before adding.
 GP_TRACKED = sorted(GP_TRACKED_ALL)
-GP_DAY_ONE = {"fable", "wo-long-2", "armatus"}
+# 12 Dec 2026: Grave Seasons, Erosion, Holstin = Game Pass titles per Pure Xbox (4 Dec 2026, PC Gaming Show Most Wanted) + gg.deals Game Pass list (11 Dec).
+# Spyro day one on Ultimate + PC Game Pass: Digital Citizen (7 Jun 2026, Xbox Showcase) + gg.deals (11 Dec 2026).
+# KOTOR Remake NOT added: Xbox Store leak (10 Dec) listed Game Pass, page pulled (GamesRadar, GodisaGeek); later reports conflict on whether Game Pass stands.
+GP_DAY_ONE = {"fable", "wo-long-2", "armatus", "spyro-a-realm-beyond"}
 GP_OTHER = [("Bad Magpie", "Early 2027"), ("Join Us", "March 2027"),
             ("Alien Deathstorm", "2027"), ("Moosa: Dirty Fate", "2027"), ("Senua", "2027"),
             ("Valor Mortis", "2027"), ("Vivarium", "2027")]
@@ -3625,6 +3628,15 @@ if UPDATED <= "2026-12-31":
                     'None of them are 2027 games: the first 2027 Game Pass launch is on the list above.</p>'
                     '<div class="out" style="margin-bottom:10px">' + "".join(f'<div class="row"><span><strong>{e(t)}</strong><br><span class="muted">{e(tr)}</span></span><b class="mono">{e(_gpd(d))}{"" if d >= UPDATED else " · out"}</b></div>' for d, t, tr in GP_DEC26) + '</div>'
                     '<p class="muted">On 17 December Bethesda add-ons also join Game Pass for its 40th anniversary, including Starfield: Shattered Space (Insider Gaming). Sources: Xbox Wire (1 Dec 2026) via Insider Gaming and Noisy Pixel.</p>')
+_gp_news_html = (f'<div class="sec-head" style="margin-top:28px"><h2>What changed for Game Pass 2027 in December 2026?</h2></div>'
+    '<div style="overflow-x:auto"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">When</th><th style="text-align:left;padding:6px">What changed</th><th style="text-align:left;padding:6px">What it means for you</th></tr></thead><tbody>'
+    + "".join(f'<tr><td {_GPC} class="mono">{e(a)}</td><td {_GPC}>{b}</td><td {_GPC}>{e(c)}</td></tr>' for a, b, c in [
+        ("4 Dec", f'New release trailers for six Game Pass games at the PC Gaming Show: Most Wanted, including <a href="{href("games/stranger-than-heaven.html", 0)}">Stranger Than Heaven</a> (15 Jan), Grave Seasons (9 Mar), Erosion (2 Apr) and Holstin (summer 2027)', "Grave Seasons, Erosion and Holstin are now on this list with their dates"),
+        ("10 Dec", "Star Wars: Knights of the Old Republic Remake appeared early on the Xbox Store with a Game Pass tag; the listing was pulled the same day", "Not on this list yet: we add it once Xbox or the publisher confirms Game Pass and a window"),
+        ("11 Dec", "Spyro: A Realm Beyond listed for 2 April 2027 on Game Pass lists, day one on Ultimate and PC Game Pass", "Spyro now shows as Game Pass day one"),
+    ])
+    + '</tbody></table></div>'
+    '<p class="muted" style="margin-top:8px">Sources: Pure Xbox (4 Dec 2026), GamesRadar and GodisaGeek (10 Dec 2026), Digital Citizen (Xbox Games Showcase, June 2026) and gg.deals (11 Dec 2026). The second December 2026 Game Pass wave has not been announced yet.</p>')
 _gp_quick = (f"{_gp_total} games are announced for Xbox Game Pass in 2027 so far. The first ones are "
              + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _gp_dated[:2]) + (f" and {_gp_dated[2]['title']} ({nice_date(_gp_dated[2])})" if len(_gp_dated) > 2 else "")
              + ". " + _and_list([g["title"] for g in _gp if g["slug"] in GP_DAY_ONE]) + " are confirmed for Game Pass on launch day."
@@ -3655,7 +3667,7 @@ gp_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Xbox Ga
            f'<p>These tracked 2027 games are coming to Xbox or PC but are not announced for Game Pass, so plan to buy them: '
            f'{e(", ".join(g["title"] for g in _xb_buy[:14]))}{" and more" if len(_xb_buy) > 14 else ""}. Publishers can add games to Game Pass later.</p>'
            f'<p class="muted">Which Game Pass plan gets new games on launch day can change, so check Xbox\'s own Game Pass page before you subscribe.</p>'
-           + _gp_plans_html + _gp_extra + _gp_dec_html +
+           + _gp_news_html + _gp_plans_html + _gp_extra + _gp_dec_html +
            f'<div class="sec-head" style="margin-top:28px"><h2>Related pages and tools</h2></div><ul>'
            f'<li><a href="{href("new-games-this-week.html", 0)}">New games this week</a>, week by week, with an Xbox filter</li>'
            f'<li><a href="{href("platforms/xbox-series.html", 0)}">Every Xbox Series X|S game coming in 2027</a></li>'
@@ -3672,6 +3684,9 @@ gp_faq = [
     ("Which Game Pass plan gets new games on day one?", "Game Pass Ultimate ($22.99 / £16.99 a month) on Xbox, PC and cloud, and PC Game Pass ($13.99 / £10.99) on PC only. Premium gets Xbox-published games within about a year, and Essential gets no new releases."),
     ("Is Call of Duty on Game Pass on day one?", "Not any more. Since Xbox's April 2026 change, new Call of Duty games join Game Pass about a year after launch. Other Xbox-published games, like Fable in 2027, still arrive on day one for Ultimate and PC Game Pass."),
     ("What games are coming to Game Pass in December 2026?", f"{len(GP_DEC26)} in the first wave, including The Outer Worlds 2 on Premium (2 Dec), The Precinct (8 Dec), Schedule I (10 Dec) and Doki Doki Literature Club Plus! (15 Dec)."),
+    ("Is Spyro: A Realm Beyond on Game Pass day one?", "Yes. Spyro: A Realm Beyond launches on 2 April 2027 and is on Game Pass Ultimate and PC Game Pass from launch day. It is also coming to PS5 and Switch 2, where you buy it."),
+    ("Is the Knights of the Old Republic Remake on Game Pass?", "Not confirmed. An early Xbox Store listing on 10 December 2026 showed a Game Pass tag, but the page was pulled the same day. We add it to this list once Xbox or the publisher confirms it."),
+    ("Are Grave Seasons, Erosion and Holstin on Game Pass?", "Yes. All three are Game Pass titles: Grave Seasons on 9 March 2027, Erosion on 2 April 2027 and Holstin in summer 2027."),
     ("Are Game Pass games also on PS5?", f"Many are. {', '.join(g['title'] for g in _gp_ps5)} are also coming to PS5, where you buy them."),
 ]
 page("game-pass-2027.html", f"Xbox Game Pass 2027: Every Confirmed Game ({_gp_total}) | DayOneDrop"[:90],
@@ -4159,7 +4174,7 @@ tga_body = (f'<header class="hero"><div class="wrap"><span class="kicker">The Ga
     f'<div class="sec-head"><h2>Which Most Anticipated nominees can I play on my console?</h2></div><div class="out" style="margin-bottom:28px">'
     + "".join(f'<div class="row"><span><a href="{href("platforms/" + _bg_pslug[p] + ".html", 0)}">{e(_bg_plab[p])}</a><br><span class="muted">{e(", ".join(_tga_plat[p]) or "None of them")}</span></span><b>{len(_tga_plat[p])} of {len(_tga_g)}</b></div>' for p in sorted(PLATS, key=lambda q: -len(_tga_plat[q]))) +
     f'</div><div class="sec-head"><h2>Will 2027 games get new release dates at the show?</h2></div>'
-    f'<p>The Game Awards is known for world premieres and release date news. The 2027 game most likely to get a date is <a href="{href("games/resident-evil-veronica.html", 0)}">Resident Evil Veronica</a>: it is confirmed for the show and still has only "2027". Tomb Raider: Legacy of Atlantis (12 February) and EXODUS already have dates, so their trailers should confirm them rather than set new ones. Disney has promised announcements from its own games without naming them; some fans hope that means <a href="{href("games/kingdom-hearts-iv.html", 0)}">Kingdom Hearts 4</a> (due late 2027), but nobody has confirmed it. Many 2027 games still have only a season or a year, including '
+    f'<p>The Game Awards is known for world premieres and release date news. The 2027 game most likely to get a date is <a href="{href("games/resident-evil-veronica.html", 0)}">Resident Evil Veronica</a>: it is confirmed for the show and still has only "2027". Tomb Raider: Legacy of Atlantis (12 February) and EXODUS already have dates, so their trailers should confirm them rather than set new ones. <a href="{href("games/kingdom-hearts-iv.html", 0)}">Kingdom Hearts 4</a> did appear on the night (10 December): its trailer revealed the Haunted Mansion and Zootopia worlds but kept "late 2027" with no exact day. Many 2027 games still have only a season or a year, including '
     + ", ".join(_gname(g) for g in [x for x in GAMES if not x["date"] and x["slug"] in BIG_WHY_SLUGS][:5]) +
     f'. If any of them get a date on the night, we update the <a href="{href("index.html", 0)}">departures board</a> and the <a href="{href("calendar.html", 0)}">2027 calendar</a>.</p>'
     f'<div class="sec-head" style="margin-top:28px"><h2>Related pages and tools</h2></div><ul>'
@@ -8382,7 +8397,7 @@ JRPG_NOTE = {
     "atelier-karia": ("A new entry in Gust's crafting RPG series.", "turn"),
     "eternal-anima": ("A retro-style JRPG inspired by 8-bit classics, set across the past and the present.", "turn"),
     "final-fantasy-vii-revelation": ("The last part of the Final Fantasy VII remake trilogy, also on Xbox and Switch 2.", "action remake"),
-    "kingdom-hearts-iv": ("The next main Kingdom Hearts game, starting the Lost Master Arc. Pixar's Coco is a world.", "action"),
+    "kingdom-hearts-iv": ("The next main Kingdom Hearts game, starting the Lost Master Arc. Coco, the Haunted Mansion and Zootopia are worlds.", "action"),
     "pokemon-winds-and-waves": ("Generation 10 Pokémon on Switch 2: an open world of islands and ocean.", "turn"),
     "xenoblade-genesis": ("Monolith Soft's new beginning for Xenoblade, only on Switch 2.", "action"),
     "rev-noir": ("Konami's new dark-fantasy JRPG from ILCA, with action battles that change with your choices. No month yet.", "action"),
