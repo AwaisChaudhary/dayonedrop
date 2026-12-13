@@ -1108,3 +1108,11 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - THIN PAGES: none pruned (sitemap still 39 URLs; this morning's check stands: all 400+ words except /about and /privacy).
 - Checks: node --check OK; preview + live build (sitemap 39); JSON-LD parses; Playwright 1280/390 on release-clashes-2027 (Switch 2 chip: 13 weeks, 12 pairs), games/the-duskbloods, index: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/games/the-duskbloods https://getdayonedrop.com/release-clashes-2027
+
+## 2026-12-14 AUDIT (daily technical SEO pass + Monday weekly CWV, 04:15 PKT)
+- Found (seo_audit.py + extended checks, 147 files incl. games/ / 39 indexable, sitemap 39 URLs): 1 issue. /games/the-duskbloods title 61 chars. Otherwise: No duplicate titles/descriptions, no titles over 60, no descriptions outside 120-160, no pages with fewer than 3 internal links in, no images missing alt/width/height, FAQPage JSON-LD questions all visible, BreadcrumbList on every indexable page except home, robots.txt + sitemap.xml valid, no noindex on a sitemap URL, canonicals clean and on the right host, no broken internal links (incl. subfolders; /go/ affiliate links resolve via _redirects).
+- Fixed: games.json seo_title for The Duskbloods -> 'The Duskbloods Release Date (18 Mar 2027), Price & Editions' (59 chars). Rebuild also refreshed date-driven day counts on /release-clashes-2027, /rpgs-2027 and /tools.
+- Weekly 10 heaviest HTML incl. inline (KB): /calendar 282, /games 244, /platforms/pc 231, / 225, /games-without-release-date-2027 219, /games-by-genre-2027 214, /platforms/ps5 207, /platforms/xbox-series 204, /release-clashes-2027 196, /new-games-this-week 191. None over 300 KB: no trim needed (/calendar closest; watch).
+- Remaining / acceptable: /calendar webcal:// feed links (seo_audit.py flags them; subscribe links to existing feeds/*.ics). Noindexed pages are the deliberate recovery prune.
+- Checks: build OK (39 URLs), re-audit clean, Playwright 390px /games/the-duskbloods + /release-clashes-2027: no page errors, no overflow.
+- IndexNow pending https://getdayonedrop.com/games/the-duskbloods https://getdayonedrop.com/release-clashes-2027 https://getdayonedrop.com/rpgs-2027 https://getdayonedrop.com/tools
