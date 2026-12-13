@@ -1272,6 +1272,12 @@
     });
     if (cnt) cnt.textContent = p === "all" ? "" : shown + " crowded week" + (shown === 1 ? "" : "s") + " on " + p + ".";
     if (none) none.hidden = shown > 0;
+    var bp = document.getElementById("bp-list"), bpc = document.getElementById("bp-count");
+    if (bp) {
+      var bn = 0;
+      Array.prototype.slice.call(bp.querySelectorAll(".row[data-plat]")).forEach(function (r) { var ok = p === "all" || ("|" + r.getAttribute("data-plat") + "|").indexOf("|" + p + "|") > -1; r.hidden = !ok; if (ok) bn++; });
+      if (bpc) bpc.textContent = p === "all" ? "" : bn + " big-game pair" + (bn === 1 ? "" : "s") + " both on " + p + ".";
+    }
     try { localStorage.setItem("dod-cal-p", p); } catch (e) {}
   };
   chips.forEach(function (c) { c.addEventListener("click", function () { run(c.getAttribute("data-p")); }); });

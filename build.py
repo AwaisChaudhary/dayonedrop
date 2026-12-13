@@ -105,6 +105,8 @@ def _ctr_title(g):
 
 
 def _ctr_desc(g):
+    if g.get("seo_desc"):  # 13 Dec 2026: hand-written meta when a guide's content changes (e.g. prices)
+        return g["seo_desc"]
     lead = (f"{g['title']} comes out {nice_date(g)}" + (f" on {plat_text(g)}" if g.get("platforms") else "") + ".")
     # SEO audit 27 Nov 2026: descriptions aim for 120-160 chars, cut only at sentence ends.
     tails = [" Delayed once: see the full date history." if g["status"] == "delayed" else " Live countdown, date history and a free calendar reminder."]
@@ -1874,9 +1876,28 @@ if _top:
         _quick += f" The busiest single day is {nice_date(_top_day[1][0])}, when {len(_top_day[1])} games come out."
     if _big_pairs:
         _quick += f" {len(_big_pairs)} pairs of big games launch within a week of each other, such as {_big_pairs[0][0]['title']} and {_big_pairs[0][1]['title']}."
+# Quality pass 13 Dec 2026 (recovery): recent date changes that landed in a crowded week; console filter for big-game pairs.
+_cl_from = _upd - datetime.timedelta(days=21)
+_cl_new = {}
+for _g in GAMES:
+    if not _g["date"]: continue
+    for _h in _g.get("history") or []:
+        _hd = _hist_date(_h.get("when", ""))
+        if not _hd or not _hd[2]: continue
+        _hdt = datetime.date(*_hd)
+        if _hdt < _cl_from: continue
+        _tx = _h.get("text", "")
+        if _cre.search(r"release date|dated|delay|moved|brought forward|launches on|set for", _tx, _cre.I) and not _cre.search(r"^(still|pre-order|nominated)|beta|network test", _tx, _cre.I):
+            if _g["slug"] not in _cl_new or _cl_new[_g["slug"]][0] < _hdt:
+                _cl_new[_g["slug"]] = (_hdt, _g)
+_cl_new = sorted([(d, g, [x for x in _wk[_monday(g)] if x is not g]) for d, g in _cl_new.values()], key=lambda t: (t[1]["date"], t[1]["title"]))
+_cl_new_crowd = [t for t in _cl_new if t[2]]
+_bp_plat = lambda a, b2: "|".join(p for p in a["platforms"] if p in b2["platforms"])
 _picker = "".join(f'<label class="clash-opt"><input type="checkbox" value="{e(g["slug"])}"> <span>{e(g["title"])}</span> <span class="muted mono">{e(short_date(g))}</span></label>' for g in sorted([g for g in GAMES if g["date"]], key=lambda x: x["date"]))
 if _cl_next:
     _quick += f" The next crowded week starts {_dm(_cl_next[0][0])} ({_cl_until(_cl_next[0][0])}), with " + ", ".join(g["title"] for g in _cl_next[0][1][:3]) + ("." if len(_cl_next[0][1]) <= 3 else f" and {len(_cl_next[0][1]) - 3} more.")
+if _cl_new_crowd:
+    _quick += f" In the last 3 weeks {len(_cl_new_crowd)} newly dated or moved games landed in a week with other launches, such as {_cl_new_crowd[0][1]['title']} ({short_date(_cl_new_crowd[0][1])})."
 clash_tool = f'''<div class="tool" id="clash-tool"><h2 style="font-size:1.5rem;margin-top:0">Do my games clash?</h2>
 <p class="muted">Tick the games you plan to buy (your ★ list is ticked for you). We show which ones land close together and how many days you get between each launch.</p>
 <label for="clash-gap">Count it as a clash if games are within</label>
@@ -1893,6 +1914,11 @@ clash_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Clas
               + AD.format("clash-mid") +
               f'<section><div class="wrap"><div class="sec-head"><h2>Which crowded weeks are coming up next?</h2><span class="muted">next {len(_cl_next)}</span></div>'
               f'<div class="out" style="margin-bottom:28px">' + ("".join(f'<div class="row"><span>Week of {e(_week_label(m))}<br><span class="muted">{", ".join(_gname(g) for g in gs)}</span></span><b>{len(gs)} · {e(_cl_until(m))}</b></div>' for m, gs in _cl_next) or '<div class="empty">No crowded weeks ahead.</div>') + '</div>'
+              f'<div class="sec-head"><h2>Which new 2027 dates created a clash?</h2><span class="muted">last 21 days</span></div>'
+              f'<p class="muted">Games that got a release date or moved date since {e(_dm(_cl_from))} {_cl_from.year} (The Game Awards on 10 December added many), with how many other games now launch the same Monday-to-Sunday week.</p>'
+              + ('<div style="overflow-x:auto;margin-bottom:28px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">New date</th><th style="text-align:right;padding:6px">Others that week</th><th style="text-align:left;padding:6px">Launching the same week</th></tr></thead><tbody>'
+                 + "".join(f'<tr><td style="padding:6px;border-top:1px solid #2a2d35">{_gname(g)}</td><td style="padding:6px;border-top:1px solid #2a2d35;white-space:nowrap">{e(short_date(g))}</td><td style="text-align:right;padding:6px;border-top:1px solid #2a2d35">{len(o)}</td><td style="padding:6px;border-top:1px solid #2a2d35">{(", ".join(_gname(x) for x in o[:3]) + (f" +{len(o) - 3} more" if len(o) > 3 else "")) if o else "No other launch"}</td></tr>' for d, g, o in _cl_new)
+                 + '</tbody></table></div>' if _cl_new else '<p style="margin-bottom:28px">No new or changed dates in the last 21 days.</p>') +
               f'<div class="sec-head"><h2>Which months of 2027 have the most release clashes?</h2></div>'
               f'<p>' + (f'{e(MONTHS[_cl_worst_m - 1])} is the most crowded month so far, with {_cl_month[_cl_worst_m][0]} weeks that have two or more launches. ' if _cl_worst_m else '') + 'Months later in 2027 look quiet only because fewer exact dates are announced yet.</p>' + _cl_mtbl +
               f'<div class="sec-head" style="margin-top:28px"><h2>Which weeks of 2027 have the most game releases?</h2><span class="muted">{len(_clash_weeks)} weeks with 2+ games</span></div>'
@@ -1905,8 +1931,8 @@ clash_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Clas
               f'</div><div class="sec-head"><h2>What is the busiest week on my console?</h2></div><div class="out" style="margin-bottom:28px">'
               + "".join(f'<div class="row"><span><a href="{href("platforms/" + s + ".html", 0)}">{e(l)}</a>: {", ".join(e(g["title"]) for g in gs)}</span><b>{len(gs)} · {e(_dm(m))}</b></div>' for l, s, m, gs in _plat_clash) +
               f'</div><div class="sec-head"><h2>Which big 2027 games launch within a week of each other?</h2><span class="muted">{len(_big_pairs)} pairs</span></div>'
-              f'<p class="muted">Big games here means games with a full DayOneDrop release guide. Days between the two launches on the right.</p><div class="out" style="margin-bottom:28px">'
-              + ("".join(f'<div class="row"><span>{_gname(a)} ({e(short_date(a))}) and {_gname(b2)} ({e(short_date(b2))})</span><b>{"same day" if d == 0 else str(d) + (" day" if d == 1 else " days")}</b></div>' for a, b2, d in _big_pairs) or '<div class="empty">No big games launch within a week of each other yet.</div>') +
+              f'<p class="muted">Big games here means games with a full DayOneDrop release guide. Days between the two launches on the right. The console buttons above also filter this list to pairs that are both on your console.</p><p class="mono amber" id="bp-count" aria-live="polite" style="margin:0 0 8px"></p><div class="out" id="bp-list" style="margin-bottom:28px">'
+              + ("".join(f'<div class="row" data-plat="{e(_bp_plat(a, b2))}"><span>{_gname(a)} ({e(short_date(a))}) and {_gname(b2)} ({e(short_date(b2))})</span><b>{"same day" if d == 0 else str(d) + (" day" if d == 1 else " days")}</b></div>' for a, b2, d in _big_pairs) or '<div class="empty">No big games launch within a week of each other yet.</div>') +
               f'</div><div class="sec-head"><h2>When is the quietest stretch of 2027?</h2></div>'
               f'<p class="muted">The longest waits between one dated launch and the next. Good windows to catch up on your backlog.</p><div class="out" style="margin-bottom:12px">'
               + "".join(f'<div class="row"><span>{_gname(a)} ({e(short_date(a))}) → {_gname(b2)} ({e(short_date(b2))})</span><b>{d} days</b></div>' for a, b2, d in _gaps_all[:3]) +
@@ -1933,10 +1959,12 @@ if _plat_clash:
     clash_faq.append(("What is the busiest week on PS5, Xbox, PC and Switch 2?", " ".join(f"{l}: week of {_dm(m)}, {len(gs)} games." for l, s_, m, gs in _plat_clash)))
 if _cl_worst_m:
     clash_faq.append(("Which month of 2027 has the most release clashes?", f"{MONTHS[_cl_worst_m - 1]}, with {_cl_month[_cl_worst_m][0]} weeks that have two or more launches and {_cl_month[_cl_worst_m][1]} days when two or more games come out."))
+if _cl_new_crowd:
+    clash_faq.append(("Which new 2027 release dates clash with other games?", " ".join(f"{g['title']} ({nice_date(g)}) shares its week with {len(o)} other game" + ("s" if len(o) != 1 else "") + f", including {o[0]['title']}." for d, g, o in _cl_new_crowd[:4]) + f" {len(_cl_new_crowd)} games dated or moved in the last 3 weeks landed in a week with other launches."))
 clash_faq.append(("Does a clash mean a game will be delayed?", "Not always. Publishers do sometimes move a date to avoid a bigger launch, but a clash on its own is not a delay. We only change a date when the publisher or two trusted outlets confirm it."))
 clash_faq.append(("How does the clash checker work?", "Tick the games you want and pick a gap, such as 7 days. The checker lists every pair of your games that launch within that gap and shows the days between each launch. It runs in your browser and nothing is sent anywhere."))
 page("release-clashes-2027.html", "2027 Release Clashes: Games Launching the Same Week | DayOneDrop",
-     (f"Which 2027 games launch the same week? Crowded weeks, big-game clashes, the quietest gaps and a free clash checker for your list. Checked {UPDATED}.")[:160],
+     (f"Which 2027 games launch the same week? Crowded weeks, new clashes from The Game Awards, big-game pairs by console and a free clash checker. Checked {UPDATED}.")[:160],
      clash_body, 0, clash_faq, crumbs=[("Home", DOMAIN + "/"), ("Tools", canon("tools.html")), ("Release clashes 2027", canon("release-clashes-2027.html"))])
 
 

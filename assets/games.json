@@ -3480,11 +3480,16 @@
     "It is a Nintendo Switch 2 exclusive, made by FromSoftware (Elden Ring, Bloodborne) in partnership with Nintendo.",
     "Hidetaka Miyazaki, FromSoftware's president, is the director.",
     "It is an online multiplayer game. Miyazaki calls it PvPvE: up to 8 players fight enemies and each other in the same match.",
+    "In the full game, players collect a resource called Virtue during a match; you need enough of it to reach the final fight (Game Informer, Siliconera).",
     "Most matches are last player standing. Some instead have players team up against a powerful boss, and Victory Points can be earned without direct combat.",
     "You play as one of the Bloodsworn, people who gained superhuman powers from special blood. There are over a dozen characters to choose from, and every one has a ranged attack.",
     "Maps have no fixed era. Nintendo has shown Gothic and Victorian-style places set near the end of the early modern period.",
     "A Closed Network Test ran on Switch 2 from 21 to 23 August 2026 (US time). It needed an approved application and a Nintendo Switch Online membership.",
-    "No price, editions or pre-orders have been announced yet."
+    "It costs $69.99 in the US, the same as a physical Game-Key Card or a digital copy from the eShop. A $79.99 Digital Deluxe Edition adds a digital art book and an 11-track Sound Selection (Nintendo Everything, Gaming Age).",
+    "A $189.99 Collector's Edition has the game on a Game-Key Card, a vinyl record, a figurine, a hardcover art book, a steel case, art cards and pins, sold only at the Nintendo Store and Best Buy in the US (VGC, Nintendo Everything).",
+    "A Duskbloods Limited Edition Nintendo Switch 2 ($519.99) has blood-red Joy-Con 2, a themed dock and console, and launches on 18 March 2027. It does not include the game (VGC, Nintendo Everything).",
+    "Pre-ordering any version gives a 'Formal Bow' emote, and the standard game comes with a free 14-day Nintendo Switch Online trial code while supplies last (Nintendo Everything, Gaming Age).",
+    "An amiibo, Pteromus, Keeper of the House of Night, is on pre-order too; it unlocks an in-game bonus that can also be earned without it (VGC, Gaming Age)."
    ],
    "history": [
     {
@@ -3514,12 +3519,36 @@
     {
      "when": "10 Dec 2026",
      "text": "Release date announced at The Game Awards 2026: 18 March 2027 (new trailer)."
+    },
+    {
+     "when": "11 Dec 2026",
+     "text": "Pre-orders open in the US: $69.99 game, $79.99 Digital Deluxe, $189.99 Collector's Edition, $519.99 Limited Edition Switch 2 (no game included), Pteromus amiibo."
     }
    ],
-   "seo_title": "The Duskbloods Release Date: 18 March 2027 on Switch 2",
-   "qa_note": "It launches on 18 March 2027 on Switch 2, a date announced at The Game Awards 2026 after FromSoftware delayed it from 2026. It is an online PvPvE game for up to 8 players.",
-   "sources": "FromSoftware (official X posts, via Shacknews), VGC, Game Informer, Game Rant, Nintendo Everything (10-11 Dec 2026); earlier: Shacknews, RPG Site, Kotaku, Nintendo Life, GamesRadar, PC Gamer",
+   "seo_title": "The Duskbloods Release Date (18 March 2027), Price & Editions",
+   "qa_note": "It costs $69.99 (Game-Key Card or digital), with a $79.99 Digital Deluxe, a $189.99 Collector's Edition and a $519.99 Limited Edition Switch 2 that does not include the game. US pre-orders are open. The date was announced at The Game Awards 2026 after a delay from 2026; it is an online PvPvE game for up to 8 players.",
+   "sources": "FromSoftware (official X posts, via Shacknews and Siliconera), VGC, Game Informer, Nintendo Everything, Gaming Age, Siliconera, Wccftech (10-12 Dec 2026); earlier: Shacknews, RPG Site, Kotaku, Nintendo Life, GamesRadar, PC Gamer",
    "faq": [
+    [
+     "How much does The Duskbloods cost?",
+     "$69.99 in the US for the standard game, physical (Game-Key Card) or digital. The Digital Deluxe Edition is $79.99 and the Collector's Edition is $189.99. UK and European prices were not in the reports we checked."
+    ],
+    [
+     "Can I pre-order The Duskbloods?",
+     "Yes. US pre-orders opened after The Game Awards on 10 December 2026, at the Nintendo Store, the eShop and Best Buy. Pre-ordering any version gives a Formal Bow emote."
+    ],
+    [
+     "Does the Duskbloods Switch 2 bundle include the game?",
+     "No. The $519.99 Limited Edition Nintendo Switch 2 only has the themed console, dock and red Joy-Con 2. You buy the game separately. It launches on 18 March 2027."
+    ],
+    [
+     "Is The Duskbloods a Game-Key Card?",
+     "Yes. The boxed version, including the one in the Collector's Edition, is a Game-Key Card: the box holds a key and the game downloads to your Switch 2."
+    ],
+    [
+     "What is in The Duskbloods Collector's Edition?",
+     "The game (Game-Key Card), a Sound Selection vinyl record, a figurine, a hardcover art book, a steel game case, an art card set, a pin set, and the Digital Deluxe art book and music. It costs $189.99 and is sold at the Nintendo Store and Best Buy."
+    ],
     [
      "Why was The Duskbloods delayed?",
      "FromSoftware said it needed more time for final adjustments to the game rules and balancing, after its August 2026 network test. It moved the game from 2026 to 2027. It now has a date: 18 March 2027."
@@ -3542,7 +3571,7 @@
     ],
     [
      "Do I need Nintendo Switch Online to play The Duskbloods?",
-     "The 2026 network test needed Nintendo Switch Online. Nintendo has not said yet whether the full game will, but online play on Switch 2 normally does."
+     "Nintendo has not said the full game needs it, but online play on Switch 2 normally does, and the 2026 network test needed it. The standard game comes with a free 14-day Nintendo Switch Online trial code while supplies last."
     ],
     [
      "What was in The Duskbloods network test?",
@@ -3554,6 +3583,58 @@
     ]
    ],
    "sections": [
+    {
+     "h": "How much is The Duskbloods, and what is in each edition?",
+     "p": "Nintendo opened US pre-orders after The Game Awards. Prices below are US prices reported by VGC, Nintendo Everything and Gaming Age; UK and European prices had not been reported when we checked.",
+     "rows": [
+      [
+       "Standard ($69.99)",
+       "The game as a Game-Key Card or an eShop download. Includes a 14-day Nintendo Switch Online trial code while supplies last."
+      ],
+      [
+       "Digital Deluxe ($79.99)",
+       "The game plus a digital art book and a Sound Selection of 11 music tracks. eShop only."
+      ],
+      [
+       "Collector's Edition ($189.99)",
+       "Game-Key Card, Sound Selection vinyl, figurine, hardcover art book, steel game case, art card set, pin set, plus the Digital Deluxe extras. Nintendo Store and Best Buy, while supplies last."
+      ],
+      [
+       "Limited Edition Switch 2 ($519.99)",
+       "Themed console and dock with blood-red Joy-Con 2. The game is not included. Out 18 March 2027."
+      ],
+      [
+       "Pteromus amiibo",
+       "Pteromus, Keeper of the House of Night. Gives an in-game bonus you can also earn without it."
+      ],
+      [
+       "Pre-order bonus",
+       "Formal Bow emote with any version"
+      ]
+     ]
+    },
+    {
+     "h": "Should you buy The Duskbloods physical, digital or Deluxe?",
+     "p": "The boxed game is a Game-Key Card, so it still downloads the game; the main gain is a box you can resell or lend. Digital and boxed cost the same $69.99. The $10 Deluxe adds only extras (art book and music), not extra Bloodsworn or maps. The Collector's Edition is for display pieces, and the $519.99 console makes sense only if you need a Switch 2 anyway, because the game is extra.",
+     "rows": [
+      [
+       "Cheapest way to play",
+       "Standard, $69.99"
+      ],
+      [
+       "Want a box to resell?",
+       "Standard Game-Key Card"
+      ],
+      [
+       "Want the soundtrack?",
+       "Digital Deluxe, $79.99"
+      ],
+      [
+       "Buying a Switch 2 too?",
+       "Limited Edition console ($519.99) + game"
+      ]
+     ]
+    },
     {
      "h": "What was in The Duskbloods network test?",
      "p": "The Closed Network Test on Switch 2 in August 2026 was a small slice of the game. Previews from Game Informer, Nintendo Life, GamesRadar and PC Gamer describe the same build.",
@@ -3612,7 +3693,7 @@
     },
     {
      "h": "When does The Duskbloods come out?",
-     "p": "On 18 March 2027, only on Nintendo Switch 2. FromSoftware revealed the date with a new trailer at The Game Awards on 10 December 2026 (reported by VGC, Game Informer and Shacknews).",
+     "p": "On 18 March 2027, only on Nintendo Switch 2. FromSoftware revealed the date with a new trailer at The Game Awards on 10 December 2026 (VGC, Game Informer, Siliconera), and US pre-orders opened the same night.",
      "rows": [
       [
        "Release date",
@@ -3624,15 +3705,20 @@
       ],
       [
        "Price",
-       "Not announced"
+       "$69.99 (US)"
       ],
       [
        "Pre-orders",
-       "Not open yet"
+       "Open in the US"
+      ],
+      [
+       "Limited Switch 2",
+       "Same day, 18 March 2027"
       ]
      ]
     }
-   ]
+   ],
+   "seo_desc": "The Duskbloods comes out 18 March 2027 on Switch 2. It costs $69.99; Deluxe $79.99, Collector's $189.99 and a $519.99 Switch 2 bundle. Pre-orders are open."
   },
   {
    "slug": "baptiste",
