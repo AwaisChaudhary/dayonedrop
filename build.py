@@ -244,7 +244,7 @@ def write_redirects(root):
 
 
 # Footer redesign 30 Nov (Awais: footer Site column was 100+ links). Full list lives on /all-pages.
-FOOT_SITE = [('new-games-this-week.html', 'New games this week'), ('games-december-2026.html', 'Games coming out in December 2026'), ('biggest-games-2027.html', 'Biggest games of 2027'), ('delayed-games-2027.html', 'Delayed games of 2027'), ('release-clashes-2027.html', '2027 release clashes'), ('exclusives-2027.html', '2027 console exclusives'), ('rpgs-2027.html', 'Every RPG of 2027'), ('games-by-genre-2027.html', '2027 games by genre'), ('game-pass-2027.html', 'Xbox Game Pass 2027'), ('after-gta-6.html', 'What to play after GTA 6'), ('games-without-release-date-2027.html', '2027 games with no release date'), ('later-2027.html', 'Games later in 2027 (May–Dec)'), ('countdown.html', 'Game release countdown'), ('backlog-planner-2027.html', '2027 backlog planner'), ('all-pages.html', 'All pages A to Z'), ('about.html', 'About and contact'), ('privacy.html', 'Privacy policy')]
+FOOT_SITE = [('new-games-this-week.html', 'New games this week'), ('games-december-2026.html', 'Games coming out in December 2026'), ('biggest-games-2027.html', 'Biggest games of 2027'), ('delayed-games-2027.html', 'Delayed games of 2027'), ('release-clashes-2027.html', '2027 release clashes'), ('exclusives-2027.html', '2027 console exclusives'), ('rpgs-2027.html', 'Every RPG of 2027'), ('games-by-genre-2027.html', '2027 games by genre'), ('game-pass-2027.html', 'Xbox Game Pass 2027'), ('after-gta-6.html', 'What to play after GTA 6'), ('games-without-release-date-2027.html', '2027 games with no release date'), ('later-2027.html', 'Games later in 2027'), ('countdown.html', 'Game release countdown'), ('backlog-planner-2027.html', '2027 backlog planner'), ('all-pages.html', 'All pages A to Z'), ('about.html', 'About and contact'), ('privacy.html', 'Privacy policy')]
 # ---------------- UI LAYER (29 Nov 2026 UI upgrade) ----------------
 # Visual-only pass over every page body: board-style list tiles, platform chips, status pills,
 # quick-answer header panel with a month heat strip, and mini calendar strips above one-month lists.
@@ -1683,6 +1683,16 @@ _l_dated = [g for g in _late if g["date"]]
 _l_win = [g for g in _late if not g["date"] and g["window"] and g["window"] != "2027"]
 _l_tba = [g for g in _late if not g["date"] and (not g["window"] or g["window"] == "2027")]
 _l_months = [m for m in range(5, 13) if m not in month_pages_list()]
+_l_from = MONTHS[_l_months[0] - 1] if _l_months else "May"   # first month this hub covers (July while May/June have pages)
+_l_pages_after4 = [MONTHS[m - 1] for m in month_pages_list() if m >= 5]
+# quality pass 13 Dec 2026: what The Game Awards 2026 (10 Dec) changed for the games on this page
+_TGA26 = datetime.date(2026, 12, 10)
+def _l_tga(g):
+    for h in g.get("history") or []:
+        hd = _hist_date(h.get("when", ""))
+        if hd and hd[2] and datetime.date(*hd) == _TGA26 and "Game Awards 2026" in h.get("text", ""): return h
+    return None
+_l_tga_g = [(g, _l_tga(g)) for g in _late if _l_tga(g)]
 _l_guides = [g for g in _late if g["page"] or g["slug"] in BIG_WHY_SLUGS]
 _l_del_loose = [g for g in _late if g["status"] == "delayed" and not g["date"]]
 # later per-console launches (plat_dates) that fall in a month covered here
@@ -1707,12 +1717,13 @@ _l_empty_months = [MONTHS[m - 1] for m in _l_months if not _l_by_month[m]]
 def _ljoin(xs):
     xs = list(xs); return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1] if xs else ""
 _l_next = _l_dated[0] if _l_dated else None
-_l_quick = (f"{len(_late)} games we track are due from May 2027 onward (outside the months that have their own page): {len(_l_dated)} with an exact date, "
+_l_quick = (f"{len(_late)} games we track are due from {_l_from} 2027 onward (outside the months that have their own page): {len(_l_dated)} with an exact date, "
             f"{len(_l_win)} with a season or month, and {len(_l_tba)} confirmed only for \"2027\". "
             + (f"The first is {_l_next['title']} on {nice_date(_l_next)}. " if _l_next else "")
             + (f"Exact dates so far sit in {_ljoin(_l_dated_months)}; " if _l_dated_months else "")
             + (f"{_ljoin(_l_empty_months)} 2027 have no exact dates yet. " if _l_empty_months else "")
-            + "Big names without a day include " + _ljoin([g["title"] for g in sorted(_l_guides, key=lambda g: (g["slug"] not in BIG_WHY_SLUGS, g["month"])) if not g["date"]][:4]) + ".")
+            + "Big names without a day include " + _ljoin([g["title"] for g in sorted(_l_guides, key=lambda g: (g["slug"] not in BIG_WHY_SLUGS, g["month"])) if not g["date"]][:4]) + "."
+            + (f" The Game Awards 2026 (10 December) added or changed {len(_l_tga_g)} of them, but gave none an exact day." if _l_tga_g and not any(g["date"] for g, h in _l_tga_g) else (f" The Game Awards 2026 (10 December) added or changed {len(_l_tga_g)} of them." if _l_tga_g else "")))
 _l_chips = ('<div class="chips" id="lt-plat" role="group" aria-label="Show one console" style="margin-bottom:12px"><button class="chip" type="button" data-p="all" aria-pressed="true">All consoles</button>'
             + "".join(f'<button class="chip" type="button" data-p="{e(p)}" aria-pressed="false">{e(s)}</button>' for p, s in CAL_PLATS) + '</div>'
             '<p class="muted" id="lt-count" aria-live="polite" style="margin:-4px 0 10px;font-size:.9rem"></p>')
@@ -1724,7 +1735,8 @@ _l_mtable = ('<div class="sec-head"><h2>Which months of late 2027 have games so 
                        + f'</span></span><b>{len(_l_by_month[m])} dated · {len(_l_win_by_month[m])} window</b></div>' for m in _l_months)
              + "".join(f'<div class="row"><span><strong>{e(w)}</strong><br><span class="muted">{e(", ".join(g["title"] for g in _l_season if g["window"] == w))}</span></span><b>{sum(1 for g in _l_season if g["window"] == w)} window</b></div>' for w in dict.fromkeys(g["window"] for g in _l_season))
              + f'<div class="row"><span><strong>2027, no month</strong><br><span class="muted">Could land in any month, or slip to 2028</span></span><b>{len(_l_tba)} games</b></div></div>'
-             + f'<p class="muted" style="margin-bottom:28px">June 2027 has enough dates for its own page: <a href="{href("months/june-2027.html", 0)}">games coming out in June 2027</a>.</p>' if 6 in month_pages_list() else "")
+             + (f'<p class="muted" style="margin-bottom:28px">' + _ljoin(_l_pages_after4) + ' 2027 ' + ('has' if len(_l_pages_after4) == 1 else 'have') + ' enough dates for ' + ('its' if len(_l_pages_after4) == 1 else 'their') + ' own page: '
+                + ", ".join(f'<a href="{href("months/" + MONTH_SLUGS[m - 1] + ".html", 0)}">games coming out in {MONTHS[m - 1]} 2027</a>' for m in month_pages_list() if m >= 5) + '.</p>' if _l_pages_after4 else ""))
 _l_big = ('<div class="sec-head"><h2>What are the biggest games coming later in 2027?</h2></div>'
           '<p>These later-2027 games have their own release guide on DayOneDrop, with platforms, history and what has been confirmed so far.</p><div class="out" style="margin-bottom:28px">'
           + "".join(f'<div class="row"><span><strong><a href="{href("games/" + g["slug"] + ".html", 0)}">{e(g["title"])}</a></strong><br><span class="muted">{e(g.get("dev") or "")} · {e(", ".join(g["platforms"]))}</span></span><b>{e(nice_date(g))}</b></div>' for g in _l_guides if g["page"])
@@ -1740,21 +1752,31 @@ _l_del_html = (('<div class="sec-head"><h2>Which later-2027 games have already b
                 f'<p>{len(_l_del_loose)} games on this page have slipped at least once and still have no exact day. They are worth watching most closely, because a game without a day can still move again. '
                 f'Full details are on the <a href="{href("delayed-games-2027.html", 0)}">2027 delay tracker</a>.</p><div class="out" style="margin-bottom:28px">'
                 + "".join(_lrow(g) for g in _l_del_loose) + '</div>') if _l_del_loose else "")
+_TC = 'style="padding:6px;border-top:1px solid var(--rule);vertical-align:top"'
+_l_tga_html = (('<div class="sec-head"><h2>What did The Game Awards 2026 change for later-2027 games?</h2><span class="muted">' + str(len(_l_tga_g)) + '</span></div>'
+                f'<p>The show on 10 December 2026 was the last big showcase of the year. For the second half of 2027 it mostly added new games and narrowed windows; '
+                + ("it did not give any of them an exact day. " if not any(g["date"] for g, h in _l_tga_g) else "")
+                + 'Every change below is checked against the publisher or two trusted outlets (mainly Game Informer, GamesRadar+ and the publishers’ own posts). Exact dates given at the show for spring 2027 games are on the month pages.</p>'
+                '<div style="overflow-x:auto;margin-bottom:28px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+                '<th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">What changed</th><th style="text-align:left;padding:6px">Now</th><th style="text-align:left;padding:6px">Consoles</th></tr></thead><tbody>'
+                + "".join(f'<tr><td {_TC}><strong>{e(g["title"])}</strong></td><td {_TC}>{e(h["text"])}</td><td {_TC} class="mono">{e(nice_date(g))}</td><td {_TC}>{e(", ".join(g["platforms"]))}</td></tr>' for g, h in sorted(_l_tga_g, key=lambda x: (x[0]["month"], x[0]["title"])))
+                + '</tbody></table></div>') if _l_tga_g else "")
 _l_when = ('<div class="sec-head"><h2>When will more late-2027 release dates be announced?</h2></div>'
-           '<p>Most dates for the second half of a year are set at a few big events. The Game Awards (10 December 2026) is the next chance for 2027 reveals. '
+           '<p>Most dates for the second half of a year are set at a few big events, and The Game Awards on 10 December 2026 has now passed. The next chances are an Xbox Developer Direct (not announced yet; the last two aired on 23 January 2025 and 22 January 2026), '
+           'any Nintendo Direct or PlayStation State of Play, and publisher earnings calls in early 2027. '
            'After that, summer is the main window: Summer Game Fest and the Xbox Games Showcase in June, and gamescom Opening Night Live in August, often fill the autumn schedule. '
            'Nintendo and PlayStation also date games in their own Direct and State of Play streams through the year. We add each new date the day it is announced, and the <a href="'
            + href("calendar.html", 0) + '#subscribe">calendar feeds</a> update on their own.</p>')
-_lbody = (f'<header class="hero"><div class="wrap"><span class="kicker">May to December 2027</span>'
+_lbody = (f'<header class="hero"><div class="wrap"><span class="kicker">{e(_l_from)} to December 2027</span>'
     f'<h1>Games coming out later in 2027<br><span class="amber">{len(_late)} on the board.</span></h1>'
-    f'<p class="lead">Every tracked game due from May 2027 onward that does not have its own month page yet: exact dates first, then games with a season, then games confirmed only for 2027. Dates come from the publisher or two trusted outlets.</p>'
+    f'<p class="lead">Every tracked game due from {e(_l_from)} 2027 onward that does not have its own month page yet: exact dates first, then games with a season, then games confirmed only for 2027. Dates come from the publisher or two trusted outlets.</p>'
     f'<p class="muted" style="margin:0">Last checked {e(UPDATED)}</p></div></header>'
     f'<section><div class="wrap" style="max-width:860px"><div class="out" style="margin-bottom:20px"><div class="row"><span><strong>Quick answer:</strong> {e(_l_quick)}</span></div></div>'
     + _l_chips + '<div id="lt-list">'
     + _lsec("Which games have an exact date later in 2027?", _l_dated, "Exact release dates confirmed by the publisher.")
     + _lsec("Which games have a season or month but no day?", _l_win, "A season, quarter or month has been given, but no exact day.")
     + _lsec("Which games are confirmed for 2027 with no month?", _l_tba, "Announced for 2027 with no month. These are the most likely to move into 2028.")
-    + '</div>' + _l_mtable + _l_big + _l_cons + _l_ports_html + _l_del_html + _l_when
+    + '</div>' + _l_mtable + _l_tga_html + _l_big + _l_cons + _l_ports_html + _l_del_html + _l_when
     + f'<div class="sec-head"><h2>Earlier in 2027 and related pages</h2></div><ul>' + "".join(f'<li><a href="{href("months/" + MONTH_SLUGS[m - 1] + ".html", 0)}">Games coming out in {MONTHS[m - 1]} 2027</a></li>' for m in month_pages_list())
     + f'<li><a href="{href("calendar.html", 0)}">Full 2027 release calendar</a>, with free calendar feeds</li><li><a href="{href("games-without-release-date-2027.html", 0)}">2027 games with no release date yet</a></li>'
     f'<li><a href="{href("delayed-games-2027.html", 0)}">Games delayed to 2027</a></li><li><a href="{href("games-2028.html", 0)}">Games coming out in 2028</a></li></ul></div></section>')
@@ -1764,15 +1786,15 @@ _lfaq = [
      (("Yes, with exact dates: " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _l_dated if 7 <= int(g['date'][5:7]) <= 11) + ". ") if any(7 <= int(g['date'][5:7]) <= 11 for g in _l_dated) else "Not with exact dates yet. ")
      + ((", ".join(f"{g['title']} ({g['window']})" for g in _l_win if 7 <= g['month'] <= 11) + " have a window in that stretch. ") if any(7 <= g['month'] <= 11 for g in _l_win) else "")
      + f"As of {UPDATED}, most later-2027 games still have no month."),
-    ("What games come out in May 2027?", ("May 2027 does not have its own page yet. Dated so far: " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _l_by_month.get(5, [])) + "."
-                                         + (" Later console versions in May: " + ", ".join(f"{g['title']} on {p} ({_lnice(pd)})" for pd, p, g in _l_ports if pd[5:7] == "05") + "." if any(pd[5:7] == "05" for pd, p, g in _l_ports) else "")) if 5 in _l_months else "May 2027 has its own page."),
+    (f"Why do {_ljoin(_l_pages_after4)} 2027 have their own page?" if _l_pages_after4 else "Which months of 2027 have their own page?", (_ljoin(_l_pages_after4) + " 2027 already have at least three games with an exact date or month, so each has its own page. This page covers " + _l_from + " to December, plus games confirmed only for 2027.") if _l_pages_after4 else "Months with at least three dated games get their own page."),
+    ("What did The Game Awards 2026 announce for late 2027?", (_ljoin([f"{g['title']} ({nice_date(g)})" for g, h in sorted(_l_tga_g, key=lambda x: (x[0]['month'], x[0]['title']))]) + ". " + ("None of them got an exact day." if not any(g["date"] for g, h in _l_tga_g) else "")) if _l_tga_g else "Nothing for the second half of 2027."),
     ("Which 2027 games have no release date yet?", (f"{len(_l_tba)} games are confirmed for 2027 with no month, including " + ", ".join(g["title"] for g in _l_tba[:8]) + ". The full list is above.") if _l_tba else "Every tracked game has at least a window."),
     ("Which later-2027 games have already been delayed?", (f"{len(_l_del_loose)}: " + ", ".join(g["title"] for g in _l_del_loose) + ".") if _l_del_loose else "None of the undated later-2027 games we track have been delayed so far."),
     ("When is Kingdom Hearts 4 coming out?", "Square Enix says late 2027 on PS5, Xbox Series X|S, PC and Switch 2, with no exact day yet. Its directors said in August 2026 that it will not slip out of 2027."),
-    ("When will later 2027 dates be announced?", "The Game Awards on 10 December 2026 is the next big chance. After that, most dates for the second half of a year come at Summer Game Fest and the Xbox Games Showcase in June and gamescom in August."),
+    ("When will later 2027 dates be announced?", "The Game Awards on 10 December 2026 has passed without exact days for the second half of 2027. The next chances are an Xbox Developer Direct (usually late January, not announced yet), Nintendo Directs and State of Play streams, then Summer Game Fest and the Xbox Games Showcase in June and gamescom in August."),
 ]
-page("later-2027.html", f"Games Coming Out Later in 2027: May to December ({len(_late)})",
-     f"Every game due later in 2027: {len(_l_dated)} with exact dates, {len(_l_win)} with a window and {len(_l_tba)} TBA, by month and console, with delays. Checked {UPDATED}."[:160],
+page("later-2027.html", f"Games Coming Out Later in 2027: {_l_from} to December ({len(_late)})",
+     f"Every game due {_l_from}-December 2027: {len(_l_dated)} with exact dates, {len(_l_win)} with a window, {len(_l_tba)} TBA, plus what The Game Awards 2026 changed. Checked {UPDATED}."[:160],
      _lbody, 0, _lfaq, crumbs=[("Home", DOMAIN + "/"), ("2027 calendar", canon("calendar.html")), ("Later 2027 games", canon("later-2027.html"))])
 
 # ---------------- RELEASE CLASH FINDER (22 Nov 2026) ----------------
@@ -4651,10 +4673,23 @@ def _tb_first(g):
 _tb_wait = sorted([(d, g) for g in _nd_g if (d := _tb_first(g))], key=lambda x: (x[0], x[1]["title"]))[:8]
 def _tb_months(d): return (_TD.year - d[0]) * 12 + (_TD.month - d[1])
 _tb_gp = [g for g in _nd_g if g["slug"] in GP_TRACKED_ALL]
+# quality pass 13 Dec 2026: what The Game Awards 2026 (10 Dec) did for undated games (computed from history)
+_TB_TGA = datetime.date(2026, 12, 10)
+def _tb_tga(g):
+    for h in g.get("history") or []:
+        hd = _hist_date(h.get("when", ""))
+        if hd and hd[2] and datetime.date(*hd) == _TB_TGA and "Game Awards 2026" in h.get("text", ""): return h
+    return None
+_tb_tga_all = [(g, h) for g in GAMES if (h := _tb_tga(g))]
+_tb_tga_dated = sorted([(g, h) for g, h in _tb_tga_all if g["date"] and _cre.search(r"was |date (announced|set)", h["text"]) and not _cre.search(r"^(Revealed|Announced)", h["text"])], key=lambda x: x[0]["date"])
+_tb_tga_new = sorted([(g, h) for g, h in _tb_tga_all if _cre.search(r"^(Revealed|Announced)", h["text"])], key=lambda x: (x[0]["date"] or "9", x[0]["month"], x[0]["title"]))
+_tb_tga_still = sorted([(g, h) for g, h in _tb_tga_all if not g["date"] and (g, h) not in _tb_tga_new], key=lambda x: (x[0]["month"], x[0]["title"]))
+_tb_tga_newnd = [(g, h) for g, h in _tb_tga_new if not g["date"]]
 _tb_quick = (f"{len(_nd_g)} of the {len(GAMES)} games we track for 2027 have no exact release date yet. "
              f"{len(_nd_by['spring'])} are due in spring (January to April), {len(_nd_by['mid'])} around mid-2027, {len(_nd_by['late'])} late in 2027 and {len(_nd_by['any'])} just say “2027”. "
              "The biggest without a day include " + _and_list([f"{g['title']} ({g.get('window') or '2027'})" for g in _tb_bigs]) + "."
-             + (f" The latest game to get an exact date was {_tb_dated[0][1]['title']} ({nice_date(_tb_dated[0][1])}), announced on {_hist_lbl(_tb_dated[0][0])}." if _tb_dated else ""))
+             + (f" The latest game to get an exact date was {_tb_dated[0][1]['title']} ({nice_date(_tb_dated[0][1])}), announced on {_hist_lbl(_tb_dated[0][0])}." if _tb_dated else "")
+             + (f" The Game Awards 2026 gave {len(_tb_tga_dated)} waiting games an exact day and added {len(_tb_tga_newnd)} new 2027 games without one." if _tb_tga_all else ""))
 _tb_chips = ('<div class="chips" role="group" aria-label="Console" style="margin-bottom:8px"><button class="chip" type="button" data-tb-p="" aria-pressed="true">All consoles</button>'
              + "".join(f'<button class="chip" type="button" data-tb-p="{e(p)}" aria-pressed="false">{e(p)}</button>' for p in PLATS) + '</div>'
              '<div class="chips" role="group" aria-label="Timing"><button class="chip" type="button" data-tb-b="" aria-pressed="true">Any time</button>'
@@ -4665,7 +4700,7 @@ _tb_tbl = ('<div style="overflow-x:auto"><table class="gen-table" style="width:1
            + "".join(f'<tr><td {_tc}>{e(p)}</td><td class="mono" {_tc[:-1]};text-align:center">{len(_nd_pc[p])}</td><td {_tc}>{e(next((g["title"] for g in _nd_pc[p] if g["page"]), "-"))}</td></tr>' for p in PLATS)
            + '</tbody></table></div>')
 _tb_shows = [
-    ("10 December 2026", "The Game Awards 2026", "Confirmed. Publishers often use the show to give 2027 dates."),
+    ("10 December 2026", "The Game Awards 2026", "Done. See what it changed above."),
     ("Late January 2027", "Xbox Developer Direct", "Not announced. The last two aired on 23 January 2025 and 22 January 2026."),
     ("Any time", "Nintendo Direct", "Not announced. Nintendo confirms a Direct a day or two ahead."),
     ("Early June 2027", "Xbox Games Showcase", "Not announced. Our estimate from 2023 to 2026, when every show aired on a Sunday between 7 and 11 June."),
@@ -4710,7 +4745,15 @@ tb_body = (f'<header class="hero"><div class="wrap"><span class="kicker">No date
               + '</tbody></table></div>' if _tb_wait else "")
            + (f'<div class="sec-head" style="margin-top:28px"><h2>Which undated 2027 games are coming to Game Pass?</h2><span class="muted">{len(_tb_gp)}</span></div>'
               f'<p>{e(_and_list([g["title"] + " (" + (g.get("window") or "2027") + ")" for g in _tb_gp]))} are announced for Xbox Game Pass but have no day yet. See <a href="{href("game-pass-2027.html", 0)}">every 2027 Game Pass game</a> and which plan gets them on launch day.</p>'
-              if _tb_gp else "") +
+              if _tb_gp else "")
+           + ((f'<div class="sec-head" style="margin-top:28px"><h2>What did The Game Awards 2026 change for undated 2027 games?</h2><span class="muted">{len(_tb_tga_all)}</span></div>'
+               f'<p>The show on 10 December 2026 was the biggest chance of the year for 2027 dates. {len(_tb_tga_dated)} games that were already announced got an exact day, '
+               f'{len(_tb_tga_new)} games were announced for the first time ({len(_tb_tga_newnd)} of them with no day yet), and {len(_tb_tga_still)} returned with a new trailer or a narrower window but still no day. Each change is checked against the publisher or two trusted outlets.</p>'
+               '<div style="overflow-x:auto;margin-bottom:10px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">Result</th><th style="text-align:left;padding:6px">Date or window now</th></tr></thead><tbody>'
+               + "".join(f'<tr><td {_tc}>{_gname(g)}</td><td {_tc}>{lbl}</td><td {_tc} class="mono">{e(nice_date(g))}</td></tr>'
+                         for lbl, grp in (("Got an exact day", _tb_tga_dated), ("New game, dated", [x for x in _tb_tga_new if x[0]["date"]]), ("New game, no day yet", _tb_tga_newnd), ("Shown again, still no day", _tb_tga_still)) for g, h in grp)
+               + '</tbody></table></div>'
+               f'<p class="muted">Dated games are on the <a href="{href("calendar.html", 0)}">2027 calendar</a>; the full show recap is on our <a href="{href("game-awards-2026.html", 0)}">Game Awards 2026 page</a>.</p>') if _tb_tga_all else "") +
            f'<div class="sec-head" style="margin-top:28px"><h2>How many undated 2027 games are on each console?</h2></div>{_tb_tbl}'
            f'<div class="sec-head" style="margin-top:28px"><h2>When does MLB The Show 27 come out?</h2></div>'
            f'<p>Not announced yet. Sony and San Diego Studio confirmed MLB The Show 27 on the PlayStation Blog on 17 November 2026, but gave no release date and no console list. They did confirm that the Tech Test returns for the first time since MLB The Show 23, with details "in the new year", and that Now and Later Packs earned in MLB The Show 26 Diamond Dynasty turn into The Show Packs when you sign in to MLB The Show 27 on the same console account. Recent games in the series launched in March, so some outlets expect March 2027, but that is a guess, not a date. We add it to the board as soon as Sony confirms a date and consoles.</p>'
@@ -4721,10 +4764,10 @@ tb_body = (f'<header class="hero"><div class="wrap"><span class="kicker">No date
            f'<p class="muted" style="margin-top:10px">A season like “spring 2027” is the publisher’s own wording. We never guess a day: a game only gets one here when the publisher, or two trusted outlets, confirm it.</p>'
            f'<div class="sec-head" style="margin-top:28px"><h2>Related pages and tools</h2></div><ul>'
            f'<li><a href="{href("calendar.html", 0)}">2027 release calendar</a>: every game that already has a date</li>'
-           f'<li><a href="{href("later-2027.html", 0)}">Games later in 2027 (May to December)</a></li>'
+           f'<li><a href="{href("later-2027.html", 0)}">Games later in 2027 (July to December)</a></li>'
            f'<li><a href="{href("games-2028.html", 0)}">Games coming out in 2028</a>: The Witcher 4, Tomb Raider: Catalyst, ARK 2</li>'
            f'<li><a href="{href("countdown.html", 0)}">Game release countdown</a>: a live timer for any dated 2027 game</li>'
-           f'<li><a href="{href("game-awards-2026.html", 0)}">The Game Awards 2026</a>, the next show where 2027 dates could drop</li></ul></div></section>')
+           f'<li><a href="{href("game-awards-2026.html", 0)}">The Game Awards 2026</a>: every 2027 game shown on 10 December</li></ul></div></section>')
 tb_faq = [
     ("Which 2027 games don't have a release date yet?", _tb_quick),
     ("Which 2027 game got a release date most recently?", (f"{_tb_dated[0][1]['title']}: {_tb_dated[0][2]['text']} It now launches on {nice_date(_tb_dated[0][1])}." if _tb_dated else "None in the last two months.")),
@@ -4737,11 +4780,13 @@ tb_faq = [
     ("When does MLB The Show 27 come out?", "Sony announced MLB The Show 27 on 17 November 2026 but has not given a release date or consoles yet. A Tech Test returns, with details in the new year."),
     ("Which 2027 Switch 2 games have no release date?", f"{len(_nd_pc['Switch 2'])}: " + ", ".join(f"{g['title']} ({g.get('window') or '2027'})" for g in _nd_pc["Switch 2"]) + "."),
     ("Which 2027 PS5 games have no release date?", f"{len(_nd_pc['PS5'])}: " + ", ".join(f"{g['title']} ({g.get('window') or '2027'})" for g in _nd_pc["PS5"]) + "."),
-    ("When will undated 2027 games get release dates?", "The next chances are The Game Awards on 10 December 2026, an Xbox Developer Direct (usually late January), any Nintendo Direct, and the summer showcases in June 2027."),
+    ("When will undated 2027 games get release dates?", "The Game Awards on 10 December 2026 has passed. The next chances are an Xbox Developer Direct (usually late January, not announced yet), any Nintendo Direct or State of Play, and the summer showcases in June 2027."),
+    ("Which 2027 games got a release date at The Game Awards 2026?", (_and_list([f"{g['title']} ({nice_date(g)})" for g, h in _tb_tga_dated + [x for x in _tb_tga_new if x[0]['date']]]) + ".") if _tb_tga_all else "None that we track."),
+    ("Which games announced at The Game Awards 2026 have no release date?", (_and_list([f"{g['title']} ({nice_date(g)})" for g, h in _tb_tga_newnd]) + ".") if _tb_tga_newnd else "None: every new game came with a date."),
     ("What does 'spring 2027' mean for a release date?", "It is the publisher's own window, usually March to May. The exact day is still to come, so it can still move."),
 ]
 page("games-without-release-date-2027.html", f"2027 Games With No Release Date Yet: All {len(_nd_g)} by Console",
-     f"{len(_nd_g)} games are confirmed for 2027 with no exact date: Kingdom Hearts 4, Pokémon Winds and Waves, RE Veronica and more. Filter by console and season."[:160],
+     f"{len(_nd_g)} games are confirmed for 2027 with no exact date, incl. Kingdom Hearts 4 and RE Veronica. Filter by console, plus what The Game Awards 2026 changed."[:160],
      tb_body, 0, tb_faq, crumbs=[("Home", DOMAIN + "/"), ("2027 calendar", canon("calendar.html")), ("No release date yet", canon("games-without-release-date-2027.html"))])
 
 # ---------------- GAME RELEASE COUNTDOWN TOOL (26 Nov 2026) ----------------
