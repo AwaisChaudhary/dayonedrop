@@ -313,6 +313,19 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:rockbeasts-pc@getdayonedrop.com
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:Rockbeasts launches (PS5\, PC)
+DESCRIPTION:Rockbeasts launches on PS5\, PC. A 90s rock band management RP
+ G from Lichthund\, co-published by Critical Role\, launching episodically 
+ on PS5 and PC from 27 January 2027. Latest date: https://getdayonedrop.com
+ /calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:tropico-7-pc@getdayonedrop.com
 DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270128
@@ -889,6 +902,19 @@ DESCRIPTION:The Talos Principle III launches on PS5\, Xbox Series X|S\, PC
  . The final chapter of Croteam's philosophical first-person puzzle trilogy
  \, out on 11 March 2027 on PS5\, Xbox Series X|S and PC. Latest date: http
  s://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:nautus-pc@getdayonedrop.com
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:Nautus launches (PC)
+DESCRIPTION:Nautus launches on PC. A co-op underwater adventure from Have 
+ a Nice Death studio Magic Design Studios: build a base and explore the dee
+ p by submarine with up to 4 players. Early Access on PC from 11 March 2027
+ . Latest date: https://getdayonedrop.com/calendar
 URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT

@@ -1093,3 +1093,10 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - Still open: /game-awards-2026 needs a full post-show rewrite (dates now in table form on these two pages).
 - Checks: node --check OK; preview + live build (sitemap 39); JSON-LD parses; Playwright 1280/390 on later-2027 (Switch 2 filter: 20), games-without-release-date-2027 (PS5 filter: 54), games/spyro-a-realm-beyond, index: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/later-2027 https://getdayonedrop.com/games-without-release-date-2027 https://getdayonedrop.com/games/spyro-a-realm-beyond
+
+## 2026-12-13 DATA CHECK (daily, 17:45 UTC; RECOVERY MODE)
+- Checked: yesterday's left-out games first (Rockbeasts, Memoria Wake, Nautus, Wandering Sword news), "delayed to 2027" news, 2027 date news since TGA, and undated games incl. Pokemon Winds and Waves, Mega Man: Dual Override, Turok Origins, The Expanse: Osiris Reborn, Squadron 42, Game of Thrones: War for Westeros (no change for those).
+- Changed: Rockbeasts dated 27 Jan 2027 on PS5 + PC (Gematsu 8 Dec, RPG Site 9 Dec); Xbox Series X|S and Switch 2 versions only "later in 2027", so platforms now PS5/PC; episodic (16 episodes, 5 weekly parts, finale 24 Feb). Facts/about/history updated; old "original Switch" fact removed.
+- Added (page false): Nautus, Steam Early Access 11 Mar 2027, PC (Gematsu, Sirus Gaming, Netto's Game Room). Board now 181.
+- Left out: Wandering Sword consoles delayed 21 Jan -> 18 Mar 2027 (Noisy Pixel 12 Dec only; re-check next run). Memoria Wake 5 Feb 2027 (still Final Weapon only; Gematsu says February). Angelian Trigger PS5 "2027" (Gematsu only, no date). Pure Xbox says Spyro 7 Apr (Xbox Wire says 2 Apr; kept 2 Apr). Zaleste Japan only. Others from earlier runs still out.
+- Checks: node --check OK; preview + live build (sitemap 39); Playwright index, calendar, platforms/ps5: 0 page errors, Rockbeasts shown (Nautus on index/calendar, PC only).

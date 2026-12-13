@@ -1145,6 +1145,36 @@
    "about": "Game with a confirmed release date in 2027."
   },
   {
+   "slug": "rockbeasts",
+   "title": "Rockbeasts",
+   "platforms": [
+    "PS5",
+    "PC"
+   ],
+   "dev": "Lichthund",
+   "genre": "Management RPG",
+   "page": false,
+   "facts": [
+    "Launches 27 January 2027 on PS5 and PC (Steam); Xbox Series X|S and Switch 2 versions follow later in 2027 (Gematsu, RPG Site).",
+    "Episodic: 16 episodes in five parts. Episodes 1-5 arrive on 27 January, then a new part each week until the finale on 24 February 2027; one purchase covers every part.",
+    "A rock band management RPG set in an alternate 1990s America: take a grunge band from the garage to stadiums.",
+    "Made by Lichthund in Warsaw, with Critical Role as co-publisher.",
+    "Iggy Pop and Critical Role's Matthew Mercer are in the voice cast.",
+    "A free demo is on Steam."
+   ],
+   "history": [
+    {
+     "when": "8 Dec 2026",
+     "text": "Dated 27 January 2027 for PS5 and PC; Xbox Series X|S and Switch 2 moved to later in 2027."
+    }
+   ],
+   "date": "2027-01-27",
+   "window": "",
+   "month": 1,
+   "status": "dated",
+   "about": "A 90s rock band management RPG from Lichthund, co-published by Critical Role, launching episodically on PS5 and PC from 27 January 2027."
+  },
+  {
    "slug": "metroid-ravenous",
    "title": "Metroid Ravenous",
    "platforms": [
@@ -1766,32 +1796,6 @@
     "It was planned for 2026 and was delayed alongside Magical Girl Taboo Village."
    ],
    "sources": "Gematsu (27 Nov 2026), Final Weapon"
-  },
-  {
-   "slug": "rockbeasts",
-   "title": "Rockbeasts",
-   "platforms": [
-    "PS5",
-    "Xbox Series X|S",
-    "PC"
-   ],
-   "dev": "Lichthund",
-   "genre": "Management RPG",
-   "page": false,
-   "facts": [
-    "Due in January 2027; no exact day yet.",
-    "Coming to PS5, Xbox Series X|S, PC (Steam) and the original Switch.",
-    "A rock band management RPG set in an alternate 1990s America: take a grunge band from the garage to stadiums.",
-    "Made by Lichthund in Warsaw, with Critical Role as co-publisher.",
-    "Iggy Pop and Critical Role's Matthew Mercer are in the voice cast.",
-    "A free demo is on Steam."
-   ],
-   "history": [],
-   "date": null,
-   "window": "January 2027",
-   "month": 1,
-   "status": "window",
-   "about": "A 90s rock band management RPG from Lichthund, co-published by Critical Role, with Iggy Pop in the cast. Free Steam demo out now."
   },
   {
    "slug": "elta-defy-all-gods",
@@ -3258,6 +3262,32 @@
     }
    ],
    "sources": "Gematsu, VGChartz, Croteam/Devolver press release via Cosmocover (3 Dec 2026)"
+  },
+  {
+   "slug": "nautus",
+   "title": "Nautus",
+   "date": "2027-03-11",
+   "window": "",
+   "month": 3,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Magic Design Studios (Arc Games)",
+   "genre": "Co-op survival / base building",
+   "status": "dated",
+   "page": false,
+   "about": "A co-op underwater adventure from Have a Nice Death studio Magic Design Studios: build a base and explore the deep by submarine with up to 4 players. Early Access on PC from 11 March 2027.",
+   "facts": [
+    "Enters Steam Early Access on 11 March 2027, PC only (Gematsu, Sirus Gaming, Netto's Game Room).",
+    "Made by Magic Design Studios (Have a Nice Death) and published by Arc Games.",
+    "Co-op for up to 4 players, mixing cosy base building with submarine exploration."
+   ],
+   "history": [
+    {
+     "when": "10 Dec 2026",
+     "text": "Early Access dated 11 March 2027 (previously 'Early Access in 2027')."
+    }
+   ]
   },
   {
    "slug": "nobunagas-ambition-hishou",

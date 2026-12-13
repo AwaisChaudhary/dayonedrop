@@ -279,6 +279,19 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:rockbeasts-ps5@getdayonedrop.com
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:Rockbeasts launches (PS5\, PC)
+DESCRIPTION:Rockbeasts launches on PS5\, PC. A 90s rock band management RP
+ G from Lichthund\, co-published by Critical Role\, launching episodically 
+ on PS5 and PC from 27 January 2027. Latest date: https://getdayonedrop.com
+ /calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:tropico-7-ps5@getdayonedrop.com
 DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20270128
