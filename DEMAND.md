@@ -1,3 +1,10 @@
+## COMPETITOR WATCH 14 Dec 2026 (daily; Game Informer /2027 (stored copy 13 Dec), Shacknews 2027 calendar (upd. 6 Dec), GameSpot 2027 schedule (upd. 11 Dec))
+We have 181 games in games.json (90 dated, 49 window, 42 delayed), 94 html pages. Our Jan-Mar 2027 dated list is ahead of all three on accuracy: Romancing SaGa 3 is 4 Feb on our board (moved up in Nov: RPGamer + Square Enix press release); Shacknews and GameSpot still say 16 Feb.
+1. GAP: dated Jan-Mar games they list that we don't: Mr. Records (25 Mar; Game Informer + GameSpot = 2 sources -> add), Lucky Luke: The Lonesome Cowboy Collection (13 Jan, GameSpot only), Foxy Dumplings (1 Feb, GameSpot only), Calx (21 Jan, GI only), RollerCoaster Tycoon Wonderworks EA and Starfinder: Afterlight EA (21 Jan, GI only). Plan: next data run adds Mr. Records; the single-source titles only after a 2nd source (publisher/Steam page news).
+2. CHECK: GameSpot lists Resident Evil Veronica on 19 Mar 2027; Capcom (Jun) and PC Gamer say fall 2027, and no other list has March. Keep 'Fall 2027' unless Capcom confirms.
+3. GAP: GameSpot has an 'Undated' 2027 section with platforms; we have /delayed-games-2027 + window entries: check every GameSpot undated title exists on our board (next data run).
+4. BETTER-THAN-THEM (new): 'Date confidence' badge on each game: green when 2+ big lists and the publisher agree, amber when lists disagree (show both dates and which is newer), e.g. Romancing SaGa 3. None of the three lists shows disagreements or when a date last changed; our history field already has the data.
+
 ## TRAFFIC IDEAS 10 Dec 2026 (Awais: keep finding organic-traffic ideas) - existing pages only
 1. The Game Awards 11 Dec: every newly dated/revealed 2027 game into games.json and a 'Revealed at The Game Awards 2026' table on /calendar within hours (10:30 PKT run scheduled).
 2. Subscribable 2027 release calendar (.ics / Google Calendar link) on /calendar: unique tool, people bookmark and share it; outreach target for links.
