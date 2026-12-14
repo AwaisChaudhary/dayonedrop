@@ -1124,3 +1124,10 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - THIN PAGES: none pruned (sitemap 39 URLs; this morning's audit: all 400+ words except /about and /privacy, excluded by rule).
 - Checks: node --check OK; preview + live build (sitemap 39); JSON-LD parses; Playwright 1280/390 on index, platforms/pc, platforms/ps5: 0 page errors, 0 overflow. seo_audit: only the known webcal:// flag.
 - IndexNow pending https://getdayonedrop.com/ https://getdayonedrop.com/platforms/pc https://getdayonedrop.com/platforms/ps5 https://getdayonedrop.com/platforms/xbox-series https://getdayonedrop.com/platforms/switch-2
+
+## 2026-12-14 DATA CHECK (daily, 17:45 UTC; RECOVERY MODE)
+- Checked: yesterday's left-out games first (Wandering Sword, Memoria Wake), "delayed to 2027" news, TGA 2026 release-date roundup (Outputlag: all dated 2027 entries already tracked), Mega Man: Dual Override (still spring 2027), Tomb Raider: Catalyst (now 2028, not tracked), Bus Simulator 27 (already out), Construction Simulator: Evolution, Dawnfire.
+- Changed: Wandering Sword consoles delayed 21 Jan -> 18 Mar 2027 (Gematsu 11 Dec, RPG Site 12 Dec, Noisy Pixel 12 Dec; Clouded Leopard cites Switch optimisation + localisation). Month 1 -> 3, history + facts updated (complete editions with DLC per RPG Site).
+- Added (page false, board now 183): Construction Simulator: Evolution, Steam Early Access 19 Jan 2027, PC (Gematsu, GamingTrend, Instant Gaming; PS5/XSX at undated full release). Dawnfire, 2027, PS5/XSX/Switch 2/PC, Team Games From Beyond / ProbablyMonsters (Gematsu, Game Informer).
+- Left out: Memoria Wake 5 Feb 2027 (still Final Weapon only; Gematsu/VGChartz say February). Construction Simulator developer (Gematsu says astragon, GamingTrend says weltenbauer; listed astragon, the publisher both name). Sundown EA 2027 and Resident Evil Fragments 19 Mar (Outputlag only / platforms unclear). Others from earlier runs still out.
+- Checks: node --check OK; preview + live build (sitemap 39); Playwright index, calendar, platforms/ps5: 0 page errors, new/changed games shown.

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "games": [
   {
    "slug": "armatus",
@@ -524,6 +524,37 @@
    "sources": "Gematsu (7 Dec 2026), VGChartz (7 Dec 2026), Gaming Route"
   },
   {
+   "slug": "construction-simulator-evolution",
+   "title": "Construction Simulator: Evolution",
+   "date": "2027-01-19",
+   "window": "",
+   "month": 1,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "astragon Entertainment",
+   "genre": "Simulation",
+   "status": "dated",
+   "page": false,
+   "about": "The next Construction Simulator, with licensed machines, demolition and manual labour for the first time. It enters Steam Early Access on PC on 19 January 2027; PS5 and Xbox Series X|S versions follow at full release, not yet dated.",
+   "facts": [
+    "Steam Early Access on PC from 19 January 2027 (Gematsu, GamingTrend, Instant Gaming).",
+    "PS5 and Xbox Series X|S versions come with the full release, which has no date yet.",
+    "Roadmap adds co-op multiplayer for up to 4 players in an Early Access update in Q1 2027.",
+    "Demolition and manual labour are new to the series."
+   ],
+   "history": [
+    {
+     "when": "Aug 2026",
+     "text": "Switched to an Early Access launch."
+    },
+    {
+     "when": "3 Dec 2026",
+     "text": "Early Access dated 19 January 2027."
+    }
+   ]
+  },
+  {
    "slug": "usual-june",
    "title": "Usual June",
    "platforms": [
@@ -559,37 +590,6 @@
    "month": 1,
    "status": "dated",
    "about": "Shooter game launching in early 2027."
-  },
-  {
-   "page": false,
-   "facts": [
-    "Pixel-art wuxia RPG that first came out on PC in 2023.",
-    "Console versions launch together on 21 January 2027.",
-    "An original Switch (Switch 1) version launches the same day."
-   ],
-   "history": [
-    {
-     "when": "May 2026",
-     "text": "PS5 version delayed from May 2026 to 21 January 2027, alongside Xbox and Switch 2"
-    }
-   ],
-   "window": "",
-   "status": "delayed",
-   "slug": "wandering-sword",
-   "title": "Wandering Sword",
-   "platforms": [
-    "PS5",
-    "Xbox Series X|S",
-    "Switch 2"
-   ],
-   "dev": "The Swordman Studio (Spiral Up Games, Clouded Leopard)",
-   "genre": "RPG",
-   "date": "2027-01-21",
-   "month": 1,
-   "about": "Wandering Sword, the 2023 PC wuxia RPG, arrives on PS5, Xbox Series X|S and Switch 2 on 21 January 2027.",
-   "lastgen": [
-    "Switch"
-   ]
   },
   {
    "slug": "demon-tides",
@@ -3354,6 +3354,43 @@
     }
    ],
    "sources": "Gematsu, PCGamesN, Worthplaying, Niche Gamer, Gamewatcher, Game*Spark (Dec 2026)"
+  },
+  {
+   "page": false,
+   "facts": [
+    "Pixel-art wuxia RPG that first came out on PC in 2023.",
+    "Console versions launch together on 18 March 2027 (Gematsu, RPG Site, Noisy Pixel).",
+    "Delayed from 21 January 2027 because Switch performance work and translation proofreading needed more time, says Clouded Leopard.",
+    "Console versions are complete editions with the downloadable add-ons included (RPG Site).",
+    "An original Switch (Switch 1) version launches the same day."
+   ],
+   "history": [
+    {
+     "when": "May 2026",
+     "text": "PS5 version delayed from May 2026 to 21 January 2027, alongside Xbox and Switch 2"
+    },
+    {
+     "when": "11 Dec 2026",
+     "text": "Delayed from 21 January 2027 to 18 March 2027 (consoles)"
+    }
+   ],
+   "window": "",
+   "status": "delayed",
+   "slug": "wandering-sword",
+   "title": "Wandering Sword",
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "Switch 2"
+   ],
+   "dev": "The Swordman Studio (Spiral Up Games, Clouded Leopard)",
+   "genre": "RPG",
+   "date": "2027-03-18",
+   "month": 3,
+   "about": "Wandering Sword, the 2023 PC wuxia RPG, arrives on PS5, Xbox Series X|S and Switch 2 on 18 March 2027, after a second console delay.",
+   "lastgen": [
+    "Switch"
+   ]
   },
   {
    "slug": "007-first-light",
@@ -7337,6 +7374,35 @@
     "Runs reset on a timer, but what you learn stays with you."
    ],
    "sources": "Gematsu, Gamer Social Club, Outputlag"
+  },
+  {
+   "slug": "dawnfire",
+   "title": "Dawnfire",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Team Games From Beyond (ProbablyMonsters)",
+   "genre": "Action RPG",
+   "status": "window",
+   "page": false,
+   "about": "A colourful fantasy action RPG with loot, solo or in online co-op with up to two friends, revealed at The Game Awards 2026 for a 2027 launch.",
+   "facts": [
+    "Announced at The Game Awards 2026 for PS5, Xbox Series X|S, Switch 2 and PC (Steam, Epic) in 2027 (Gematsu, Game Informer).",
+    "Play solo or with up to two friends online.",
+    "Made by Team Games From Beyond, a new studio under ProbablyMonsters led by former Bethesda leads."
+   ],
+   "history": [
+    {
+     "when": "10 Dec 2026",
+     "text": "Announced for 2027."
+    }
+   ]
   }
  ]
 }
