@@ -1140,3 +1140,9 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - THIN PAGES: none pruned (sitemap 39; this morning's audit: every indexable page 400+ words except /about and /privacy, excluded by rule).
 - Checks: node --check OK; preview + live build (sitemap 39); Playwright 1280/390 on rpgs-2027, games-by-genre-2027 (filters clicked), calendar, index: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/rpgs-2027 https://getdayonedrop.com/games-by-genre-2027 https://getdayonedrop.com/calendar https://getdayonedrop.com/months/february-2027 https://getdayonedrop.com/months/march-2027
+
+## 2026-12-15 AUDIT (daily technical SEO pass, 04:15 PKT)
+- Found (seo_audit.py + extended checks, 147 files incl. games/ / 39 indexable, sitemap 39 URLs): 0 issues. No duplicate titles/descriptions, no titles over 60, no descriptions outside 120-160, no pages with fewer than 3 internal links in, no images missing alt/width/height, FAQPage JSON-LD questions all visible, BreadcrumbList on every indexable page except home, robots.txt + sitemap.xml valid, no noindex on a sitemap URL, canonicals clean and on the right host, no broken internal links (incl. subfolders; /go/ affiliate links resolve via _redirects).
+- Fixed: nothing needed.
+- Remaining / acceptable: /calendar webcal:// feed links (seo_audit.py flags them; subscribe links to existing feeds/*.ics). Noindexed pages are the deliberate recovery prune.
+- IndexNow pending: none (no page changed).
