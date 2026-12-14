@@ -1133,16 +1133,20 @@
     "PS5",
     "PC"
    ],
-   "dev": "",
-   "genre": "",
+   "dev": "Glass Head Dolls",
+   "genre": "Soulslike action",
    "page": false,
-   "facts": [],
+   "facts": [
+    "Launches 27 January 2027 on PS5 and PC (Steam) (RPGamer).",
+    "Parrying restores stamina, and Rings and Brooches change your build (RPGamer).",
+    "An updated demo is available on Steam."
+   ],
    "history": [],
    "date": "2027-01-27",
    "window": "",
    "month": 1,
    "status": "dated",
-   "about": "Game with a confirmed release date in 2027."
+   "about": "A low-poly soulslike from Glass Head Dolls: you wake as a doll in a painted afterlife, the Lithos Plateau, and search for your beloved. Parries restore stamina. Out 27 January 2027 on PS5 and PC."
   },
   {
    "slug": "rockbeasts",
@@ -1805,16 +1809,26 @@
     "Xbox Series X|S",
     "PC"
    ],
-   "dev": "",
-   "genre": "Action RPG",
+   "dev": "Afterburner Studios (Focus Entertainment, publisher)",
+   "genre": "Action platformer",
    "page": false,
-   "facts": [],
-   "history": [],
+   "facts": [
+    "Launches 2 February 2027 on PS5, Xbox Series X|S and PC (Steam) (Gematsu, Worthplaying).",
+    "Made by Afterburner Studios and published by Focus Entertainment.",
+    "Mixes free-form melee combat with platforming and exploration; it is an action platformer, not an RPG.",
+    "A free demo is out now on all three platforms, ending at the first boss (Worthplaying)."
+   ],
+   "history": [
+    {
+     "when": "Oct 2026",
+     "text": "Dated for 2 February 2027, with a free demo on PS5, Xbox Series X|S and PC."
+    }
+   ],
    "date": "2027-02-02",
    "window": "",
    "month": 2,
    "status": "dated",
-   "about": "Action RPG game launching in early 2027."
+   "about": "A sci-fantasy action platformer from Afterburner Studios, the team behind Dreamscaper: you play Victus, a warrior monk stranded on a hostile planet and searching for the lost dragon-god Elta. Out 2 February 2027."
   },
   {
    "slug": "tales-of-tuscany",
@@ -2582,13 +2596,23 @@
     "PC",
     "Switch 2"
    ],
-   "dev": "Gust",
+   "dev": "Gust (Koei Tecmo, publisher)",
    "genre": "RPG",
    "status": "dated",
    "page": false,
-   "about": "A new entry in the cosy crafting-RPG Atelier series.",
-   "facts": [],
-   "history": []
+   "about": "Gust's new Atelier crafting RPG, set two years after Atelier Yumia: the amnesiac alchemist Karia explores the underworld of Aladiss, and can switch between battle styles that change how she fights. Out 25 February 2027.",
+   "facts": [
+    "Launches 25 February 2027 in Japan, North America and Europe on PS5, Xbox Series X|S, Switch 2 and PC (Steam) (Gematsu, RPG Site).",
+    "No PS4 or original Switch version is announced; the Switch 2 boxed copy is a Game-Key Card (RPG Site).",
+    "Set two years after Atelier Yumia; Yumia Liessfeldt returns as a companion (Gematsu).",
+    "Physical Standard and a Premium Box edition (art book, extra music, posters) are announced (Gematsu)."
+   ],
+   "history": [
+    {
+     "when": "Sep 2026",
+     "text": "Dated for 25 February 2027."
+    }
+   ]
   },
   {
    "slug": "hyrule-warriors-age-of-calamity-definitive-edition",
@@ -2760,13 +2784,23 @@
     "PC",
     "Switch 2"
    ],
-   "dev": "",
+   "dev": "Marvelous",
    "genre": "JRPG",
    "status": "dated",
    "page": false,
-   "about": "A retro-style JRPG inspired by 8-bit classics, set across the past and the present.",
-   "facts": [],
-   "history": []
+   "about": "A turn-based time-travel JRPG from Marvelous, led by Final Fantasy and Chrono Trigger veteran Katsuhisa Higuchi with scenario writer Kazushige Nojima. Its Future Sight system shows what enemies will do next so you can delay or cancel their moves.",
+   "facts": [
+    "Launches 4 March 2027 worldwide on PS5, Xbox Series X|S, Switch 2 and PC (Steam) (Gematsu, RPG Site).",
+    "Made and published by Marvelous; director Katsuhisa Higuchi, scenario by Kazushige Nojima (Gematsu).",
+    "Turn-based battles with Future Sight, which predicts enemy actions; your commands can delay or cancel them.",
+    "In North America it is $49.99 on PS5 and $59.99 on Switch 2 (full game on the cartridge) (Gematsu, RPG Site)."
+   ],
+   "history": [
+    {
+     "when": "Sep 2026",
+     "text": "Announced in a Nintendo Direct and dated for 4 March 2027."
+    }
+   ]
   },
   {
    "slug": "trine-6",
@@ -2906,7 +2940,7 @@
    "genre": "Creature-collecting RPG",
    "status": "dated",
    "page": false,
-   "about": "Bytten Studio's sequel to its monster-fusing creature collector, set in a remixed 2000s London called Nodnol, due in March 2027.",
+   "about": "Bytten Studio's sequel to its monster-fusing creature collector, set in a remixed 2000s London called Nodnol, out 4 March 2027.",
    "facts": [
     "Sequel to Cassette Beasts (2023), the creature collector where you record monsters onto cassettes and transform into them in battle.",
     "Out on 4 March 2027 on PS5, Xbox Series X|S, Switch 2 and PC (Steam).",
@@ -3219,16 +3253,23 @@
     "Switch 2",
     "PC"
    ],
-   "dev": "",
-   "genre": "",
+   "dev": "Toot Games (Jackbox Games, publisher)",
+   "genre": "Stealth comedy",
    "page": false,
-   "facts": [],
+   "facts": [
+    "Launches 11 March 2027 on PS5, Xbox Series X|S, Switch 2, the original Switch and PC (Steam) (Gematsu, VGChartz).",
+    "Made by the small studio Toot Games and published by Jackbox Games (Gematsu, GamingTrend).",
+    "A single-player comedy heist game mixing stealth and puzzles."
+   ],
    "history": [],
    "date": "2027-03-11",
    "window": "",
    "month": 3,
    "status": "dated",
-   "about": "Game with a confirmed release date in 2027."
+   "about": "A comedy stealth heist game published by Jackbox Games: you are a thief with one very long, stretchy arm, grabbing everything you can across puzzle-like levels while dodging security and a detective. Out 11 March 2027.",
+   "lastgen": [
+    "Switch"
+   ]
   },
   {
    "slug": "the-talos-principle-iii",
@@ -4740,13 +4781,23 @@
    "dev": "Owlcat Games",
    "genre": "Action RPG",
    "page": false,
-   "facts": [],
-   "history": [],
+   "facts": [
+    "Due in spring 2027 on PS5, Xbox Series X|S and PC (Steam, Epic Games Store, GOG) (Gematsu, PC Gamer).",
+    "Third-person action RPG with companions and story choices, from Owlcat Games (Pathfinder, Rogue Trader).",
+    "Coming to Game Pass (Gematsu, VGChartz).",
+    "A closed beta with one full opening mission is open to Collector's Edition and Miller's Pack buyers until launch (PC Gamer)."
+   ],
+   "history": [
+    {
+     "when": "26 Mar 2026",
+     "text": "Spring 2027 window announced at the Xbox Partner Preview."
+    }
+   ],
    "date": null,
    "window": "Spring 2027",
    "month": 4,
    "status": "window",
-   "about": "An action RPG from Owlcat Games set in The Expanse universe."
+   "about": "Owlcat Games' third-person action RPG set in The Expanse: you play a Pinkwater Security mercenary who survives a disaster on Eros and builds a squad against Protogen. Due in spring 2027, on Game Pass at launch."
   },
   {
    "slug": "honkai-nexus-anima",

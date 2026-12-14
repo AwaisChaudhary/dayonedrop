@@ -2248,8 +2248,10 @@ for _g in _rpg:
 def _rrow(g):
     plats = ", ".join(g["platforms"]) or "Platforms TBC"
     style = "action" if g.get("genre") == "Action RPG" else "other"
+    _pdl = "; ".join(f"{p2} later, on {int(d2[8:])} {MONTHS[int(d2[5:7]) - 1]} {d2[:4]}" for p2, d2 in (g.get("plat_dates") or {}).items() if d2)
     return (f'<div class="row" data-rpg-style="{style}" data-plat="{e("|".join(g["platforms"]))}"><span><strong>{_gname(g)}</strong>'
-            f'<br><span class="muted">{e(g.get("about") or "")}</span><br><span class="muted">{e(g.get("genre") or "")} · {e(plats)}</span></span>'
+            f'<br><span class="muted">{e(g.get("about") or "")}</span><br><span class="muted">{e(g.get("genre") or "")} · {e(plats)}</span>'
+            + (f'<br><span class="muted amber">{e(_pdl)}</span>' if _pdl else "") + '</span>'
             f'<b>{e(nice_date(g))}</b></div>')
 _rpg_secs = ""
 for _m in sorted(_rpg_months):
@@ -2285,6 +2287,24 @@ def _rpg_days(g):
     d = (datetime.date.fromisoformat(g["date"]) - _rpg_today).days
     return "today" if d == 0 else ("tomorrow" if d == 1 else f"in {d} days")
 _rpg_quick += (f" {len(_rpg_soon)} come out in the next 60 days." if _rpg_soon else "")
+# 14 Dec 2026 quality pass: turn-based / tactical RPGs (from about+facts wording, already 2-source checked) and remakes vs re-releases.
+_rpg_tb = [g for g in _rpg if any(k in (g.get("about", "") + " " + " ".join(g.get("facts") or [])).lower() for k in ("turn-based", "turn based", "grid-based"))]
+RPG_REMAKES = {
+    "terranigma": ("Re-release", "1995 Super Nintendo action RPG; its first official release in North America"),
+    "fate-extra-record": ("Remake", "Full remake of Fate/Extra"),
+    "muramasa-revenant-blades": ("Remake", "Rebuilt from Muramasa Rebirth and its Genroku Legends stories as one game"),
+    "romancing-saga-3-destinies-united": ("Remake", "Full remake of the SNES-era Romancing SaGa 3"),
+    "astonishia-story": ("Remaster", "Updated release of the 1994 Korean RPG, with new visuals"),
+    "persona-4-revival": ("Remake", "Full remake of Persona 4 Golden"),
+    "final-fantasy-vii-revelation": ("Remake", "Part three of the Final Fantasy VII remake project"),
+    "lufia-i-ii-the-sinistrals-saga": ("Collection", "The two 1990s SNES Lufia games together"),
+    "tales-of-the-abyss-reprise": ("Remake", "Full remake of the 2005 PlayStation 2 game, with real-time battles rebuilt"),
+    "wandering-sword": ("New consoles", "The 2023 PC wuxia RPG comes to PS5, Xbox and Switch 2"),
+    "nioh-3-complete-edition": ("New console", "Xbox debut of Nioh 3, as a Complete Edition"),
+}
+_rpg_rm = [g for g in _rpg if g["slug"] in RPG_REMAKES]
+_rpg_new = len(_rpg) - len(_rpg_rm)
+_rpg_quick += f" {_rpg_new} are brand-new games; {len(_rpg_rm)} are remakes, remasters or ports, and {len(_rpg_tb)} are turn-based or tactical."
 if _rpg_topm:
     _rpg_quick += f" {MONTHS[_rpg_topm[0] - 1]} is the busiest month, with {_rpg_topm[1]} RPGs."
 _rpg_big_tbl = ('<div style="overflow-x:auto;margin-bottom:28px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">Release date</th><th style="text-align:left;padding:6px">Made by</th><th style="text-align:left;padding:6px">Consoles</th></tr></thead><tbody>'
@@ -2325,6 +2345,15 @@ rpg_body = (f'<header class="hero"><div class="wrap"><span class="kicker">RPGs</
             f'<div class="out" style="margin-bottom:28px">' + ("".join(f'<div class="row"><span>{_gname(g)}</span><b>{e(nice_date(g))}</b></div>' for g in _rpg_gp) or '<div class="empty">None announced yet.</div>') + '</div>'
             f'<div class="sec-head"><h2>Which 2027 RPGs are on PS4 or Switch 1?</h2><span class="muted">{len(_rpg_lg)}</span></div>'
             f'<div class="out" style="margin-bottom:28px">' + ("".join(f'<div class="row"><span>{_gname(g)}<br><span class="muted">Also on {e(", ".join("Switch 1" if x == "Switch" else x for x in g["lastgen"]))}</span></span><b>{e(nice_date(g))}</b></div>' for g in _rpg_lg) or '<div class="empty">None confirmed.</div>') + '</div>'
+            f'<div class="sec-head" style="margin-top:28px"><h2>Which 2027 RPGs are remakes, remasters or ports?</h2><span class="muted">{len(_rpg_rm)}</span></div>'
+            f'<p>{_rpg_new} of the {len(_rpg)} RPGs on this page are brand-new games. These {len(_rpg_rm)} are new versions of games that already exist, so check whether you have played the original before you pre-order.</p>'
+            f'<div style="overflow-x:auto;margin-bottom:28px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">Type</th><th style="text-align:left;padding:6px">What it is</th><th style="text-align:left;padding:6px">Release date</th></tr></thead><tbody>'
+            + "".join(f'<tr><td style="padding:6px;border-top:1px solid #2a2d35">{_gname(g)}</td><td style="padding:6px;border-top:1px solid #2a2d35">{e(RPG_REMAKES[g["slug"]][0])}</td><td style="padding:6px;border-top:1px solid #2a2d35">{e(RPG_REMAKES[g["slug"]][1])}</td><td style="padding:6px;border-top:1px solid #2a2d35;white-space:nowrap">{e(nice_date(g))}</td></tr>' for g in _rpg_rm)
+            + '</tbody></table></div>'
+            f'<div class="sec-head"><h2>Which 2027 RPGs are turn-based?</h2><span class="muted">{len(_rpg_tb)}</span></div>'
+            f'<p>These are announced with turn-based or grid-based battles. Everything else on this page is real-time or action-based, or the battle system has not been shown yet.</p>'
+            f'<div class="out" style="margin-bottom:10px">' + "".join(f'<div class="row"><span>{_gname(g)}<br><span class="muted">{e(g.get("genre") or "")} · {e(", ".join(g["platforms"]))}</span></span><b>{e(nice_date(g))}</b></div>' for g in _rpg_tb) + '</div>'
+            f'<p class="muted" style="margin-bottom:28px">Want more like these now? See <a href="{href("games-like-expedition-33.html", 0)}">games like Clair Obscur: Expedition 33</a> and <a href="{href("games-like-baldurs-gate-3.html", 0)}">games like Baldur\'s Gate 3</a>.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>What JRPGs come out in 2027?</h2></div>'
             f'<p>{len(_rpg_jrpg)} Japanese RPGs are dated or windowed for 2027: ' + ", ".join(_gname(g) + f" ({e(nice_date(g))})" for g in _rpg_jrpg) + f'. See them with a console filter on <a href="{href("jrpgs-2027.html", 0)}">every JRPG of 2027</a>.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>What monster-taming RPGs come out in 2027?</h2><span class="muted">{len(_rpg_mt)}</span></div>'
@@ -2357,10 +2386,18 @@ rpg_faq += [
     ("Which RPGs come out in the next two months?", (", ".join(f"{g['title']} ({nice_date(g)})" for g in _rpg_soon) + ".") if _rpg_soon else "No dated RPGs in the next 60 days."),
     ("Which 2027 RPGs are on PS5, Xbox, PC and Switch 2?", (", ".join(g["title"] for g in _rpg_all4) + ".") if _rpg_all4 else "None announced for all four yet."),
 ]
+rpg_faq += [
+    ("Which 2027 RPGs are remakes?", "; ".join(f"{g['title']} ({nice_date(g)}): {RPG_REMAKES[g['slug']][1]}" for g in _rpg_rm) + f". The other {_rpg_new} are brand-new games."),
+    ("What turn-based RPGs come out in 2027?", (", ".join(f"{g['title']} ({nice_date(g)})" for g in _rpg_tb) + ".") if _rpg_tb else "None confirmed yet."),
+]
+_p4r = next((g for g in _rpg if g["slug"] == "persona-4-revival"), None)
+if _p4r and (_p4r.get("plat_dates") or {}).get("Switch 2"):
+    _d2 = _p4r["plat_dates"]["Switch 2"]
+    rpg_faq.append(("When does Persona 4 Revival come out on Switch 2?", f"{int(_d2[8:])} {MONTHS[int(_d2[5:7]) - 1]} {_d2[:4]}, later than PS5, Xbox Series X|S and PC ({nice_date(_p4r)})."))
 if _ff:
     rpg_faq.append(("When does Final Fantasy VII Revelation come out?", f"{nice_date(_ff)}, on {', '.join(_ff['platforms'])}."))
 page("rpgs-2027.html", f"Every RPG Coming in 2027: Dates and Consoles ({len(_rpg)} Games) | DayOneDrop"[:90],
-     f"All {len(_rpg)} RPGs releasing in 2027, in date order: Persona 4 Revival, Fable, Final Fantasy VII Revelation and more, with a console filter. Checked {UPDATED}."[:160],
+     f"All {len(_rpg)} RPGs of 2027 by date and console: Persona 4 Revival, Fable, FF7 Revelation, which are remakes and which are turn-based. Checked {UPDATED}."[:160],
      rpg_body, 0, rpg_faq, crumbs=[("Home", DOMAIN + "/"), ("All games", canon("games.html")), ("RPGs 2027", canon("rpgs-2027.html"))])
 
 
@@ -2368,12 +2405,16 @@ page("rpgs-2027.html", f"Every RPG Coming in 2027: Dates and Consoles ({len(_rpg
 # Groups every tracked game by its announced genre label (games.json "genre"). First matching group wins.
 GENRE_GROUPS = [
     ("horror", "Horror", "horror games", lambda s: "horror" in s),
-    ("shooter", "Shooters", "shooters", lambda s: "shooter" in s),
+    ("shooter", "Shooters", "shooters", lambda s: "shooter" in s or "shoot 'em up" in s),
     ("rpg", "RPGs", "RPGs", lambda s: "rpg" in s),
     ("platformer", "Platformers and Metroidvanias", "platformers", lambda s: "platformer" in s or "metroidvania" in s),
-    ("action", "Action and adventure", "action and adventure games", lambda s: s in ("action", "action adventure", "adventure", "mystery adventure")),
-    ("sim", "Sims, strategy and racing", "sims, strategy and racing games", lambda s: any(k in s for k in ("sim", "builder", "racing", "strategy"))),
-    ("other", "Fighting, card and other games", "fighting, card and other games", lambda s: True),
+    # 14 Dec 2026: fighting, roguelite and survival groups split out of "other" (it held 41 games incl. Marvel's Iron Man and The Duskbloods); action/adventure now matches any action, adventure or stealth label.
+    ("fighting", "Fighting and beat 'em ups", "fighting games", lambda s: "fighting" in s or "beat 'em up" in s),
+    ("roguelite", "Roguelites and deckbuilders", "roguelites and deckbuilders", lambda s: "rogue" in s or "deckbuilder" in s or "auto-battler" in s),
+    ("action", "Action and adventure", "action and adventure games", lambda s: any(k in s for k in ("action", "adventure", "stealth", "soulslike"))),
+    ("survival", "Survival and crafting", "survival and crafting games", lambda s: "survival" in s or "crafting" in s),
+    ("sim", "Sims, strategy, sports and racing", "sims, strategy, sports and racing games", lambda s: any(k in s for k in ("sim", "builder", "racing", "strategy", "sport", "management"))),
+    ("other", "Puzzle, card and other games", "puzzle, card and other games", lambda s: True),
 ]
 def _genre_key(g):
     s = (g.get("genre") or "").lower()
@@ -2401,7 +2442,7 @@ for _k in _gen:
     _n, _low = _gen_meta[_k]
     _f = _gen_first(_k)
     _lead = f'The first is {_gname(_f)} on {e(nice_date(_f))}.' if _f else "None has an exact date yet."
-    _extra = f' See <a href="{href("rpgs-2027.html", 0)}">every RPG of 2027</a> for the full RPG guide.' if _k == "rpg" else (f' See <a href="{href("horror-games-2027.html", 0)}">every horror game of 2027</a> for countdowns and delays.' if _k == "horror" else (f' See <a href="{href("fighting-games-2027.html", 0)}">every fighting game of 2027</a>, including Virtua Fighter Crossroads and DCKO.' if _k == "other" else ""))
+    _extra = f' See <a href="{href("rpgs-2027.html", 0)}">every RPG of 2027</a> for the full RPG guide.' if _k == "rpg" else (f' See <a href="{href("horror-games-2027.html", 0)}">every horror game of 2027</a> for countdowns and delays.' if _k == "horror" else (f' See <a href="{href("fighting-games-2027.html", 0)}">every fighting game of 2027</a>.' if _k == "fighting" else (f' For picks to play now, see <a href="{href("games-like-hades.html", 0)}">games like Hades</a>.' if _k == "roguelite" else (f' See <a href="{href("survival-games-2027.html", 0)}">every survival game of 2027</a>, including survival horror and survival RPGs.' if _k == "survival" else ""))))
     _gen_secs += (f'<div class="gen-sec" data-gsec="{_k}"><div class="sec-head"><h2 id="{_k}">What {e(_low)} come out in 2027?</h2><span class="muted">{len(_gen[_k])}</span></div>'
                   f'<p class="muted">{_lead}{_extra}</p><div class="out" style="margin-bottom:26px">{"".join(_genrow(g) for g in _gen[_k])}</div></div>')
 _gchips = ('<div class="chips" role="group" aria-label="Genre" style="margin-bottom:10px"><button class="chip" type="button" data-gen-g="" aria-pressed="true">All genres</button>'
@@ -2521,7 +2562,7 @@ if _gm_line: gen_faq.append(("Which genre has the most games in each month of 20
 gen_faq.append(("What is the next 2027 game in each genre?", "; ".join(f"{_gen_meta[k][0]}: {_gen_next[k]['title']} ({nice_date(_gen_next[k])})" for k in _gen if _gen_next[k]) + "."))
 gen_faq.append(("Which genre has the most 2027 games on Switch 2?", f"{_gen_meta[_gen_top['Switch 2']][0]}, with {sum(1 for g in _gen[_gen_top['Switch 2']] if 'Switch 2' in g['platforms'])} games."))
 page("games-by-genre-2027.html", "Upcoming Games 2027 by Genre: Horror, Shooters, RPGs, Sports | DayOneDrop",
-     f"Every 2027 game by genre: horror, shooters, RPGs, platformers, racing and sims, the next game in each genre, and are there sports games in 2027? Checked {UPDATED}."[:160],
+     f"Every 2027 game by genre: horror, shooters, RPGs, roguelites, survival, fighting, platformers and sims, plus the next game in each genre. Checked {UPDATED}."[:160],
      gen_body, 0, gen_faq, crumbs=[("Home", DOMAIN + "/"), ("All games", canon("games.html")), ("2027 games by genre", canon("games-by-genre-2027.html"))])
 
 
