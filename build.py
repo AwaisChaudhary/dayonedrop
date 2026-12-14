@@ -617,6 +617,30 @@ def pass_card(g, depth):
 # ---------------- HOME ----------------
 BIG_WHY_SLUGS = {"stranger-than-heaven", "forza-horizon-6", "metroid-ravenous", "until-dawn-2", "metro-2039", "tomb-raider-legacy-of-atlantis", "persona-4-revival", "fable", "wo-long-2", "exodus", "final-fantasy-vii-revelation", "lords-of-the-fallen-ii", "spyro-a-realm-beyond", "god-of-war-laufey", "squadron-42", "kingdom-hearts-iv", "kirby-and-the-world-beyond", "pokemon-winds-and-waves", "xenoblade-genesis", "resident-evil-veronica", "dragon-ball-xenoverse-3", "mega-man-dual-override", "bloodstained-the-scarlet-engagement", "marvels-iron-man"}
 featured = [g for g in GAMES if g["page"]]
+# 14 Dec 2026 quality pass: 2027 releases of games you can already play somewhere (facts already 2-source checked in games.json about/facts).
+# kind: "port" = new systems for a game already out; "1.0" = full release after Early Access; "edition" = new edition of a game already out.
+# pc=True when the game is already playable on PC, so the PC page never lists it as "not coming to PC".
+ALREADY_OUT = {
+    "forza-horizon-6": ("port", "Xbox Series X|S and PC since May 2026", True),
+    "007-first-light": ("port", "PS5, Xbox Series X|S and PC", True),
+    "gal-guardians-servants-of-the-dark-switch-2": ("port", "Switch 1, PC and other consoles since March 2025", True),
+    "nitro-kid": ("port", "PC since 2022", True),
+    "wandering-sword": ("port", "PC since 2023", True),
+    "demon-tides": ("port", "PC (Steam) since February 2026", True),
+    "everything-is-crab": ("port", "PC", True),
+    "super-battle-golf": ("port", "PC (Steam)", True),
+    "homura-hime": ("port", "PC since March 2026", True),
+    "hyrule-warriors-age-of-calamity-definitive-edition": ("port", "Switch 1 since 2020", False),
+    "nioh-3-complete-edition": ("edition", "Nioh 3 on PS5 and PC since February 2026", True),
+    "titan-quest-ii": ("1.0", "PC Early Access since August 2025", True),
+    "witchfire": ("1.0", "PC Early Access", True),
+    "windblown": ("1.0", "PC Early Access", True),
+    "no-rest-for-the-wicked": ("1.0", "PC Early Access", True),
+    "into-the-dead-our-darkest-days": ("1.0", "PC Early Access", True),
+    "craftopia": ("1.0", "Steam Early Access since 2020", True),
+}
+ALREADY_OUT = {k: v for k, v in ALREADY_OUT.items() if any(g["slug"] == k for g in GAMES)}
+_AO_KIND = {"port": "New consoles for a game already out", "edition": "New edition of a game already out", "1.0": "Full 1.0 release after Early Access"}
 def _hlink(g):
     return f'<a href="{href("games/" + g["slug"] + ".html", 0)}">{e(g["title"])}</a>' if g["page"] else e(g["title"])
 _h_dated = sorted([g for g in GAMES if g["date"] and g["date"] >= UPDATED], key=lambda g: g["date"])
@@ -659,7 +683,7 @@ _h_wk_delays = [x for x in _h_week if "delay" in x[2]["text"].lower()]
 _h_wk_from = _h_today - datetime.timedelta(days=_h_days)
 _h_wk_lbl = f"{_h_wk_from.day} {MONTHS[_h_wk_from.month - 1][:3]} to {_h_today.day} {MONTHS[_h_today.month - 1][:3]} {_h_today.year}"
 _h_week_html = (f'<div class="sec-head" id="this-week"><h2>What changed on the 2027 release board this week?</h2>'
-    f'<p class="muted">{len(_h_week)} date changes from {e(_h_wk_lbl)}: {len(_h_week) - len(_h_wk_delays)} new dates or windows and {len(_h_wk_delays)} delays. Newest first.</p></div>'
+    f'<p class="muted">{len(_h_week)} date changes from {e(_h_wk_lbl)}: {len(_h_week) - len(_h_wk_delays)} new dates or windows and {len(_h_wk_delays)} delay{"" if len(_h_wk_delays) == 1 else "s"}. Newest first.</p></div>'
     f'<div class="out" style="margin-bottom:12px">'
     + "".join(f'<div class="row"><span><strong>{_hlink(g)}</strong> <span class="muted">· {e(_plat_short(g))}</span><br><span class="muted">{e(h["text"])}</span></span>'
               f'<b class="mono" style="white-space:nowrap">{d.day} {MONTHS[d.month - 1][:3]}</b></div>' for d, g, h in _h_week[:10])
@@ -681,6 +705,20 @@ _h_big_html = (f'<div class="sec-head" style="margin-top:28px"><h2>When do the b
     + '</tbody></table></div>'
     + (f'<p class="muted">Still without an exact date: ' + ", ".join(f'{_hlink(g)} ({e(g["window"])})' for g in _h_big_u) + '. ' if _h_big_u else '<p class="muted">')
     + f'Rank your own top 10 on the <a href="{href("biggest-games-2027.html", 0)}">biggest games of 2027</a> page.</p>')
+_h_ao = sorted([g for g in GAMES if g["slug"] in ALREADY_OUT], key=lambda g: (ALREADY_OUT[g["slug"]][0] == "1.0", g["date"] or "9999", g["title"]))
+_h_ao_port = [g for g in _h_ao if ALREADY_OUT[g["slug"]][0] != "1.0"]
+_h_ao_ea = [g for g in _h_ao if ALREADY_OUT[g["slug"]][0] == "1.0"]
+_h_new_n = len(GAMES) - len(_h_ao)
+_h_new_answer = (f"{_h_new_n} of the {len(GAMES)} games on our 2027 board are brand-new releases (remakes and remasters count as new). "
+                 f"{len(_h_ao_port)} are new console versions or editions of games that are already out, and {len(_h_ao_ea)} are full 1.0 launches of games you can already play in Early Access.")
+_h_new_html = (f'<div class="sec-head" style="margin-top:28px"><h2>Which 2027 releases are brand-new games, and which are already out?</h2>'
+    f'<p class="muted">{e(_h_new_answer)}</p></div>'
+    f'<div style="overflow-x:auto"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+    f'<th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">What is new in 2027</th><th style="text-align:left;padding:6px">Already playable on</th><th style="text-align:left;padding:6px">2027 date</th></tr></thead><tbody>'
+    + "".join(f'<tr><td style="padding:6px">{_hlink(g)}</td><td style="padding:6px">{e(_AO_KIND[ALREADY_OUT[g["slug"]][0]])}: {e(_plat_short(g))}</td>'
+              f'<td style="padding:6px">{e(ALREADY_OUT[g["slug"]][1])}</td><td style="padding:6px;white-space:nowrap">{e(short_date(g).title().lstrip("0") if g["date"] else g["window"])}</td></tr>' for g in _h_ao)
+    + '</tbody></table></div>'
+    + f'<p class="muted">Useful if you only want new games: these {len(_h_ao)} can be skipped if you already own them on another system. PC players: the <a href="{href("platforms/pc.html", 0)}#already">PC 2027 page</a> lists every one you can already play on PC, and <a href="{href("exclusives-2027.html", 0)}">2027 exclusives</a> keeps ports apart from true exclusives.</p>') if _h_ao else ""
 _h_m2 = sorted(range(12), key=lambda i: -_h_mc[i])[:3]
 _h_busy_big = [g for g in _h_big_d if g["month"] == _h_busy + 1]
 _h_last_delay = None
@@ -692,6 +730,8 @@ for _g in GAMES:
 _h_next_big = _h_big_d[0] if _h_big_d else None
 if _h_next_big and _h_next and _h_next_big is not _h_next[0]:
     _h_quick += f" The next big release is {_h_next_big['title']} on {nice_date(_h_next_big)}."
+if _h_ao:
+    _h_quick += f" {_h_new_n} are brand-new games; the other {len(_h_ao)} are console ports, new editions or 1.0 launches of games you can already play."
 _h_section = (f'<section><div class="wrap">'
     f'<div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_h_quick)}</span></div></div>'
     f'<p class="muted" style="margin:0 0 18px">Last checked {e(UPDATED)}</p>'
@@ -701,7 +741,7 @@ _h_section = (f'<section><div class="wrap">'
     + "".join(f'<div class="row"><span><a href="{href("platforms/" + sl + ".html", 0)}">{e(lg)}</a></span><b>{n} games</b></div>' for p, sl, lg, n in _h_plat)
     + f'<div class="row"><span><a href="{href("months/" + MONTH_SLUGS[_h_busy] + ".html", 0) if (_h_busy + 1) in month_pages_list() else href("calendar.html", 0)}">Busiest month: {MONTHS[_h_busy]} 2027</a></span><b>{_h_mc[_h_busy]} games</b></div>'
     + f'<div class="row"><span><a href="{href("delayed-games-2027.html", 0)}">Delayed so far</a></span><b>{len(_h_delayed)} games</b></div>'
-    + '</div></div></div>' + _h_week_html + _h_big_html + '</div></section>')
+    + '</div></div></div>' + _h_week_html + _h_big_html + _h_new_html + '</div></section>')
 _h_related = (f'<section><div class="wrap"><div class="sec-head"><h2>Which tools help me plan 2027?</h2></div><ul>'
     f'<li><a href="{href("biggest-games-2027.html", 0)}">The biggest games of 2027, with a shareable top-10 maker</a></li>'
     f'<li><a href="{href("release-clashes-2027.html", 0)}">Release clash finder: which of my games land the same week?</a></li>'
@@ -746,6 +786,7 @@ home_faq = [
     ("What changed on the 2027 release calendar this week?", (f"{len(_h_week)} date changes from {_h_wk_lbl}, including " + "; ".join(f"{g['title']}: {h['text'].rstrip('.')}" for d, g, h in _h_week[:3]) + ".") if _h_week else "No release dates changed this week."),
     ("Which month of 2027 has the most game releases?", f"{MONTHS[_h_busy]} 2027, with {_h_mc[_h_busy]} games on an exact date, then " + " and ".join(f"{MONTHS[i]} ({_h_mc[i]})" for i in _h_m2[1:]) + "." + (f" The biggest {MONTHS[_h_busy]} launches are " + (", ".join(g["title"] for g in _h_busy_big[:3]) + " and " + _h_busy_big[3]["title"] if len(_h_busy_big) > 3 else ", ".join(g["title"] for g in _h_busy_big)) + "." if _h_busy_big else "")),
     ("Can release dates change?", f"Yes. {len(_h_delayed)} games on our board have been delayed so far, including God of War: Laufey, which moved from 16 February to 20 May 2027." + (f" The latest delay we logged: {_h_last_delay[1]['title']} ({_h_last_delay[0].day} {MONTHS[_h_last_delay[0].month - 1][:3]}), {_h_last_delay[2]['text'][0].lower() + _h_last_delay[2]['text'][1:].rstrip('.')}." if _h_last_delay else "") + " We update the board when publishers announce changes."),
+    *([("How many 2027 games are brand-new and not ports?", _h_new_answer + " Examples: " + ", ".join(f"{g['title']} (already on {ALREADY_OUT[g['slug']][1]})" for g in _h_ao_port[:3]) + ".")] if _h_ao else []),
     ("What time do games unlock?", "Most console games unlock at midnight local time on release day, but some publishers use one worldwide time. We add exact unlock times as soon as publishers share them."),
 ]
 page("index.html", "2027 Game Release Dates: Live Launch Board | DayOneDrop",
@@ -1326,6 +1367,52 @@ def _xbox_extra(games):
     return out
 
 
+def _plat_skip(plat):
+    """2027 games not announced for plat, leaving out games already playable there (14 Dec 2026: FAQ used to count PC ports of PC games)."""
+    return [g for g in GAMES if plat not in g["platforms"] and g["platforms"] and g["slug"] not in PORTS
+            and not (plat == "PC" and ALREADY_OUT.get(g["slug"], ("", "", False))[2])]
+
+
+# PC specs: only official requirements reported by 2+ outlets (14 Dec 2026: Fable via PC Gamer 1/14 Sep 2026, DSOGaming 29 Aug 2026, TechSpot 30 Aug 2026).
+PC_SPECS = [
+    ("fable", "Minimum (Low)", "1080p, 30 fps", "Intel i7-6850K or AMD Ryzen 5 2600", "RTX 2060 / RTX 5050, RX 6600 or Intel Arc A580", "12 GB"),
+    ("fable", "Medium", "1440p 30 fps or 1200p 60 fps", "Intel i5-11600KF or Ryzen 5 5600", "RTX 3060 Ti / RTX 5060 or RX 9060 XT", "16 GB"),
+    ("fable", "High", "1440p, 60 fps", "Intel i7-12700K or Ryzen 7 7700X", "RTX 3080 Ti / RTX 5070, RX 9070 or RX 7900 XT", "16 GB"),
+    ("fable", "Ultra", "4K, 60 fps", "Intel i9-13900K or Ryzen 9 7900X", "RTX 4080 / RTX 5080", "16 GB"),
+]
+PC_SPECS_PENDING = ["stranger-than-heaven", "metro-2039", "tomb-raider-legacy-of-atlantis", "persona-4-revival", "wo-long-2", "exodus"]
+def _pc_specs_html():
+    gs = {g["slug"]: g for g in GAMES}
+    if "fable" not in gs: return "", []
+    rows = "".join(f'<tr><td {_TD}>{e(t)}</td><td {_TD}>{e(r)}</td><td {_TD}>{e(c)}</td><td {_TD}>{e(gp)}</td><td {_TD}>{e(ram)}</td></tr>' for _s, t, r, c, gp, ram in PC_SPECS)
+    pend = [gs[x] for x in PC_SPECS_PENDING if x in gs]
+    html = (f'<div class="sec-head"><h2>What PC specs do the big 2027 games need?</h2></div>'
+            f'<p><strong>Short answer:</strong> {_glink(gs["fable"], 1)} ({e(nice_date(gs["fable"]))}) is the only big 2027 PC game with official requirements so far. '
+            f'An RTX 2060 or RX 6600 with 12 GB of RAM runs it at 1080p and 30 fps, an SSD is required (PC Gamer lists 135 GB), and Xbox says the targets are without upscaling (DLSS, FSR and XeSS are supported).</p>'
+            f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.9rem">'
+            f'<thead><tr><th {_TH}>Fable tier</th><th {_TH}>Target</th><th {_TH}>CPU</th><th {_TH}>Graphics card</th><th {_TH}>RAM</th></tr></thead><tbody>{rows}</tbody></table></div>'
+            f'<p class="muted">Source: Playground Games / Xbox (Fable FAQ), as reported by PC Gamer and DSOGaming. Requirements can still change before launch.</p>'
+            + (f'<p>Not published yet: ' + ", ".join(_glink(g, 1) for g in pend) + '. Publishers usually post PC specs on the Steam page or their blog a few weeks before launch. We add each table here when it is official.</p>' if pend else ''))
+    faqs = [("What PC do I need for Fable?", "Officially, at least an Intel i7-6850K or Ryzen 5 2600, an RTX 2060 / RTX 5050, RX 6600 or Arc A580, 12 GB of RAM and an SSD for 1080p at 30 fps. "
+             "For 1440p at 60 fps, Playground lists an i7-12700K or Ryzen 7 7700X with an RTX 3080 Ti / RTX 5070 or RX 9070, and 16 GB of RAM."),
+            ("Are PC system requirements out for Metro 2039 and Persona 4 Revival?", "Not yet. Neither 4A Games nor Atlus has published official PC specs yet. Persona 4 Revival will use Denuvo anti-tamper on PC.")]
+    return html, faqs
+
+
+def _pc_already_html():
+    ea = [g for g in GAMES if ALREADY_OUT.get(g["slug"], ("",))[0] == "1.0"]
+    po = [g for g in GAMES if ALREADY_OUT.get(g["slug"], ("", "", False))[2] and ALREADY_OUT[g["slug"]][0] != "1.0" and "PC" not in g["platforms"]]
+    if not (ea or po): return "", []
+    r = lambda g: (f'<div class="row"><span><strong>{_glink(g, 1)}</strong><br><span class="muted">Already on {e(ALREADY_OUT[g["slug"]][1])}'
+                   f'{"" if "PC" in g["platforms"] else "; 2027 brings " + e(", ".join(g["platforms"]))}</span></span><b>{e(nice_date(g))}</b></div>')
+    html = (f'<div class="sec-head" id="already"><h2>Which 2027 games can I already play on PC?</h2><span class="muted">{len(ea) + len(po)}</span></div>'
+            f'<p class="muted">{len(ea)} games get their full 1.0 release in 2027 but are already playable in Early Access, and {len(po)} 2027 console releases are games that are already out on PC. Buying in Early Access usually includes the 1.0 version.</p>'
+            + (f'<h3 style="margin:14px 0 8px">In Early Access now, 1.0 in 2027</h3><div class="out" style="margin-bottom:12px">{"".join(r(g) for g in ea)}</div>' if ea else '')
+            + (f'<h3 style="margin:14px 0 8px">Already out on PC, new on consoles in 2027</h3><div class="out" style="margin-bottom:28px">{"".join(r(g) for g in po)}</div>' if po else ''))
+    faqs = [("Which 2027 PC games can I play early in Early Access?", ", ".join(g["title"] for g in ea) + " are already playable in Early Access on PC and get their full 1.0 release in 2027.")] if ea else []
+    return html, faqs
+
+
 def _plat_extra(plat, long, games, excl):
     """Question-style summary blocks for a platform page (refresh 23 Nov 2026)."""
     out = ""
@@ -1352,6 +1439,7 @@ def _plat_extra(plat, long, games, excl):
                     f'<p class="muted">2027 games that Microsoft or the publisher confirmed for Game Pass and that are also coming to PC. PC Game Pass and Game Pass Ultimate get new Game Pass games on day one.</p>'
                     f'<div class="out" style="margin-bottom:12px">{"".join(plat_row(g, 1, plat) for g in _pgp)}</div>'
                     f'<p class="muted" style="margin-bottom:28px">Plans and prices: <a href="{href("game-pass-2027.html", 1)}">every 2027 game on Game Pass</a>.</p>')
+        out += _pc_specs_html()[0] + _pc_already_html()[0]
         out += (f'<div class="sec-head"><h2>When is the next Steam sale?</h2></div>'
                 f'<p>The Steam Winter Sale 2026 runs 17 December 2026 to 4 January 2027, then the Spring Sale is 18 to 25 March and the Summer Sale 24 June to 8 July 2027. See <a href="{href("steam-sale-dates.html", 1)}">every Steam sale date</a> with a live countdown and the 2027 PC games that launch during a sale.</p>')
     if plat == "Switch 2" and datetime.date.today() <= datetime.date(2026, 12, 5):  # time-limited (DEMAND R1 'switch 2 games black friday deals'); drops out after 5 Dec
@@ -1362,7 +1450,7 @@ def _plat_extra(plat, long, games, excl):
     if plat == "Switch 2":
         out += (f'<div class="sec-head"><h2>When is the next Nintendo Direct?</h2></div>'
                 f'<p>Nintendo has not announced it yet; the last full Direct was on 9 September 2026. See <a href="{href("nintendo-direct.html", 1)}">Nintendo Direct</a> for every 2026 show and the Switch 2 games still waiting for a date.</p>')
-    skip = [g for g in GAMES if plat not in g["platforms"] and g["platforms"] and g["slug"] not in PORTS]
+    skip = _plat_skip(plat)
     big_skip = [g for g in skip if g["slug"] in BIG_WHY_SLUGS]
     show = (big_skip or skip)[:8]
     if show:
@@ -1513,6 +1601,7 @@ for plat, slug, long in PLAT_PAGES:
                if excl else f'. None of them are {e(long)} exclusives right now.')
             + (f' {len(_soon)} {e(long)} games launch in the next 60 days.' if _soon else '')
             + (f' {sum(1 for g in games if g["slug"] in GP_TRACKED_ALL)} are confirmed for Game Pass, and most games from Xbox\'s own studios also come to PS5.' if plat == "Xbox Series X|S" else '')
+            + (f' Fable is the only big one with official PC specs so far (RTX 2060 or RX 6600 for 1080p at 30 fps), and {sum(1 for g in games if ALREADY_OUT.get(g["slug"], ("",))[0] == "1.0")} are already playable in Early Access.' if plat == "PC" and any(g["slug"] == "fable" for g in games) else '')
             + (f' The next big {e(long)} release is {_glink(_nbig, 1)} on {e(nice_date(_nbig))} ({(datetime.date.fromisoformat(_nbig["date"]) - datetime.date.fromisoformat(UPDATED)).days} days).' if _nbig else '')
             + f'</span></div></div>'
             + _plat_glance(plat, long, games) + _plat_big(plat, long, games) + _soon_html + _pf_tool(plat, long, games)
@@ -1537,7 +1626,7 @@ for plat, slug, long in PLAT_PAGES:
         ex = ", ".join(g["title"] for g in excl) + (" is" if len(excl) == 1 else " are") + f" only confirmed for {long} so far."
     else:
         ex = f"None of the 2027 games we track are {long} exclusives right now."
-    skip = [g for g in GAMES if plat not in g["platforms"] and g["platforms"]]
+    skip = _plat_skip(plat)
     faqs = [
         (f"How many {long} games are coming in 2027?", f"We track {len(games)} confirmed {long} games for 2027 so far. This list grows as publishers announce dates and platforms."),
         (f"What is the next big {long} game in 2027?", (f"{first['title']} is the first dated {long} game on our list, launching {nice_date(first)}." if first else "No exact dates are confirmed yet.")),
@@ -1547,11 +1636,13 @@ for plat, slug, long in PLAT_PAGES:
         *([(f"What is the next big {long} release?", f"{_nbig['title']} on {nice_date(_nbig)}, from our biggest-games-of-2027 picks.")] if _nbig else []),
         (f"How many {long} games come out in the next 60 days?", f"{len(_soon)} dated {long} games launch in the 60 days from {UPDATED}" + (f", starting with {_soon[0][1]['title']} on {nice_date(_soon[0][1])}." if _soon else ".")),
         *_more_faqs,
+        *((_pc_specs_html()[1] + _pc_already_html()[1]) if plat == "PC" else []),
         *(list(_xbox_faqs) if plat == "Xbox Series X|S" else []),
         (f"Which 2027 games are not coming to {long}?", (f"{len(skip)} tracked games are not announced for {long}, including " + ", ".join(g["title"] for g in skip[:5]) + ". See our 2027 console exclusives page for the full list.") if skip else f"Every 2027 game we track is announced for {long}."),
     ]
     page(f, f"{long} Game Release Dates 2027: All {len(games)} Games | DayOneDrop",
-         f"All {len(games)} upcoming {long} games and new releases in 2027, month by month: exact release dates, exclusives, delays and countdowns. Updated {UPDATED}."[:160],
+         (f"All {len(games)} PC games of 2027 by release date: PC-only games, Early Access games you can play now, Fable PC specs, delays and countdowns. Updated {UPDATED}." if plat == "PC" else
+          f"All {len(games)} upcoming {long} games and new releases in 2027, month by month: exact release dates, exclusives, delays and countdowns. Updated {UPDATED}.")[:160],
          body, 1, faqs, crumbs=[("Home", DOMAIN + "/"), ("All games", canon("games.html")), (long + " games 2027", canon(f))])
 
 # ---------------- MONTH PAGES ----------------
