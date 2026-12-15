@@ -615,7 +615,7 @@ def pass_card(g, depth):
 
 
 # ---------------- HOME ----------------
-BIG_WHY_SLUGS = {"stranger-than-heaven", "forza-horizon-6", "metroid-ravenous", "until-dawn-2", "metro-2039", "tomb-raider-legacy-of-atlantis", "persona-4-revival", "fable", "wo-long-2", "exodus", "final-fantasy-vii-revelation", "lords-of-the-fallen-ii", "spyro-a-realm-beyond", "god-of-war-laufey", "squadron-42", "kingdom-hearts-iv", "kirby-and-the-world-beyond", "pokemon-winds-and-waves", "xenoblade-genesis", "resident-evil-veronica", "dragon-ball-xenoverse-3", "mega-man-dual-override", "bloodstained-the-scarlet-engagement", "marvels-iron-man"}
+BIG_WHY_SLUGS = {"stranger-than-heaven", "forza-horizon-6", "metroid-ravenous", "until-dawn-2", "metro-2039", "tomb-raider-legacy-of-atlantis", "persona-4-revival", "fable", "wo-long-2", "exodus", "final-fantasy-vii-revelation", "lords-of-the-fallen-ii", "spyro-a-realm-beyond", "god-of-war-laufey", "squadron-42", "kingdom-hearts-iv", "kirby-and-the-world-beyond", "pokemon-winds-and-waves", "xenoblade-genesis", "resident-evil-veronica", "dragon-ball-xenoverse-3", "mega-man-dual-override", "bloodstained-the-scarlet-engagement", "marvels-iron-man", "the-duskbloods", "judas", "armored-core-prisoners-vigil", "injustice-3"}
 featured = [g for g in GAMES if g["page"]]
 # 14 Dec 2026 quality pass: 2027 releases of games you can already play somewhere (facts already 2-source checked in games.json about/facts).
 # kind: "port" = new systems for a game already out; "1.0" = full release after Early Access; "edition" = new edition of a game already out.
@@ -1133,6 +1133,11 @@ BIG_WHY = {
     "bloodstained-the-scarlet-engagement": "Koji Igarashi's Bloodstained prequel with two swappable heroes, delayed from 2026. PS5, Xbox and PC.",
     # 8 Dec 2026: first trailer 3 Dec, 2027 window (EA press release, Game Informer, Gamereactor, God is a Geek)
     "marvels-iron-man": "EA and Motive's single-player Iron Man game (the Dead Space remake team), finally shown on 3 December 2026 after four years. PS5, Xbox and PC.",
+    # 15 Dec 2026 recovery pass: Game Awards 2026 reveals/dates, each already 2-source checked in games.json
+    "the-duskbloods": "FromSoftware's first Switch 2 game, an 8-player online PvPvE action game directed by Hidetaka Miyazaki. Switch 2 only.",
+    "judas": "A story-driven single-player shooter from Ghost Story Games, the studio led by BioShock creator Ken Levine, shown at The Game Awards 2026 with a 2027 window.",
+    "armored-core-prisoners-vigil": "A new Armored Core from FromSoftware and Bandai Namco, with online co-op and cross-play, revealed at The Game Awards 2026.",
+    "injustice-3": "NetherRealm's DC fighting game sequel, revealed and dated at The Game Awards 2026, with a pre-order beta in March 2027.",
 }
 # 2027 versions of games already out elsewhere: single-platform in our data but NOT exclusives (checked 22 Nov 2026).
 PORTS = {"forza-horizon-6": "Already out on Xbox Series X|S and PC since May 2026. This is the PS5 version.",
@@ -1413,6 +1418,38 @@ def _pc_already_html():
     return html, faqs
 
 
+# Switch 2 boxed formats and prices for 2027 games (15 Dec 2026 recovery pass; each line 2+ sources, see games.json facts):
+# (slug, format, note, US price)
+SW2_CARTS = [
+    ("metroid-ravenous", "", "Nintendo has not confirmed the boxed format yet", "$59.99 digital, $69.99 physical"),
+    ("muramasa-revenant-blades", "split", "Full game on the cartridge in North America only; Game-Key Card in Europe and Japan", "$59.99"),
+    ("eternal-anima", "cart", "Full game on the cartridge in North America", "$59.99"),
+    ("kirby-and-the-world-beyond", "key", "Published by Nintendo; a matching pink Joy-Con 2 set launches alongside", "Not announced"),
+    ("the-duskbloods", "key", "Standard and Collector's Edition both use a Game-Key Card", "$69.99"),
+    ("007-first-light", "key", "Deluxe Edition with four gadgets and four outfits", "$69.99 (Deluxe)"),
+    ("final-fantasy-vii-revelation", "key", "Same format as the first two parts of the remake trilogy on Switch 2", "Not in our sources yet"),
+]
+_SW2_LAB = {"key": "Game-Key Card (download needed)", "cart": "Full game on the cartridge", "split": "Depends on region", "": "Not confirmed yet"}
+def _sw2_carts():
+    gs = {g["slug"]: g for g in GAMES}
+    rows = [(gs[s], f, n, pr) for s, f, n, pr in SW2_CARTS if s in gs and "Switch 2" in gs[s]["platforms"]]
+    rows.sort(key=lambda r: r[0]["date"] or "9999")
+    nk = sum(1 for r in rows if r[1] == "key"); nc = sum(1 for r in rows if r[1] in ("cart", "split"))
+    html = (f'<div class="sec-head" id="game-key-cards"><h2>Which 2027 Switch 2 games are Game-Key Cards?</h2><span class="muted">{len(rows)} checked</span></div>'
+            f'<p><strong>Short answer:</strong> of the big 2027 Switch 2 boxed releases with a confirmed format, {nk} are Game-Key Cards (the box holds a key and the game downloads, so you need internet and storage space): '
+            + ", ".join(_glink(r[0], 1) for r in rows if r[1] == "key") +
+            f'. {nc} have the full game on the cartridge, but only in North America. Nintendo has not said which format Metroid Ravenous uses.</p>'
+            f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.9rem">'
+            f'<thead><tr><th {_TH}>Game</th><th {_TH}>Out</th><th {_TH}>Boxed copy</th><th {_TH}>US price</th></tr></thead><tbody>'
+            + "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(n)}</span></td><td {_TD}>{e(nice_date(g))}</td><td {_TD}>{e(_SW2_LAB[f])}</td><td {_TD}>{e(pr)}</td></tr>' for g, f, n, pr in rows)
+            + '</tbody></table></div>'
+            f'<p class="muted" style="margin-bottom:28px">Each format is confirmed by the publisher or at least two of Nintendo Life, GamesRadar, RPG Site, Gaming Age, Nintendo Everything and other trusted outlets. Like a normal cartridge, a Game-Key Card has to be in the console to play, but it needs a download the first time. Not listed means not confirmed yet.</p>')
+    faqs = [("Which 2027 Switch 2 games are Game-Key Cards?", ", ".join(r[0]["title"] for r in rows if r[1] == "key") + " are confirmed Game-Key Cards on Switch 2, so the box only holds a key and the game downloads."),
+            ("Which 2027 Switch 2 games have the full game on the cartridge?", "So far only in North America: " + ", ".join(r[0]["title"] for r in rows if r[1] in ("cart", "split")) + ". In Europe and Japan, Muramasa: Revenant Blades is a Game-Key Card."),
+            ("Is Metroid Ravenous a Game-Key Card?", "Nintendo has not said. It costs $59.99 digital and $69.99 physical in the US, and the $119.99 Special Edition includes the physical game, a SteelBook and a Samus amiibo.")]
+    return html, faqs
+
+
 def _plat_extra(plat, long, games, excl):
     """Question-style summary blocks for a platform page (refresh 23 Nov 2026)."""
     out = ""
@@ -1448,8 +1485,8 @@ def _plat_extra(plat, long, games, excl):
                 f'In the UK and Europe the main eShop sale ends on 29 November at 23:59, with a second batch of games on sale until 2 December. Discounts vary by game and change daily, so check the eShop. '
                 f'See <a href="{href("black-friday-game-sales-2026.html", 1)}">Black Friday 2026 game sales</a> for live "ends in" timers.</p>')
     if plat == "Switch 2":
-        out += (f'<div class="sec-head"><h2>When is the next Nintendo Direct?</h2></div>'
-                f'<p>Nintendo has not announced it yet; the last full Direct was on 9 September 2026. See <a href="{href("nintendo-direct.html", 1)}">Nintendo Direct</a> for every 2026 show and the Switch 2 games still waiting for a date.</p>')
+        out += (_sw2_carts()[0] + f'<div class="sec-head"><h2>When is the next Nintendo Direct?</h2></div>'
+                f'<p>Nintendo has not announced it yet; the last full Direct was on 9 September 2026, and none had been announced when we checked on {e(UPDATED)}. See <a href="{href("nintendo-direct.html", 1)}">Nintendo Direct</a> for every 2026 show and the Switch 2 games still waiting for a date.</p>')
     skip = _plat_skip(plat)
     big_skip = [g for g in skip if g["slug"] in BIG_WHY_SLUGS]
     show = (big_skip or skip)[:8]
@@ -1526,6 +1563,7 @@ def _plat_more(plat, long, games):
                 f'We add new PS5 dates here as soon as they are announced.</p>')
         faqs.append(("When is the next State of Play in 2027?", "Sony has not announced it. The last full State of Play aired on 3 September 2026, and in 2026 the shows ran in February, June, August (a Phantom Blade Zero special) and September."))
     if plat == "Switch 2":
+        faqs.extend(_sw2_carts()[1])
         faqs.append(("When is the next Nintendo Direct?", "Nintendo has not announced one. The last full Nintendo Direct aired on 9 September 2026 and revealed Metroid Ravenous for 28 January 2027. Nintendo usually announces a Direct only a day or two before it airs."))
     return out, faqs
 
@@ -1602,6 +1640,7 @@ for plat, slug, long in PLAT_PAGES:
             + (f' {len(_soon)} {e(long)} games launch in the next 60 days.' if _soon else '')
             + (f' {sum(1 for g in games if g["slug"] in GP_TRACKED_ALL)} are confirmed for Game Pass, and most games from Xbox\'s own studios also come to PS5.' if plat == "Xbox Series X|S" else '')
             + (f' Fable is the only big one with official PC specs so far (RTX 2060 or RX 6600 for 1080p at 30 fps), and {sum(1 for g in games if ALREADY_OUT.get(g["slug"], ("",))[0] == "1.0")} are already playable in Early Access.' if plat == "PC" and any(g["slug"] == "fable" for g in games) else '')
+            + (f' Boxed copies of ' + (lambda xs: ', '.join(xs[:-1]) + ' and ' + xs[-1])([g["title"] for g in sorted([x for x in GAMES if x["slug"] in {c[0] for c in SW2_CARTS if c[1] == "key"}], key=lambda x: x["date"] or "9999")]) + ' are Game-Key Cards (download needed); <a href="#game-key-cards">see which have the full game on the cartridge</a>.' if plat == "Switch 2" else '')
             + (f' The next big {e(long)} release is {_glink(_nbig, 1)} on {e(nice_date(_nbig))} ({(datetime.date.fromisoformat(_nbig["date"]) - datetime.date.fromisoformat(UPDATED)).days} days).' if _nbig else '')
             + f'</span></div></div>'
             + _plat_glance(plat, long, games) + _plat_big(plat, long, games) + _soon_html + _pf_tool(plat, long, games)
@@ -4119,7 +4158,8 @@ _bg_quick = ((f"{len(_bg)} big games are confirmed for 2027. The first is {_bg_n
               + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _bg_up[1:5]) + ". ") if _bg_next else f"{len(_bg)} big games are confirmed for 2027. ") \
     + f"{_bg_q1} of them land in January to March, the most crowded stretch, and {len(_bg_open)} still have only a season or year, including " \
     + (lambda xs: ", ".join(xs[:-1]) + " and " + xs[-1] if len(xs) > 1 else "".join(xs))([g["title"] for g in _bg_open if g["slug"] in ("pokemon-winds-and-waves", "resident-evil-veronica", "marvels-iron-man")]) + "." \
-    + (" Four of them are up for Most Anticipated Game at The Game Awards on 10 December 2026." if _bg_tga_live else "")
+    + (" Four of them are up for Most Anticipated Game at The Game Awards on 10 December 2026." if _bg_tga_live else "") \
+    + ("" if _bg_tga_live else " The Game Awards 2026 dated The Duskbloods (18 March), Spyro (2 April), Injustice 3 (27 April) and Lords of the Fallen II (29 April); Most Anticipated went to The Witcher 4, a 2028 game.")
 # Upcoming dated events for the big games (each from the publisher or 2+ outlets; already in games.json facts). Passed events drop off.
 _BG_EVENTS = [
     ("2026-12-10", None, f'<a href="{href("game-awards-2026.html", 0)}">The Game Awards 2026</a>: Fable, Final Fantasy VII Revelation, God of War Laufey and Resident Evil Veronica are up for Most Anticipated Game. Big shows like this are where new dates usually appear.'),
@@ -4152,6 +4192,28 @@ _bg_tga_html = (f'<div class="sec-head"><h2>Which 2027 games are up for Most Ant
     f'<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row"><span>{_gname(g)}<br><span class="muted">{e(", ".join(g["platforms"]))}</span></span><b>{e(nice_date(g))}</b></div>' for g in _bg_tga)
     + f'<div class="row"><span>The Witcher 4<br><span class="muted">{e(TGA_EXTRA["the-witcher-4"]["note"])}</span></span><b>2028</b></div></div>'
     f'<p class="muted" style="margin-bottom:28px">The winner is named on 10 December 2026. See every nominee and pick your winner on our <a href="{href("game-awards-2026.html", 0)}">Game Awards 2026 page</a>.</p>')
+# --- 15 Dec 2026 recovery pass: post-show Game Awards block + price table (facts from games.json, each 2-source checked) ---
+_bg_tga_chg = [(g, h) for g in _bg for h in (g.get("history") or []) if _h_hd(h.get("when", "")) == datetime.date(2026, 12, 10) and "Game Awards" in h["text"]]
+_bg_tga_post = (f'<div class="sec-head"><h2>What did The Game Awards 2026 change for the biggest 2027 games?</h2><span class="muted">{len(_bg_tga_chg)} games</span></div>'
+    f'<p><strong>Short answer:</strong> none of the four 2027 nominees won Most Anticipated Game: the award went to The Witcher 4, which is aiming for 2028 (CGMagazine, SVG and NPR winners lists). '
+    f'The show still moved our list: {sum(1 for g, h in _bg_tga_chg if g["date"])} big games now have an exact day, and new FromSoftware, Ghost Story and NetherRealm games joined the picks.</p>'
+    f'<div class="out" style="margin-bottom:28px">' + "".join(f'<div class="row"><span><strong>{_gname(g)}</strong><br><span class="muted">{e(h["text"])}</span></span><b>{e(nice_date(g))}</b></div>' for g, h in _bg_tga_chg) + '</div>') if _bg_tga_chg else ""
+# (slug, edition prices) - only prices already in games.json facts with 2+ sources
+_BG_PRICES = [("forza-horizon-6", "PS5: Standard $69.99, Deluxe $99.99, Premium $119.99 (Premium plays 5 days early)"),
+              ("metroid-ravenous", "$59.99 digital, $69.99 physical, $119.99 Special Edition (it sold out within hours of pre-orders opening)"),
+              ("until-dawn-2", "Standard $49.99 / £44.99, Digital Deluxe $59.99 / £49.99"),
+              ("the-duskbloods", "$69.99 (Game-Key Card or digital), $79.99 Digital Deluxe, $189.99 Collector's Edition")]
+_bg_priced = [(_gbs[s], t) for s, t in _BG_PRICES if s in BIG_WHY_SLUGS and s in _gbs]
+_bg_preo = [g for g in _bg if g["slug"] not in dict(_BG_PRICES) and any("pre-order" in f.lower() and "no price" not in f.lower() for f in (g.get("facts") or []))]
+_bg_noprice = [g for g in _bg if g["slug"] not in dict(_BG_PRICES) and g not in _bg_preo]
+_bg_price_html = (f'<div class="sec-head"><h2>How much do the biggest 2027 games cost?</h2><span class="muted">{len(_bg_priced)} priced</span></div>'
+    f'<p><strong>Short answer:</strong> standard editions of the big 2027 games priced so far cost $49.99 to $69.99: Until Dawn 2 is the cheapest at $49.99, Metroid Ravenous is $59.99 digital, and Forza Horizon 6 on PS5 and The Duskbloods are $69.99. '
+    f'{len(_bg_priced)} of our {len(_bg)} picks have a confirmed price, {len(_bg_preo)} more take pre-orders, and {len(_bg_noprice)} have no price yet.</p>'
+    f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Game</th><th {_TH}>Out</th><th {_TH}>US price by edition</th></tr></thead><tbody>'
+    + "".join(f'<tr><td {_TD}>{_gname(g)}</td><td {_TD}>{e(nice_date(g))}</td><td {_TD}>{e(t)}</td></tr>' for g, t in _bg_priced)
+    + '</tbody></table></div>'
+    + (f'<p>Pre-orders open, price at the store: ' + ", ".join(_gname(g) for g in _bg_preo) + '.</p>' if _bg_preo else '')
+    + f'<p class="muted" style="margin-bottom:28px">Prices from the publishers\' stores as reported by at least two outlets; each game page has the full edition breakdown. We add a price here when it is confirmed.</p>')
 # Gap table + month counts (quality pass 1 Dec 2026)
 _bg_gap_rows = ""
 _bg_tight = []
@@ -4187,7 +4249,7 @@ bg_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Biggest
            f'<p class="lead">The 2027 games from the biggest series and studios, in release order, with the date, the consoles and one line on why each one matters. Filter by your console, see what is coming up next, then make your own top list and share it.</p>'
            f'<p class="muted" style="margin:0">Last checked {e(UPDATED)} · dates confirmed by publishers or two trusted outlets · our picks, not a sales forecast</p></div></header>'
            f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_bg_quick)}</span></div></div>'
-           f'<div class="sec-head"><h2>When do the biggest games of 2027 come out?</h2><span class="muted">{len(_bg_dated)} dated · {len(_bg_open)} season or year only</span></div>{_bg_chips}<div id="bg-list">{_bg_secs}</div>{_bg_ev_html}{_bg_chg_html}{_bg_tga_html if _bg_tga_live else ""}{_bg_plan}</div></section>'
+           f'<div class="sec-head"><h2>When do the biggest games of 2027 come out?</h2><span class="muted">{len(_bg_dated)} dated · {len(_bg_open)} season or year only</span></div>{_bg_chips}<div id="bg-list">{_bg_secs}</div>{_bg_ev_html}{_bg_tga_html if _bg_tga_live else _bg_tga_post}{_bg_price_html}{_bg_chg_html}{_bg_plan}</div></section>'
            + AD.format("big-mid") +
            f'<section><div class="wrap">{_bg_tool}</div></section>'
            f'<section><div class="wrap">'
@@ -4215,11 +4277,13 @@ bg_faq = [
     ("Which month has the most big games in 2027?", _bg_bm_txt + " " + " ".join(f"{MONTHS[m - 1]}: " + ", ".join(g["title"] for g in _bg_mc[m]) + "." for m in _bg_top)),
     ("When does Persona 4 Revival come out on Switch 2?", "On 20 May 2027. PS5, Xbox Series X|S and PC get it first, on 18 February 2027."),
     ("When does Pokémon Winds and Waves come out?", "Sometime in 2027 on Switch 2. No month or exact date has been announced yet."),
-    ("Which 2027 games are nominated for Most Anticipated Game at The Game Awards 2026?", "Fable, Final Fantasy VII Revelation, God of War Laufey and Resident Evil Veronica. The fifth nominee, The Witcher 4, is targeting 2028. The winner " + ("is named on 10 December 2026." if _bg_tga_live else "was named on 10 December 2026; see our Game Awards 2026 page.")),
+    ("Which 2027 games are nominated for Most Anticipated Game at The Game Awards 2026?", "Fable, Final Fantasy VII Revelation, God of War Laufey and Resident Evil Veronica. The fifth nominee, The Witcher 4, is targeting 2028. The winner " + ("is named on 10 December 2026." if _bg_tga_live else "was The Witcher 4, so none of the 2027 nominees won.")),
+    ("How much do the biggest 2027 games cost?", "Standard editions priced so far cost $49.99 to $69.99. Confirmed: " + "; ".join(f"{g['title']}: {t}" for g, t in _bg_priced) + ". The others have no confirmed price yet."),
+    ("What is FromSoftware releasing in 2027?", "Two games: The Duskbloods, an 8-player online action game only on Switch 2, out 18 March 2027 at $69.99, and Armored Core: Prisoner's Vigil, made with Bandai Namco for PS5, Xbox Series X|S and PC, due in 2027 with no exact date yet."),
     ("When does Resident Evil Veronica come out?", "Fall 2027 on PS5, Xbox Series X|S, PC and Switch 2, Capcom confirmed at The Game Awards 2026. No exact date yet."),
 ]
 page("biggest-games-2027.html", f"The Biggest Games of 2027: Dates and Consoles ({len(_bg)} Games) | DayOneDrop"[:90],
-     f"The {len(_bg)} biggest games of 2027 in release order: Fable, FF VII Revelation, God of War Laufey, Marvel's Iron Man and more. Filter by console, share a top 10."[:160],
+     f"The {len(_bg)} biggest games of 2027 in release order, with prices: Fable, The Duskbloods, FF VII Revelation, God of War Laufey and more. Filter by console."[:160],
      bg_body, 0, bg_faq, crumbs=[("Home", DOMAIN + "/"), ("All games", canon("games.html")), ("Biggest games of 2027", canon("biggest-games-2027.html"))],
      extra_ld={"@context": "https://schema.org", "@type": "ItemList", "name": "The biggest games of 2027",
                "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": g["title"] + " (" + nice_date(g) + ")"} for i, g in enumerate(_bg)]})
