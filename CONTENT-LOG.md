@@ -1155,3 +1155,6 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 - THIN PAGES: none pruned (sitemap 39; today's audit: every indexable page 400+ words except /about and /privacy, excluded by rule).
 - Checks: node --check OK; preview + live build (sitemap 39); seo_audit: only the known webcal:// flag; Playwright 1280/390 on biggest-games-2027 (Switch 2 chip: 15 of 28), platforms/switch-2 (Only on Switch 2: 6), platforms/ps5, index: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/biggest-games-2027 https://getdayonedrop.com/platforms/switch-2 https://getdayonedrop.com/platforms/ps5 https://getdayonedrop.com/platforms/xbox-series https://getdayonedrop.com/platforms/pc https://getdayonedrop.com/
+
+## 17 Dec 2026: AdSense trust pages (same fix as NeonCoast 15 Dec)
+About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudhary, ZAWN). New contact.html and terms.html. privacy.html rewritten (cookies, AdSense third-party vendor wording, aboutads.info opt-out, EEA consent, children, rights); removed the "As an Amazon Associate" line (no Associates account confirmed). Contact email now hello@zawntechnologies.com. Footer: About, Contact, Privacy, Terms. Sitemap 39 -> 41.
