@@ -40,9 +40,8 @@ def href(page, depth):
     """Link to another page. Live: clean absolute URLs. Preview: relative .html files."""
     if PREVIEW:
         return ("../" * depth) + page
-    if page == "index.html":
-        return "/"
-    return "/" + page[:-5]
+    page, hsh, frag = page.partition("#")  # keep #fragments: "a.html#b" -> "/a#b"
+    return ("/" if page == "index.html" else "/" + page[:-5]) + hsh + frag
 
 
 def canon(page):
@@ -214,7 +213,7 @@ def signup(file):
 <input id="nl-email" type="email" name="email_address" required placeholder="Your email address" autocomplete="email">
 <button type="submit">Send my calendar</button>
 </form>
-<p class="nl-fine">Free. No spam, unsubscribe in one click. See our <a href="/privacy.html">privacy policy</a>.</p>
+<p class="nl-fine">Free. No spam, unsubscribe in one click. See our <a href="/privacy">privacy policy</a>.</p>
 </div></div></section>"""
 NL_THANKS = """<section><div class="wrap nl-done"><h1>Check your inbox</h1>
 <p>We've just emailed you a confirmation link. Tap the button in that email and your 2027 game release calendar opens straight away.</p>
@@ -4497,7 +4496,7 @@ page("privacy.html", "Privacy Policy | DayOneDrop", "DayOneDrop privacy policy: 
 <h2>Your rights</h2><p>You can ask us to see, correct or delete any personal information we hold about you (in practice, an email address). Depending on where you live, for example under the GDPR or California law, you may have further rights; contact us and we will help.</p>
 <h2>Changes to this policy</h2><p>If we change this policy, we update the date at the top of this page.</p>
 <h2>Contact</h2><p>Email <a href="mailto:hello@zawntechnologies.com?subject=DayOneDrop%20privacy">hello@zawntechnologies.com</a> or see our <a href="{href("contact.html", 0)}">contact page</a>.</p></div></section>''')
-page("contact.html", "Contact DayOneDrop", "How to contact DayOneDrop: report a wrong release date, suggest a game to track, or ask about the site. Run by ZAWN Technologies, Lahore.",
+page("contact.html", "Contact DayOneDrop: Corrections and Game Tips", "How to contact DayOneDrop: report a wrong release date, suggest a game to track, or ask about the site. Run by ZAWN Technologies, Lahore.",
      f'''<section><div class="wrap" style="max-width:760px"><h1>Contact DayOneDrop</h1>
 <p class="lead">The fastest way to reach us is email: <a href="mailto:hello@zawntechnologies.com?subject=DayOneDrop">hello@zawntechnologies.com</a>. A person reads every message, usually within two working days.</p>
 <h2>What to write to us about</h2><ul>
@@ -9369,7 +9368,7 @@ _ap_n = sum(len(v) for v in _ap.values())
 ap_body = (f'<section><div class="wrap"><h1>All DayOneDrop pages, A to Z</h1><p class="lead">{_ap_n} release calendars, trackers and lists in one place. Type to filter.</p>'
     '<p><label class="sr-only" for="ag-q">Filter pages</label><input id="ag-q" class="ag-q" type="search" placeholder="Filter, e.g. PS5, March, horror" autocomplete="off"></p>'
     '<nav class="ag-jump" aria-label="Sections">' + "".join(f'<a href="#ag-{i}">{html.escape(g)} ({len(_ap[g])})</a>' for i, g in enumerate(_ap_order) if _ap.get(g)) + '</nav>'
-    + "".join(f'<h2 id="ag-{i}" class="ag-h">{html.escape(g)}</h2><ul class="ag-list">' + "".join(f'<li><a href="{f}">{n}</a></li>' for f, n in (_ap[g].items() if g in ("By month", "By console") else sorted(_ap[g].items(), key=lambda x: x[1].lower()))) + '</ul>' for i, g in enumerate(_ap_order) if _ap.get(g))
+    + "".join(f'<h2 id="ag-{i}" class="ag-h">{html.escape(g)}</h2><ul class="ag-list">' + "".join(f'<li><a href="{f if f.startswith("/") else href(f, 0)}">{n}</a></li>' for f, n in (_ap[g].items() if g in ("By month", "By console") else sorted(_ap[g].items(), key=lambda x: x[1].lower()))) + '</ul>' for i, g in enumerate(_ap_order) if _ap.get(g))
     + '<p class="ag-none" hidden>No page matches that. Try a shorter word.</p></div></section>'
     '<script>(function(){var q=document.getElementById("ag-q");if(!q)return;q.addEventListener("input",function(){var v=q.value.trim().toLowerCase(),any=0;document.querySelectorAll(".ag-list").forEach(function(ul){var n=0;ul.querySelectorAll("li").forEach(function(li){var s=!v||li.textContent.toLowerCase().indexOf(v)>-1;li.hidden=!s;if(s)n++;});ul.hidden=!n;ul.previousElementSibling.hidden=!n;any+=n;});document.querySelector(".ag-none").hidden=!!any;});})();</script>')
 page("all-pages.html", "All DayOneDrop Pages A to Z: Release Calendars and Lists",

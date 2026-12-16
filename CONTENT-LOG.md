@@ -1158,3 +1158,10 @@ GSC 28 days: /platforms/ps5 340 impressions at position 8.8 (5 clicks); /games 2
 
 ## 17 Dec 2026: AdSense trust pages (same fix as NeonCoast 15 Dec)
 About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudhary, ZAWN). New contact.html and terms.html. privacy.html rewritten (cookies, AdSense third-party vendor wording, aboutads.info opt-out, EEA consent, children, rights); removed the "As an Amazon Associate" line (no Associates account confirmed). Contact email now hello@zawntechnologies.com. Footer: About, Contact, Privacy, Terms. Sitemap 39 -> 41.
+
+## 2026-12-17 AUDIT (daily technical SEO pass, 04:19 PKT)
+- Found (149 files / 41 indexable, sitemap 41 URLs): 1) /contact title 18 chars. 2) the 'Calendar feeds' link on /tools was broken to /calendar.html#subs (href() cut the last 5 characters off a link with a #fragment). 3) 143 pages linked to /privacy.html (redirects to /privacy). 4) /all-pages used relative .html links. Otherwise clean: no duplicate titles/descriptions, titles 25-60, descriptions 120-160, every indexable page has 3+ internal links in, images have alt/width/height, FAQPage JSON-LD questions and answers visible, BreadcrumbList on every indexable page except home, robots.txt + sitemap.xml valid, no noindex on a sitemap URL, canonicals clean, #fragment links resolve.
+- Fixed (build.py): href() keeps #fragments; /contact title 'Contact DayOneDrop: Corrections and Game Tips' (OG image regenerated); privacy and all-pages links clean. 0 internal .html links left.
+- Remaining / acceptable: /calendar webcal:// feed links (seo_audit.py flags them). Noindexed pages are the recovery prune.
+- Checks: build OK (same 41 URLs), re-audit clean, Playwright 390px /contact /tools /all-pages: no page errors, no overflow. Live site not reachable from this session.
+- IndexNow pending https://getdayonedrop.com/contact https://getdayonedrop.com/tools
