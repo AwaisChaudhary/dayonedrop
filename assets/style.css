@@ -397,3 +397,4 @@ nav.chips[aria-label^="Jump"] .chip { flex: none; }
 .pass .code { padding-right: 72px; }
 .dep td.p { min-width: 230px; }
 .out .row.hot.has-d > b { color: var(--late); }
+.sec-head[id],.tool[id]{scroll-margin-top:84px}

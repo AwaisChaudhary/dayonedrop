@@ -1,3 +1,8 @@
+## DEMAND RUN 2026-12-17 (scheduled quality run, evening) - existing pages only
+N154. DONE 17 Dec N152 for Xbox: price, early access and Game Pass value tables on /platforms/xbox-series. OPEN: same table for /platforms/switch-2 and /platforms/pc.
+N155. DONE 17 Dec 'different dates' table on /calendar (the date-confidence idea from the 14 Dec competitor watch). Re-check CAL_DISAGREE weekly; delete a row when the other list is corrected.
+N156. OPEN: Xbox Developer Direct (likely announced early January, two weeks ahead): update /platforms/xbox-series the same day.
+
 ## DEMAND RUN 2026-12-17 (scheduled quality run, morning) - existing pages only
 N151. DONE 17 Dec H2 'How much do January 2027 games cost?' + early access/demos on /months/january-2027; H2s on PS5 prices and 60fps/PS5 Pro on /platforms/ps5. Evidence: Prima Games, Insider Gaming, Softonic and 80 Level each run dedicated price or frame-rate articles for single games; none lists them together.
 N152. OPEN (existing pages): add the same price table to /platforms/xbox-series, /platforms/switch-2 and /platforms/pc from PRICES in build.py (extend as March-April prices are confirmed).

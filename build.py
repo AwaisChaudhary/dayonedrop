@@ -835,6 +835,44 @@ def month_html(m):
     n = len({x[0]["slug"] for x in ents})
     return f'''<div class="month" data-m="{m}"><h3>{(f'<a href="{href("months/" + MONTH_SLUGS[m - 1] + ".html", 0)}">{MONTHS[m - 1]} 2027</a>') if m in month_pages_list() else MONTHS[m - 1] + " 2027"} <small class="mcount">{n} game{"s" if n != 1 else ""}</small></h3><div class="days">{cells}</div>{f'<ul class="mlist">{items}</ul>' if items else '<p class="muted" style="margin:10px 0 0;font-size:.9rem">No dates announced yet.</p>'}<p class="muted mnone" hidden style="margin:10px 0 0;font-size:.9rem">None on this console yet.</p></div>'''
 
+# Prices by edition for 2027 games (17 Dec 2026 recovery pass). Each price is from the publisher's own store/press release or 2+ outlets; see games.json facts.
+# slug: (US prices, PS5-specific line or "" = same, early access line or "")
+PRICES = {
+    "armatus": ("$29.99", "", ""),
+    "danganronpa-2x2": ("$59.99, Digital Deluxe $79.99", "", ""),
+    "terranigma": ("$44.99 boxed on Switch 2, Gaia Edition $199.99", None, ""),
+    "ananta": ("Free to play", "", ""),
+    "stranger-than-heaven": ("$69.99, Deluxe $89.99, Collector's Edition $129.99", "", ""),
+    "titan-quest-ii": ("$49.99 on PC, $59.99 on PS5 and Xbox", "$59.99", ""),
+    "arizona-sunshine": ("$24.99, Deluxe $29.99", "", "Pre-order: 48 hours early, check which edition at the store"),
+    "forza-horizon-6": ("$69.99, Deluxe $99.99, Premium $119.99", "", "Premium: 5 days early, from 21 January"),
+    "metroid-ravenous": ("$59.99 digital, $69.99 boxed, Special Edition $119.99", "", ""),
+    "until-dawn-2": ("$49.99, Digital Deluxe $59.99", "", ""),
+    "tropico-7": ("$54.99, Deluxe $69.99", "", "Deluxe: 48 hours early"),
+    "nioh-3-complete-edition": ("$59.99 (Xbox Store)", None, ""),
+    "witchbrook": ("$24.99", "", ""),
+    "metro-2039": ("$69.99, Digital Deluxe $99.99, Collector's Edition $299.99", "", ""),
+    "muramasa-revenant-blades": ("$49.99 on PS5 and Switch, $59.99 on Switch 2", "$49.99, Limited Edition $89.99", ""),
+    "tomb-raider-legacy-of-atlantis": ("$59.99, Deluxe $69.99", "", "Deluxe pre-order: 48 hours early"),
+    "the-duskbloods": ("$69.99, Digital Deluxe $79.99, Collector's Edition $189.99", "", ""),
+    # 17 Dec 2026 evening: Fable = allthings.how + gamenewsplus; Persona 4 = Xbox Store + Beebom + Prima; Wo Long 2 = Xbox Store + Prima; Spyro = Steam + Noisy Pixel + Game Rant;
+    # Exodus = GamerFuzion + space4games (US Steam / Microsoft Store); FF7 = TheGamer + FandomWire; Injustice 3 = New Game Network + Inven Global + GameFragger; SaGa 3 = Steam + Nintendo store, date Siliconera; Gundam, Eternal Anima = games.json facts
+    "romancing-saga-3-destinies-united": ("$59.99, Digital Deluxe $79.99", "", "Digital Deluxe: 3 days early, from 1 February"),
+    "persona-4-revival": ("$69.99, Digital Deluxe $84.99, Digital Premium $99.99, Collector's Edition $249.99", "", ""),
+    "fable": ("$69.99, Premium $99.99", "", "Premium: 5 days early, from 18 February"),
+    "wo-long-2": ("$69.99, Digital Deluxe $99.99", "", ""),
+    "eternal-anima": ("$49.99 on PS5, $59.99 on Switch 2", "$49.99", ""),
+    "gundam-rogue-orbit": ("$59.99, Deluxe $79.99", "", ""),
+    "spyro-a-realm-beyond": ("$59.99, Digital Deluxe $69.99", "", "Digital Deluxe: 3 days early"),
+    "exodus": ("$69.99, Digital Deluxe $79.99", "", ""),
+    "final-fantasy-vii-revelation": ("$69.99, Deluxe or digital Premium $99.99, Premium Plus $109.99, Collector's Edition $349.99", "", "Digital Premium and Premium Plus: 24 hours early"),
+    "injustice-3": ("$69.99, Premium $109.99, Collector's Edition $299.99", "", "Premium: 5 days early, from 22 April"),
+}
+NO_XBOX_PRICE = {"terranigma", "eternal-anima", "muramasa-revenant-blades"}  # price known for other consoles only
+def _price_first(t):
+    """First dollar amount in a price line: the standard edition."""
+    import re as _r; m = _r.search(r"\$(\d+\.\d\d)", t)
+    return float(m.group(1)) if m else None
 # ---------------- SUBSCRIBABLE 2027 CALENDAR FEEDS (30 Nov 2026, WEEKLY FOCUS linkable asset; demand: "2027 game release calendar", "video game release calendar google calendar", "subscribe game release dates") ----------------
 # One .ics per platform plus one for everything. Subscribed calendars refresh themselves, so a date change on the board reaches every subscriber.
 FEEDS = [("2027-games", "All 2027 games", None), ("2027-ps5", "PS5", "PS5"), ("2027-xbox", "Xbox Series X|S", "Xbox Series X|S"),
@@ -915,11 +953,12 @@ _cal_recent_html = "".join(
 _cal_recent_sec = (f'<div class="sec-head" id="changes"><h2>Which 2027 release dates changed recently?</h2><p class="muted">New dates and delays from the last five weeks, newest first.</p></div><div class="out" style="margin-bottom:28px">{_cal_recent_html}</div>') if _cal_recent else ""
 _cal_pm = {p: {m: len({x[0]["slug"] for x in _cal_entries(m) if p in x[2] and not (x[1] is None and _yr_only(x[0]))}) for m in range(1, 13)} for p, _ in CAL_PLATS}
 _cal_pm_yr = {p: sum(1 for g in GAMES if _yr_only(g) and p in g["platforms"]) for p, _ in CAL_PLATS}
-_cal_pm_tbl = ('<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Month</th>'
+def _cal_ml(m): return f'<a href="{href("months/" + MONTH_SLUGS[m - 1] + ".html", 0)}">{MONTHS[m - 1]}</a>' if m in month_pages_list() else MONTHS[m - 1]
+_cal_pm_tbl = ('<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Month</th><th style="padding:6px">All games</th>'
     + "".join(f'<th style="padding:6px">{e(s)}</th>' for _, s in CAL_PLATS) + '</tr></thead><tbody>'
-    + "".join(f'<tr><td style="padding:6px">{MONTHS[m - 1][:3]} 2027</td>' + "".join(f'<td style="padding:6px;text-align:center">{_cal_pm[p][m] or "–"}</td>' for p, _ in CAL_PLATS) + '</tr>' for m in range(1, 13))
-    + '<tr><td style="padding:6px">2027, no month yet</td>' + "".join(f'<td style="padding:6px;text-align:center">{_cal_pm_yr[p] or "–"}</td>' for p, _ in CAL_PLATS) + '</tr>'
-    + '<tr><td style="padding:6px"><strong>All 2027</strong></td>' + "".join(f'<td style="padding:6px;text-align:center"><strong>{sum(_cal_pm[p].values()) + _cal_pm_yr[p]}</strong></td>' for p, _ in CAL_PLATS) + '</tr></tbody></table></div>')
+    + "".join(f'<tr><td style="padding:6px">{_cal_ml(m)}</td><td style="padding:6px;text-align:center"><strong>{_cal_counts[m] or "–"}</strong></td>' + "".join(f'<td style="padding:6px;text-align:center">{_cal_pm[p][m] or "–"}</td>' for p, _ in CAL_PLATS) + '</tr>' for m in range(1, 13))
+    + '<tr><td style="padding:6px">2027, no month yet</td><td style="padding:6px;text-align:center"><strong>' + str(_cal_yearonly) + '</strong></td>' + "".join(f'<td style="padding:6px;text-align:center">{_cal_pm_yr[p] or "–"}</td>' for p, _ in CAL_PLATS) + '</tr>'
+    + '<tr><td style="padding:6px"><strong>All 2027</strong></td><td style="padding:6px;text-align:center"><strong>' + str(len(GAMES)) + '</strong></td>' + "".join(f'<td style="padding:6px;text-align:center"><strong>{sum(_cal_pm[p].values()) + _cal_pm_yr[p]}</strong></td>' for p, _ in CAL_PLATS) + '</tr></tbody></table></div>')
 _cal_ptot = {p: sum(_cal_pm[p].values()) + _cal_pm_yr[p] for p, _ in CAL_PLATS}
 _cal_pm_top = max(CAL_PLATS, key=lambda x: _cal_ptot[x[0]])
 _cal_q = [sum(1 for g in GAMES if g["date"] and (int(g["date"][5:7]) - 1) // 3 == q) for q in range(4)]
@@ -930,11 +969,13 @@ _cal_chips = ('<div class="chips" id="cal-plat" role="group" aria-label="Show on
 _cal_busy = max(_cal_counts, key=lambda m: _cal_counts[m])
 _cal_dated = sorted([g for g in GAMES if g["date"]], key=lambda x: x["date"])
 _cal_window = [g for g in GAMES if not g["date"]]
-_cal_quick = (f"We track {len(GAMES)} games for 2027: {len(_cal_dated)} with an exact date and {len(_cal_window)} with only a season or year. "
+_cal_gow = next((g for g in _cal_dated if g["slug"] == "god-of-war-laufey"), None)
+_CAL_TOP = ("stranger-than-heaven", "metro-2039", "persona-4-revival", "fable", "exodus", "final-fantasy-vii-revelation", "injustice-3", "god-of-war-laufey")
+_cal_quick = (f"The biggest 2027 release dates so far are " + ", ".join(f"{g['title']} ({int(g['date'][8:])} {MONTHS[g['month'] - 1][:3]})" for g in _cal_dated if g["slug"] in ("stranger-than-heaven", "fable", "final-fantasy-vii-revelation")) + (f" and God of War: Laufey ({int(_cal_gow['date'][8:])} {MONTHS[_cal_gow['month'] - 1][:3]})" if _cal_gow else "") + ". "
+              f"We track {len(GAMES)} games for 2027: {len(_cal_dated)} with an exact date and {len(_cal_window)} with only a season or year. "
               f"{MONTHS[_cal_busy - 1]} 2027 is the busiest month with {_cal_counts[_cal_busy]} launches"
               + (f", and the first dated game is {_cal_dated[0]['title']} on {nice_date(_cal_dated[0])}." if _cal_dated else ".")
               + (f" Latest change ({_hist_lbl(_cal_recent[0][0])}): {_cal_recent[0][1]['title']}. {_cal_recent[0][2]['text'].rstrip('.')}." if _cal_recent else ""))
-_cal_mrows = "".join(f'<div class="row"><span>{(f'<a href="{href("months/" + MONTH_SLUGS[m - 1] + ".html", 0)}">{MONTHS[m - 1]} 2027</a>') if m in month_pages_list() else MONTHS[m - 1] + " 2027"}</span><b>{_cal_counts[m]} game{"s" if _cal_counts[m] != 1 else ""}</b></div>' for m in range(1, 13)) + (f'<div class="row"><span>2027, no month yet</span><b>{_cal_yearonly} games</b></div>' if _cal_yearonly else "")
 # --- calendar quality pass 9 Dec 2026 (recovery): "My 2027 calendar" builder. Tick only the games you want, download one .ics (competitor gap: no other 2027 list lets you export just your games) ---
 _mycal_rows = "".join(
     f'<label class="clash-opt" data-p="{e("|".join(g["platforms"]))}" data-t="{e(g["title"].lower())}"><input type="checkbox" value="{e(g["slug"])}"> <span>{e(g["title"])}</span><span class="muted mono" style="font-size:.8rem;white-space:nowrap">{e(short_date(g))}</span></label>'
@@ -949,21 +990,50 @@ _mycal_tool = (f'<div class="tool" id="mycal" style="margin-bottom:28px"><h2 sty
     f'<div class="out" id="mycal-out" aria-live="polite" style="margin-top:12px"><div class="empty">Tick at least one game.</div></div>'
     f'<div class="btns" style="margin-top:10px"><button class="btn sm" type="button" id="mycal-dl" disabled>Download my calendar (.ics)</button></div>'
     f'<p class="muted" style="margin:10px 0 0;font-size:.88rem">A downloaded file is a snapshot: if a game is delayed, its old date stays in your calendar. To get date changes automatically, use a subscription above instead (all games or one console). Only games with an exact day can go in a calendar; the {len(_cal_window)} games with a season or year only are on the <a href="{href("games-without-release-date-2027.html", 0)}">no-date list</a>.</p></div>')
+# --- calendar quality pass 17 Dec 2026 (evening): biggest dates table, 7-day change count, why other lists disagree; month list merged into the console table ---
+_CT = 'style="text-align:left;padding:6px"'; _CD = 'style="padding:6px;border-top:1px solid var(--line, rgba(127,127,127,.25));vertical-align:top"'
+_cal_big = [g for g in _cal_dated if g["slug"] in BIG_WHY_SLUGS]
+def _cal_wd(d): return datetime.date.fromisoformat(d).strftime("%a")
+_cal_big_tbl = ('<div style="overflow-x:auto;margin-bottom:10px"><table class="gen-table" id="cal-big" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+    + "".join(f'<th {_CT}>{x}</th>' for x in ("Date", "Game", "Consoles", "US price (standard)")) + '</tr></thead><tbody>'
+    + "".join(f'<tr><td {_CD} class="mono">{_cal_wd(g["date"])} {int(g["date"][8:])}&nbsp;{MONTHS[g["month"] - 1][:3]}</td><td {_CD}><strong>{_cal_glink(g)}</strong></td><td {_CD}>{e(", ".join(dict(CAL_PLATS)[p] for p in g["platforms"] if p not in (g.get("plat_dates") or {})))}'
+              + "".join(f'<br><span class="muted">{e(dict(CAL_PLATS)[p])}: {int(d[8:])} {MONTHS[int(d[5:7]) - 1][:3]}</span>' for p, d in (g.get("plat_dates") or {}).items())
+              + f'</td><td {_CD}>{("$%.2f" % _price_first(PRICES[g["slug"]][0])) if g["slug"] in PRICES else "Not announced"}</td></tr>' for g in _cal_big) + '</tbody></table></div>')
+_cal_big_sec = (f'<div class="sec-head" id="biggest"><h2>What are the biggest 2027 game release dates?</h2><span class="muted">{len(_cal_big)} games</span></div>{_cal_big_tbl}'
+    f'<p class="muted" style="margin-bottom:28px">Our picks from the <a href="{href("biggest-games-2027.html", 0)}">biggest games of 2027</a> that have an exact day. Edition prices and early access days are on that page. Still without a day: {e(", ".join(g["title"] for g in GAMES if g["slug"] in ("kingdom-hearts-iv", "resident-evil-veronica", "pokemon-winds-and-waves", "marvels-iron-man") and not g["date"]))}.</p>')
+_cal_wk = sorted([(d, g, h) for g in GAMES for h in (g.get("history") or []) for d in [_hist_date(h.get("when", ""))] if d and d[2] and datetime.timedelta(0) <= _upd - datetime.date(*d) < datetime.timedelta(days=7)], key=lambda x: x[0], reverse=True)
+_cal_wk_n = len({g["slug"] for _d, g, _h in _cal_wk})
+# Where other big calendars show a different day: read on 17 Dec 2026 (Game Informer /2027, Shacknews updated 6 Dec, GameRant updated 3 Dec). (slug, our date/window it must still match, what they show, why we keep ours)
+CAL_DISAGREE = [
+    ("emberville", "2027-01-07", "27 January (Shacknews)", "The studio moved its Early Access start from October 2026 to 7 January. Game Informer, GameRant and RPGGamers list the same day."),
+    ("brokenlore-ascend", "2027-01-07", "14 January (Game Informer)", "Gematsu, DLH.net and Dexerto all give 7 January."),
+    ("romancing-saga-3-destinies-united", "2027-02-04", "16 February (Shacknews, GameRant)", "Square Enix brought it forward to 4 February in November. Steam and Nintendo's store show 4 February."),
+    ("wandering-sword", "2027-03-18", "20 January (Shacknews)", "The console versions were delayed on 11 December."),
+    ("revamp", "Spring 2027", "25 March (Game Informer), 27 March (Shacknews)", "The studio told Gematsu it can no longer confirm 25 March, so we show spring until there is a firm day."),
+    ("lords-of-the-fallen-ii", "2027-04-29", "27 April (Game Informer)", "CI Games announced 29 April at The Game Awards."),
+]
+_cal_by = {g["slug"]: g for g in GAMES}
+_cal_dis = [(_cal_by[s], o, w) for s, d, o, w in CAL_DISAGREE if s in _cal_by and d in (_cal_by[s]["date"], _cal_by[s]["window"])]
+_cal_dis_sec = (f'<div class="sec-head" id="different-dates"><h2>Why does another site show a different 2027 date?</h2><span class="muted">{len(_cal_dis)} games</span></div>'
+    f'<p>Often because a game moved after that list was written. We compared this calendar with the 2027 lists at Game Informer, Shacknews and GameRant on 17 December 2026. These games had different days:</p>'
+    '<div style="overflow-x:auto;margin-bottom:10px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>' + "".join(f'<th {_CT}>{x}</th>' for x in ("Game", "Our date", "Also seen as", "Why we use ours")) + '</tr></thead><tbody>'
+    + "".join(f'<tr><td {_CD}><strong>{_cal_glink(g)}</strong></td><td {_CD}>{e(nice_date(g))}</td><td {_CD}>{e(o)}</td><td {_CD}><span style="display:inline-block;min-width:190px">{e(w)}</span></td></tr>' for g, o, w in _cal_dis) + '</tbody></table></div>'
+    f'<p class="muted" style="margin-bottom:28px">A one-day difference is normally a time zone: a midnight launch in Japan or Europe is still the day before in the US. Found a date you think is wrong? <a href="{href("contact.html", 0)}">Tell us</a> and we will check it.</p>') if _cal_dis else ""
 cal = f'''<header class="hero"><div class="wrap"><span class="kicker">2027 calendar</span><h1>The 2027 game<br><span class="amber">release calendar.</span></h1>
 <p class="lead">Every confirmed date, month by month. Highlighted days have a launch. Games with only a season or year are listed in their likely month.</p>
-<p class="muted" style="margin:0">Last checked {e(UPDATED)} · {len(_cal_dated)} exact dates</p></div></header>
+<p class="muted" style="margin:0">Last checked {e(UPDATED)} · {len(_cal_dated)} exact dates{f' · <a href="#changes">{_cal_wk_n} games changed in the last 7 days</a>' if _cal_wk_n else ''}</p></div></header>
 <section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_cal_quick)}</span></div></div>
-<div class="out" id="game-awards-2026" style="margin-bottom:24px"><div class="row"><span><strong>What 2027 release dates were announced at The Game Awards 2026?</strong> Six new dates: <a href="{href("games/the-duskbloods.html", 0)}">The Duskbloods</a> (18 March, Switch 2), Spyro: A Realm Beyond (2 April), Injustice 3 (27 April), Back 4 Blood 2 (27 May), Clutch (8 March), Witchfire 1.0 (16 February, PC). Final Fantasy VII Revelation (8 April) and Exodus (7 April) kept their dates with new trailers. All are in the calendar below.</span></div>
-<div class="row"><span>Biggest new dates: Spyro: A Realm Beyond on 2 April 2027 (PS5, Xbox Series X|S, Switch 2, PC), Injustice 3 on 27 April 2027 (PS5, Xbox Series X|S, Switch 2, PC) and The Duskbloods on 18 March 2027 (Switch 2 only). Sources: Game Informer, GamesRadar, VGC, Shacknews (10-11 Dec 2026). Winners are on the <a href="{href("game-awards-2026.html", 0)}">Game Awards 2026 page</a>.</span></div></div>
+<div class="out" id="game-awards-2026" style="margin-bottom:24px"><div class="row"><span><strong>What 2027 release dates were announced at The Game Awards 2026?</strong> Six new dates: <a href="{href("games/the-duskbloods.html", 0)}">The Duskbloods</a> (18 March, Switch 2), Spyro: A Realm Beyond (2 April), Injustice 3 (27 April), Back 4 Blood 2 (27 May), Clutch (8 March), Witchfire 1.0 (16 February, PC). Final Fantasy VII Revelation (8 April) and Exodus (7 April) kept their dates. Sources: Game Informer, GamesRadar, VGC, Shacknews. Winners are on the <a href="{href("game-awards-2026.html", 0)}">Game Awards 2026 page</a>.</span></div></div>
+{_cal_big_sec}
 {busy_weeks_strip()}
 <div class="sec-head"><h2>What games come out in each month of 2027?</h2></div>{_cal_chips}<div class="months" id="cal-months">{"".join(month_html(m) for m in range(1, 13))}</div></div></section>
 {AD.format("cal-mid")}
-<section><div class="wrap"><div class="sec-head"><h2>How many games launch each month of 2027?</h2></div><div class="out" style="margin-bottom:28px">{_cal_mrows}</div>
-<div class="sec-head"><h2>How many 2027 games come out on each console, month by month?</h2></div>
+<section><div class="wrap"><div class="sec-head"><h2>How many games launch each month of 2027?</h2></div>
 <p>Counts below include exact dates and games with only a month or season, placed in their likely month. Games with only a year (2027) get their own row. {e(_cal_pm_top[1])} has the most tracked 2027 launches ({_cal_ptot[_cal_pm_top[0]]}). When a console gets a game later than the others, it is counted in the month that console gets it. Use the console buttons above the calendar to show only your console's days.</p>
 {_cal_pm_tbl}
 <p class="muted" style="margin-bottom:28px">Exact dates by quarter: {_cal_q[0]} in January to March, {_cal_q[1]} in April to June, {_cal_q[2]} in July to September and {_cal_q[3]} in October to December. The back half of 2027 fills up as publishers announce dates, usually at summer showcases.</p>
 {_cal_recent_sec}
+{_cal_dis_sec}
 {_feed_sec}
 {_mycal_tool}
 <div class="sec-head"><h2>How do I add one 2027 release date to my calendar?</h2><p class="muted">One tap, and your phone reminds you on launch day.</p></div>
@@ -980,14 +1050,15 @@ cal_faq = [
     ("How many 2027 games have a release date?", f"{len(_cal_dated)} of the {len(GAMES)} games we track have an exact day. The rest have a season or year, such as spring 2027."),
     ("Can I subscribe to the 2027 game release calendar?", f"Yes. Subscribe free in Google Calendar, Apple Calendar or Outlook to all {_feed_n['2027-games']} dated 2027 games, or to only PS5, Xbox, PC or Switch 2. It updates itself when a date changes."),
     ("Can I make a calendar with only the 2027 games I want?", "Yes. In the 'Can I make a calendar with only the games I want?' tool on this page, tick your games (or load your starred list), then download one .ics file for Apple Calendar, Outlook or Google Calendar. It is a one-off file, so use a subscription if you want delays to update automatically."),
-    ("How do I get a reminder for a release date?", "Use the Google Calendar or Apple / Outlook buttons on this page. They add the launch day to your calendar for free."),
+    ("What are the biggest game release dates in 2027?", ", ".join(f"{g['title']} ({int(g['date'][8:])} {MONTHS[g['month'] - 1]})" for g in _cal_big if g["slug"] in _CAL_TOP) + "."),
+    *([("Why do 2027 release dates differ between sites?", "Often one list still has the old date after a game moved. On 17 December 2026 we found " + str(len(_cal_dis)) + " games with a different day on Game Informer, Shacknews or GameRant, such as " + _cal_dis[min(2, len(_cal_dis) - 1)][0]["title"] + ". The table on this page shows both dates and why we use ours.")] if _cal_dis else []),
     ("Which console has the most 2027 games?", f"{_cal_pm_top[1]}, with {_cal_ptot[_cal_pm_top[0]]} of the {len(GAMES)} games we track. " + ", ".join(f"{s}: {_cal_ptot[p]}" for p, s in CAL_PLATS if p != _cal_pm_top[0]) + "."),
     ("Can I see only PS5, Xbox, PC or Switch 2 games on the calendar?", "Yes. Tap a console above the month grid and the calendar shows only that console's launch days and games. Your choice is remembered on this device."),
     *([("What is the latest 2027 release date change?", f"{_cal_recent[0][1]['title']}: {_cal_recent[0][2]['text']} ({_hist_lbl(_cal_recent[0][0])}).")] if _cal_recent else []),
     ("Why do some games show TBC?", "Some publishers have only shared a season or a year. We add the exact day as soon as it's announced."),
 ]
 page("calendar.html", "2027 Video Game Release Calendar, Month by Month | DayOneDrop",
-     f"The full 2027 video game release calendar, month by month: {len(_cal_dated)} exact dates, the busiest month and one-tap Google, Apple or Outlook reminders. Checked {UPDATED}."[:160],
+     f"The full 2027 video game release calendar, month by month: {len(_cal_dated)} exact dates, the biggest launches, prices and a free feed for your phone. Checked {UPDATED}."[:160],
      cal, 0, cal_faq, crumbs=[("Home", DOMAIN + "/"), ("2027 Calendar", canon("calendar.html"))])
 
 # ---------------- GAMES INDEX ----------------
@@ -1329,7 +1400,7 @@ def _plat_big(plat, long, games):
 XBOX_MADE = [("fable", "Playground Games (Xbox Game Studios)"), ("forza-horizon-6", "Playground Games (Xbox Game Studios)"),
              ("spyro-a-realm-beyond", "Toys for Bob, published by Activision (Microsoft)"), 
              ("clockwork-revolution", "inXile Entertainment (Xbox Game Studios)")]
-GP_DAY_ONE = {"fable", "wo-long-2", "armatus", "spyro-a-realm-beyond", "stranger-than-heaven", "tropico-7", "witchbrook", "frostrail"}
+GP_DAY_ONE = {"persona-4-revival", "fable", "wo-long-2", "armatus", "spyro-a-realm-beyond", "stranger-than-heaven", "tropico-7", "witchbrook", "frostrail"}
 def _gp_dayone(g):
     return g["slug"] in GP_DAY_ONE
 _xbox_faqs = []
@@ -1457,7 +1528,7 @@ def _plat_extra(plat, long, games, excl):
     """Question-style summary blocks for a platform page (refresh 23 Nov 2026)."""
     out = ""
     ex_rows = "".join(plat_row(g, 1, plat) for g in excl) or f'<div class="empty">None right now. Every {e(long)} game we track is also announced elsewhere.</div>'
-    out += f'<div class="sec-head"><h2>Which 2027 games are only on {e(long)}?</h2><span class="muted">{len(excl)}</span></div><div class="out" style="margin-bottom:28px">{ex_rows}</div>'
+    if excl: out += f'<div class="sec-head"><h2>Which 2027 games are only on {e(long)}?</h2><span class="muted">{len(excl)}</span></div><div class="out" style="margin-bottom:28px">{ex_rows}</div>'
     late = [g for g in games if g["slug"] in PORTS]
     if late:
         out += (f'<div class="sec-head"><h2>Which games are coming to {e(long)} late?</h2><span class="muted">{len(late)}</span></div>'
@@ -1465,6 +1536,10 @@ def _plat_extra(plat, long, games, excl):
                 f'<div class="out" style="margin-bottom:28px">{"".join(plat_row(g, 1, plat) for g in late)}</div>')
     if plat == "Xbox Series X|S":
         out += _xbox_extra(games)
+        out += (f'<div class="sec-head" id="developer-direct"><h2>Is there an Xbox Developer Direct in January 2027?</h2></div>'
+                f'<p>Probably, but Microsoft had not announced one when we checked on {e(UPDATED)}. The show has run every January since it started: 25 January 2023, 18 January 2024, 23 January 2025 and 22 January 2026. '
+                f'The last three were all on a Thursday, and the 2023 and 2026 shows were announced two weeks ahead. Pure Xbox expects 14 or 21 January 2027; that is its estimate, not an Xbox date. Fable and Clockwork Revolution are the obvious candidates, but no line-up is confirmed.</p>')
+        _xbox_faqs.append(("When is the Xbox Developer Direct 2027?", "Microsoft has not announced it. Past shows were on 25 January 2023, 18 January 2024, 23 January 2025 and 22 January 2026, so mid to late January 2027 is likely. The 2026 show was announced two weeks before it aired."))
         out += (f'<div class="sec-head"><h2>When is the next Xbox Games Showcase?</h2></div>'
                 f'<p>Microsoft has not announced the 2027 show yet. Every showcase since 2023 aired on a Sunday in early June. See <a href="{href("xbox-games-showcase-2027.html", 1)}">Xbox Games Showcase 2027</a> for past dates and the Xbox games still waiting for a release date.</p>')
     if plat == "PC":
@@ -1501,30 +1576,34 @@ def _plat_extra(plat, long, games, excl):
 
 
 _PLAT_LG = {"PS5": ("PS4", "PS4"), "Switch 2": ("Switch", "the original Switch"), "Xbox Series X|S": ("Xbox One", "Xbox One")}
-# Prices by edition for 2027 games (17 Dec 2026 recovery pass). Each price is from the publisher's own store/press release or 2+ outlets; see games.json facts.
-# slug: (US prices, PS5-specific line or "" = same, early access line or "")
-PRICES = {
-    "armatus": ("$29.99", "", ""),
-    "danganronpa-2x2": ("$59.99, Digital Deluxe $79.99", "", ""),
-    "terranigma": ("$44.99 boxed on Switch 2, Gaia Edition $199.99", None, ""),
-    "ananta": ("Free to play", "", ""),
-    "stranger-than-heaven": ("$69.99, Deluxe $89.99, Collector's Edition $129.99", "", ""),
-    "titan-quest-ii": ("$49.99 on PC, $59.99 on PS5 and Xbox", "$59.99", ""),
-    "arizona-sunshine": ("$24.99, Deluxe $29.99", "", "Pre-order: 48 hours early, check which edition at the store"),
-    "forza-horizon-6": ("$69.99, Deluxe $99.99, Premium $119.99", "", "Premium: 5 days early, from 21 January"),
-    "metroid-ravenous": ("$59.99 digital, $69.99 boxed, Special Edition $119.99", "", ""),
-    "until-dawn-2": ("$49.99, Digital Deluxe $59.99", "", ""),
-    "tropico-7": ("$54.99, Deluxe $69.99", "", "Deluxe: 48 hours early"),
-    "nioh-3-complete-edition": ("$59.99 (Xbox Store)", None, ""),
-    "witchbrook": ("$24.99", "", ""),
-    "metro-2039": ("$69.99, Digital Deluxe $99.99, Collector's Edition $299.99", "", ""),
-    "muramasa-revenant-blades": ("$49.99 on PS5 and Switch, $59.99 on Switch 2", "$49.99, Limited Edition $89.99", ""),
-    "tomb-raider-legacy-of-atlantis": ("$59.99, Deluxe $69.99", "", "Deluxe pre-order: 48 hours early"),
-    "the-duskbloods": ("$69.99, Digital Deluxe $79.99, Collector's Edition $189.99", "", ""),
-}
 # Free demos out now (from games.json facts, each checked when the game was added)
-DEMO_NOW = {"dungeons-and-dragons-long-rest-tavern": "PC (Steam)", "prison-of-husks": "PC (Steam)", "rockbeasts": "PC (Steam)", "elta-defy-all-gods": "PS5, Xbox Series X|S and PC"}
+DEMO_NOW = {"dungeons-and-dragons-long-rest-tavern": "PC (Steam)", "prison-of-husks": "PC (Steam)", "rockbeasts": "PC (Steam)", "elta-defy-all-gods": "PS5, Xbox Series X|S and PC", "exodus": "PS5, Xbox Series X|S and PC"}
 EA_LAUNCH = {"emberville", "ember-and-blade", "construction-simulator-evolution", "rollercoaster-tycoon-wonderworks", "starfinder-afterlight", "frostrail", "half-grip", "ardenfall", "midnight-horde", "state-of-decay-3"}  # start in PC Early Access, not a finished 1.0
+def _xbox_prices(games):
+    """Xbox prices + Game Pass value (17 Dec 2026 evening quality pass)."""
+    pr = [(g, (("$59.99" if g["slug"] == "titan-quest-ii" else PRICES[g["slug"]][0])), PRICES[g["slug"]][2]) for g in games if g["date"] and g["slug"] in PRICES and g["slug"] not in NO_XBOX_PRICE]
+    pr = [(g, t.replace(" (Xbox Store)", ""), x) for g, t, x in pr]
+    gp = [(g, _price_first(t)) for g, t, x in pr if g["slug"] in GP_DAY_ONE]
+    tot = sum(v for _g, v in gp)
+    m0, m1 = gp[0][0]["month"], gp[-1][0]["month"]
+    n = m1 - m0 + 1
+    sub = n * 22.99
+    early = [(g, x) for g, _t, x in pr if x]
+    rows = "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong></td><td {_TD} class="mono">{int(g["date"][8:])}&nbsp;{MONTHS[g["month"] - 1][:3]}</td><td {_TD}>{e(t)}</td><td {_TD}>{e(x) if x else "None listed"}</td><td {_TD}>{"Yes, day one" if g["slug"] in GP_DAY_ONE else "Not announced"}</td></tr>' for g, t, x in pr)
+    h = (f'<div class="sec-head" id="xbox-prices"><h2>How much do 2027 Xbox games cost?</h2><span class="muted">{len(pr)} priced</span></div>'
+         f'<p><strong>Short answer:</strong> the biggest Xbox games of early 2027 are $59.99 to $69.99 for the standard edition. Fable, Persona 4 Revival, Wo Long 2, Exodus, Final Fantasy VII Revelation and Injustice 3 are $69.99; Spyro: A Realm Beyond and Tomb Raider: Legacy of Atlantis are $59.99. Smaller games start at $24.99.</p>'
+         f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Game</th><th {_TH}>Out</th><th {_TH}>US price</th><th {_TH}>Play early?</th><th {_TH}>On Game Pass?</th></tr></thead><tbody>{rows}</tbody></table></div>'
+         f'<p class="muted" style="margin-bottom:28px">US prices from the publisher, an official store or at least two outlets, before tax. Games not listed have no confirmed Xbox price yet. Free to try now on Xbox: the Exodus demo and the Elta: Defy All Gods demo.</p>'
+         f'<div class="sec-head" id="game-pass-value"><h2>Is Game Pass cheaper than buying the 2027 Xbox games?</h2></div>'
+         f'<p>If you want two or more of the $69.99 ones, yes. {len(gp)} priced games on this page join Game Pass on launch day between {MONTHS[m0 - 1]} and {MONTHS[m1 - 1]} 2027. Bought one by one, their standard editions cost <strong>${tot:,.2f}</strong>. {n} months of Game Pass Ultimate at $22.99 a month cost <strong>${sub:.2f}</strong>.</p>'
+         f'<ul style="margin-bottom:12px">' + "".join(f'<li>{_glink(g, 1)}: ${v:.2f}</li>' for g, v in gp) + '</ul>'
+         f'<p class="muted" style="margin-bottom:28px">You keep a game you buy; a Game Pass game stops working when you stop paying or it leaves the service. Early access and deluxe extras are not part of Game Pass. If you only want one of these games and plan to replay it, buying is the simpler choice.</p>')
+    faqs = [("How much do 2027 Xbox games cost?", "Standard editions of the big ones cost $59.99 to $69.99 in the US. Confirmed so far: " + "; ".join(f"{g['title']}: {t}" for g, t, _x in pr if g["slug"] in BIG_WHY_SLUGS) + "."),
+            ("Is Game Pass worth it for 2027 Xbox games?", f"It is if you want more than a couple of them. {len(gp)} priced games join on day one from {MONTHS[m0 - 1]} to {MONTHS[m1 - 1]} 2027 and would cost ${tot:,.2f} to buy; {n} months of Game Pass Ultimate cost ${sub:.2f}."),
+            ("Which 2027 Xbox games can I play early?", "; ".join(f"{g['title']} ({x})" for g, x in early) + ".")]
+    return h, faqs
+
+
 def _price_table(gs, ps5=False):
     """Rows for games with a confirmed price; returns (html, list of (game, price, early))."""
     rows = []
@@ -1534,7 +1613,7 @@ def _price_table(gs, ps5=False):
         if ps5 and ps is None: continue
         rows.append((g, (ps or us) if ps5 else us, early))
     html_ = (f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Game</th><th {_TH}>Out</th><th {_TH}>US price</th><th {_TH}>Play early?</th></tr></thead><tbody>'
-             + "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong></td><td {_TD} class="mono">{datetime.date.fromisoformat(g["date"]).day} {MONTHS[g["month"] - 1][:3]}</td><td {_TD}>{e(p)}</td><td {_TD}>{e(x) if x else "Not announced"}</td></tr>' for g, p, x in rows)
+             + "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong></td><td {_TD} class="mono">{datetime.date.fromisoformat(g["date"]).day} {MONTHS[g["month"] - 1][:3]}</td><td {_TD}>{e(p)}</td><td {_TD}>{e(x) if x else "None listed"}</td></tr>' for g, p, x in rows)
              + '</tbody></table></div>')
     return html_, rows
 
@@ -1605,7 +1684,7 @@ def _plat_more(plat, long, games):
         out += f'<div class="sec-head"><h2>Which 2027 {e(long)} games are also coming to {e(lglong)}?</h2><span class="muted">{len(lgg)}</span></div>'
         if lgg:
             out += ('<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row"><span><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(g["genre"] or "")}</span></span><b>{e(nice_date(g))}</b></div>' for g in lgg) + '</div>'
-                    f'<p class="muted" style="margin-bottom:28px">Only games whose publisher has confirmed a {e(lglong)} version. Everything else on this page needs a {e(long)}. More on the <a href="{href("last-gen-games-2027.html", 1)}">2027 games still coming to PS4 and Switch 1</a> page.</p>')
+                    f'<p class="muted" style="margin-bottom:28px">Only games whose publisher has confirmed the {e(lglong)} version. Everything else on this page needs {"an" if long.startswith("X") else "a"} {e(long)}. More on the <a href="{href("last-gen-games-2027.html", 1)}">2027 games still coming to PS4 and Switch 1</a> page.</p>')
             faqs.append((f"Which 2027 {long} games also come out on {lglong}?", f"{len(lgg)} so far: " + ", ".join(g["title"] for g in lgg[:8]) + (" and more" if len(lgg) > 8 else "") + f". Most 2027 games are {long} only, with no {lglong} version."))
         else:
             out += f'<p style="margin-bottom:28px">None of the 2027 {e(long)} games we track have a confirmed {e(lglong)} version. You need a {e(long)} for all of them.</p>'
@@ -1697,7 +1776,7 @@ for plat, slug, long in PLAT_PAGES:
     other_links = " · ".join(f'<a href="{href("platforms/" + s2 + ".html", 1)}">{e(l2)}</a>' for p2, s2, l2 in PLAT_PAGES if p2 != plat)
     _soon_html, _soon = _plat_soon(plat, long, games)
     _more_html, _more_faqs = _plat_more(plat, long, games)
-    _ps5x = _ps5_extra(games) if plat == "PS5" else ("", [])
+    _ps5x = _ps5_extra(games) if plat == "PS5" else _xbox_prices(games) if plat == "Xbox Series X|S" else ("", [])
     _nbig = next((g for g in dated if g["slug"] in BIG_WHY_SLUGS and g["date"] >= UPDATED), None)
     body = (f'<header class="hero"><div class="wrap"><span class="kicker">{e(long)} lineup</span>'
             f'<h1>Upcoming {e(long)} games 2027:<br><span class="amber">every release date.</span></h1>'
@@ -1714,6 +1793,7 @@ for plat, slug, long in PLAT_PAGES:
             + (f' Fable is the only big one with official PC specs so far (RTX 2060 or RX 6600 for 1080p at 30 fps), and {sum(1 for g in games if ALREADY_OUT.get(g["slug"], ("",))[0] == "1.0")} are already playable in Early Access.' if plat == "PC" and any(g["slug"] == "fable" for g in games) else '')
             + (f' Boxed copies of ' + (lambda xs: ', '.join(xs[:-1]) + ' and ' + xs[-1])([g["title"] for g in sorted([x for x in GAMES if x["slug"] in {c[0] for c in SW2_CARTS if c[1] == "key"}], key=lambda x: x["date"] or "9999")]) + ' are Game-Key Cards (download needed); <a href="#game-key-cards">see which have the full game on the cartridge</a>.' if plat == "Switch 2" else '')
             + (f' The next big {e(long)} release is {_glink(_nbig, 1)} on {e(nice_date(_nbig))} ({(datetime.date.fromisoformat(_nbig["date"]) - datetime.date.fromisoformat(UPDATED)).days} days).' if _nbig else '')
+            + (f' Big releases cost $59.99 to $69.99: <a href="#xbox-prices">see Xbox prices</a> and <a href="#game-pass-value">whether Game Pass is cheaper</a>.' if plat == "Xbox Series X|S" else '')
             + (' Big releases cost $49.99 to $69.99: <a href="#ps5-prices">see PS5 prices</a> and <a href="#ps5-pro">which games run at 60fps</a>.' if plat == "PS5" else '')
             + f'</span></div></div>'
             + _plat_glance(plat, long, games) + _plat_big(plat, long, games) + _soon_html + _ps5x[0] + _pf_tool(plat, long, games)
@@ -1751,11 +1831,12 @@ for plat, slug, long in PLAT_PAGES:
         *_more_faqs,
         *((_pc_specs_html()[1] + _pc_already_html()[1]) if plat == "PC" else []),
         *(list(_xbox_faqs) if plat == "Xbox Series X|S" else []),
-        (f"Which 2027 games are not coming to {long}?", (f"{len(skip)} tracked games are not announced for {long}, including " + ", ".join(g["title"] for g in skip[:5]) + ". See our 2027 console exclusives page for the full list.") if skip else f"Every 2027 game we track is announced for {long}."),
+        (f"Which 2027 games are not coming to {long}?", (f"{len(skip)} tracked games are not announced for {long}, including " + ", ".join(g["title"] for g in sorted(skip, key=lambda g: (g["slug"] not in BIG_WHY_SLUGS, not g["page"]))[:5]) + ". See our 2027 console exclusives page for the full list.") if skip else f"Every 2027 game we track is announced for {long}."),
     ]
     page(f, f"{long} Game Release Dates 2027: All {len(games)} Games | DayOneDrop",
          (f"All {len(games)} PC games of 2027 by release date: PC-only games, Early Access games you can play now, Fable PC specs, delays and countdowns. Updated {UPDATED}." if plat == "PC" else
           f"All {len(games)} PS5 games coming in 2027, month by month: release dates, prices, 60fps and PS5 Pro details, exclusives and delays. Updated {UPDATED}." if plat == "PS5" else
+          f"All {len(games)} Xbox Series X|S games coming in 2027 by release date, with prices, early access, Game Pass day-one games and delays. Updated {UPDATED}." if plat == "Xbox Series X|S" else
           f"All {len(games)} upcoming {long} games and new releases in 2027, month by month: exact release dates, exclusives, delays and countdowns. Updated {UPDATED}.")[:160],
          body, 1, faqs, crumbs=[("Home", DOMAIN + "/"), ("All games", canon("games.html")), (long + " games 2027", canon(f))])
 
@@ -3961,6 +4042,7 @@ _gp_news_html = (f'<div class="sec-head" style="margin-top:28px"><h2>What change
         ("10 Dec", "Star Wars: Knights of the Old Republic Remake appeared early on the Xbox Store with a Game Pass tag; the listing was pulled the same day", "Not on this list yet: we add it once Xbox or the publisher confirms Game Pass and a window"),
         ("11 Dec", "Spyro: A Realm Beyond listed for 2 April 2027 on Game Pass lists, day one on Ultimate and PC Game Pass", "Spyro now shows as Game Pass day one"),
         ("17 Dec", f'<a href="{href("games/witchbrook.html", 0)}">Witchbrook</a> and Tropico 7 (both 28 Jan) and Frostrail (21 Jan, PC only) checked against two or more sources each', "All three join this list as day-one games, so January 2027 has five"),
+        ("17 Dec", f'<a href="{href("games/persona-4-revival.html", 0)}">Persona 4 Revival</a> (18 Feb) checked again: day one on Ultimate and PC Game Pass (Xbox Store, Prima Games, Beebom)', "It now shows as Game Pass day one"),
     ])
     + '</tbody></table></div>'
     '<p class="muted" style="margin-top:8px">Sources: Pure Xbox (4 Dec 2026), GamesRadar and GodisaGeek (10 Dec 2026), Digital Citizen (Xbox Games Showcase, June 2026) and gg.deals (11 Dec 2026); Gematsu, VGChartz, Chucklefish, PlayDay.one and Xboxygen for the 17 December additions. Neowin calls the 1 December list the final Game Pass wave of 2026, so the next list should cover January.</p>')
@@ -4004,7 +4086,7 @@ gp_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Xbox Ga
 gp_faq = [
     ("What games are coming to Xbox Game Pass in 2027?", f"{_gp_total} announced so far: " + ", ".join(g["title"] for g in _gp) + ", " + ", ".join(t for t, _ in GP_OTHER) + "."),
     ("Is Fable on Game Pass day one?", f"Yes. Fable launches on {nice_date(_gby['fable'])} and is on Game Pass from launch day. It also comes to PS5 and PC." if "fable" in _gby else "Yes, Fable is on Game Pass from launch day."),
-    ("Is Persona 4 Revival on Game Pass?", f"Yes. Persona 4 Revival is announced for Game Pass and launches on {nice_date(_gby['persona-4-revival'])}." if "persona-4-revival" in _gby else "Yes, it is announced for Game Pass."),
+    ("Is Persona 4 Revival on Game Pass?", f"Yes, from launch day, on Game Pass Ultimate and PC Game Pass. It launches on {nice_date(_gby['persona-4-revival'])}." if "persona-4-revival" in _gby else "Yes, it is announced for Game Pass."),
     ("What is the first Game Pass game of 2027?", f"{_gp_dated[0]['title']}, on {nice_date(_gp_dated[0])}, is the first dated one we track." if _gp_dated else "None are dated yet."),
     ("Is At Fate's End on Game Pass?", "Yes. Thunder Lotus's At Fate's End is still coming to Game Pass after its delay to 2027. It has no exact date yet."),
     ("Which Game Pass game comes out next?", (f"{_gp_n['title']} on {nice_date(_gp_n)}." + (" After that: " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _gp_up[1:3]) + "." if len(_gp_up) > 1 else "")) if _gp_n else "None are dated yet."),
@@ -4311,17 +4393,18 @@ _BG_PRICES = [("forza-horizon-6", "PS5: Standard $69.99, Deluxe $99.99, Premium 
               ("until-dawn-2", "Standard $49.99 / £44.99, Digital Deluxe $59.99 / £49.99"),
               ("the-duskbloods", "$69.99 (Game-Key Card or digital), $79.99 Digital Deluxe, $189.99 Collector's Edition"),
               ("stranger-than-heaven", PRICES["stranger-than-heaven"][0]), ("metro-2039", PRICES["metro-2039"][0]), ("tomb-raider-legacy-of-atlantis", PRICES["tomb-raider-legacy-of-atlantis"][0] + " (Deluxe pre-orders play 48 hours early)")]
+_BG_PRICES += [(s, PRICES[s][0] + (f" ({PRICES[s][2]})" if PRICES[s][2] else "")) for s in ("persona-4-revival", "fable", "wo-long-2", "spyro-a-realm-beyond", "exodus", "final-fantasy-vii-revelation", "injustice-3")]
 _bg_priced = sorted([(_gbs[s], t) for s, t in _BG_PRICES if s in BIG_WHY_SLUGS and s in _gbs], key=lambda x: x[0]["date"] or "9999")
 _bg_preo = [g for g in _bg if g["slug"] not in dict(_BG_PRICES) and any("pre-order" in f.lower() and "no price" not in f.lower() for f in (g.get("facts") or []))]
 _bg_noprice = [g for g in _bg if g["slug"] not in dict(_BG_PRICES) and g not in _bg_preo]
 _bg_price_html = (f'<div class="sec-head"><h2>How much do the biggest 2027 games cost?</h2><span class="muted">{len(_bg_priced)} priced</span></div>'
-    f'<p><strong>Short answer:</strong> standard editions of the big 2027 games priced so far cost $49.99 to $69.99: Until Dawn 2 is the cheapest at $49.99, Metroid Ravenous is $59.99 digital, Tomb Raider: Legacy of Atlantis is $59.99, and Stranger Than Heaven, Forza Horizon 6 on PS5, Metro 2039 and The Duskbloods are $69.99. '
-    f'{len(_bg_priced)} of our {len(_bg)} picks have a confirmed price, {len(_bg_preo)} more take pre-orders, and {len(_bg_noprice)} have no price yet.</p>'
+    f'<p><strong>Short answer:</strong> standard editions of the big 2027 games priced so far cost $49.99 to $69.99: Until Dawn 2 is the cheapest at $49.99, Metroid Ravenous is $59.99 digital, Tomb Raider: Legacy of Atlantis and Spyro: A Realm Beyond are $59.99, and the rest, including Fable, Exodus, Final Fantasy VII Revelation and The Duskbloods, are $69.99. '
+    f'{len(_bg_priced)} of our {len(_bg)} picks have a confirmed price, {len(_bg_preo)} more {'takes' if len(_bg_preo) == 1 else 'take'} pre-orders, and {len(_bg_noprice)} have no price yet.</p>'
     f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Game</th><th {_TH}>Out</th><th {_TH}>US price by edition</th></tr></thead><tbody>'
     + "".join(f'<tr><td {_TD}>{_gname(g)}</td><td {_TD}>{e(nice_date(g))}</td><td {_TD}>{e(t)}</td></tr>' for g, t in _bg_priced)
     + '</tbody></table></div>'
     + (f'<p>Pre-orders open, price at the store: ' + ", ".join(_gname(g) for g in _bg_preo) + '.</p>' if _bg_preo else '')
-    + f'<p class="muted" style="margin-bottom:28px">Prices from the publishers\' stores as reported by at least two outlets; each game page has the full edition breakdown. We add a price here when it is confirmed.</p>')
+    + f'<p class="muted" style="margin-bottom:28px">Prices from the publishers\' stores as reported by at least two outlets; the game guides have more on the editions. We add a price here when it is confirmed.</p>')
 # Gap table + month counts (quality pass 1 Dec 2026)
 _bg_gap_rows = ""
 _bg_tight = []
@@ -4687,7 +4770,7 @@ xs_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Xbox</s
            f'<div class="sec-head" style="margin-top:28px"><h2>When were the past Xbox Games Showcases?</h2></div>{_xs_tbl}'
            f'<p class="muted" style="margin-top:10px">Every show since 2023 aired on a Sunday, with a deep-dive Direct on one big game straight after. Sources: Xbox Wire, VGC, Gematsu, Windows Central.</p>'
            f'<div class="sec-head" style="margin-top:28px"><h2>Will there be an Xbox Developer Direct in January 2027?</h2></div>'
-           f'<p>Not announced yet. Xbox held a Developer Direct in late January in both 2025 ({e(_xs_day("2025-01-23"))}) and 2026 ({e(_xs_day("2026-01-22"))}), and announced the 2026 one in December 2025. If the pattern holds, expect news in December 2026, but nothing is confirmed.</p>'
+           f'<p>Not announced yet. Xbox held a Developer Direct in late January in both 2025 ({e(_xs_day("2025-01-23"))}) and 2026 ({e(_xs_day("2026-01-22"))}), and announced the 2026 one two weeks ahead, on 8 January 2026. If the pattern holds, expect news in early January 2027, but nothing is confirmed.</p>'
            f'<div class="sec-head" style="margin-top:28px"><h2>Which big Xbox games already have a date before June 2027?</h2><span class="muted">{len(_xb_pre_big)} of {len(_xb_pre)}</span></div>'
            f'<p class="muted">These launch before the likely showcase weekend, so they will already be out (or nearly out) when the show airs.</p>'
            f'<div class="out" style="margin-bottom:10px">' + "".join(_xsrow(g) for g in _xb_pre_big) + '</div>'
