@@ -1034,7 +1034,7 @@ _gi_week_dated = sorted({g["slug"] for _d, g, h in _gi_week if _cre.search(r"dat
 _gi_week_html = "".join(
     f'<div class="row tl"><span><strong>{_gi_link(g)}</strong> <span class="muted">· {e(nice_date(g))}</span><br><span class="muted">{e(h["text"])}</span></span>'
     f'<b class="mono" style="white-space:nowrap">{d.day} {MONTHS[d.month - 1][:3]}</b></div>' for d, g, h in _gi_week[:16])
-_gi_ports = {"forza-horizon-6", "007-first-light", "gal-guardians-servants-of-the-dark-switch-2"}  # keep in step with PORTS below: new versions of games already out elsewhere
+_gi_ports = {"state-of-decay-3", "forza-horizon-6", "007-first-light", "gal-guardians-servants-of-the-dark-switch-2"}  # keep in step with PORTS below: new versions of games already out elsewhere
 _gi_one = {p: sorted([g for g in GAMES if g["platforms"] == [p] and g["slug"] not in _gi_ports], key=lambda x: (0 if x["slug"] in BIG_WHY_SLUGS else 1, x["date"] or "9999", x["title"])) for p, _s, _l in PLAT_PAGES_FOOT}
 _gi_one_tbl = ('<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
     '<th style="text-align:left;padding:6px">Only on</th><th style="padding:6px">Games</th><th style="text-align:left;padding:6px">Biggest names</th></tr></thead><tbody>'
@@ -1140,6 +1140,8 @@ BIG_WHY = {
     "injustice-3": "NetherRealm's DC fighting game sequel, revealed and dated at The Game Awards 2026, with a pre-order beta in March 2027.",
 }
 # 2027 versions of games already out elsewhere: single-platform in our data but NOT exclusives (checked 22 Nov 2026).
+# on PC first (Early Access); consoles announced for the undated full launch, so never call these PC exclusives (17 Dec 2026)
+PC_FIRST = {"state-of-decay-3": "PC Early Access first. PS5 and Xbox Series X|S follow at full launch, no date yet"}
 PORTS = {"forza-horizon-6": "Already out on Xbox Series X|S and PC since May 2026. This is the PS5 version.",
          "007-first-light": "Already out on PS5, Xbox Series X|S and PC. This is the delayed Switch 2 version.",
          # 4 Dec 2026: original launched 27 Mar 2025 (Gematsu, Nintendo Life); Switch 2 version 28 Jan 2027 (Gematsu, VGChartz, Niche Gamer)
@@ -1181,7 +1183,7 @@ for g in featured:
     if g["status"] == "delayed":
         qa += " It has been delayed before, so we watch it closely."
     if g["slug"] in GP_TRACKED_ALL:
-        qa += " It is also coming to Xbox Game Pass."
+        qa += " It is also coming to Xbox Game Pass." if g["slug"] != "state-of-decay-3" else " It is also planned for Xbox Game Pass, with no date yet."
     short = g["title"].split(":")[0]
     rel = [("calendar.html", "The full 2027 release calendar")]
     rel.append((month_file(g["month"]), f"Every game coming in {MONTHS[g['month'] - 1]} 2027") if month_file(g["month"]) and g["date"] else ("games.html", "Every tracked 2027 game"))
@@ -1280,7 +1282,7 @@ for g in featured:
 # ---------------- PLATFORM PAGES ----------------
 PLAT_PAGES = PLAT_PAGES_FOOT
 def is_excl(g, plat):
-    return g["platforms"] == [plat] and g["slug"] not in PORTS
+    return g["platforms"] == [plat] and g["slug"] not in PORTS and g["slug"] not in PC_FIRST
 plat_urls = []
 
 
@@ -1322,10 +1324,10 @@ def _plat_big(plat, long, games):
 
 
 # Xbox-owned studios/publishers among tracked 2027 games (9 Dec 2026 recovery pass; from each game's facts/sources in games.json:
-# Fable (Playground, Xbox Wire/Gematsu), Forza Horizon 6 PS5 (Playground + Panic Button), State of Decay 3 (Undead Labs / Xbox Game Studios),
+# Fable (Playground, Xbox Wire/Gematsu), Forza Horizon 6 PS5 (Playground + Panic Button),
 # Clockwork Revolution (inXile, Xbox Game Studios), Spyro: A Realm Beyond (Toys for Bob, published by Activision)
 XBOX_MADE = [("fable", "Playground Games (Xbox Game Studios)"), ("forza-horizon-6", "Playground Games (Xbox Game Studios)"),
-             ("spyro-a-realm-beyond", "Toys for Bob, published by Activision (Microsoft)"), ("state-of-decay-3", "Undead Labs, published by Xbox Game Studios"),
+             ("spyro-a-realm-beyond", "Toys for Bob, published by Activision (Microsoft)"), 
              ("clockwork-revolution", "inXile Entertainment (Xbox Game Studios)")]
 GP_DAY_ONE = {"fable", "wo-long-2", "armatus", "spyro-a-realm-beyond", "stranger-than-heaven", "tropico-7", "witchbrook", "frostrail"}
 def _gp_dayone(g):
@@ -1364,7 +1366,7 @@ def _xbox_extra(games):
         if "fable" in {g["slug"] for g, _w in xm_all}:
             fb = next(g for g, _w in xm_all if g["slug"] == "fable")
             _xbox_faqs.append(("Is Fable coming to PS5?", f"Yes. Fable launches on {nice_date(fb)} on Xbox Series X|S, PC and PS5 on the same day, and on Game Pass from day one."))
-    xo = [g for g in games if set(g["platforms"]) <= {"Xbox Series X|S", "PC"} and "PC" in g["platforms"] and g["slug"] not in PORTS]
+    xo = [g for g in games if set(g["platforms"]) <= {"Xbox Series X|S", "PC"} and "PC" in g["platforms"] and g["slug"] not in PORTS and g["slug"] not in PC_FIRST]
     if xo:
         out += (f'<div class="sec-head"><h2>Which 2027 games are on Xbox and PC but not PS5 or Switch 2?</h2><span class="muted">{len(xo)}</span></div>'
                 f'<p class="muted">Announced for Xbox Series X|S and PC only so far. Publishers can still add other consoles later.</p>'
@@ -1522,7 +1524,7 @@ PRICES = {
 }
 # Free demos out now (from games.json facts, each checked when the game was added)
 DEMO_NOW = {"dungeons-and-dragons-long-rest-tavern": "PC (Steam)", "prison-of-husks": "PC (Steam)", "rockbeasts": "PC (Steam)", "elta-defy-all-gods": "PS5, Xbox Series X|S and PC"}
-EA_LAUNCH = {"emberville", "ember-and-blade", "construction-simulator-evolution", "rollercoaster-tycoon-wonderworks", "starfinder-afterlight", "frostrail"}  # start in PC Early Access, not a finished 1.0
+EA_LAUNCH = {"emberville", "ember-and-blade", "construction-simulator-evolution", "rollercoaster-tycoon-wonderworks", "starfinder-afterlight", "frostrail", "half-grip", "ardenfall", "midnight-horde", "state-of-decay-3"}  # start in PC Early Access, not a finished 1.0
 def _price_table(gs, ps5=False):
     """Rows for games with a confirmed price; returns (html, list of (game, price, early))."""
     rows = []
@@ -1640,7 +1642,7 @@ def _plat_more(plat, long, games):
 def plat_row(g, depth, plat):
     t = f'<a href="{href("games/" + g["slug"] + ".html", depth)}">{e(g["title"])}</a>' if g["page"] else e(g["title"])
     others = [x for x in g["platforms"] if x != plat]
-    also = PORTS[g["slug"]] if g["slug"] in PORTS else ("Only on " + plat) if not others else ("Also on " + ", ".join(others))
+    also = PORTS[g["slug"]] if g["slug"] in PORTS else PC_FIRST[g["slug"]] if g["slug"] in PC_FIRST else ("Only on " + plat) if not others else ("Also on " + ", ".join(others))
     if g.get("_first"):
         also = f'{", ".join(others)} get it first, on {nice_date({"date": g["_first"], "window": ""})}. The {plat} version follows later.'
 
@@ -1838,7 +1840,7 @@ for m in month_pages_list():
                     f'<p style="margin-bottom:28px">{", ".join(_glink(g, 1) for g in _mea)}. These start on PC in {mname} and keep changing until their full release, so wait if you only want the finished version.</p>')
     _mpl = ("".join(f'<div class="row"><span><a href="{href("platforms/" + s2 + ".html", 1)}">{e(l2)}</a><br><span class="muted">{e(_mpl_n(p2))}</span></span><b>{pc[p2]} of {len(games)}</b></div>' for p2, s2, l2 in PLAT_PAGES))
     # 1 Dec 2026 recovery pass: single-console games and last-gen versions, computed from games.json
-    _mone = [g for g in games if len(g["platforms"]) == 1]
+    _mone = [g for g in games if len(g["platforms"]) == 1 and g["slug"] not in PC_FIRST]
     _mexcl = (f'<div class="sec-head"><h2>Which {mname} 2027 games are only on one console?</h2><span class="muted">{len(_mone)}</span></div>'
               + (f'<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row"><span>{_glink(x, 1)}<br><span class="muted">Only on {e(x["platforms"][0])}' + (" (already out on Xbox and PC)" if x["slug"] == "forza-horizon-6" else "") + f'</span></span><b>{e(nice_date(x))}</b></div>' for x in _mone) + '</div>'
                  if _mone else f'<p>None. Every {mname} 2027 game we track launches on at least two of PS5, Xbox Series X|S, PC and Switch 2.</p>')
@@ -2256,9 +2258,9 @@ if _ex_guides:
 # Quality pass 4 Dec 2026 (recovery mode): Xbox-studio games on PS5, one-console-first launches, why PC-only is mostly indies.
 def _and(xs): return xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' and ' + xs[-1]
 _gby_x = {g["slug"]: g for g in GAMES}
-# Xbox Game Studios games of 2027 also on PS5: Fable (same day; Xbox Wire, VGC), State of Decay 3 (PS5 added Jun 2026: Gematsu, Push Square, VGC),
+# Xbox Game Studios games of 2027 also on PS5: Fable (same day; Xbox Wire, VGC),
 # Forza Horizon 6 PS5 version 26 Jan 2027 (already out on Xbox/PC).
-_xbox_studio = [_gby_x[s] for s in ("forza-horizon-6", "fable", "state-of-decay-3") if s in _gby_x]
+_xbox_studio = [_gby_x[s] for s in ("forza-horizon-6", "fable") if s in _gby_x]
 _ex_first = []
 for g in GAMES:
     for p2, d2 in (g.get("plat_dates") or {}).items():
@@ -2285,7 +2287,7 @@ _ex_next_html += ('<div class="sec-head"><h2>Why are most 2027 exclusives on PC?
     f'The <a href="{href("which-console-2027.html", 0)}">console picker</a> shows which system plays the most of the games you want.</p>')
 _ex_quick = (f"We count {_ex_n} one-console games among the {len(GAMES)} games of 2027 we track, but only {_ex_con_n} are console exclusives: "
              + "; ".join(f"{_lab[p]}: {len(_ex[p])}" + (f" ({_and([g['title'] for g in sorted(_ex[p], key=lambda x: x['slug'] not in BIG_WHY_SLUGS)][:3])})" if _ex[p] else "") for p in PLATS if p != "PC" and (p != "Xbox Series X|S" or _ex[p]))
-             + f". The other {len(_ex_pc)} are PC-only, mostly smaller indie games. Xbox has none: Fable and State of Decay 3 also launch on PS5.")
+             + f". The other {len(_ex_pc)} are PC-only, mostly smaller indie games. Xbox has none: Fable also launches on PS5.")
 _ex_next_con = next((g for g in _ex_dated if g["platforms"][0] != "PC"), None)
 if _ex_next_con:
     _ex_quick += f" The next console exclusive to launch is {_ex_next_con['title']} on {nice_date(_ex_next_con)} ({_lab[_ex_next_con['platforms'][0]]})."
@@ -2997,7 +2999,7 @@ _sh_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Shoote
             f'<div class="sec-head" style="margin-top:28px"><h2>Is Clockwork Revolution coming to PS5?</h2></div>'
             f'<p>No. Clockwork Revolution is an Xbox console exclusive, coming in 2027 to Xbox Series X|S and PC (Steam and Microsoft Store), and it is on <a href="{href("game-pass-2027.html", 0)}">Game Pass</a>. It is a first-person action RPG from inXile (Wasteland) set in Avalon, a Victorian steampunk city, where you go back in time and change the past.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>When does Squadron 42 come out?</h2></div>'
-            f'<p>In Q2 2027 (April to June) on PC only. Cloud Imperium moved it out of 2026 and named GTA 6 as the reason. Full details are in our <a href="{href("games/squadron-42.html", 0)}">Squadron 42 release guide</a>.</p>'
+            f'<p>On 30 June 2027, on PC only, with VR support from day one. Cloud Imperium moved it out of 2026 and named GTA 6 as the reason, then set the day in December 2026. Full details are in our <a href="{href("games/squadron-42.html", 0)}">Squadron 42 release guide</a>.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>Is there a new Call of Duty in 2027?</h2></div>'
             f'<p>Not announced yet. A new Call of Duty has come out every autumn for two decades, but Activision has not named, dated or shown the 2027 game. It usually reveals each year\'s game in the summer. We will add it the day it is official.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>Is there a new hero shooter like Overwatch or Valorant in 2027?</h2></div>'
@@ -3761,7 +3763,7 @@ _dl_next_html = ((f'<div class="sec-head"><h2>Which delayed game launches next?<
 def _ndel(g): return sum(1 for h in g.get("history", []) if "delay" in h.get("text", "").lower())
 _dl_multi = sorted([g for g in _delayed if _ndel(g) >= 2], key=lambda g: (-_ndel(g), g["month"]))
 _dl_early = [g for g in GAMES if any(w in h.get("text", "").lower() for h in g.get("history", []) for w in ("moved up", "earlier"))]
-DL_GTA6 = [("squadron-42", "Chris Roberts said he did not want to launch into the \"attention buzz saw\" of GTA 6. Moved from 2026 to Q2 2027.", "Letter From the Chairman, Aug 2026, via GamingBolt and TechSpot")]
+DL_GTA6 = [("squadron-42", "Chris Roberts said he did not want to launch into the \"attention buzz saw\" of GTA 6. Moved from 2026 to Q2 2027, then dated 30 June 2027.", "Letter From the Chairman, Aug 2026, via GamingBolt and TechSpot")]
 _dl_gta6 = [(_gby[s2], why, src) for s2, why, src in DL_GTA6 if s2 in _gby]
 _dl_multi_html = (f'<div class="sec-head"><h2>Which games have been delayed more than once?</h2><span class="muted">{len(_dl_multi)}</span></div>'
                   f'<p class="muted">Counted from each game\'s date history on this site. Two or more delays is a warning sign, so treat these dates with care.</p>'
@@ -3840,7 +3842,7 @@ delays_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Del
                f'<li><a href="{href("backlog-planner-2027.html", 0)}">2027 backlog planner</a>: use the extra time a delay gives you</li>'
                f'<li><a href="{href("game-pass-2027.html", 0)}">Every 2027 game on Xbox Game Pass</a></li>'
                f'<li><a href="{href("after-gta-6.html", 0)}">What to play after GTA 6</a></li>'
-               f'<li><a href="{href("games/squadron-42.html", 0)}">Squadron 42 release guide</a>: the Q2 2027 window and the GTA 6 delay</li></ul></div></section>')
+               f'<li><a href="{href("games/squadron-42.html", 0)}">Squadron 42 release guide</a>: the 30 June 2027 date and the GTA 6 delay</li></ul></div></section>')
 delays_faq = [
     ("Which delayed game comes out next?", f"{_dl_next['title']}, on {nice_date(_dl_next)}." if _dl_next else "None of the delayed games we track has an upcoming exact date."),
     ("Which delayed games come out in the next 60 days?", ("; ".join(f"{g['title']} on {nice_date(g)}" for g in _dl_60) + ".") if _dl_60 else "None of the delayed games we track launches in the next 60 days."),
@@ -3876,7 +3878,8 @@ GP_TRACKED = sorted(GP_TRACKED_ALL)
 GP_OTHER = [("Bad Magpie", "Early 2027"), ("Join Us", "March 2027"),
             ("Alien Deathstorm", "2027"), ("Moosa: Dirty Fate", "2027"), ("Senua", "2027"),
             ("Valor Mortis", "2027"), ("Vivarium", "2027")]
-_gp = sorted([_gby[s] for s in GP_TRACKED if s in _gby], key=lambda g: (g["month"], g["date"] or "9999"))
+# State of Decay 3 is PC Early Access on 2 Mar 2027, but its Game Pass release has no date (The Escapist, 3 Dec 2026)
+_gp = sorted([dict(_gby[s], date=None, window="No Game Pass date", month=12) if s == "state-of-decay-3" else _gby[s] for s in GP_TRACKED if s in _gby], key=lambda g: (g["month"], g["date"] or "9999"))
 _gp_slugs = {g["slug"] for g in _gp}
 _gp_total = len(_gp) + len(GP_OTHER)
 _gp_ps5 = [g for g in _gp if "PS5" in g["platforms"]]
@@ -4695,7 +4698,7 @@ xs_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Xbox</s
            f'<div class="out" style="margin-bottom:10px">' + "".join(_xsrow(g) for g in _xb_gp) + '</div>'
            f'<p class="muted">Also announced for Game Pass with only a window: {e(", ".join(f"{t} ({w})" for t, w in GP_OTHER))}. Full list on the <a href="{href("game-pass-2027.html", 0)}">Game Pass 2027 page</a>.</p>'
            f'<div class="sec-head" style="margin-top:28px"><h2>Are Xbox games still coming to PS5 in 2027?</h2></div>'
-           f'<p>Yes. Of the {len(_xb)} Xbox games we track for 2027, {sum(1 for g in _xb if "PS5" in g["platforms"])} are also announced for PS5, including Fable and State of Decay 3. '
+           f'<p>Yes. Of the {len(_xb)} Xbox games we track for 2027, {sum(1 for g in _xb if "PS5" in g["platforms"])} are also announced for PS5, including Fable. '
            f'Only {len(_xb_only)} are on Xbox and PC only. See <a href="{href("exclusives-2027.html", 0)}">2027 console exclusives</a> for the full split.</p>'
            f'<div class="sec-head" style="margin-top:28px"><h2>Related pages and tools</h2></div><ul>'
            f'<li><a href="{href("game-pass-2027.html", 0)}">Every Xbox Game Pass game of 2027</a>, with the next one to launch</li>'
@@ -5604,7 +5607,7 @@ _er_chips = ('<div class="chips" role="group" aria-label="Platform"><button clas
              + "".join(f'<button class="chip" type="button" data-er-l="{k}" aria-pressed="false">{e(l)}</button>' for k, l in _ER_LABEL.items()) + '</div>')
 ER_SOON_SLUGS = ["wo-long-2", "no-rest-for-the-wicked", "lords-of-the-fallen-ii", "the-duskbloods"]
 _er_soon = sorted([g for g in GAMES if g["slug"] in ER_SOON_SLUGS], key=lambda g: (g["month"] or 13, g["date"] or "9999"))
-ER_EXTRA = [("Memoria Wake", "Team Crescendo", "A soulslike action adventure announced on Steam in June 2026.", "Xbox Series X|S, PC", "Early 2027")]
+ER_EXTRA = [("Memoria Wake", "Team Crescendo", "A soulslike action adventure announced on Steam in June 2026.", "PS5, Xbox Series X|S, PC", "5 February 2027")]
 def _er_srow(g):
     return (f'<div class="row" data-slug="{e(g["slug"])}"><span><strong>{_gname(g)}</strong><br><span class="muted">{e(g.get("about") or "")}</span>'
             f'<br><span class="muted">{e(g.get("dev") or "Studio TBC")} · {e(", ".join(g["platforms"]))}</span></span><b>{e(nice_date(g))}</b></div>')
@@ -6715,7 +6718,7 @@ ze_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Games l
            f'<div class="sec-head" style="margin-top:28px"><h2>When does the Legend of Zelda movie come out?</h2></div>'
            f'<p>{e(_ze_mov_d)}, in cinemas worldwide. It is a live-action film from Sony Pictures and Nintendo, directed by Wes Ball, with Bo Bragason as Zelda and Benjamin Evan Ainsworth as Link. It was first set for 26 March 2027, then 7 May, before moving a week earlier. More 2027 film dates are on <a href="{href("movies-2027.html", 0)}">upcoming movies 2027</a>.</p>'
            f'<div class="sec-head" style="margin-top:28px"><h2>What 2027 game is most like old-school top-down Zelda?</h2></div>'
-           f'<p>Demi and the Fractured Dream (27 February 2027, from Yarn Owl and Annapurna Interactive) is a top-down action adventure, and Terranigma (14 January 2027) brings back a 1995 Super Nintendo action RPG that never had an official North American release. For 3D exploration on Switch 2, Kirby and the World Beyond (4 March 2027) lets you roam a large open world.</p>'
+           f'<p>Demi and the Fractured Dream (11 February 2027, from Yarn Owl and Annapurna Interactive) is a top-down action adventure, and Terranigma (14 January 2027) brings back a 1995 Super Nintendo action RPG that never had an official North American release. For 3D exploration on Switch 2, Kirby and the World Beyond (4 March 2027) lets you roam a large open world.</p>'
            f'<div class="sec-head" style="margin-top:28px"><h2>What games are like Zelda on PS5 and Xbox?</h2></div>'
            f'<p>PS5: {e(_and(_ze_on("ps5")))}. Xbox: {e(_and(_ze_on("xbox")))}. In 2027, Fable (fairy-tale action RPG, {e(nice_date(next((g for g in _ze_soon if g["slug"] == "fable"), {"date": "2027-02-23", "window": ""})))}) is the big one on both.</p>'
            f'<div class="sec-head" style="margin-top:28px"><h2>What games are like Zelda on Switch 2?</h2></div>'
@@ -8679,7 +8682,7 @@ def _ptbl(pmap, noun):
 def _ow_list(p): return _and([g["title"] + " (" + nice_date(g) + ")" for g in _ow_p[p]]) if _ow_p[p] else "None confirmed yet"
 _ow_fable = next((g for g in GAMES if g["slug"] == "fable"), None)
 _ow_quick = (f"We track {len(_ow)} open-world games for 2027. The first big ones are Ananta (15 January), Forza Horizon 6 on PS5 (26 January) and Fable (23 February). "
-             "Later in 2027 come Clutch and Everbloom (spring), then Pokémon Winds and Waves, State of Decay 3 and The Witcher 3's Songs of the Past expansion with no exact date yet.")
+             "Later in 2027 come Clutch and Everbloom (spring), then Pokémon Winds and Waves and The Witcher 3's Songs of the Past expansion with no exact date yet. State of Decay 3 starts PC Early Access on 2 March.")
 _ow_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Open-world games</span>'
             f'<h1>Open-world games coming in 2027:<br><span class="amber">every release date.</span></h1>'
             f'<p class="lead">Every big open world confirmed for 2027, from Fable and Ananta to Pokémon Winds and Waves and State of Decay 3, with a console filter, a countdown and an add-to-list button.</p>'
@@ -8749,8 +8752,8 @@ _cp_next = next((g for g in _cp_dated if g["date"] >= UPDATED), None)
 _cp_p = {p: [g for g in _cp if p in g["platforms"]] for p in PLATS}
 def _cp_tag(t): return [g["title"] for g in _cp if t in COOP_NOTE[g["slug"]][1].split()]
 def _cp_list(p): return _and([g["title"] + " (" + nice_date(g) + ")" for g in _cp_p[p]]) if _cp_p[p] else "None confirmed yet"
-_cp_quick = (f"We track {len(_cp)} co-op and multiplayer games for 2027. The first are Outward 2 (8 February, PC Early Access), Final Fantasy XIV: Evercold (23 February), Trine 6 (4 March), Wo Long 2 (4 March) and Super Battle Golf (25 March). "
-             "Later in 2027: Turok: Origins and Horizon Steel Frontiers, then State of Decay 3, The Duskbloods and Monster Hunter Wilds: Ascendance with no exact date yet.")
+_cp_quick = (f"We track {len(_cp)} co-op and multiplayer games for 2027. The first are Outward 2 (8 February, PC Early Access), Final Fantasy XIV: Evercold (23 February), State of Decay 3 (2 March, PC Early Access), Trine 6 (4 March), Wo Long 2 (4 March) and Super Battle Golf (25 March). "
+             "Later in 2027: Turok: Origins and Horizon Steel Frontiers, then Monster Hunter Wilds: Ascendance with no exact date yet. The Duskbloods lands on 18 March.")
 _cp_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Co-op and multiplayer</span>'
             f'<h1>Co-op games coming in 2027:<br><span class="amber">play together, every date.</span></h1>'
             f'<p class="lead">Every co-op and multiplayer game confirmed for 2027, from Trine 6 and Wo Long 2 to State of Decay 3 and FromSoftware\'s The Duskbloods, with how you play together, a console filter and a countdown.</p>'
@@ -8772,7 +8775,7 @@ _cp_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Co-op 
             f'<div class="sec-head" style="margin-top:28px"><h2>Is The Duskbloods co-op?</h2></div>'
             f'<p>Partly. It is an online PvPvE game: up to 8 players fight monsters and each other, and most matches are last player standing. Some matches have players team up against a powerful boss instead. It is a Switch 2 exclusive due in 2027 after a delay from 2026. <a href="{href("games/the-duskbloods.html", 0)}">The Duskbloods release page</a>.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>When does State of Decay 3 come out?</h2></div>'
-            f'<p>In <strong>2027</strong>, with no month yet, on Xbox Series X|S, PC and, for the first time in the series, PS5. It has four-player co-op and permadeath. <a href="{href("games/state-of-decay-3.html", 0)}">State of Decay 3 release page</a>.</p>'
+            f'<p>Early Access starts on <strong>2 March 2027</strong>, on PC only. The PS5 and Xbox Series X|S versions come with the full launch, which has no date yet. It has four-player co-op and permadeath. <a href="{href("games/state-of-decay-3.html", 0)}">State of Decay 3 release page</a>.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>What party games can I play with friends in 2027?</h2></div>'
             f'<p>{e(_and(_cp_tag("party")))}. Golf With Your Friends 2 slipped from fall 2026 into 2027 and is coming to every console.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>What co-op games are coming to Switch 2 and PS5 in 2027?</h2></div>'
@@ -8789,7 +8792,7 @@ _cp_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Co-op 
 cp_faq = [("What co-op games are coming out in 2027?", f"We track {len(_cp)}: " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _cp) + "."),
           ("What 2027 games have split-screen co-op?", _and(_cp_tag("couch")) + " are the likeliest. Check each store page, as local co-op is often confirmed late."),
           ("Is The Duskbloods co-op?", "Partly. It is an online PvPvE game for up to 8 players; some matches have players team up against a boss."),
-          ("Does State of Decay 3 have co-op?", "Yes, four-player online co-op. It comes to Xbox Series X|S, PC and PS5 in 2027."),
+          ("Does State of Decay 3 have co-op?", "Yes, four-player online co-op. It starts Early Access on PC on 2 March 2027, with PS5 and Xbox Series X|S versions to follow at full launch."),
           ("Is Turok: Origins co-op?", "Yes. Saber's Turok: Origins is a co-op shooter, due in spring 2027 on PS5, Xbox Series X|S, Switch 2 and PC."),
           ("When does Wo Long 2 come out?", "On 4 March 2027 on PS5, Xbox Series X|S, Switch 2 and PC, and on Game Pass from day one.")]
 page("co-op-games-2027.html", "Co-op Games 2027: Every Upcoming Multiplayer Game",
@@ -8881,8 +8884,8 @@ page("jrpgs-2027.html", "JRPGs 2027: Every Upcoming JRPG Release Date",
 SURV_NOTE = {
     "outward-2": ("Open-world survival RPG: eat, rest and plan every trip. Starts Steam Early Access.", "rpg coop"),
     "wild-wild-eden": ("Survival crafting on floating islands: tame, ride and breed beasts. Steam Early Access, solo or online.", "craft coop rpg"),
-    "into-the-dead-our-darkest-days": ("Side-on zombie survival in 1980s Texas: lead survivors between shelters. 1.0 and consoles in March.", "zombie"),
-    "state-of-decay-3": ("Open-world zombie survival with four-player co-op and permadeath, now also on PS5.", "zombie coop"),
+    "into-the-dead-our-darkest-days": ("Side-on zombie survival in 1980s Texas: lead survivors between shelters. 1.0 and consoles on 10 March.", "zombie"),
+    "state-of-decay-3": ("Open-world zombie survival with four-player co-op and permadeath. PC Early Access first, consoles at full launch.", "zombie coop"),
     "last-harbor": ("Persistent online survival crafting: your base is a boat, because zombies hold the land.", "craft zombie coop"),
     "craftopia": ("Pocketpair's pre-Palworld survival sandbox leaves Early Access: farming, building, automation and combat.", "craft coop"),
 }
@@ -8892,8 +8895,8 @@ _sv_dated = [g for g in _sv if g["date"]]
 _sv_next = next((g for g in _sv_dated if g["date"] >= UPDATED), None)
 _sv_p = {p: [g for g in _sv if p in g["platforms"]] for p in PLATS}
 def _sv_tag(t): return [g for g in _sv if t in SURV_NOTE[g["slug"]][1].split()]
-_sv_quick = (f"We track {len(_sv)} survival games for 2027. Outward 2 starts Steam Early Access on 8 February, Wild Wild Eden follows in early 2027 and Into the Dead: Our Darkest Days hits 1.0 and consoles in March. "
-             "State of Decay 3, Last Harbor and Craftopia 1.0 are due later in 2027 with no month yet.")
+_sv_quick = (f"We track {len(_sv)} survival games for 2027. Outward 2 starts Steam Early Access on 8 February, Wild Wild Eden follows in early 2027 and Into the Dead: Our Darkest Days hits 1.0 and consoles on 10 March. State of Decay 3 starts PC Early Access on 2 March. "
+             "Last Harbor and Craftopia 1.0 are due later in 2027 with no month yet.")
 _sv_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Survival games</span>'
             f'<h1>Survival games coming in 2027:<br><span class="amber">craft, build, stay alive.</span></h1>'
             f'<p class="lead">Every survival and survival crafting game confirmed for 2027, from Outward 2 and State of Decay 3 to Pocketpair\'s Craftopia 1.0, with co-op notes, a console filter and an add-to-list button.</p>'
@@ -8915,7 +8918,7 @@ _sv_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Surviv
             f'<div class="sec-head" style="margin-top:28px"><h2>Which 2027 survival games have co-op?</h2></div>'
             f'<p>{e(_jr_names(_sv_tag("coop")))}. State of Decay 3 supports four players online. The first Outward had split-screen co-op for two. See every <a href="{href("co-op-games-2027.html", 0)}">co-op game of 2027</a>.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>When does State of Decay 3 come out?</h2></div>'
-            f'<p>In <strong>2027</strong>, with no month or day yet, on Xbox Series X|S, PC and, for the first time in the series, PS5. Undead Labs makes it and Xbox Game Studios publishes it. <a href="{href("games/state-of-decay-3.html", 0)}">State of Decay 3 release page</a>.</p>'
+            f'<p>Early Access starts on <strong>2 March 2027</strong>, on PC only (Steam and Xbox PC Game Preview). PS5 and Xbox Series X|S versions come with the full launch, which has no date yet. Undead Labs makes it and Secret Mode publishes it. <a href="{href("games/state-of-decay-3.html", 0)}">State of Decay 3 release page</a>.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>When does Craftopia leave Early Access?</h2></div>'
             f'<p>Pocketpair says the full 1.0 release comes in <strong>2027</strong> on PC (Steam and Microsoft Store) and Xbox Series X|S. The Xbox One version will not get 1.0. Craftopia has been in Early Access since 2020 and was Pocketpair\'s game before Palworld; see <a href="{href("games-like-palworld.html", 0)}">games like Palworld</a>.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>Is Outward 2 out yet?</h2></div>'
@@ -8930,7 +8933,7 @@ _sv_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Surviv
             f'<li><a href="{href("open-world-games-2027.html", 0)}">Open-world games of 2027</a>, with a console filter</li>'
             f'<li><a href="{href("countdown.html", 0)}">Game release countdown</a> for any 2027 game</li></ul></div></section>')
 sv_faq = [("What survival games are coming out in 2027?", f"We track {len(_sv)}: " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _sv) + "."),
-          ("When does State of Decay 3 come out?", "In 2027, with no exact date yet, on Xbox Series X|S, PC and PS5."),
+          ("When does State of Decay 3 come out?", "Early Access starts on 2 March 2027 on PC. PS5 and Xbox Series X|S versions follow at full launch, with no date yet."),
           ("When does Outward 2 come out?", "It starts Steam Early Access on PC on 8 February 2027."),
           ("When does Craftopia 1.0 come out?", "Pocketpair has set the full release for 2027 on PC and Xbox Series X|S, with no month yet."),
           ("What is Last Harbor?", "A persistent online survival crafting game from tinyBuild, set in a zombie-overrun Pacific Northwest, where your base is a boat. It comes to PC in 2027."),
@@ -9265,7 +9268,7 @@ _wc_early_tbl = ('<div class="out" style="margin-bottom:28px">' + "".join(
     for p in _wc_early_rank) + '</div>')
 _wc_ps_not_xb = [g for g in _wc_known if g["slug"] not in PORTS and "PS5" in g["platforms"] and "Xbox Series X|S" not in g["platforms"]]
 _wc_xb_not_ps = [g for g in _wc_known if g["slug"] not in PORTS and "Xbox Series X|S" in g["platforms"] and "PS5" not in g["platforms"]]
-_wc_xstudio = [g for g in _wc_known if g["slug"] in ("fable", "state-of-decay-3", "forza-horizon-6")]
+_wc_xstudio = [g for g in _wc_known if g["slug"] in ("fable", "forza-horizon-6")]
 _wc_gp1 = [g for g in _wc_known if g["slug"] in GP_DAY_ONE]
 def _wc_row(g):
     return f'<div class="row"><span><strong>{_gname(g)}</strong><br><span class="muted">{e(g["genre"] or "Game")} · {e(", ".join(g["platforms"]))}</span></span><b>{e(nice_date(g))}</b></div>'

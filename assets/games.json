@@ -227,6 +227,32 @@
    ]
   },
   {
+   "slug": "skinface",
+   "title": "SKINFACE",
+   "date": "2027-01-13",
+   "window": "",
+   "month": 1,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Adam Pype and Ties Groen",
+   "genre": "Horror",
+   "status": "dated",
+   "page": false,
+   "about": "A short horror thriller in which you take facial features from strangers to disguise yourself and reach your target. On PC (Steam) from 13 January 2027.",
+   "facts": [
+    "Out on Steam on 13 January 2027.",
+    "From two of the makers of No Players Online. It takes about two hours to finish."
+   ],
+   "history": [
+    {
+     "when": "16 Dec 2026",
+     "text": "Release date set for 13 January 2027."
+    }
+   ],
+   "sources": "GameSpark, Rock Paper Shotgun (Dec 2026), official release date trailer"
+  },
+  {
    "slug": "danganronpa-2x2",
    "title": "Danganronpa 2x2",
    "platforms": [
@@ -337,6 +363,33 @@
     "PS4",
     "Switch"
    ]
+  },
+  {
+   "slug": "half-grip",
+   "title": "Half Grip",
+   "date": "2027-01-14",
+   "window": "",
+   "month": 1,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Half Games",
+   "genre": "Racing roguelike",
+   "status": "dated",
+   "page": false,
+   "about": "A combat racing roguelike you play with one hand. Steam Early Access starts on 14 January 2027.",
+   "facts": [
+    "Steam Early Access from 14 January 2027; the full release is planned about a year later.",
+    "Early Access includes two-player co-op, boss fights and online PvP.",
+    "A free demo is on Steam."
+   ],
+   "history": [
+    {
+     "when": "15 Dec 2026",
+     "text": "Early Access dated 14 January 2027."
+    }
+   ],
+   "sources": "Half Games press release (Games Press), Automaton (15 Dec 2026)"
   },
   {
    "slug": "ananta",
@@ -504,6 +557,38 @@
    "status": "dated",
    "about": "A single-player tank adventure: you are a mind stored in a small drone, jumping into tanks and upgrading them with parts salvaged from the enemies you beat.",
    "sources": "Gematsu (25 Aug 2026), Niche Gamer"
+  },
+  {
+   "slug": "curse-of-the-crimson-stag",
+   "title": "Curse of the Crimson Stag",
+   "date": "2027-01-18",
+   "window": "",
+   "month": 1,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "One O One Games (Daedalic Entertainment)",
+   "genre": "Horror adventure",
+   "status": "dated",
+   "page": false,
+   "about": "A folk-horror mystery set in the abandoned Whiteroot Hotel, where you use ghost-hunting gear to look into a local legend.",
+   "facts": [
+    "Out on 18 January 2027 on PS5, Xbox Series X|S, Switch and PC.",
+    "The Switch version has a free upgrade to the Switch 2 edition.",
+    "A free demo is on Steam."
+   ],
+   "history": [
+    {
+     "when": "16 Dec 2026",
+     "text": "Release date set for 18 January 2027."
+    }
+   ],
+   "sources": "Daedalic press release, Gamestic, Gematsu (16 Dec 2026)",
+   "lastgen": [
+    "Switch"
+   ]
   },
   {
    "slug": "titan-quest-ii",
@@ -1025,6 +1110,32 @@
    "sources": "Gematsu (3 Dec 2026), MassivelyOP (4 Dec 2026), PlayDay.one (4 Dec 2026)"
   },
   {
+   "slug": "ardenfall",
+   "title": "Ardenfall",
+   "date": "2027-01-25",
+   "window": "",
+   "month": 1,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Spellcast Studios",
+   "genre": "Open-world RPG",
+   "status": "dated",
+   "page": false,
+   "about": "A compact open-world RPG inspired by The Elder Scrolls III: Morrowind. Steam Early Access starts on 25 January 2027.",
+   "facts": [
+    "Steam Early Access from 25 January 2027, PC only.",
+    "Made and published by Spellcast Studios."
+   ],
+   "history": [
+    {
+     "when": "9 Dec 2026",
+     "text": "Early Access dated 25 January 2027."
+    }
+   ],
+   "sources": "RPG Site (10 Dec 2026), RPGWatch"
+  },
+  {
    "slug": "forza-horizon-6",
    "title": "Forza Horizon 6",
    "platforms": [
@@ -1292,6 +1403,32 @@
     "You play the headless Voivod warrior, gathering lost pieces of his mind across a broken post-apocalyptic world."
    ],
    "sources": "Gematsu (1 Dec 2026), Blabbermouth"
+  },
+  {
+   "slug": "bless-you-again",
+   "title": "Bless You Again",
+   "date": "2027-01-26",
+   "window": "",
+   "month": 1,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Gino Inc.",
+   "genre": "Action roguelite",
+   "status": "dated",
+   "page": false,
+   "about": "An anime-style 3D action roguelite in which a magical girl called Lily fights through a labyrinth of five dungeons.",
+   "facts": [
+    "Out on PC (Steam) on 26 January 2027.",
+    "Five playable characters; a free demo is on Steam."
+   ],
+   "history": [
+    {
+     "when": "16 Dec 2026",
+     "text": "Release date set for 26 January 2027."
+    }
+   ],
+   "sources": "Gematsu (16 Dec 2026), Noisy Pixel, Automaton"
   },
   {
    "slug": "caladrius-2-dark-element",
@@ -2000,6 +2137,35 @@
    "sources": "Gematsu (2 Dec 2026), VGChartz (2 Dec 2026), Critical Hits"
   },
   {
+   "slug": "ever-after-again-a-stories-adventure",
+   "title": "Ever After Again: A Stories Adventure",
+   "date": "2027-01-28",
+   "window": "",
+   "month": 1,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Spearhead Games",
+   "genre": "Action RPG",
+   "status": "dated",
+   "page": false,
+   "about": "The follow-up to Stories: The Path of Destinies: an action RPG where the fox hero Reynardo can look into possible futures and go back on his choices.",
+   "facts": [
+    "Out on 28 January 2027 on PS5, Xbox Series X|S and PC.",
+    "Set ten years after the first game, but it stands on its own.",
+    "A free demo is on Steam."
+   ],
+   "history": [
+    {
+     "when": "16 Dec 2026",
+     "text": "Release date set for 28 January 2027."
+    }
+   ],
+   "sources": "RPGamer, Insider Gaming (16 Dec 2026)"
+  },
+  {
    "page": false,
    "history": [
     {
@@ -2025,6 +2191,39 @@
     "It was planned for 2026 and was delayed alongside Magical Girl Taboo Village."
    ],
    "sources": "Gematsu (27 Nov 2026), Final Weapon"
+  },
+  {
+   "slug": "foxy-dumplings",
+   "title": "Foxy Dumplings",
+   "date": "2027-02-01",
+   "window": "",
+   "month": 2,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Soft Crunch Games",
+   "genre": "Cooking sim",
+   "status": "dated",
+   "page": false,
+   "about": "A cozy cooking and management sim about Lisa, a burned-out fox chef who runs a dumpling food truck.",
+   "facts": [
+    "Out on 1 February 2027 on PS5, PS4, Xbox Series X|S, Switch 2, Switch and PC.",
+    "Twelve locations to visit, and you can write your own dumpling recipes."
+   ],
+   "history": [
+    {
+     "when": "1 Dec 2026",
+     "text": "Release date set for 1 February 2027; Switch 2 version announced."
+    }
+   ],
+   "sources": "MonsterVine, Nintendo Everything (1 Dec 2026), Dexerto",
+   "lastgen": [
+    "PS4",
+    "Switch"
+   ]
   },
   {
    "slug": "elta-defy-all-gods",
@@ -2088,6 +2287,33 @@
     }
    ],
    "sources": "Gematsu, RPGamer (Nov 2026)"
+  },
+  {
+   "slug": "mega-squad-survivors",
+   "title": "Mega Squad Survivors",
+   "date": "2027-02-03",
+   "window": "",
+   "month": 2,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Plotrick",
+   "genre": "Action roguelite",
+   "status": "dated",
+   "page": false,
+   "about": "A Three Kingdoms take on the Vampire Survivors formula, with a squad picked from 50 officers.",
+   "facts": [
+    "Out on Steam on 3 February 2027, Korean time. That is late on 2 February in the US.",
+    "25 stages over five chapters, with runs of about ten minutes.",
+    "A free demo is on Steam and progress carries over."
+   ],
+   "history": [
+    {
+     "when": "30 Nov 2026",
+     "text": "Release date set for 3 February 2027."
+    }
+   ],
+   "sources": "Inven Global (30 Nov 2026), KeenGamer (2 Dec 2026), Dexerto"
   },
   {
    "slug": "he-man-and-the-masters-of-the-universe-dragon-pearl-of-destruction",
@@ -2276,6 +2502,44 @@
    "sources": "RPG Site, RPGamer, Game Rant (2026)"
   },
   {
+   "slug": "memoria-wake",
+   "title": "Memoria Wake",
+   "date": "2027-02-05",
+   "window": "",
+   "month": 2,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Team Crescendo",
+   "genre": "Soulslike action RPG",
+   "status": "dated",
+   "page": false,
+   "about": "An isometric, story-driven soulslike action RPG from Team Crescendo, out on 5 February 2027 on PS5, Xbox Series X|S and PC.",
+   "facts": [
+    "Out on 5 February 2027, as announced by developer Team Crescendo.",
+    "Coming to PS5, Xbox Series X|S and PC (Steam and Microsoft Store).",
+    "Made by Team Crescendo; an isometric soulslike with a strong story focus.",
+    "A free demo is on Steam now."
+   ],
+   "history": [
+    {
+     "when": "Jun 2026",
+     "text": "Announced for early 2027 on Xbox Series X|S and PC."
+    },
+    {
+     "when": "Dec 2026",
+     "text": "PS5 version added and a February 2027 window set."
+    },
+    {
+     "when": "3 Dec 2026",
+     "text": "Release date set for 5 February 2027."
+    }
+   ],
+   "sources": "Gematsu (Jun and Dec 2026), VGChartz, Final Weapon (Dec 2026); Noisy Pixel and Final Weapon (3 Dec 2026) for the day"
+  },
+  {
    "slug": "outward-2",
    "title": "Outward 2",
    "date": "2027-02-08",
@@ -2378,6 +2642,35 @@
    "sources": "Gematsu, RPG Site, RPGamer (3 Dec 2026)"
   },
   {
+   "slug": "rideshare-stimulator",
+   "title": "Rideshare \"Stimulator\"",
+   "date": "2027-02-09",
+   "window": "",
+   "month": 2,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "UNIGINE (Saber Interactive)",
+   "genre": "Driving sim",
+   "status": "dated",
+   "page": false,
+   "about": "A driving sim about running your own rideshare business, with passengers who each have a story.",
+   "facts": [
+    "Out on 9 February 2027 on PS5, Xbox Series X|S, PC and Amazon Luna.",
+    "Traffic rules and car upkeep affect your rating. Wheels and head tracking are supported.",
+    "A free demo is out on PS5, Xbox and Steam."
+   ],
+   "history": [
+    {
+     "when": "16 Dec 2026",
+     "text": "Release date set for 9 February 2027."
+    }
+   ],
+   "sources": "COGconnected, Worthplaying (16 Dec 2026)"
+  },
+  {
    "slug": "spyder-agent-8",
    "title": "Spyder: Agent 8",
    "date": "2027-02-11",
@@ -2469,6 +2762,42 @@
    "about": "A game-studio sim where you build and run your own MMORPG, and the RPG you make is actually playable. Steam Early Access on 11 February 2027."
   },
   {
+   "page": false,
+   "facts": [
+    "Top-down action adventure published by Annapurna Interactive.",
+    "Out on 11 February 2027 on PS5, Xbox Series X|S, Switch 2, Switch and PC, earlier than the 27 February date we listed before."
+   ],
+   "history": [
+    {
+     "when": "Jun 2026",
+     "text": "Delayed from 2026 to 27 February 2027"
+    },
+    {
+     "when": "9 Dec 2026",
+     "text": "Release date set for 11 February 2027 (listed before as 27 February)."
+    }
+   ],
+   "window": "",
+   "status": "delayed",
+   "slug": "demi-and-the-fractured-dream",
+   "title": "Demi and the Fractured Dream",
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Yarn Owl (Annapurna Interactive)",
+   "genre": "Action adventure",
+   "date": "2027-02-11",
+   "month": 2,
+   "about": "Demi and the Fractured Dream is an action adventure from Yarn Owl, out on 11 February 2027.",
+   "lastgen": [
+    "Switch"
+   ],
+   "sources": "Noisy Pixel, Final Weapon, VGChartz (9 Dec 2026), KeenGamer"
+  },
+  {
    "slug": "tomb-raider-legacy-of-atlantis",
    "title": "Tomb Raider: Legacy of Atlantis",
    "date": "2027-02-12",
@@ -2498,6 +2827,31 @@
      "text": "Delayed into 2027 and set for 12 February 2027, with a Switch 2 version added."
     }
    ]
+  },
+  {
+   "slug": "midnight-horde",
+   "title": "Midnight Horde",
+   "date": "2027-02-15",
+   "window": "",
+   "month": 2,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Carry Castle",
+   "genre": "Action roguelite",
+   "status": "dated",
+   "page": false,
+   "about": "A gothic horde-survival roguelite with parkour, set on the walls and rooftops of a medieval city.",
+   "facts": [
+    "Steam Early Access from 15 February 2027, PC only."
+   ],
+   "history": [
+    {
+     "when": "9 Dec 2026",
+     "text": "Early Access dated 15 February 2027."
+    }
+   ],
+   "sources": "Gematsu, Final Weapon (9 Dec 2026), Games Press"
   },
   {
    "slug": "yu-gi-oh-tag-force-gx",
@@ -2905,36 +3259,6 @@
    ]
   },
   {
-   "page": false,
-   "facts": [
-    "Top-down action adventure published by Annapurna Interactive."
-   ],
-   "history": [
-    {
-     "when": "Jun 2026",
-     "text": "Delayed from 2026 to 27 February 2027"
-    }
-   ],
-   "window": "",
-   "status": "delayed",
-   "slug": "demi-and-the-fractured-dream",
-   "title": "Demi and the Fractured Dream",
-   "platforms": [
-    "PS5",
-    "Xbox Series X|S",
-    "PC",
-    "Switch 2"
-   ],
-   "dev": "Yarn Owl (Annapurna Interactive)",
-   "genre": "Action adventure",
-   "date": "2027-02-27",
-   "month": 2,
-   "about": "Demi and the Fractured Dream is an action adventure from Yarn Owl, now set for 27 February 2027.",
-   "lastgen": [
-    "Switch"
-   ]
-  },
-  {
    "slug": "calame",
    "title": "Calame",
    "date": null,
@@ -2969,38 +3293,123 @@
    "sources": "Gematsu, RPG Site, RPGamer, Worthplaying"
   },
   {
-   "slug": "memoria-wake",
-   "title": "Memoria Wake",
-   "date": null,
-   "window": "February 2027",
-   "month": 2,
+   "slug": "state-of-decay-3",
+   "title": "State of Decay 3",
+   "date": "2027-03-02",
+   "window": "",
+   "month": 3,
    "platforms": [
-    "PS5",
-    "Xbox Series X|S",
     "PC"
    ],
-   "dev": "Team Crescendo",
-   "genre": "Soulslike action RPG",
-   "status": "window",
-   "page": false,
-   "about": "An isometric, story-driven soulslike action RPG from Team Crescendo, due in February 2027 on PS5, Xbox Series X|S and PC.",
+   "dev": "Undead Labs (Secret Mode)",
+   "genre": "Survival",
+   "status": "dated",
+   "page": true,
+   "about": "Undead Labs' open-world zombie survival sequel with four-player co-op. It starts Early Access on PC on 2 March 2027; PS5 and Xbox Series X|S versions follow at full launch, not dated yet.",
    "facts": [
-    "Due in February 2027; Gematsu reports the month, and one outlet names 5 February, which is not yet confirmed elsewhere.",
-    "Coming to PS5, Xbox Series X|S and PC (Steam and Microsoft Store).",
-    "Made by Team Crescendo; an isometric soulslike with a strong story focus.",
-    "A free demo is on Steam now."
+    "State of Decay 3 starts Early Access on 2 March 2027, on PC only: Steam Early Access and Xbox PC Game Preview (Microsoft Store).",
+    "The PS5 and Xbox Series X|S versions arrive with the full launch. No date or year has been given for that. It is the first State of Decay game announced for a PlayStation console.",
+    "No PS4 or Xbox One version has been announced.",
+    "It is made by Undead Labs, the studio behind State of Decay 1 and 2, and published by Secret Mode, which also took over the first two games.",
+    "You build and protect a community of survivors in a world hit by the blood plague, years after the outbreak. You can claim more than one settlement, craft homemade explosives and recruit enclaves of other survivors.",
+    "Permadeath is back: when a survivor dies, they are gone for good.",
+    "It has online co-op for up to four players. Friends can join your save even when you are not playing.",
+    "Undead Labs calls it its largest map ever. No size has been given.",
+    "Plague Hearts now work as a network, so clearing the weaker ones first makes the main Heart easier. Xbox has also shown tough, dungeon-like Plague Nest areas.",
+    "Undead Labs left Xbox in September 2026 and is now independently owned. A Game Pass release is still planned, but it has no date and is not expected at the start of Early Access (The Escapist).",
+    "Secret Mode says the Early Access roadmap will be shared in the new year. It has not said how long Early Access will last.",
+    "No price, editions or pre-orders have been announced yet."
    ],
    "history": [
     {
-     "when": "Jun 2026",
-     "text": "Announced for early 2027 on Xbox Series X|S and PC."
+     "when": "Jul 2020",
+     "text": "Announced at the Xbox Games Showcase for Xbox Series X|S and PC."
     },
     {
-     "when": "Dec 2026",
-     "text": "PS5 version added and a February 2027 window set."
+     "when": "7 Jun 2026",
+     "text": "Gameplay reveal at the Xbox Games Showcase. PS5 version announced and launch set for 2027."
+    },
+    {
+     "when": "6 Jul 2026",
+     "text": "Undead Labs to leave Xbox for a new owner. Reports say Game Pass is no longer required by contract."
+    },
+    {
+     "when": "26 Aug 2026",
+     "text": "Xbox Wire: closed beta before the end of 2026, still coming to Game Pass, still 2027."
+    },
+    {
+     "when": "28 Aug 2026",
+     "text": "Hands-on co-op previews at gamescom 2026."
+    },
+    {
+     "when": "Sep 2026",
+     "text": "Undead Labs completes its exit from Xbox and becomes independent."
+    },
+    {
+     "when": "2 Dec 2026",
+     "text": "PC Early Access dated 2 March 2027. PS5 and Xbox Series X|S move to the full launch, with no date. Secret Mode is the new publisher."
     }
    ],
-   "sources": "Gematsu (Jun and Dec 2026), VGChartz, Final Weapon (Dec 2026)"
+   "seo_title": "State of Decay 3 Release Date: 2 March 2027 on PC",
+   "qa_note": "That is PC Early Access, not the finished game. The PS5 and Xbox Series X|S versions come with the full launch, which has no date.",
+   "sources": "Xbox Wire (26 Aug 2026) via Pure Xbox, Gematsu, VGC, Game Informer (gamescom 2026 preview), Push Square, GamesRadar+, Windows Central; Xbox Wire, Gematsu, Secret Mode (2 Dec 2026), The Escapist (3 Dec 2026)",
+   "faq": [
+    [
+     "Is State of Decay 3 coming to PS5?",
+     "Yes, but not on 2 March 2027. Early Access is PC only. The PS5 and Xbox Series X|S versions come with the full launch, which has no date yet."
+    ],
+    [
+     "Is State of Decay 3 still on Xbox Game Pass?",
+     "It is still planned for Game Pass, but there is no date. The Escapist reported in December 2026 that it will not be there when Early Access starts on 2 March 2027."
+    ],
+    [
+     "Does State of Decay 3 have co-op?",
+     "Yes. Online co-op for up to four players, and friends can drop into your save even when you are not online. Undead Labs says single player is still a main focus."
+    ],
+    [
+     "Is State of Decay 3 coming to PS4 or Xbox One?",
+     "No. Only PC, PS5 and Xbox Series X|S have been announced."
+    ],
+    [
+     "How can I play State of Decay 3 early?",
+     "Early Access opens on 2 March 2027 on PC, through Steam and Xbox PC Game Preview. A closed beta was planned for late 2026, but the December announcement did not mention it."
+    ],
+    [
+     "Who owns Undead Labs now?",
+     "Undead Labs is independently owned. It left Xbox in September 2026, and Secret Mode now publishes the State of Decay games."
+    ],
+    [
+     "Is 2 March 2027 the full release of State of Decay 3?",
+     "No. It is the start of Early Access on PC. Undead Labs has not dated the full launch."
+    ]
+   ],
+   "no_preorder": true
+  },
+  {
+   "slug": "the-granny-detective-society",
+   "title": "The Granny Detective Society",
+   "date": "2027-03-03",
+   "window": "",
+   "month": 3,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Team Empreintes",
+   "genre": "Mystery adventure",
+   "status": "dated",
+   "page": false,
+   "about": "A cozy mystery in which a retired mouse called Madeleine photographs her neighbours and solves word puzzles to find clues.",
+   "facts": [
+    "Out on PC (Steam) on 3 March 2027.",
+    "A free demo is on Steam."
+   ],
+   "history": [
+    {
+     "when": "5 Dec 2026",
+     "text": "Release date set for 3 March 2027 at the Wholesome Snack showcase."
+    }
+   ],
+   "sources": "KeenGamer (8 Dec 2026), GamesRadar+"
   },
   {
    "slug": "eternal-anima",
@@ -3454,6 +3863,45 @@
      "text": "Release date set for 10 March 2027."
     }
    ]
+  },
+  {
+   "slug": "into-the-dead-our-darkest-days",
+   "title": "Into the Dead: Our Darkest Days",
+   "date": "2027-03-10",
+   "window": "",
+   "month": 3,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "PikPok",
+   "genre": "Zombie survival",
+   "status": "dated",
+   "page": false,
+   "about": "PikPok's side-on zombie survival game set in 1980s Texas, where you lead a small group of survivors between shelters. It leaves PC early access with a full 1.0 release on 10 March 2027, arriving on consoles the same day.",
+   "facts": [
+    "Developed and published by PikPok, the studio behind the Into the Dead series.",
+    "Full 1.0 release on 10 March 2027, ending PC early access. Sold on Steam and the Epic Games Store.",
+    "Comes to PS5, Xbox Series X|S and Nintendo Switch 2 on the same day as PC 1.0.",
+    "Survival game about scavenging, managing a group and moving between shelters in a zombie-overrun city."
+   ],
+   "history": [
+    {
+     "when": "Apr 2025",
+     "text": "Launched in early access on PC (Steam)."
+    },
+    {
+     "when": "Aug 2026",
+     "text": "1.0 set for March 2027, with PS5, Xbox Series X|S and Switch 2 versions announced."
+    },
+    {
+     "when": "16 Dec 2026",
+     "text": "1.0 and console versions dated 10 March 2027."
+    }
+   ],
+   "sources": "Worthplaying and Nintendo Everything (16 Dec 2026)"
   },
   {
    "slug": "road-kings",
@@ -4085,32 +4533,33 @@
    "about": "The chaotic multiplayer golf game, already on PC (Steam), comes to PS5, Xbox Series X|S and Switch 2."
   },
   {
-   "slug": "revamp",
-   "title": "ReVamp",
+   "slug": "mr-records",
+   "title": "Mr. Records",
    "date": "2027-03-25",
    "window": "",
    "month": 3,
    "platforms": [
-    "PC"
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
    ],
-   "dev": "Digital Sun",
-   "genre": "Roguelite tower defense",
+   "dev": "Glee-Cheese Studio (Wired Productions)",
+   "genre": "Rhythm adventure",
    "status": "dated",
    "page": false,
-   "about": "A gothic roguelite tower defense game from Digital Sun in which you play Dracula defending his castle against invading mortals. PC (Steam) on 25 March 2027.",
+   "about": "Run a record shop by day and play through rhythm levels by night.",
    "facts": [
-    "Out on 25 March 2027.",
-    "PC via Steam; no console versions announced.",
-    "Made by Digital Sun.",
-    "Dated at The Triple-i Initiative showcase in October 2026, with a playtest from 29 October 2026."
+    "Out on 25 March 2027 on PS5, Xbox Series X|S, Switch 2 and PC.",
+    "More than 40 levels and a built-in level editor."
    ],
    "history": [
     {
-     "when": "8 Oct 2026",
+     "when": "9 Dec 2026",
      "text": "Release date set for 25 March 2027."
     }
    ],
-   "sources": "Gematsu (8 Oct 2026), Gamers Heroes (quoting the developer's post)"
+   "sources": "Gematsu, Final Weapon (9 Dec 2026)"
   },
   {
    "page": false,
@@ -4137,40 +4586,6 @@
    "date": null,
    "month": 3,
    "about": "No Rest for the Wicked's full 1.0 release, including the PS5 version, is set for March 2027."
-  },
-  {
-   "slug": "into-the-dead-our-darkest-days",
-   "title": "Into the Dead: Our Darkest Days",
-   "date": null,
-   "window": "March 2027",
-   "month": 3,
-   "platforms": [
-    "PS5",
-    "Xbox Series X|S",
-    "PC",
-    "Switch 2"
-   ],
-   "dev": "PikPok",
-   "genre": "Zombie survival",
-   "status": "window",
-   "page": false,
-   "about": "PikPok's side-on zombie survival game set in 1980s Texas, where you lead a small group of survivors between shelters. It leaves PC early access with a full 1.0 release in March 2027, arriving on consoles the same month.",
-   "facts": [
-    "Developed and published by PikPok, the studio behind the Into the Dead series.",
-    "Full 1.0 release in March 2027, ending Steam early access; no exact day yet.",
-    "Comes to PS5, Xbox Series X|S and Nintendo Switch 2 alongside the PC 1.0 launch.",
-    "Survival game about scavenging, managing a group and moving between shelters in a zombie-overrun city."
-   ],
-   "history": [
-    {
-     "when": "Apr 2025",
-     "text": "Launched in early access on PC (Steam)."
-    },
-    {
-     "when": "Aug 2026",
-     "text": "1.0 set for March 2027, with PS5, Xbox Series X|S and Switch 2 versions announced."
-    }
-   ]
   },
   {
    "slug": "becrowned",
@@ -4918,6 +5333,43 @@
    ]
   },
   {
+   "slug": "revamp",
+   "title": "ReVamp",
+   "date": null,
+   "window": "Spring 2027",
+   "month": 4,
+   "platforms": [
+    "PS5",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Digital Sun",
+   "genre": "Roguelite tower defense",
+   "status": "window",
+   "page": false,
+   "about": "A gothic roguelite tower defense game from Digital Sun in which you play Dracula defending his castle against invading mortals. Due in spring 2027 on PS5, Switch 2, Switch and PC.",
+   "facts": [
+    "Due in spring 2027. It was dated 25 March 2027, but Digital Sun told Gematsu it cannot confirm that day any more and that any delay would be very small.",
+    "Now also coming to PS5, Switch 2 and the original Switch, next to PC (Steam).",
+    "Boxed Deluxe and Collector's Editions are planned by Silver Lining Interactive.",
+    "Made by Digital Sun."
+   ],
+   "history": [
+    {
+     "when": "8 Oct 2026",
+     "text": "Release date set for 25 March 2027."
+    },
+    {
+     "when": "16 Dec 2026",
+     "text": "PS5, Switch 2 and Switch versions announced. 25 March 2027 is no longer confirmed; now spring 2027."
+    }
+   ],
+   "sources": "Gematsu (8 Oct 2026), Gamers Heroes (quoting the developer's post); Gematsu (16 Dec 2026), Nintendo Life (17 Dec 2026)",
+   "lastgen": [
+    "Switch"
+   ]
+  },
+  {
    "slug": "mega-man-dual-override",
    "title": "Mega Man: Dual Override",
    "platforms": [
@@ -5347,6 +5799,34 @@
    "sources": "Wargamer, God is a Geek, Exputer (Nov 2026), Gematsu (Mar 2026 platforms)"
   },
   {
+   "slug": "tainted-grail-a-king-foretold",
+   "title": "Tainted Grail: A King Foretold",
+   "date": null,
+   "window": "Spring 2027",
+   "month": 4,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Questline (Awaken Realms)",
+   "genre": "Action RPG",
+   "status": "window",
+   "page": false,
+   "about": "A standalone dark fantasy RPG that closes the Tainted Grail series, from the team behind The Fall of Avalon.",
+   "facts": [
+    "Due in spring 2027 on PS5, Xbox Series X|S and PC; no exact day yet.",
+    "A 20 to 25 hour game with about 50 dungeons. You do not need to play the earlier games first."
+   ],
+   "history": [
+    {
+     "when": "15 Dec 2026",
+     "text": "Announced for spring 2027."
+    }
+   ],
+   "sources": "RPG Site, Noisy Pixel (15 Dec 2026)"
+  },
+  {
    "slug": "the-eminence-in-shadow-phantom-echoes",
    "title": "The Eminence in Shadow: Phantom Echoes",
    "date": "2027-05-13",
@@ -5526,25 +6006,6 @@
    "sources": "Gematsu (20 Oct 2026), Game Informer 2027 calendar"
   },
   {
-   "slug": "hunter-the-reckoning-deathwish",
-   "title": "Hunter: The Reckoning – Deathwish",
-   "platforms": [
-    "PS5",
-    "Xbox Series X|S",
-    "PC"
-   ],
-   "dev": "",
-   "genre": "Action",
-   "page": false,
-   "facts": [],
-   "history": [],
-   "date": null,
-   "window": "Mid 2027",
-   "month": 6,
-   "status": "window",
-   "about": "Hunter: The Reckoning – Deathwish is set for Mid 2027."
-  },
-  {
    "slug": "squadron-42",
    "title": "Squadron 42",
    "platforms": [
@@ -5554,16 +6015,17 @@
    "genre": "Space shooter",
    "page": true,
    "facts": [
-    "Squadron 42 is set for Q2 2027, which means April, May or June 2027. No exact day has been announced.",
+    "Squadron 42 launches on 30 June 2027. Cloud Imperium gave the date in a release date trailer on 16 December 2026. It is the last day of the Q2 window the studio had already set.",
     "It was planned for 2026. Cloud Imperium had aimed for late 2026, around its yearly in-game IAE event.",
     "Chris Roberts announced the delay in a Letter From the Chairman in late August 2026. He said he did not want to launch the game into the \"attention buzz saw\" of GTA 6.",
-    "It is a PC game. No PS5 or Xbox version has been announced.",
+    "It is a PC game, sold on Steam and through Cloud Imperium's own Roberts Space Industries launcher. No PS5 or Xbox version has been announced.",
+    "Full VR support is confirmed from launch day.",
     "A Steam page went live in October 2026, so you can wishlist it there.",
     "It is a single-player, story-driven campaign. You play a rookie combat pilot in the United Empire of Earth (UEE) Navy.",
     "It is set in the same universe as Star Citizen and is pitched as a spiritual successor to Wing Commander.",
     "The performance-capture cast includes Mark Hamill, Gary Oldman, Henry Cavill and Gillian Anderson.",
     "Original backers and long-time content creators were invited to play it on 9 and 10 October 2026.",
-    "No price, editions or pre-orders have been announced yet."
+    "No price or editions have been announced yet, and no unlock time."
    ],
    "history": [
     {
@@ -5577,20 +6039,24 @@
     {
      "when": "Oct 2026",
      "text": "Steam page goes live. Backers and creators get a hands-on on 9 and 10 October."
+    },
+    {
+     "when": "16 Dec 2026",
+     "text": "Release date set for 30 June 2027, with VR support at launch."
     }
    ],
-   "date": null,
-   "window": "Q2 2027",
+   "date": "2027-06-30",
+   "window": "",
    "month": 6,
    "status": "delayed",
-   "about": "Cloud Imperium Games' single-player space combat campaign set in the Star Citizen universe, now aimed at April to June 2027 on PC.",
+   "about": "Cloud Imperium Games' single-player space combat campaign set in the Star Citizen universe, out on PC on 30 June 2027.",
    "no_preorder": true,
-   "seo_title": "Squadron 42 Release Date: Q2 2027, PC and Steam",
-   "qa_note": "It was delayed from 2026 so it would not launch next to GTA 6, and it now has a Steam page.",
+   "seo_title": "Squadron 42 Release Date: 30 June 2027, PC and Steam",
+   "qa_note": "It was delayed from 2026 so it would not launch next to GTA 6, and it supports VR from day one.",
    "faq": [
     [
      "Why was Squadron 42 delayed to 2027?",
-     "Chris Roberts said he did not want the game to launch into the \"attention buzz saw\" of GTA 6, which comes out in November 2026. The game moved from a 2026 target to Q2 2027."
+     "Chris Roberts said he did not want the game to launch into the \"attention buzz saw\" of GTA 6, which comes out in November 2026. The game moved from a 2026 target to Q2 2027, and then got an exact date: 30 June 2027."
     ],
     [
      "Is Squadron 42 coming to PS5 or Xbox?",
@@ -5610,10 +6076,33 @@
     ],
     [
      "Does Squadron 42 have an exact release date?",
-     "Not yet. Cloud Imperium has only given the Q2 2027 window, which runs from April to June 2027. We update this page as soon as a day is announced."
+     "Yes: 30 June 2027, on PC. Cloud Imperium announced it on 16 December 2026. The game has been delayed before, so we keep checking the date."
+    ],
+    [
+     "Does Squadron 42 support VR?",
+     "Yes. Cloud Imperium has confirmed full VR support at launch on 30 June 2027."
     ]
    ],
-   "sources": "Roberts Space Industries Letter From the Chairman via GamingBolt (28 Aug 2026) and TechSpot, Power Up Gaming (11 Oct 2026), PC Games Hardware, Dexerto, 80.lv"
+   "sources": "Roberts Space Industries Letter From the Chairman via GamingBolt (28 Aug 2026) and TechSpot, Power Up Gaming (11 Oct 2026), PC Games Hardware, Dexerto, 80.lv; PC Gamer, Wccftech, Gamereactor (16 Dec 2026), 80.lv (17 Dec 2026)"
+  },
+  {
+   "slug": "hunter-the-reckoning-deathwish",
+   "title": "Hunter: The Reckoning – Deathwish",
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "",
+   "genre": "Action",
+   "page": false,
+   "facts": [],
+   "history": [],
+   "date": null,
+   "window": "Mid 2027",
+   "month": 6,
+   "status": "window",
+   "about": "Hunter: The Reckoning – Deathwish is set for Mid 2027."
   },
   {
    "slug": "horizon-steel-frontiers",
@@ -6281,88 +6770,6 @@
     [
      "Can I pre-order Xenoblade Genesis?",
      "Nintendo has not opened pre-orders or announced a price yet. It only lists the game for 2027."
-    ]
-   ]
-  },
-  {
-   "slug": "state-of-decay-3",
-   "title": "State of Decay 3",
-   "date": null,
-   "window": "2027",
-   "month": 12,
-   "platforms": [
-    "PS5",
-    "Xbox Series X|S",
-    "PC"
-   ],
-   "dev": "Undead Labs / Xbox Game Studios",
-   "genre": "Survival",
-   "status": "window",
-   "page": true,
-   "about": "Undead Labs' open-world zombie survival sequel with four-player co-op, coming to PS5, Xbox Series X|S and PC in 2027.",
-   "facts": [
-    "State of Decay 3 is set for 2027. No month or day has been announced.",
-    "It is coming to PS5, Xbox Series X|S and PC (Steam and Microsoft Store). It is the first State of Decay game on a PlayStation console.",
-    "No PS4 or Xbox One version has been announced.",
-    "It is made by Undead Labs, the studio behind State of Decay 1 and 2, and published by Xbox Game Studios.",
-    "You build and protect a community of survivors in a world hit by the blood plague, years after the outbreak. You can claim more than one settlement, craft homemade explosives and recruit enclaves of other survivors.",
-    "Permadeath is back: when a survivor dies, they are gone for good.",
-    "It has online co-op for up to four players. Friends can join your save even when you are not playing.",
-    "Undead Labs calls it its largest map ever. No size has been given.",
-    "Plague Hearts now work as a network, so clearing the weaker ones first makes the main Heart easier. Xbox has also shown tough, dungeon-like Plague Nest areas.",
-    "Microsoft announced in July 2026 that Undead Labs is leaving Xbox for a new owner that has not been named. Xbox said in August 2026 that the game is still coming to Game Pass and Xbox Play Anywhere.",
-    "A closed beta is planned before the end of 2026. Sign-ups are on the official State of Decay website.",
-    "No price, editions or pre-orders have been announced yet."
-   ],
-   "history": [
-    {
-     "when": "Jul 2020",
-     "text": "Announced at the Xbox Games Showcase for Xbox Series X|S and PC."
-    },
-    {
-     "when": "7 Jun 2026",
-     "text": "Gameplay reveal at the Xbox Games Showcase. PS5 version announced and launch set for 2027."
-    },
-    {
-     "when": "6 Jul 2026",
-     "text": "Undead Labs to leave Xbox for a new owner. Reports say Game Pass is no longer required by contract."
-    },
-    {
-     "when": "26 Aug 2026",
-     "text": "Xbox Wire: closed beta before the end of 2026, still coming to Game Pass, still 2027."
-    },
-    {
-     "when": "28 Aug 2026",
-     "text": "Hands-on co-op previews at gamescom 2026."
-    }
-   ],
-   "seo_title": "State of Decay 3 Release Date, Co-op and Game Pass",
-   "qa_note": "It has online co-op for up to four players, and a closed beta is planned before the end of 2026.",
-   "sources": "Xbox Wire (26 Aug 2026) via Pure Xbox, Gematsu, VGC, Game Informer (gamescom 2026 preview), Push Square, GamesRadar+, Windows Central",
-   "faq": [
-    [
-     "Is State of Decay 3 coming to PS5?",
-     "Yes. The PS5 version was announced at the Xbox Games Showcase on 7 June 2026, and it launches in 2027 alongside Xbox Series X|S and PC."
-    ],
-    [
-     "Is State of Decay 3 still on Xbox Game Pass?",
-     "Yes, as of the latest official word. After Undead Labs' sale was announced in July 2026, reports said Game Pass was no longer required by contract, but Xbox said on 26 August 2026 that the game is still coming to Game Pass and Xbox Play Anywhere."
-    ],
-    [
-     "Does State of Decay 3 have co-op?",
-     "Yes. Online co-op for up to four players, and friends can drop into your save even when you are not online. Undead Labs says single player is still a main focus."
-    ],
-    [
-     "Is State of Decay 3 coming to PS4 or Xbox One?",
-     "No. Only PS5, Xbox Series X|S and PC have been announced."
-    ],
-    [
-     "How do I join the State of Decay 3 beta?",
-     "Sign up on the official State of Decay website. Undead Labs plans the closed beta before the end of 2026 and has not said which platforms or dates yet."
-    ],
-    [
-     "Who owns Undead Labs now?",
-     "Microsoft announced in July 2026 that Undead Labs is leaving Xbox for a new owner. The buyer has not been named publicly yet. Xbox Game Studios is still listed as the publisher."
     ]
    ]
   },
@@ -7686,6 +8093,119 @@
      "text": "Announced for 2027."
     }
    ]
+  },
+  {
+   "slug": "smalland-ii-lost-realms",
+   "title": "Smalland II: Lost Realms",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Maximum Entertainment",
+   "genre": "Survival crafting",
+   "status": "delayed",
+   "page": false,
+   "about": "An open-world survival game in which you are tiny, set long before the first Smalland.",
+   "facts": [
+    "Delayed from 2026 to 2027 on every platform; no month yet.",
+    "Co-op for up to 10 players, with climbing, swimming and tameable creatures."
+   ],
+   "history": [
+    {
+     "when": "28 Oct 2026",
+     "text": "Delayed from 2026 to 2027."
+    }
+   ],
+   "sources": "Gematsu, Worthplaying (28 Oct 2026)"
+  },
+  {
+   "slug": "decapolice",
+   "title": "DecaPolice",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PS5",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Level-5",
+   "genre": "RPG",
+   "status": "delayed",
+   "page": false,
+   "about": "Level-5's detective RPG about solving crimes inside a virtual world, with turn-based fights.",
+   "facts": [
+    "Delayed from 2026 to 2027; no month yet.",
+    "Coming to PS5, Switch 2 and PC. No Xbox version has been announced."
+   ],
+   "history": [
+    {
+     "when": "10 Sep 2026",
+     "text": "Delayed from 2026 to 2027."
+    }
+   ],
+   "sources": "Gematsu, Game Informer, Push Square (10 Sep 2026)"
+  },
+  {
+   "slug": "jujutsu-kaisen-rumble-survivaton",
+   "title": "Jujutsu Kaisen Rumble: Survivaton",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "poncle (Shueisha Games)",
+   "genre": "Action roguelite",
+   "status": "delayed",
+   "page": false,
+   "about": "A Jujutsu Kaisen survival action game from poncle, the studio behind Vampire Survivors.",
+   "facts": [
+    "Delayed from 2026 to 2027; no month yet.",
+    "Coming to PS5, Xbox Series X|S, Switch 2 and PC."
+   ],
+   "history": [
+    {
+     "when": "14 Sep 2026",
+     "text": "Delayed from 2026 to 2027."
+    }
+   ],
+   "sources": "Gematsu (14 Sep 2026), Siliconera"
+  },
+  {
+   "slug": "ill",
+   "title": "ILL",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Team Clout (with Mundfish Powerhouse)",
+   "genre": "Survival horror",
+   "status": "window",
+   "page": false,
+   "about": "A first-person survival horror game set in a huge research fort, with scarce ammo and very detailed creature damage.",
+   "facts": [
+    "Set for 2027 on PS5, Xbox Series X|S and PC; no month yet."
+   ],
+   "history": [
+    {
+     "when": "2 Jun 2026",
+     "text": "Release window set for 2027."
+    }
+   ],
+   "sources": "Gematsu (2 Jun 2026), VGChartz"
   }
  ]
 }

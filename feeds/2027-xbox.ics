@@ -102,6 +102,19 @@ URL:https://getdayonedrop.com/games/stranger-than-heaven
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:curse-of-the-crimson-stag-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Curse of the Crimson Stag launches (PS5\, Xbox\, PC)
+DESCRIPTION:Curse of the Crimson Stag launches on PS5\, Xbox Series X|S\, 
+ PC. A folk-horror mystery set in the abandoned Whiteroot Hotel\, where you
+  use ghost-hunting gear to look into a local legend. Latest date: https://
+ getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:titan-quest-ii-xbox-series-xs@getdayonedrop.com
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270119
@@ -329,6 +342,32 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:ever-after-again-a-stories-adventure-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270128
+DTEND;VALUE=DATE:20270129
+SUMMARY:Ever After Again: A Stories Adventure launches (PS5\, Xbox\, PC)
+DESCRIPTION:Ever After Again: A Stories Adventure launches on PS5\, Xbox S
+ eries X|S\, PC. The follow-up to Stories: The Path of Destinies: an action
+  RPG where the fox hero Reynardo can look into possible futures and go bac
+ k on his choices. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:foxy-dumplings-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Foxy Dumplings launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Foxy Dumplings launches on PS5\, Xbox Series X|S\, PC\, Switch
+  2. A cozy cooking and management sim about Lisa\, a burned-out fox chef w
+ ho runs a dumpling food truck. Latest date: https://getdayonedrop.com/cale
+ ndar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:elta-defy-all-gods-xbox-series-xs@getdayonedrop.com
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270202
@@ -397,6 +436,31 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:memoria-wake-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:Memoria Wake launches (PS5\, Xbox\, PC)
+DESCRIPTION:Memoria Wake launches on PS5\, Xbox Series X|S\, PC. An isomet
+ ric\, story-driven soulslike action RPG from Team Crescendo\, out on 5 Feb
+ ruary 2027 on PS5\, Xbox Series X|S and PC. Latest date: https://getdayone
+ drop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:rideshare-stimulator-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270209
+DTEND;VALUE=DATE:20270210
+SUMMARY:Rideshare "Stimulator" launches (PS5\, Xbox\, PC)
+DESCRIPTION:Rideshare "Stimulator" launches on PS5\, Xbox Series X|S\, PC.
+  A driving sim about running your own rideshare business\, with passengers
+  who each have a story. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:spyder-agent-8-xbox-series-xs@getdayonedrop.com
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270211
@@ -405,6 +469,19 @@ SUMMARY:Spyder: Agent 8 launches (PS5\, Xbox\, PC +more)
 DESCRIPTION:Spyder: Agent 8 launches on PS5\, Xbox Series X|S\, PC\, Switc
  h 2. A retro-futuristic stealth and puzzle adventure published by PQube\, 
  out on 11 February 2027. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:demi-and-the-fractured-dream-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:Demi and the Fractured Dream launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Demi and the Fractured Dream launches on PS5\, Xbox Series X|S
+ \, PC\, Switch 2. Demi and the Fractured Dream is an action adventure from
+  Yarn Owl\, out on 11 February 2027. Delayed before: dates can move. Lates
+ t date: https://getdayonedrop.com/calendar
 URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -501,19 +578,6 @@ DESCRIPTION:Atelier Karia: The Night Kingdom & The Guide of Memories launc
  ores the underworld of Aladiss\, and can switch between battle styles that
   change how she fights. Out 25 February 2027. Latest date: https://getdayo
  nedrop.com/calendar
-URL:https://getdayonedrop.com/calendar
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:demi-and-the-fractured-dream-xbox-series-xs@getdayonedrop.com
-DTSTAMP:20261217T000000Z
-DTSTART;VALUE=DATE:20270227
-DTEND;VALUE=DATE:20270228
-SUMMARY:Demi and the Fractured Dream launches (PS5\, Xbox\, PC +more)
-DESCRIPTION:Demi and the Fractured Dream launches on PS5\, Xbox Series X|S
- \, PC\, Switch 2. Demi and the Fractured Dream is an action adventure from
-  Yarn Owl\, now set for 27 February 2027. Delayed before: dates can move. 
- Latest date: https://getdayonedrop.com/calendar
 URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -623,6 +687,20 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:into-the-dead-our-darkest-days-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+SUMMARY:Into the Dead: Our Darkest Days launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Into the Dead: Our Darkest Days launches on PS5\, Xbox Series 
+ X|S\, PC\, Switch 2. PikPok's side-on zombie survival game set in 1980s Te
+ xas\, where you lead a small group of survivors between shelters. It leave
+ s PC early access with a full 1.0 release on 10 March 2027\, arriving on c
+ onsoles the same day. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:road-kings-xbox-series-xs@getdayonedrop.com
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270311
@@ -697,6 +775,18 @@ DESCRIPTION:Super Battle Golf launches on PS5\, Xbox Series X|S\, Switch 2
  . The chaotic multiplayer golf game\, already on PC (Steam)\, comes to PS5
  \, Xbox Series X|S and Switch 2. Latest date: https://getdayonedrop.com/ca
  lendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mr-records-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Mr. Records launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Mr. Records launches on PS5\, Xbox Series X|S\, PC\, Switch 2.
+  Run a record shop by day and play through rhythm levels by night. Latest 
+ date: https://getdayonedrop.com/calendar
 URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
