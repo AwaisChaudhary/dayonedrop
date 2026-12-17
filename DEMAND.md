@@ -1,3 +1,8 @@
+## DEMAND RUN 2026-12-17 (scheduled quality run, morning) - existing pages only
+N151. DONE 17 Dec H2 'How much do January 2027 games cost?' + early access/demos on /months/january-2027; H2s on PS5 prices and 60fps/PS5 Pro on /platforms/ps5. Evidence: Prima Games, Insider Gaming, Softonic and 80 Level each run dedicated price or frame-rate articles for single games; none lists them together.
+N152. OPEN (existing pages): add the same price table to /platforms/xbox-series, /platforms/switch-2 and /platforms/pc from PRICES in build.py (extend as March-April prices are confirmed).
+N153. OPEN: Xbox Developer Direct 2027 date (expected January, not announced): update /platforms/xbox-series the day Xbox confirms it.
+
 ## COMPETITOR WATCH 14 Dec 2026 (daily; Game Informer /2027 (stored copy 13 Dec), Shacknews 2027 calendar (upd. 6 Dec), GameSpot 2027 schedule (upd. 11 Dec))
 We have 181 games in games.json (90 dated, 49 window, 42 delayed), 94 html pages. Our Jan-Mar 2027 dated list is ahead of all three on accuracy: Romancing SaGa 3 is 4 Feb on our board (moved up in Nov: RPGamer + Square Enix press release); Shacknews and GameSpot still say 16 Feb.
 1. GAP: dated Jan-Mar games they list that we don't: Mr. Records (25 Mar; Game Informer + GameSpot = 2 sources -> add), Lucky Luke: The Lonesome Cowboy Collection (13 Jan, GameSpot only), Foxy Dumplings (1 Feb, GameSpot only), Calx (21 Jan, GI only), RollerCoaster Tycoon Wonderworks EA and Starfinder: Afterlight EA (21 Jan, GI only). Plan: next data run adds Mr. Records; the single-source titles only after a 2nd source (publisher/Steam page news).

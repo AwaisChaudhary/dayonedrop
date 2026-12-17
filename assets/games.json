@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-17",
  "games": [
   {
    "slug": "armatus",
@@ -10,12 +10,14 @@
     "PC",
     "Switch 2"
    ],
-   "dev": "",
+   "dev": "Counterplay Games",
    "genre": "Shooter",
    "page": false,
    "facts": [
     "Launches 7 January 2027 on Switch 2, PS5, Xbox Series X|S and PC (Gematsu, GamingBolt).",
-    "Day one on Xbox Game Pass, first shown at the Xbox Partner Preview in November 2025 (Xbox Wire, Pure Xbox)."
+    "Day one on Xbox Game Pass, first shown at the Xbox Partner Preview in November 2025 (Xbox Wire, Pure Xbox).",
+    "Price: $29.99 in the US (theclick.gg, GamerFuzion, Dec 2026). UK and euro prices are not announced.",
+    "Single-player only. The Steam demo from February 2026 has been taken down."
    ],
    "history": [],
    "date": "2027-01-07",
@@ -32,16 +34,25 @@
     "Xbox Series X|S",
     "PC"
    ],
-   "dev": "",
+   "dev": "Serafini Productions",
    "genre": "Horror",
    "page": false,
-   "facts": [],
-   "history": [],
+   "facts": [
+    "Out 7 January 2027 on PS5, Xbox Series X|S and PC (Steam and Epic Games Store).",
+    "Made by Serafini Productions. The tower is based on a licensed recreation of Tokyo Tower."
+   ],
+   "history": [
+    {
+     "when": "7 Oct 2026",
+     "text": "Release date set for 7 January 2027."
+    }
+   ],
    "date": "2027-01-07",
    "window": "",
    "month": 1,
    "status": "dated",
-   "about": "A survival horror game in the BrokenLore series."
+   "about": "First-person psychological horror about climbing: two rooftop climbers scale a cursed tower modelled on Tokyo Tower while a long-necked yokai hunts them.",
+   "sources": "Gematsu and MonsterVine (7 Oct 2026), Complete Xbox (9 Oct 2026)"
   },
   {
    "slug": "emberville",
@@ -182,6 +193,40 @@
    "sources": "Gematsu (24 Nov 2026), VGChartz, games.gg"
   },
   {
+   "slug": "lucky-luke-the-lonesome-cowboy-collection",
+   "title": "Lucky Luke: The Lonesome Cowboy Collection",
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Graphite Lab (Atari, publisher)",
+   "genre": "Retro collection",
+   "page": false,
+   "facts": [
+    "Out 13 January 2027 on PS5, Xbox Series X|S, Switch 2 and PC, plus PS4, Xbox One and the original Switch.",
+    "Adds save slots, achievements and controls you can remap."
+   ],
+   "history": [
+    {
+     "when": "13 Nov 2026",
+     "text": "Announced with a 13 January 2027 release date."
+    }
+   ],
+   "date": "2027-01-13",
+   "window": "",
+   "month": 1,
+   "status": "dated",
+   "about": "Classic Lucky Luke games from the Game Boy Color, SNES, PlayStation and Game Boy Advance in one collection from Atari.",
+   "sources": "GameSpot (11 Dec 2026), Nintendo Everything (13 Nov 2026), Instant Gaming (14 Nov 2026)",
+   "lastgen": [
+    "PS4",
+    "Xbox One",
+    "Switch"
+   ]
+  },
+  {
    "slug": "danganronpa-2x2",
    "title": "Danganronpa 2x2",
    "platforms": [
@@ -201,7 +246,9 @@
     "Original mode is the 2012 story with updated visuals and presentation.",
     "Slayhem is a new scenario on the same island with the same cast, but the murders and culprits are completely different.",
     "You still explore in Daily Life, collect evidence as Truth Bullets in Investigations, and argue it out in fully voiced Class Trials.",
-    "A standard physical edition (Switch 2, Switch or PS5) and a limited Psycho Tropical Vacation Package with Monokuma and Monomi figures, a hat and the soundtrack. No prices have been given."
+    "A standard physical edition (Switch 2, Switch or PS5) and a limited Psycho Tropical Vacation Package with Monokuma and Monomi figures, a hat and the soundtrack.",
+    "Digital pre-orders opened on 10 December 2026: $59.99 for the base game and $79.99 for the Digital Deluxe Edition, which adds an app with photo, artwork, sound and character galleries.",
+    "Pre-order bonus on either digital edition: the Jabberwock Souvenir Set (100 Monocoins and three gallery items)."
    ],
    "history": [
     {
@@ -215,6 +262,10 @@
     {
      "when": "9 Sep 2026",
      "text": "Release date of 14 January 2027 and the new Slayhem mode revealed alongside a Nintendo Direct."
+    },
+    {
+     "when": "10 Dec 2026",
+     "text": "Digital pre-orders opened at $59.99, with a $79.99 Digital Deluxe Edition."
     }
    ],
    "date": "2027-01-14",
@@ -222,7 +273,7 @@
    "month": 1,
    "status": "delayed",
    "about": "An expanded remake of Danganronpa 2: Goodbye Despair. It keeps the original island murder mystery and adds a brand-new scenario with different murders and culprits.",
-   "sources": "Spike Chunsoft, Gematsu, Push Square, Game Informer",
+   "sources": "Spike Chunsoft, Gematsu, Push Square, Game Informer; RPG Site and Final Weapon (10 Dec 2026, prices)",
    "faq": [
     [
      "Is Danganronpa 2x2 a remake?",
@@ -239,6 +290,10 @@
     [
      "Is there a Danganronpa 2x2 Japan release date?",
      "Not on our list yet. The 14 January 2027 date is for North America and Europe."
+    ],
+    [
+     "How much is Danganronpa 2x2?",
+     "$59.99 for the digital base game and $79.99 for the Digital Deluxe Edition in the US. Digital pre-orders opened on 10 December 2026."
     ]
    ],
    "lastgen": [
@@ -265,7 +320,8 @@
    "facts": [
     "Action RPG first released on the Super Famicom/SNES in 1995.",
     "Out on 14 January 2027 on PS5, Xbox Series X|S, Switch 2 and PC (also PS4 and Switch).",
-    "Physical editions were announced alongside the date."
+    "Physical editions were announced alongside the date.",
+    "Boxed prices in the US: $44.99 on Switch 2 and $199.99 for the Gaia collector's edition (Siliconera, GamesRadar, Deku Deals)."
    ],
    "history": [
     {
@@ -378,7 +434,10 @@
     "You play Makoto Daito, who stows away from San Francisco to Japan as a boy. The game mixes brawling with music and live shows.",
     "Tupac Shakur appears as a character called Amaru, with his estate's permission. Snoop Dogg and Tori Kelly also voice characters.",
     "Digital Standard and Deluxe editions, plus a physical Collector's Edition with a vinyl record and SteelBook. Pre-orders get a bonus weapon.",
-    "It is a single-player game. No Switch 2 version has been announced."
+    "It is a single-player game. No Switch 2 version has been announced.",
+    "US prices: $69.99 Standard, $89.99 Deluxe and $129.99 for the Collector's Edition. No edition has early access.",
+    "It is listed as PS5 Pro Enhanced on the PlayStation Store, but SEGA has not given frame rates.",
+    "Official PC requirements were still marked TBD when we checked on 17 December 2026."
    ],
    "history": [
     {
@@ -399,7 +458,7 @@
    "month": 1,
    "status": "dated",
    "about": "A new crime drama from Ryu Ga Gotoku Studio, the Like a Dragon team. It follows one man across five cities and fifty years of 20th-century Japan.",
-   "sources": "Gematsu, RPG Site, VGChartz, Notebookcheck",
+   "sources": "Gematsu, RPG Site, VGChartz, Notebookcheck, Prima Games, PlayStation Store and Xbox Store (prices)",
    "faq": [
     [
      "Is Stranger Than Heaven on Game Pass?",
@@ -412,6 +471,10 @@
     [
      "Is Stranger Than Heaven coming to Switch 2?",
      "Not so far. It is announced for PS5, Xbox Series X|S and PC only."
+    ],
+    [
+     "How much is Stranger Than Heaven?",
+     "$69.99 for the Standard Edition, $89.99 for the Deluxe Edition and $129.99 for the Collector's Edition in the US. It is also included in Xbox Game Pass Ultimate and PC Game Pass from launch day."
     ]
    ]
   },
@@ -422,16 +485,25 @@
     "PS5",
     "PC"
    ],
-   "dev": "",
-   "genre": "Action",
+   "dev": "Alpha Channel (Kepler Interactive, publisher)",
+   "genre": "Action adventure",
    "page": false,
-   "facts": [],
-   "history": [],
+   "facts": [
+    "Out 15 January 2027 on PS5 and PC (Steam and Epic Games Store).",
+    "Developed by Alpha Channel and published by Kepler Interactive."
+   ],
+   "history": [
+    {
+     "when": "Aug 2026",
+     "text": "Release date set for 15 January 2027."
+    }
+   ],
    "date": "2027-01-15",
    "window": "",
    "month": 1,
    "status": "dated",
-   "about": "Action game launching in early 2027."
+   "about": "A single-player tank adventure: you are a mind stored in a small drone, jumping into tanks and upgrading them with parts salvaged from the enemies you beat.",
+   "sources": "Gematsu (25 Aug 2026), Niche Gamer"
   },
   {
    "slug": "titan-quest-ii",
@@ -558,18 +630,61 @@
    "slug": "usual-june",
    "title": "Usual June",
    "platforms": [
+    "Xbox Series X|S",
     "PC"
    ],
-   "dev": "",
-   "genre": "Action",
+   "dev": "Finji",
+   "genre": "Action adventure",
    "page": false,
-   "facts": [],
-   "history": [],
+   "facts": [
+    "Out 20 January 2027 on Xbox Series X|S and PC (Steam and Microsoft Store).",
+    "Moved from 28 October 2026 to 20 January 2027; the Xbox version was added four days after the delay.",
+    "Developed and published by Finji, with a cast of about 25 characters."
+   ],
+   "history": [
+    {
+     "when": "12 Oct 2026",
+     "text": "Delayed from 28 October 2026 to 20 January 2027."
+    },
+    {
+     "when": "16 Oct 2026",
+     "text": "Xbox Series X|S version added for the same day as PC."
+    }
+   ],
+   "date": "2027-01-20",
+   "window": "",
+   "month": 1,
+   "status": "delayed",
+   "about": "A supernatural third-person action adventure from Finji: June, a college student who can talk to ghosts, fights monsters and digs into the secrets of the city of Fen Harbor.",
+   "sources": "Gematsu (12 and 16 Oct 2026), Worthplaying (16 Oct 2026), COGconnected"
+  },
+  {
+   "slug": "storyteller-special-edition",
+   "title": "Storyteller: Special Edition",
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "Switch 2"
+   ],
+   "dev": "Daniel Benmergui (Annapurna Interactive, publisher)",
+   "genre": "Puzzle",
+   "page": false,
+   "facts": [
+    "Out 20 January 2027 on PS5, Xbox Series X|S and Switch 2. The original game is already on PC, Switch and phones.",
+    "Adds new chapters and about 45 extra levels."
+   ],
+   "history": [
+    {
+     "when": "8 Dec 2026",
+     "text": "Announced for PS5, Xbox Series X|S and Switch 2 on 20 January 2027."
+    }
+   ],
    "date": "2027-01-20",
    "window": "",
    "month": 1,
    "status": "dated",
-   "about": "An action game from indie publisher Finji, dated for PC."
+   "about": "A puzzle game about building stories: drag settings and characters into panels until they match the title you are given. The new edition adds about 45 levels.",
+   "sources": "Gematsu (8 Dec 2026), Game Informer"
   },
   {
    "slug": "arizona-sunshine",
@@ -580,16 +695,27 @@
     "PC",
     "Switch 2"
    ],
-   "dev": "",
-   "genre": "Shooter",
+   "dev": "Vertigo Games",
+   "genre": "Third-person shooter",
    "page": false,
-   "facts": [],
-   "history": [],
+   "facts": [
+    "Out 21 January 2027 on PS5, Xbox Series X|S, Switch 2 and PC (Steam and Epic Games Store).",
+    "US prices: $24.99 Standard, $29.99 Deluxe.",
+    "Pre-orders come with 48 hours of early access (Gematsu, Push Square); MIXED reports it is tied to the Deluxe Edition, so check the store page.",
+    "It is not a VR game: the original VR campaign comes later as Legacy DLC, with no date yet."
+   ],
+   "history": [
+    {
+     "when": "14 Oct 2026",
+     "text": "Release date set for 21 January 2027, with prices."
+    }
+   ],
    "date": "2027-01-21",
    "window": "",
    "month": 1,
    "status": "dated",
-   "about": "Shooter game launching in early 2027."
+   "about": "A flat-screen, third-person remake of the VR zombie shooter, with no VR headset needed. Play solo or in two-player split-screen or online co-op, with Buddy the dog playable in co-op.",
+   "sources": "Gematsu and GamingBolt (14 Oct 2026), TheSixthAxis (16 Oct 2026)"
   },
   {
    "slug": "demon-tides",
@@ -818,6 +944,85 @@
     }
    ],
    "sources": "Gematsu (3 Dec 2026), Time Extension (3 Dec 2026), Pure Xbox (4 Dec 2026)"
+  },
+  {
+   "slug": "rollercoaster-tycoon-wonderworks",
+   "title": "RollerCoaster Tycoon Wonderworks",
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Springloaded (Atari, publisher)",
+   "genre": "Simulation",
+   "page": false,
+   "facts": [
+    "Steam Early Access from 21 January 2027; console versions come with the full release, which has no date.",
+    "Early Access starts with two parks, Hollow Creek and Forest Frontiers."
+   ],
+   "history": [
+    {
+     "when": "9 Dec 2026",
+     "text": "Early Access dated 21 January 2027."
+    }
+   ],
+   "date": "2027-01-21",
+   "window": "",
+   "month": 1,
+   "status": "dated",
+   "about": "A new RollerCoaster Tycoon with a rebuilt coaster editor and lively physics, starting in Steam Early Access.",
+   "sources": "Gematsu (9 Dec 2026), GamingOnLinux (10 Dec 2026), Final Weapon (9 Dec 2026)"
+  },
+  {
+   "slug": "starfinder-afterlight",
+   "title": "Starfinder: Afterlight",
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Epictellers Entertainment",
+   "genre": "Turn-based RPG",
+   "page": false,
+   "facts": [
+    "Steam Early Access from 21 January 2027, with Act 1 (about 10 hours or more); Acts 2 and 3 come in the full game.",
+    "The first video game built on the Starfinder Second Edition rules."
+   ],
+   "history": [
+    {
+     "when": "7 Dec 2026",
+     "text": "Early Access dated 21 January 2027."
+    }
+   ],
+   "date": "2027-01-21",
+   "window": "",
+   "month": 1,
+   "status": "dated",
+   "about": "A story-led, turn-based party RPG set in the Starfinder tabletop universe, starting in Steam Early Access with its first act.",
+   "sources": "Gematsu (7 Dec 2026), RPG Site (8 Dec 2026), Worthplaying"
+  },
+  {
+   "slug": "frostrail",
+   "title": "Frostrail",
+   "platforms": [
+    "PC"
+   ],
+   "dev": "FakeFish (Shiro Unlimited, publisher)",
+   "genre": "Survival",
+   "page": false,
+   "facts": [
+    "Early Access on PC (Steam and Microsoft Store) from 21 January 2027.",
+    "On PC Game Pass from day one (Gematsu, PlayDay.one, Xboxygen).",
+    "Play solo or in co-op; Early Access is expected to last about a year."
+   ],
+   "history": [
+    {
+     "when": "3 Dec 2026",
+     "text": "Early Access dated 21 January 2027."
+    }
+   ],
+   "date": "2027-01-21",
+   "window": "",
+   "month": 1,
+   "status": "dated",
+   "about": "A first-person survival shooter in a frozen world where your armoured steam train is your moving base. Solo or co-op, starting in Early Access.",
+   "sources": "Gematsu (3 Dec 2026), MassivelyOP (4 Dec 2026), PlayDay.one (4 Dec 2026)"
   },
   {
    "slug": "forza-horizon-6",
@@ -1348,19 +1553,22 @@
     "PC",
     "Switch 2"
    ],
-   "dev": "",
+   "dev": "Kalypso Media (publisher)",
    "genre": "City builder",
    "page": false,
    "facts": [
     "Launches 28 January 2027 on PS5, Xbox Series X|S, PC and Switch 2 (Gematsu, Nintendo Life).",
-    "The Switch 2 version was announced in September 2026 for the same day as the other versions (Gematsu, Worthplaying)."
+    "The Switch 2 version was announced in September 2026 for the same day as the other versions (Gematsu, Worthplaying).",
+    "Price: $54.99 / £49.99 / €54.99 Standard, $69.99 / £59.99 / €69.99 Deluxe (Kalypso on Steam).",
+    "Deluxe Edition owners can play 48 hours early.",
+    "On Xbox Game Pass Ultimate and PC Game Pass from launch day (Gematsu, VGChartz, Xboxygen)."
    ],
    "history": [],
    "date": "2027-01-28",
    "window": "",
    "month": 1,
    "status": "dated",
-   "about": "Run your own island nation again as El Presidente."
+   "about": "The next island-dictator city builder: run your own Caribbean nation again as El Presidente."
   },
   {
    "slug": "until-dawn-2",
@@ -1379,10 +1587,11 @@
     "Eight playable characters, and any of them can live or die. Small choices and relationships between the crew set off the Butterfly Effect, and there are several endings.",
     "Dr Hill (Peter Stormare) is the only returning character from the first game.",
     "Single-player only: there is no online or local co-op.",
-    "PS5 Pro Enhanced: PSSR upscaling for sharper images, better post-processing and extra ray tracing for lighting and reflections.",
+    "It runs at 30 frames per second on both PS5 and PS5 Pro, with no graphics modes to choose from. PS5 Pro adds PSSR upscaling, better post-processing and extra ray tracing, but not a higher frame rate.",
     "Standard and Digital Deluxe editions. Pre-orders opened on 10 September 2026.",
     "Costs $49.99 / £44.99 for the Standard Edition and $59.99 / £49.99 for the Digital Deluxe Edition, cheaper than the usual $69.99 for a new PlayStation game.",
-    "PlayStation's 75-minute gameplay showcase streams on the PlayStation YouTube channel on Friday 11 December 2026 at 7pm PT (10pm ET, 3am GMT on 12 December), live from the Alamo Drafthouse in Los Angeles, with a Q&A with the cast and developers."
+    "PlayStation's 75-minute showcase on 11 December 2026 showed the first extended gameplay, with the audience voting on choices, plus a panel with the cast and Firesprite.",
+    "You need 66 GB of free space, plus room for updates."
    ],
    "history": [
     {
@@ -1404,6 +1613,10 @@
     {
      "when": "10 Dec 2026",
      "text": "Showcase details: 75 minutes, 7pm PT on 11 December, streamed on YouTube from the Alamo Drafthouse in Los Angeles."
+    },
+    {
+     "when": "15 Dec 2026",
+     "text": "PlayStation's store FAQ confirms 30fps on PS5 and PS5 Pro, with no graphics modes."
     }
    ],
    "date": "2027-01-28",
@@ -1412,7 +1625,7 @@
    "status": "dated",
    "about": "Until Dawn 2 is a standalone sequel to the 2015 choice-driven horror game. A crew of fake ghost-hunting YouTubers heads to an abandoned island resort, and your choices decide who survives. PS5 only, from Firesprite.",
    "seo_title": "Until Dawn 2 Release Date: 28 January 2027 (PS5 Only)",
-   "qa_note": "It costs $49.99 (£44.99), is single-player only with eight playable characters, and no PC version has been announced. A 75-minute gameplay showcase streams on 11 December 2026 at 7pm PT.",
+   "qa_note": "It costs $49.99 (£44.99), is single-player only with eight playable characters, and runs at 30fps on both PS5 and PS5 Pro. No PC version has been announced.",
    "sections": [
     {
      "h": "Who is in the Until Dawn 2 cast?",
@@ -1550,11 +1763,19 @@
      "Two Dr Hill outfits (the classic look and an island holiday outfit), each with a bobblehead collectible."
     ],
     [
-     "When is the Until Dawn 2 gameplay showcase?",
-     "Friday 11 December 2026 at 7pm PT (10pm ET, 3am GMT on Saturday 12 December). It runs about 75 minutes on PlayStation's YouTube channel, live from the Alamo Drafthouse in Los Angeles, and ends with a cast and developer Q&A."
+     "Does Until Dawn 2 run at 60fps?",
+     "No. PlayStation's store FAQ gives a 30 frames per second target on every PS5 console, including PS5 Pro, and there are no graphics modes to pick from."
+    ],
+    [
+     "What did the Until Dawn 2 showcase reveal?",
+     "The 11 December 2026 show in Los Angeles had the first extended gameplay, with the audience voting on key choices, and a panel with Janina Gavankar, Neil Newbon, Tanner Buchanan and the Firesprite team. The release date did not change."
+    ],
+    [
+     "How big is the Until Dawn 2 download?",
+     "PlayStation lists 66 GB of free SSD space, plus extra room for patches."
     ]
    ],
-   "sources": "PlayStation Blog (2 Jun and 3 Sep 2026); PlayStation Store page (cast, editions, single-player, PS5 Pro features); Gematsu, Push Square and GamesRadar (date, story); GamingBolt and Push Square (price, 10 Sep 2026); GamingBolt (single-player, Nov 2026); Firesprite, Rely on Horror, Insider Gaming and GamingBolt (11 Dec showcase time, length and venue). Checked 11 Dec 2026"
+   "sources": "PlayStation Blog (2 Jun and 3 Sep 2026); PlayStation Store page (cast, editions, single-player, PS5 Pro features); Gematsu, Push Square and GamesRadar (date, story); GamingBolt and Push Square (price, 10 Sep 2026); GamingBolt (single-player, Nov 2026); Firesprite, Rely on Horror, Insider Gaming and GamingBolt (11 Dec showcase time, length and venue). Insider Gaming and Softonic (15 Dec 2026, frame rate and storage); Proven Gamer (12 Dec 2026, showcase). Checked 17 Dec 2026"
   },
   {
    "slug": "warhammer-40-000-dark-heresy",
@@ -1576,7 +1797,8 @@
     "You play an acolyte of the Inquisition in the Calixis Sector, investigating crimes and heresy. Your choices change how the story plays out.",
     "Companions include humans, abhumans, psykers, a Pariah and xenos such as a Kroot. Each one helps in fights and gives advice during investigations.",
     "A beta is running on Steam for people who bought a Founder's Pack, Developer's Digital Pack or Collector's Edition. It closes on 7 January 2027.",
-    "Price, pre-order bonuses and Game Pass status have not been announced."
+    "No digital price or Game Pass status has been announced.",
+    "Boxed copies for PS5 ($59.99 / £49.99) and Switch 2 ($69.99 / £59.99, full game on the cartridge) come later, on 30 April 2027."
    ],
    "history": [
     {
@@ -1603,7 +1825,7 @@
    "about": "A party-based, turn-based CRPG from the makers of Rogue Trader. You start as a lowly acolyte of the Inquisition and hunt heresy across the Calixis Sector.",
    "seo_title": "Warhammer 40K Dark Heresy Release Date, Platforms and Beta",
    "qa_note": "A Switch 2 version is coming later, with no date yet.",
-   "sources": "Owlcat Games announcement via Gematsu and RPG Site (9 Nov 2026), Windows Central, Wccftech",
+   "sources": "Owlcat Games announcement via Gematsu and RPG Site (9 Nov 2026), Windows Central, Wccftech, Inven Global (12 Nov 2026) and Impulse Gamer (13 Nov 2026) for boxed copies",
    "faq": [
     [
      "Is Warhammer 40,000: Dark Heresy coming to Switch 2?",
@@ -1643,7 +1865,8 @@
     "Launches 28 January 2027 on PS5, Xbox Series X|S, PC, Switch and Switch 2 on the same day.",
     "Joins Xbox Game Pass on day one.",
     "Up to four players can play together online.",
-    "It was first planned for 2025, then 2026, before landing on this date."
+    "It was first planned for 2025, then 2026, before landing on this date.",
+    "Price: $24.99 in the US. UK and euro prices come closer to launch (Chucklefish press release, God is a Geek)."
    ],
    "history": [
     {
@@ -1716,7 +1939,9 @@
    "facts": [
     "Nioh 3 launched on PS5 and PC in February 2026, with a six-month PS5 console exclusivity window.",
     "The Complete Edition is the first Nioh 3 release on Xbox Series X|S.",
-    "Published by Koei Tecmo."
+    "Published by Koei Tecmo.",
+    "Price: $59.99 on the Xbox Store in the US.",
+    "Includes both expansions, Hell Rising and Bloody Insurrection."
    ],
    "sources": "Game Informer, God is a Geek (Nov 2026)",
    "month": 1
@@ -1912,7 +2137,9 @@
    "facts": [
     "4A Games is developing it and Deep Silver is publishing it.",
     "It launches the same day on PS5, Xbox Series X|S and PC (Steam and Epic).",
-    "The date was revealed at a PlayStation State of Play in September 2026."
+    "The date was revealed at a PlayStation State of Play in September 2026.",
+    "US prices: $69.99 Standard (£59.99), $99.99 Digital Deluxe with the 2027 story expansion, and $299.99 for the Collector's Edition. No edition has early access.",
+    "It has a 60fps Performance mode with ray tracing on PS5, PS5 Pro and Xbox Series X; the publisher gives a 4K target."
    ]
   },
   {
@@ -2261,7 +2488,9 @@
    "facts": [
     "It's a modern remake of the original Tomb Raider story.",
     "It's built by Crystal Dynamics together with Flying Wild Hog.",
-    "It launches on four platforms at once, including Nintendo Switch 2."
+    "It launches on four platforms at once, including Nintendo Switch 2.",
+    "Price: $59.99 Standard and $69.99 Deluxe. Pre-ordering the Deluxe Edition gives 48 hours of early access (PlayStation Blog, Prima Games).",
+    "It is listed as PS5 Pro Enhanced on the PlayStation Store, with no frame rates given yet."
    ],
    "history": [
     {
