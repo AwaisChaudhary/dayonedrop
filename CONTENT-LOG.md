@@ -1216,3 +1216,9 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: all 41 sitemap URLs have 700+ words of main text; nothing pruned.
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on months/january|february|march-2027, games-like-gta-6, after-gta-6, platforms/xbox-series, platforms/switch-2: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/games-like-gta-6 https://getdayonedrop.com/months/february-2027 https://getdayonedrop.com/months/january-2027 https://getdayonedrop.com/months/march-2027 https://getdayonedrop.com/after-gta-6 https://getdayonedrop.com/gta-6-pc-release-date
+
+## 2026-12-19 AUDIT (daily technical SEO pass, 04:25 PKT)
+- Found (149 files / 41 indexable, sitemap 41 URLs): no new issues. Checked: seo_audit.py (with https:// domain) plus duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in, img alt/width/height, FAQPage JSON-LD vs visible text, BreadcrumbList, robots.txt + sitemap.xml validity, noindex vs sitemap, canonical = clean URL, internal .html links.
+- Fixed: nothing needed.
+- Remaining / acceptable: /calendar webcal:// feed links (seo_audit.py flags them; they are valid subscribe links). Noindexed pages are the recovery prune.
+- IndexNow pending: none (no page changed).
