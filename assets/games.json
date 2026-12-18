@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "games": [
   {
    "slug": "armatus",
@@ -2799,6 +2799,41 @@
    "sources": "Noisy Pixel, Final Weapon, VGChartz (9 Dec 2026), KeenGamer"
   },
   {
+   "slug": "company-of-heroes-definitive-edition",
+   "title": "Company of Heroes: Definitive Edition",
+   "date": "2027-02-11",
+   "window": "",
+   "month": 2,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Relic Entertainment",
+   "genre": "Real-time strategy",
+   "status": "delayed",
+   "page": false,
+   "about": "A modernised remaster of Relic's 2006 World War II strategy game, out on PC (Steam) on 11 February 2027 for the series' 20th anniversary.",
+   "facts": [
+    "Out on 11 February 2027 on PC via Steam.",
+    "Made by Relic Entertainment, who made the original in 2006.",
+    "It was first planned for autumn 2026, then moved to early 2027."
+   ],
+   "history": [
+    {
+     "when": "Jun 2026",
+     "text": "Announced for PC, planned for autumn 2026."
+    },
+    {
+     "when": "Sep 2026",
+     "text": "Delayed from autumn 2026 to early 2027."
+    },
+    {
+     "when": "17 Dec 2026",
+     "text": "Release date set for 11 February 2027."
+    }
+   ],
+   "sources": "Gematsu (Jun and 17 Dec 2026), Overclock3D (10 Sep and 17 Dec 2026), Game*Spark (12 Sep 2026)"
+  },
+  {
    "slug": "tomb-raider-legacy-of-atlantis",
    "title": "Tomb Raider: Legacy of Atlantis",
    "date": "2027-02-12",
@@ -3037,6 +3072,36 @@
      "text": "Release date set for 18 February 2027."
     }
    ]
+  },
+  {
+   "slug": "whisk",
+   "title": "Whisk",
+   "date": "2027-02-18",
+   "window": "",
+   "month": 2,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Double Dusk",
+   "genre": "Co-op platformer",
+   "status": "dated",
+   "page": false,
+   "about": "A co-op platformer from Double Dusk with local split-screen and online play, out on 18 February 2027.",
+   "facts": [
+    "Out on 18 February 2027.",
+    "Coming to PS5, Xbox Series X|S, Switch 2 and PC, plus PS4, Xbox One and the original Switch.",
+    "Supports local split-screen and online co-op, with cross-play."
+   ],
+   "history": [
+    {
+     "when": "15 Dec 2026",
+     "text": "Release date set for 18 February 2027, with console versions announced."
+    }
+   ],
+   "sources": "Gematsu and Nintendo Everything (15 Dec 2026), Steam and PlayStation Store listings"
   },
   {
    "window": "",
@@ -4569,6 +4634,39 @@
    "sources": "Gematsu, Final Weapon (9 Dec 2026)"
   },
   {
+   "slug": "gungrave-gore-blood-heat",
+   "title": "Gungrave G.O.R.E: Blood Heat",
+   "date": "2027-03-25",
+   "window": "",
+   "month": 3,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "IGGYMOB",
+   "genre": "Third-person shooter",
+   "status": "dated",
+   "page": false,
+   "about": "A full Unreal Engine 5 rebuild of the 2022 gun-action game Gungrave G.O.R.E, with reworked combat, out on 25 March 2027.",
+   "facts": [
+    "Out on 25 March 2027 on PS5, Xbox Series X|S and PC (Steam).",
+    "Published by IGGYMOB; a full rebuild of Gungrave G.O.R.E (2022) in Unreal Engine 5.",
+    "First shown at the Xbox Tokyo Game Show broadcast in September 2025."
+   ],
+   "history": [
+    {
+     "when": "Sep 2025",
+     "text": "Announced for PS5, Xbox Series X|S and PC."
+    },
+    {
+     "when": "17 Dec 2026",
+     "text": "Release date set for 25 March 2027."
+    }
+   ],
+   "sources": "Gematsu (Sep 2025, 17 Dec 2026), Final Weapon and Xbox Achievements (17 Dec 2026), PlayStation Store"
+  },
+  {
    "page": false,
    "facts": [
     "The 1.0 release follows PC early access and brings the PS5 version.",
@@ -4808,6 +4906,69 @@
      "text": "New trailer at The Game Awards 2026; still early 2027."
     }
    ]
+  },
+  {
+   "slug": "undefeated-genesis",
+   "title": "UNDEFEATED: Genesis",
+   "date": null,
+   "window": "Early 2027",
+   "month": 3,
+   "platforms": [
+    "PS5",
+    "PC"
+   ],
+   "dev": "Indie-us Games (published by Chorus Worldwide)",
+   "genre": "Open-world superhero action",
+   "status": "delayed",
+   "page": false,
+   "about": "An open-world superhero action game and prequel to the free-to-play UNDEFEATED, now set for early 2027 on PS5 and PC.",
+   "facts": [
+    "Set for early 2027 on PS5 and PC; no exact day yet.",
+    "Developed by Indie-us Games and published by Chorus Worldwide.",
+    "Unlike the original UNDEFEATED, it will not be free-to-play."
+   ],
+   "history": [
+    {
+     "when": "7 May 2026",
+     "text": "Delayed from 2026 to early 2027."
+    }
+   ],
+   "sources": "Chorus Worldwide press release (7 May 2026), ComicBook (9 May 2026), Game*Spark"
+  },
+  {
+   "slug": "toxic-crusaders",
+   "title": "Toxic Crusaders",
+   "date": "2027-04-01",
+   "window": "",
+   "month": 4,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Retroware",
+   "genre": "Beat 'em up",
+   "status": "delayed",
+   "page": false,
+   "about": "A four-player side-scrolling beat 'em up based on the 1990s Toxic Crusaders cartoon, out on 1 April 2027. A new demo is on Steam.",
+   "facts": [
+    "Out on 1 April 2027.",
+    "Coming to PS5, Xbox Series X|S, Switch 2 and PC, plus PS4, Xbox One and the original Switch.",
+    "Up to four players; a free demo is on Steam.",
+    "It was once set for 4 December 2025 before slipping."
+   ],
+   "history": [
+    {
+     "when": "Jul 2025",
+     "text": "Dated for 4 December 2025."
+    },
+    {
+     "when": "17 Dec 2026",
+     "text": "Delayed from 4 December 2025 to 1 April 2027."
+    }
+   ],
+   "sources": "Gematsu (Jul 2025, 17 Dec 2026), Insider Gaming, Hey Poor Player, PlayStation Universe (17 Dec 2026)"
   },
   {
    "slug": "erosion",
@@ -5144,6 +5305,95 @@
    "sources": "Gematsu, Time Extension, RPGamer, VGChartz (Dec 2026)"
   },
   {
+   "slug": "mega-man-dual-override",
+   "title": "Mega Man: Dual Override",
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "lastgen": [
+    "PS4",
+    "Xbox One",
+    "Switch"
+   ],
+   "dev": "Capcom",
+   "genre": "Action platformer",
+   "page": true,
+   "facts": [
+    "Capcom announced it at The Game Awards on 11 December 2025 as the twelfth mainline Mega Man game.",
+    "Release date: 23 April 2027, announced by Capcom in its Mega Man anniversary stream on 16 December 2026.",
+    "Platforms: PS5, Xbox Series X|S, Switch 2 and PC (Steam and Epic Games Store), plus PS4, Xbox One and the original Switch.",
+    "It is a side-scrolling 2D action platformer in the classic style, with a new cel-shaded art style.",
+    "Proto Man is a second playable character. He fights up close with a shield and a heat gauge to manage, while Mega Man uses ranged shots.",
+    "The Custom Chip system lets you pick support chips before a stage, such as a one-hit barrier, an auto-charging Mega Buster or a Rush jump boost.",
+    "Override is a time-limited powered-up form for both heroes that refills as you defeat enemies.",
+    "Mega Man and Proto Man amiibo launch alongside the game. Capcom has not said what they do yet.",
+    "2027 is the 40th anniversary of Mega Man, which started in 1987. Capcom ran a fan contest to design one of the new Robot Masters."
+   ],
+   "history": [
+    {
+     "when": "11 Dec 2025",
+     "text": "Announced at The Game Awards 2025 for 2027, with a fan Robot Master design contest."
+    },
+    {
+     "when": "Aug 2026",
+     "text": "Proto Man shown as a playable character (Gamescom Opening Night Live trailer, per Final Weapon)."
+    },
+    {
+     "when": "9 Sep 2026",
+     "text": "Window narrowed to spring 2027 in the Nintendo Direct; Mega Man and Proto Man amiibo announced; Epic Games Store added for PC."
+    },
+    {
+     "when": "16 Sep 2026",
+     "text": "Shown at the Capcom Spotlight for Tokyo Game Show 2026."
+    },
+    {
+     "when": "16 Dec 2026",
+     "text": "Release date set for 23 April 2027."
+    }
+   ],
+   "date": "2027-04-23",
+   "window": "",
+   "month": 4,
+   "status": "dated",
+   "about": "The twelfth mainline Mega Man game: a classic 2D action platformer with a cel-shaded look and Proto Man as a second playable hero. It is out on 23 April 2027 on PS5, Xbox Series X|S, Switch 2, PC, PS4, Xbox One and Switch, in the series' 40th anniversary year.",
+   "sources": "Capcom via Gematsu (11 Dec 2025, 9 Sep 2026), VGC (12 Dec 2025), Final Weapon (9 Sep 2026), Worthplaying hands-on preview (23 Sep 2026); Gematsu, Siliconera, Final Weapon, Nintendo Everything (16 Dec 2026) for the day",
+   "seo_title": "Mega Man: Dual Override Release Date: 23 April 2027, Switch 2",
+   "qa_note": "It is the twelfth mainline game, Proto Man is playable, and it also comes to PS4, Xbox One and Switch.",
+   "faq": [
+    [
+     "What is the Mega Man: Dual Override release date?",
+     "23 April 2027, on PS5, Xbox Series X|S, Switch 2, PC, PS4, Xbox One and Switch."
+    ],
+    [
+     "Is Mega Man: Dual Override on Switch 2?",
+     "Yes. It is coming to Switch 2 and the original Switch, as well as PS5, PS4, Xbox Series X|S, Xbox One and PC."
+    ],
+    [
+     "Is Mega Man: Dual Override on PS4 and Xbox One?",
+     "Yes. Capcom confirmed PS4 and Xbox One versions alongside the new consoles."
+    ],
+    [
+     "Is Proto Man playable in Mega Man: Dual Override?",
+     "Yes. Proto Man is the second playable character, with close-range shield attacks and a heat gauge."
+    ],
+    [
+     "Is Mega Man: Dual Override 2D?",
+     "Yes. It is a side-scrolling 2D action platformer in the classic Mega Man style, with a cel-shaded art style."
+    ],
+    [
+     "Is Mega Man: Dual Override Mega Man 12?",
+     "Capcom calls it the twelfth mainline Mega Man game, so it follows Mega Man 11 (2018), but its name is Dual Override."
+    ],
+    [
+     "Is there a Mega Man: Dual Override amiibo?",
+     "Yes. Mega Man and Proto Man amiibo launch alongside the game on 23 April 2027. What they unlock has not been announced."
+    ]
+   ]
+  },
+  {
    "slug": "mariachi-legends",
    "title": "Mariachi Legends",
    "date": "2027-04-27",
@@ -5380,91 +5630,6 @@
    "sources": "Gematsu (8 Oct 2026), Gamers Heroes (quoting the developer's post); Gematsu (16 Dec 2026), Nintendo Life (17 Dec 2026)",
    "lastgen": [
     "Switch"
-   ]
-  },
-  {
-   "slug": "mega-man-dual-override",
-   "title": "Mega Man: Dual Override",
-   "platforms": [
-    "PS5",
-    "Xbox Series X|S",
-    "PC",
-    "Switch 2"
-   ],
-   "lastgen": [
-    "PS4",
-    "Xbox One",
-    "Switch"
-   ],
-   "dev": "Capcom",
-   "genre": "Action platformer",
-   "page": true,
-   "facts": [
-    "Capcom announced it at The Game Awards on 11 December 2025 as the twelfth mainline Mega Man game.",
-    "Release window: spring 2027. Capcom has not given an exact day yet.",
-    "Platforms: PS5, Xbox Series X|S, Switch 2 and PC (Steam and Epic Games Store), plus PS4, Xbox One and the original Switch.",
-    "It is a side-scrolling 2D action platformer in the classic style, with a new cel-shaded art style.",
-    "Proto Man is a second playable character. He fights up close with a shield and a heat gauge to manage, while Mega Man uses ranged shots.",
-    "The Custom Chip system lets you pick support chips before a stage, such as a one-hit barrier, an auto-charging Mega Buster or a Rush jump boost.",
-    "Override is a time-limited powered-up form for both heroes that refills as you defeat enemies.",
-    "Mega Man and Proto Man amiibo launch alongside the game. Capcom has not said what they do yet.",
-    "2027 is the 40th anniversary of Mega Man, which started in 1987. Capcom ran a fan contest to design one of the new Robot Masters."
-   ],
-   "history": [
-    {
-     "when": "11 Dec 2025",
-     "text": "Announced at The Game Awards 2025 for 2027, with a fan Robot Master design contest."
-    },
-    {
-     "when": "Aug 2026",
-     "text": "Proto Man shown as a playable character (Gamescom Opening Night Live trailer, per Final Weapon)."
-    },
-    {
-     "when": "9 Sep 2026",
-     "text": "Window narrowed to spring 2027 in the Nintendo Direct; Mega Man and Proto Man amiibo announced; Epic Games Store added for PC."
-    },
-    {
-     "when": "16 Sep 2026",
-     "text": "Shown at the Capcom Spotlight for Tokyo Game Show 2026."
-    }
-   ],
-   "date": null,
-   "window": "Spring 2027",
-   "month": 4,
-   "status": "window",
-   "about": "The twelfth mainline Mega Man game: a classic 2D action platformer with a cel-shaded look and Proto Man as a second playable hero. Capcom has it set for spring 2027 on PS5, Xbox Series X|S, Switch 2, PC, PS4, Xbox One and Switch, in the series' 40th anniversary year.",
-   "sources": "Capcom via Gematsu (11 Dec 2025, 9 Sep 2026), VGC (12 Dec 2025), Final Weapon (9 Sep 2026), Worthplaying hands-on preview (23 Sep 2026)",
-   "seo_title": "Mega Man: Dual Override Release Date: Spring 2027, Switch 2",
-   "qa_note": "It is the twelfth mainline game, Proto Man is playable, and it also comes to PS4, Xbox One and Switch.",
-   "faq": [
-    [
-     "What is the Mega Man: Dual Override release date?",
-     "Spring 2027. Capcom has not announced an exact day yet."
-    ],
-    [
-     "Is Mega Man: Dual Override on Switch 2?",
-     "Yes. It is coming to Switch 2 and the original Switch, as well as PS5, PS4, Xbox Series X|S, Xbox One and PC."
-    ],
-    [
-     "Is Mega Man: Dual Override on PS4 and Xbox One?",
-     "Yes. Capcom confirmed PS4 and Xbox One versions alongside the new consoles."
-    ],
-    [
-     "Is Proto Man playable in Mega Man: Dual Override?",
-     "Yes. Proto Man is the second playable character, with close-range shield attacks and a heat gauge."
-    ],
-    [
-     "Is Mega Man: Dual Override 2D?",
-     "Yes. It is a side-scrolling 2D action platformer in the classic Mega Man style, with a cel-shaded art style."
-    ],
-    [
-     "Is Mega Man: Dual Override Mega Man 12?",
-     "Capcom calls it the twelfth mainline Mega Man game, so it follows Mega Man 11 (2018), but its name is Dual Override."
-    ],
-    [
-     "Is there a Mega Man: Dual Override amiibo?",
-     "Yes. Mega Man and Proto Man amiibo launch alongside the game in spring 2027. What they unlock has not been announced."
-    ]
    ]
   },
   {
