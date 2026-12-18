@@ -867,8 +867,13 @@ PRICES = {
     "exodus": ("$69.99, Digital Deluxe $79.99", "", ""),
     "final-fantasy-vii-revelation": ("$69.99, Deluxe or digital Premium $99.99, Premium Plus $109.99, Collector's Edition $349.99", "", "Digital Premium and Premium Plus: 24 hours early"),
     "injustice-3": ("$69.99, Premium $109.99, Collector's Edition $299.99", "", "Premium: 5 days early, from 22 April"),
+    # 18 Dec 2026 recovery pass (February 2027 page): Atelier Karia = Gematsu (Koei Tecmo pricing) + Siliconera ($114.99 tier) + Playnews (same euro tiers);
+    # Hyrule Warriors AoC DE = Notebookcheck ($59.99 eShop / $69.99 boxed) + GameStop ($69.99 boxed); FFXIV Evercold = Square Enix product page + Icy Veins (early access 19 Feb)
+    "atelier-karia": ("$69.99, Digital Deluxe $79.99, Ultimate $114.99", "", ""),
+    "hyrule-warriors-age-of-calamity-definitive-edition": ("$59.99 digital, $69.99 boxed", None, ""),
+    "final-fantasy-xiv-evercold": ("$44.99 expansion, Digital Collector's $64.99 (FFXIV subscription needed)", "", "Any pre-order: early access from 19 February"),
 }
-NO_XBOX_PRICE = {"terranigma", "eternal-anima", "muramasa-revenant-blades"}  # price known for other consoles only
+NO_XBOX_PRICE = {"terranigma", "eternal-anima", "muramasa-revenant-blades", "hyrule-warriors-age-of-calamity-definitive-edition"}  # price known for other consoles only
 def _price_first(t):
     """First dollar amount in a price line: the standard edition."""
     import re as _r; m = _r.search(r"\$(\d+\.\d\d)", t)
@@ -1919,6 +1924,19 @@ for m in month_pages_list():
     if len(_mea) > 1:
         _mprice += (f'<div class="sec-head"><h2>Which {mname} 2027 launches are Early Access, not finished games?</h2><span class="muted">{len(_mea)}</span></div>'
                     f'<p style="margin-bottom:28px">{", ".join(_glink(g, 1) for g in _mea)}. These start on PC in {mname} and keep changing until their full release, so wait if you only want the finished version.</p>')
+    # 18 Dec 2026 recovery quality pass: why each big game matters (BIG_WHY) + how the month compares with the rest of 2027 (computed)
+    _mbw = [g for g in sorted(games, key=lambda g: g["date"] or "9999") if g["slug"] in BIG_WHY]
+    _mbig_html = ((f'<div class="sec-head" id="biggest"><h2>What are the biggest {mname} 2027 games, and why do they matter?</h2><span class="muted">{len(_mbw)}</span></div>'
+        f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Game</th><th {_TH}>Out</th><th {_TH}>Why people are waiting</th><th {_TH}>US price</th></tr></thead><tbody>'
+        + "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(", ".join(g["platforms"]))}</span></td><td {_TD} class="mono">{(str(datetime.date.fromisoformat(g["date"]).day) + "&nbsp;" + mname[:3]) if g["date"] else e(nice_date(g))}</td><td {_TD}>{e(BIG_WHY[g["slug"]])}</td><td {_TD}>{("$%.2f" % _price_first(PRICES[g["slug"]][0])) if g["slug"] in PRICES and _price_first(PRICES[g["slug"]][0]) else "Not announced"}</td></tr>' for g in _mbw)
+        + f'</tbody></table></div><p class="muted" style="margin-bottom:28px">Standard-edition price. The year\'s full shortlist is on <a href="{href("biggest-games-2027.html", 1)}">the biggest games of 2027</a>.</p>') if _mbw else "")
+    _mcnt = {mm: sum(1 for g in GAMES if g["month"] == mm) for mm in range(1, 13)}
+    _mrank = sorted(_mcnt, key=lambda mm: -_mcnt[mm]).index(m) + 1
+    _mmax = max(_mcnt.values()) or 1
+    _mcmp_html = (f'<div class="sec-head"><h2>Is {mname} a busy month for 2027 games?</h2><span class="muted">#{_mrank} of 12</span></div>'
+        f'<p>{mname} has {_mcnt[m]} games on our board, the {["busiest", "second busiest", "third busiest", "fourth busiest", "fifth busiest", "sixth busiest", "seventh busiest", "eighth busiest", "ninth busiest", "tenth busiest", "eleventh busiest", "quietest"][_mrank - 1]} month of 2027 so far. Later months look quieter only because most publishers have not set exact days yet; they fill up after each showcase.</p>'
+        f'<div class="out" style="margin-bottom:28px">' + "".join(f'<div class="row"><span>' + (f'<strong>{MONTHS[mm - 1]}</strong>' if mm == m else (f'<a href="{href(month_file(mm), 1)}">{MONTHS[mm - 1]}</a>' if month_file(mm) else MONTHS[mm - 1]))
+        + f'<br><span style="display:inline-block;height:6px;border-radius:3px;background:var(--amber,#f5a623);width:{max(2, round(100 * _mcnt[mm] / _mmax))}%;max-width:100%"></span></span><b class="mono">{_mcnt[mm]}</b></div>' for mm in range(1, 13) if _mcnt[mm]) + '</div>')
     _mpl = ("".join(f'<div class="row"><span><a href="{href("platforms/" + s2 + ".html", 1)}">{e(l2)}</a><br><span class="muted">{e(_mpl_n(p2))}</span></span><b>{pc[p2]} of {len(games)}</b></div>' for p2, s2, l2 in PLAT_PAGES))
     # 1 Dec 2026 recovery pass: single-console games and last-gen versions, computed from games.json
     _mone = [g for g in games if len(g["platforms"]) == 1 and g["slug"] not in PC_FIRST]
@@ -1964,7 +1982,7 @@ for m in month_pages_list():
             f'<p class="lead">Every video game launching in {mname} 2027 on PS5, Xbox Series X|S, PC and Switch 2, in date order. '
             f'Each date is checked against the publisher or two trusted outlets, and we mark delays as they happen.</p>'
             f'<p class="muted" style="margin:0">Last checked {e(UPDATED)} · Games per console: {platline}</p></div></header>'
-            f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_mq)}</span></div></div>{_motool}{blocks}{_mprice}{_mwk}{_mday_html}{_mchg_html}{_mextra}'
+            f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_mq)}</span></div></div>{_motool}{blocks}{_mbig_html}{_mprice}{_mwk}{_mcmp_html}{_mday_html}{_mchg_html}{_mextra}'
             f'<div class="sec-head"><h2>How many {mname} 2027 games are on each console?</h2></div><div class="out" style="margin-bottom:28px">{_mpl}</div>'
             f'{_mexcl}{_mlg}'
             f'<p class="muted">See which weeks clash in the <a href="{href("release-clashes-2027.html", 1)}">2027 release clash finder</a>. Add any date to your calendar from the <a href="{href("calendar.html", 1)}">2027 calendar</a>, or star games on the <a href="{href("index.html", 1)}#board">departures board</a>.</p>'
@@ -1980,6 +1998,7 @@ for m in month_pages_list():
         (f"What games come out in {mname} 2027?", f"{len(games)} games are on our list for {mname} 2027, including " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in (_mbig + [x for x in games if x not in _mbig])[:5]) + ". The full list with dates and consoles is above."),
         (f"What is the first game out in {mname} 2027?", (f"{first['title']}, on {nice_date(first)}." if first else "No exact dates are confirmed yet.")),
         (f"What is the busiest week of {mname} 2027?", big_week),
+        (f"Is {mname} a busy month for 2027 games?", f"{mname} has {_mcnt[m]} games on our list, ranking #{_mrank} of the 12 months of 2027 so far. Later months will grow as publishers set exact dates."),
         (f"What day of the week do {mname} 2027 games come out?", _mwd_txt),
         (f"Which {mname} 2027 games were delayed?", (f"{len(_mdel)}: " + ", ".join(g["title"] for g in _mdel) + ".") if _mdel else f"None of the {mname} 2027 games we track have been delayed so far."),
         (f"Are any {mname} 2027 games on Xbox Game Pass?", ("Yes: " + ", ".join(g["title"] for g in _mgp) + ".") if _mgp else f"None of the {mname} 2027 games we track are confirmed for Game Pass yet."),
@@ -3631,7 +3650,7 @@ after_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Afte
               f'On Take-Two\'s November 2026 earnings call Zelnick only said Rockstar moves on to its next project after GTA 6, with no name. The most likely next release is GTA 6\'s online mode, which Rockstar has not announced; Bloomberg reported it is expected in 2027. '
               f'We will add Rockstar\'s next game to the board the day it is announced with a date.</p>'
               f'<div class="sec-head" style="margin-top:28px"><h2>When does GTA 6 Online come out?</h2></div>'
-              f'<p>Not announced. Rockstar sold GTA 6 as a single-player game; Bloomberg and Twitch CEO Dan Clancy both point to multiplayer arriving in 2027. Until then, GTA Online (from GTA 5) keeps running.</p>'
+              f'<p>Not announced. Rockstar sold GTA 6 as a single-player game; Bloomberg and Twitch CEO Dan Clancy both point to multiplayer arriving in 2027, and Kotaku reported on 9 December 2026 that it is not expected before summer 2027, possibly as a beta. Until then, GTA Online (from GTA 5) keeps running.</p>'
               f'<div class="sec-head" style="margin-top:28px"><h2>Can you still play GTA 5 and GTA Online after GTA 6?</h2></div>'
               f'<p>Yes. GTA 5 is still sold and GTA Online is still running on PS5, Xbox Series X|S and PC. Take-Two has said GTA Online will keep being supported after GTA 6 launches, for as long as players stay engaged (TechRadar, GamesRadar+, PCGamesN). '
               f'Rockstar has not announced a shutdown date for GTA Online. Your GTA Online characters do not carry over to GTA 6, because GTA 6 has no online mode yet.</p>'
@@ -3659,8 +3678,8 @@ after_faq = [
     ("Which games after GTA 6 are coming to PS5?", ", ".join(f"{g['title']} ({nice_date(g)})" for g, _ in _picks if "PS5" in g["platforms"]) + "."),
     ("Is there a crime game like GTA coming in 2027?", "Stranger Than Heaven, from the Like a Dragon studio, is a crime drama dated " + (nice_date(_gby["stranger-than-heaven"]) if "stranger-than-heaven" in _gby else "for 2027") + ". It is the closest story match to GTA on our 2027 list."),
     ("Will there be a GTA 7?", "Rockstar has not announced GTA 7. There is no date, setting or official confirmation, so any GTA 7 news right now is a rumour."),
-    ("What is Rockstar's next game after GTA 6?", "Rockstar has not announced one. Red Dead Redemption 3 and other sequels are unconfirmed. GTA 6's online mode is not announced either; Bloomberg reported it is expected in 2027."),
-    ("When does GTA 6 Online come out?", "Rockstar has not announced GTA 6 Online. Bloomberg reported that multiplayer is expected in 2027."),
+    ("What is Rockstar's next game after GTA 6?", "Rockstar has not announced one. Red Dead Redemption 3 and other sequels are unconfirmed. GTA 6's online mode is not announced either; Kotaku reported on 9 December 2026 that it is not expected before summer 2027."),
+    ("When does GTA 6 Online come out?", "Rockstar has not announced GTA 6 Online or a date. Kotaku reported on 9 December 2026 that it is not expected before summer 2027, possibly starting as a beta, and could slip later; Rockstar did not comment."),
     ("What games come out after GTA 6 in December 2026?", (f"{len(_dleft)} confirmed games still launch in December 2026 after {nice_date({'date': UPDATED, 'window': ''})}" + (", including " + ", ".join(f"{x[1]} ({_dnice(x[0])})" for x in _dbig_left) if _dbig_left else "") + "." if _dleft else f"All {len(DEC26)} December 2026 games are out now.")),
     ("Is GTA 6 coming to PC?", "Not yet. Rockstar has not announced a PC version or date. GTA 6 launched on PS5 and Xbox Series X|S on 19 November 2026."),
     ("Can you still play GTA 5 after GTA 6 comes out?", "Yes. GTA 5 is still on sale and GTA Online is still online. Take-Two has said it will keep supporting GTA Online after GTA 6, and no shutdown date has been announced."),
@@ -3722,6 +3741,12 @@ LIKE_COMPARE = [
     ("Saints Row", "Santo Ileso, a fictional US Southwest city", "Today", "Yes: two-player co-op"),
     ("Watch Dogs: Legion", "London", "Near future", "Yes: online co-op"),
 ]
+# 18 Dec 2026 recovery pass: GTA 6 Online timing. Kotaku report 9 Dec 2026 (via Dexerto, Digital Trends, TechPowerUp): not before summer 2027, maybe as a beta,
+# could slip; Rockstar did not comment. Earlier Bloomberg report: multiplayer expected in 2027. Nothing official from Rockstar or Take-Two.
+GTA6_ONLINE = ("Rockstar has not announced GTA 6 Online or a date. Kotaku reported on 9 December 2026 that the online mode is not expected before summer 2027, "
+               "possibly starting as a beta, and that it could slip later; Rockstar did not comment. Until then, GTA Online on GTA V is still running.")
+_like_online = [x for x in LIKE_COMPARE if x[3].startswith("Yes")]
+_like_plat = {x[0]: x[1] for x in LIKE_GTA}
 _LIKE_LABEL = {"crime": "Crime story", "chaos": "Open-world chaos", "cars": "Cars and chases", "story": "Big story", "detail": "Detailed world", "rpg": "RPG choices"}
 _like_rows = "".join(f'<div class="row" data-lp="{e(x[3])}" data-ll="{e(x[4])}"><span><strong>{e(x[0])}</strong><br><span class="muted">{e(x[2])}</span><br><span class="muted">{e(x[1])}</span>'
                      f'<br><span class="muted mono" style="font-size:.78rem">{e(" · ".join(_LIKE_LABEL[k] for k in x[4].split()))}</span></span></div>' for x in LIKE_GTA)
@@ -3748,7 +3773,7 @@ like_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Games
              f'<p class="muted" style="margin:0">Last checked {e(UPDATED)}</p></div></header>'
              f'<section><div class="wrap"><div class="out" style="margin-bottom:12px"><div class="row"><span><strong>Quick answer:</strong> the best games like GTA 6 are '
              f'GTA V and Red Dead Redemption 2 (same studio), Cyberpunk 2077, Mafia: The Old Country and Sleeping Dogs. For the classic Vice City, play the GTA Trilogy Definitive Edition. On Switch 2, try Cyberpunk 2077 or Red Dead Redemption. On phones, buy GTA: San Andreas or Red Dead Redemption (both left Netflix Games); '
-             f'on Roblox, try Jailbreak. GTA 6 itself is not on PC yet. The next GTA-style game is Stranger Than Heaven, a crime drama due in 2027.</span></div></div>'
+             f'on Roblox, try Jailbreak. For online play while GTA 6 Online is still unannounced, GTA Online and Red Dead Online are the closest. GTA 6 itself is not on PC yet. The next GTA-style game is Stranger Than Heaven, a crime drama due in 2027.</span></div></div>'
              f'<div class="tool" id="like-tool" style="margin-bottom:24px"><h2 style="font-size:1.5rem;margin-top:0">Which game like GTA 6 should I play?</h2>'
              f'<p class="muted">Pick your platform and the part of GTA 6 you liked most. The list below narrows to matching games, and your choice is remembered on this device.</p>{_like_chips}'
              f'<p class="mono amber" id="like-count" aria-live="polite" style="margin:12px 0 0">{len(LIKE_GTA)} games</p></div>'
@@ -3773,6 +3798,14 @@ like_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Games
              f'<div style="overflow-x:auto;margin-bottom:28px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">Where</th><th style="text-align:left;padding:6px">When</th><th style="text-align:left;padding:6px">Online mode</th></tr></thead><tbody>'
              + "".join(f'<tr><td style="padding:6px;border-top:1px solid var(--rule)"><strong>{e(a)}</strong></td><td style="padding:6px;border-top:1px solid var(--rule)">{e(b)}</td><td style="padding:6px;border-top:1px solid var(--rule)">{e(c)}</td><td style="padding:6px;border-top:1px solid var(--rule)">{e(d)}</td></tr>' for a, b, c, d in LIKE_COMPARE) +
              f'</tbody></table></div>'
+             f'<div class="sec-head" id="online"><h2>When does GTA 6 Online come out, and what can I play online until then?</h2></div>'
+             f'<p><strong>Short answer:</strong> {e(GTA6_ONLINE)}</p>'
+             f'<p>GTA 6 is single-player only for now. These games like GTA 6 have an online or co-op mode you can play with friends today:</p>'
+             f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">Online mode</th><th style="text-align:left;padding:6px">Platforms</th></tr></thead><tbody>'
+             + "".join(f'<tr><td style="padding:6px;border-top:1px solid var(--rule)"><strong>{e(a)}</strong></td><td style="padding:6px;border-top:1px solid var(--rule)">{e(d.replace("Yes: ", ""))}</td><td style="padding:6px;border-top:1px solid var(--rule)">{e(_like_plat.get(a, ""))}</td></tr>' for a, _b, _c, d in _like_online)
+             + f'<tr><td style="padding:6px;border-top:1px solid var(--rule)"><strong>Jailbreak and other Roblox city games</strong></td><td style="padding:6px;border-top:1px solid var(--rule)">Free online servers, cops and robbers roleplay</td><td style="padding:6px;border-top:1px solid var(--rule)">Roblox on PC, phones, Xbox and PlayStation</td></tr>'
+             f'</tbody></table></div>'
+             f'<p class="muted" style="margin-bottom:28px">GTA Online on GTA V is the closest match: the same studio, cars, heists and businesses. We update this answer the day Rockstar announces GTA 6 Online. Rockstar news after GTA 6: <a href="{href("after-gta-6.html", 0)}">what to play after GTA 6</a>.</p>'
              f'<div class="sec-head"><h2>Is there a game better than GTA 6?</h2></div>'
              f'<p>No game has a bigger, busier modern city than Leonida, but some do one thing better. Pick by what you want more of:</p>'
              f'<div style="overflow-x:auto;margin-bottom:28px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">If you want</th><th style="text-align:left;padding:6px">Play</th><th style="text-align:left;padding:6px">Why</th></tr></thead><tbody>'
@@ -3807,6 +3840,8 @@ like_faq = [
     ("What upcoming games are like GTA 6?", "; ".join(f"{g['title']} ({nice_date(g)}, {', '.join(g['platforms'])})" for g in _like_soon) + ". Stranger Than Heaven, a crime drama from the Like a Dragon studio, is the closest match."),
     ("Is there a GTA-style game coming in 2027?", "Stranger Than Heaven is the closest: a 20th-century Japanese crime drama from Ryu Ga Gotoku Studio. No other open-world crime game has a 2027 date yet."),
     ("What game like GTA 6 can I play on Switch 2?", _plat_list("switch") + ". GTA 6 is not on Switch 2."),
+    ("When does GTA 6 Online come out?", GTA6_ONLINE),
+    ("What games like GTA 6 can I play online with friends?", "; ".join(f"{a} ({d.replace('Yes: ', '')})" for a, _b, _c, d in _like_online) + ". On Roblox, Jailbreak is free and online."),
 ]
 page("games-like-gta-6.html", "Games Like GTA 6: Best Picks for PS5, PC, Android and Roblox | DayOneDrop",
      "Games like GTA 6 to play now on PS5, PC, Xbox, Switch 2 and phones: GTA V, Red Dead 2, Cyberpunk 2077, Mafia. Plus free picks and what's coming next.",
@@ -5828,7 +5863,7 @@ _gp_body = (f'<header class="hero"><div class="wrap"><span class="kicker">GTA 6 
             f'<div class="row"><span><strong>March 2027, with GTA 6 Online the same day</strong><br><span class="muted">A GameGPU post on 25 November 2026. It reads Take-Two financial reports and names no insider source.</span></span><b>Weak</b></div></div>'
             f'<p class="muted" style="margin-bottom:28px">We will put the real date on the <a href="{href("index.html", 0)}#board">departures board</a> the day Rockstar announces it.</p>'
             f'<div class="sec-head"><h2>When does GTA 6 Online come out?</h2></div>'
-            f'<p>Rockstar has not announced it. Its pre-order announcement called GTA 6 a single-player experience. Bloomberg reported that multiplayer is expected in 2027, and Twitch CEO Dan Clancy told Bloomberg he expects "an even bigger" bump "next year when they launch multiplayer". GTA Online (the GTA 5 version) is still running on PC and consoles.</p>'
+            f'<p>Rockstar has not announced it. Its pre-order announcement called GTA 6 a single-player experience. Bloomberg reported that multiplayer is expected in 2027 (Kotaku, 9 December 2026: not before summer 2027), and Twitch CEO Dan Clancy told Bloomberg he expects "an even bigger" bump "next year when they launch multiplayer". GTA Online (the GTA 5 version) is still running on PC and consoles.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>Will there be a GTA 7?</h2></div>'
             f'<p>Not announced. Asked about GTA 7 on GTA 6\'s launch day, Zelnick said: "Once you get through several hundred hours of the most incredible fun you\'ve ever heard, ask the question again." See <a href="{href("after-gta-6.html", 0)}">what Rockstar does after GTA 6</a>.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>What can I play on PC while I wait for GTA 6?</h2><span class="muted">{len(_gp_pc)}</span></div>'
@@ -5844,7 +5879,7 @@ gp_faq = [("Is GTA 6 out on PC?", "No. GTA 6 came out on 19 November 2026 on PS5
           ("Has Take-Two confirmed GTA 6 for PC?", "Not formally. Its 1 December 2026 takedown notices against about 7,800 unofficial PC port projects on GitHub say they wanted a PC build out before \"Take-Two's commercial release\", which implies a PC version is planned. There is still no date."),
           ("Is there a GTA 6 PC download?", "No official one. Downloads, betas and launchers claiming to be GTA 6 for PC are unofficial ports or fakes and can carry malware. Take-Two is having the port projects removed."),
           ("Will GTA 6 come to PC?", "Rockstar has not confirmed it, but every big Rockstar game since GTA IV has reached PC later: GTA IV after 7 months, Red Dead Redemption 2 after just over a year and GTA V after about 19 months."),
-          ("When does GTA 6 Online come out?", "Rockstar has not announced GTA 6 Online. Bloomberg reported that multiplayer is expected in 2027."),
+          ("When does GTA 6 Online come out?", "Rockstar has not announced GTA 6 Online. Bloomberg reported that multiplayer is expected in 2027, and Kotaku reported on 9 December 2026 that it is not expected before summer 2027."),
           ("Is GTA 6 on Steam?", "No. There is no GTA 6 store page on Steam, Epic or the Rockstar Games Launcher. Rockstar North test apps seen on Steam in December 2026 link to GTA IV and GTA V, not GTA 6."),
           ("How long before release will the GTA 6 PC version be announced?", "Rockstar has not said. Red Dead Redemption 2 was announced for PC on 4 October 2019 and came out on 5 November 2019, about a month later."),
           ("What is the latest GTA 6 PC news?", "Take-Two sent a second takedown notice on 3 December 2026 against another PC port project, again mentioning its own future \"commercial release\". There is still no PC announcement or date."),
