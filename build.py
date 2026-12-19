@@ -861,6 +861,8 @@ PRICES = {
     "persona-4-revival": ("$69.99, Digital Deluxe $84.99, Digital Premium $99.99, Collector's Edition $249.99", "", ""),
     "fable": ("$69.99, Premium $99.99", "", "Premium: 5 days early, from 18 February"),
     "wo-long-2": ("$69.99, Digital Deluxe $99.99", "", ""),
+    # 19 Dec 2026 evening (March 2027 pass): Kirby = God is a Geek (Nintendo US store) + Twisted Voxel; boxed copy is a Game-Key Card
+    "kirby-and-the-world-beyond": ("$69.99 digital, $79.99 boxed (Game-Key Card)", "", ""),
     "eternal-anima": ("$49.99 on PS5, $59.99 on Switch 2", "$49.99", ""),
     "gundam-rogue-orbit": ("$59.99, Deluxe $79.99", "", ""),
     "spyro-a-realm-beyond": ("$59.99, Digital Deluxe $69.99", "", "Digital Deluxe: 3 days early"),
@@ -1200,7 +1202,7 @@ BIG_WHY = {
     "god-of-war-laufey": "The next main God of War, with Faye as the hero for the first time. PS5 only.",
     "squadron-42": "The single-player Star Citizen campaign with Mark Hamill and Gary Oldman, delayed from 2026 to dodge GTA 6. PC only.",
     "kingdom-hearts-iv": "The next main Kingdom Hearts game, aiming for late 2027.",
-    "kirby-and-the-world-beyond": "A new Kirby adventure made for Switch 2.",
+    "kirby-and-the-world-beyond": "The second full 3D Kirby, from HAL Laboratory: a free-roaming Switch 2 platformer. The boxed copy is a Game-Key Card.",
     "pokemon-winds-and-waves": "The Generation 10 main Pokémon games, only on Switch 2.",
     "xenoblade-genesis": "A new Xenoblade role-playing game for Switch 2.",
     "resident-evil-veronica": "Capcom's remake of Resident Evil Code: Veronica, on every current console including Switch 2.",
@@ -1503,7 +1505,7 @@ SW2_CARTS = [
     ("metroid-ravenous", "", "Nintendo has not confirmed the boxed format yet", "$59.99 digital, $69.99 physical"),
     ("muramasa-revenant-blades", "split", "Full game on the cartridge in North America only; Game-Key Card in Europe and Japan", "$59.99"),
     ("eternal-anima", "cart", "Full game on the cartridge in North America", "$59.99"),
-    ("kirby-and-the-world-beyond", "key", "Published by Nintendo; a matching pink Joy-Con 2 set launches alongside", "Not announced"),
+    ("kirby-and-the-world-beyond", "key", "Published by Nintendo; 9.7 GB download; a matching pink Joy-Con 2 set launches alongside", "$69.99 digital, $79.99 boxed"),
     ("the-duskbloods", "key", "Standard and Collector's Edition both use a Game-Key Card", "$69.99"),
     ("007-first-light", "key", "Deluxe Edition with four gadgets and four outfits", "$69.99 (Deluxe)"),
     ("final-fantasy-vii-revelation", "key", "Same format as the first two parts of the remake trilogy on Switch 2", "Not in our sources yet"),
@@ -1582,7 +1584,7 @@ def _plat_extra(plat, long, games, excl):
 
 _PLAT_LG = {"PS5": ("PS4", "PS4"), "Switch 2": ("Switch", "the original Switch"), "Xbox Series X|S": ("Xbox One", "Xbox One")}
 # Free demos out now (from games.json facts, each checked when the game was added)
-DEMO_NOW = {"dungeons-and-dragons-long-rest-tavern": "PC (Steam)", "prison-of-husks": "PC (Steam)", "rockbeasts": "PC (Steam)", "elta-defy-all-gods": "PS5, Xbox Series X|S and PC", "exodus": "PS5, Xbox Series X|S and PC"}
+DEMO_NOW = {"dungeons-and-dragons-long-rest-tavern": "PC (Steam)", "prison-of-husks": "PC (Steam)", "rockbeasts": "PC (Steam)", "elta-defy-all-gods": "PS5, Xbox Series X|S and PC", "exodus": "PS5, Xbox Series X|S and PC", "petal-runner": "Switch 2 and PC (Steam)"}  # Petal Runner: Gematsu + RPG Site, 28 Oct 2026
 EA_LAUNCH = {"emberville", "ember-and-blade", "construction-simulator-evolution", "rollercoaster-tycoon-wonderworks", "starfinder-afterlight", "frostrail", "half-grip", "ardenfall", "midnight-horde", "state-of-decay-3"}  # start in PC Early Access, not a finished 1.0
 def _xbox_prices(games):
     """Xbox prices + Game Pass value (17 Dec 2026 evening quality pass)."""
@@ -1939,11 +1941,21 @@ for m in month_pages_list():
         + f'<br><span style="display:inline-block;height:6px;border-radius:3px;background:var(--amber,#f5a623);width:{max(2, round(100 * _mcnt[mm] / _mmax))}%;max-width:100%"></span></span><b class="mono">{_mcnt[mm]}</b></div>' for mm in range(1, 13) if _mcnt[mm]) + '</div>')
     _mpl = ("".join(f'<div class="row"><span><a href="{href("platforms/" + s2 + ".html", 1)}">{e(l2)}</a><br><span class="muted">{e(_mpl_n(p2))}</span></span><b>{pc[p2]} of {len(games)}</b></div>' for p2, s2, l2 in PLAT_PAGES))
     # 1 Dec 2026 recovery pass: single-console games and last-gen versions, computed from games.json
-    _mone = [g for g in games if len(g["platforms"]) == 1 and g["slug"] not in PC_FIRST]
+    _mone = [g for g in games if len(g["platforms"]) == 1 and g["slug"] not in PC_FIRST and g["slug"] not in PORTS]  # 19 Dec 2026: ports (007 First Light on Switch 2) are not exclusives
     _mexcl = (f'<div class="sec-head"><h2>Which {mname} 2027 games are only on one console?</h2><span class="muted">{len(_mone)}</span></div>'
               + (f'<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row"><span>{_glink(x, 1)}<br><span class="muted">Only on {e(x["platforms"][0])}' + (" (already out on Xbox and PC)" if x["slug"] == "forza-horizon-6" else "") + f'</span></span><b>{e(nice_date(x))}</b></div>' for x in _mone) + '</div>'
                  if _mone else f'<p>None. Every {mname} 2027 game we track launches on at least two of PS5, Xbox Series X|S, PC and Switch 2.</p>')
-              + f'<p class="muted" style="margin-bottom:28px">"Only on one console" means one of the four current platforms at launch; some come to more later. Full list: <a href="{href("exclusives-2027.html", 1)}">2027 console exclusives</a>.</p>')
+              + f'<p class="muted" style="margin-bottom:28px">"Only on one console" means one of the four current platforms at launch; some come to more later. {("Not counted: " + "; ".join(f"{_glink(x, 1)} ({e(PORTS[x['slug']])})" for x in games if x["slug"] in PORTS) + ". ") if any(x["slug"] in PORTS for x in games) else ""}Full list: <a href="{href("exclusives-2027.html", 1)}">2027 console exclusives</a>.</p>')
+    # 19 Dec 2026 recovery quality pass (March 2027): Switch 2 boxed format per month, from SW2_CARTS (each 2+ sources)
+    _msw = sorted([(gg, fm, nt, pr) for sl, fm, nt, pr in SW2_CARTS for gg in games if gg["slug"] == sl and "Switch 2" in gg["platforms"]], key=lambda r: r[0]["date"] or "9999")
+    _msw_key = [r[0]["title"] for r in _msw if r[1] == "key"]
+    _mand = lambda xs: xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+    _msw_html = ((f'<div class="sec-head" id="game-key-cards"><h2>Which {mname} 2027 Switch 2 games are Game-Key Cards?</h2><span class="muted">{len(_msw)} checked</span></div>'
+        f'<p><strong>Short answer:</strong> ' + (f'{e(_mand(_msw_key))} {"is a" if len(_msw_key) == 1 else "are"} Game-Key Card{"" if len(_msw_key) == 1 else "s"}: the box holds a key, and the game downloads to the console, so you need internet and free storage the first time. ' if _msw_key else '')
+        + 'A Game-Key Card still has to be in the console to play, and you can lend or sell it like a normal cartridge.</p>'
+        f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Game</th><th {_TH}>Out</th><th {_TH}>Boxed copy</th><th {_TH}>US price</th></tr></thead><tbody>'
+        + "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(n)}</span></td><td {_TD} class="mono">{(str(datetime.date.fromisoformat(g["date"]).day) + "&nbsp;" + mname[:3]) if g["date"] else e(nice_date(g))}</td><td {_TD}>{e(_SW2_LAB[fm])}</td><td {_TD}>{e(pr)}</td></tr>' for g, fm, n, pr in _msw)
+        + f'</tbody></table></div><p class="muted" style="margin-bottom:28px">Formats confirmed by the publisher or two trusted outlets. Every 2027 Switch 2 format we have checked is on the <a href="{href("platforms/switch-2.html", 1)}#game-key-cards">Switch 2 page</a>.</p>') if len(_msw) >= 2 else "")
     _mlgs = [g for g in games if g.get("lastgen")]
     _lgn = lambda x: ", ".join("Switch 1" if y == "Switch" else y for y in x["lastgen"])
     _mlg = (f'<div class="sec-head"><h2>Which {mname} 2027 games are also on PS4, Xbox One or Switch 1?</h2><span class="muted">{len(_mlgs)}</span></div>'
@@ -1982,7 +1994,7 @@ for m in month_pages_list():
             f'<p class="lead">Every video game launching in {mname} 2027 on PS5, Xbox Series X|S, PC and Switch 2, in date order. '
             f'Each date is checked against the publisher or two trusted outlets, and we mark delays as they happen.</p>'
             f'<p class="muted" style="margin:0">Last checked {e(UPDATED)} · Games per console: {platline}</p></div></header>'
-            f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_mq)}</span></div></div>{_motool}{blocks}{_mbig_html}{_mprice}{_mwk}{_mcmp_html}{_mday_html}{_mchg_html}{_mextra}'
+            f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_mq)}</span></div></div>{_motool}{blocks}{_mbig_html}{_mprice}{_msw_html}{_mwk}{_mcmp_html}{_mday_html}{_mchg_html}{_mextra}'
             f'<div class="sec-head"><h2>How many {mname} 2027 games are on each console?</h2></div><div class="out" style="margin-bottom:28px">{_mpl}</div>'
             f'{_mexcl}{_mlg}'
             f'<p class="muted">See which weeks clash in the <a href="{href("release-clashes-2027.html", 1)}">2027 release clash finder</a>. Add any date to your calendar from the <a href="{href("calendar.html", 1)}">2027 calendar</a>, or star games on the <a href="{href("index.html", 1)}#board">departures board</a>.</p>'
@@ -2005,6 +2017,7 @@ for m in month_pages_list():
         (f"Which {mname} 2027 games are console exclusives?", (f"{len(_mone)} launch on only one platform: " + ", ".join(f"{g['title']} ({g['platforms'][0]})" for g in _mone) + ".") if _mone else f"None. Every {mname} 2027 game we track launches on at least two platforms."),
         (f"Which {mname} 2027 games are on PS4 or Switch 1?", (", ".join(f"{g['title']} ({_lgn(g)})" for g in _mlgs) + ".") if _mlgs else f"None of the {mname} 2027 games we track are confirmed for PS4, Xbox One or the original Switch."),
     ] + ([(f"How much do {mname} 2027 games cost?", "US prices confirmed so far: " + "; ".join(f"{g['title']}: {p}" for g, p, _x in _mpr) + ".")] if len(_mpr) >= 3 else []) \
+      + ([(f"Which {mname} 2027 Switch 2 games are Game-Key Cards?", ((_mand(_msw_key) + (" is a Game-Key Card" if len(_msw_key) == 1 else " are Game-Key Cards") + ", so the box holds a key and the game downloads. ") if _msw_key else "") + " ".join(f"{g['title']}: {_SW2_LAB[fm].lower()}, {pr}." for g, fm, n, pr in _msw if fm != "key"))] if len(_msw) >= 2 else []) \
       + ([(f"Can I play any {mname} 2027 games early?", "Yes, with the right pre-order or edition: " + "; ".join(f"{g['title']} ({x})" for g, x in _mearly) + ".")] if _mearly else []) + [(f"Which {mname} 2027 games are on {l2}?", (f"{pc[p2]}, including {_mpl_n(p2)}. Use the console filter on this page for the full list.") if pc[p2] else f"None of the {mname} 2027 games we track are confirmed for {l2} yet.") for p2, s2, l2 in PLAT_PAGES if p2 in ("PS5", "Switch 2")]
     page(f, f"Games Coming Out in {mname} 2027: All {len(games)} Release Dates | DayOneDrop",
          (f"All {len(games)} video games releasing in {mname} 2027 on PS5, Xbox, PC and Switch 2, with dates, prices, Game Pass and early access. Checked {UPDATED}." if len(_mpr) >= 3 else
@@ -4206,6 +4219,12 @@ else:
     _wk_q1 = f"No tracked games come out for the rest of this week ({_wk_lab(_wk_this)})."
 _wk_q2 = (f" Next week ({_wk_lab(_wk_this + datetime.timedelta(days=7))}) brings {len(_wk_next)}: {_wk_names(_wk_next)}." if _wk_next else " Next week has no tracked launches.")
 _wk_q0 = (f" Already out this week: {_wk_names(_wk_now_out)}." if _wk_now_out else "")
+# 19 Dec 2026 recovery pass: when next week is empty, say when the next launches are (holiday gap)
+_wk_after2 = [x for x in _wk_items if _wk_mon(x["date"]) > _wk_this + datetime.timedelta(days=7)]
+if not _wk_next and _wk_after2:
+    _wk_nd = _wk_after2[0]["date"]
+    _wk_ndx = [x for x in _wk_items if x["date"] == _wk_nd]
+    _wk_q2 += f" The next launches are on {_wk_dayname(_wk_nd)} {_dnice(_wk_nd)}: {_wk_names(_wk_ndx, 4)}."
 _wk_quick = _wk_q1 + _wk_q0 + _wk_q2
 _wk_prev_txt = (f"{len(_wk_prev)} tracked game{'s' if len(_wk_prev) != 1 else ''} came out in the week of {_wk_lab(_wk_prev_mon)}: {_wk_names(_wk_prev, 6)}." if _wk_prev
                 else f"No tracked games came out in the week of {_wk_lab(_wk_prev_mon)}.")
@@ -4239,6 +4258,29 @@ if _wk_xmas is not None:
                         f'Surprise "shadow drops" are rare this late, but if one is confirmed we add it here.</p>' if not _wk_xmas else ""))
 else:
     _wk_xmas_txt, _wk_xmas_html = "", ""
+# 19 Dec 2026 recovery quality pass: what to play during the holiday gap. Store sale dates checked 19 Dec 2026:
+# Steam Winter Sale 17 Dec 10am PT - 4 Jan 2027 10am PT, Steam Awards winners 2 Jan (PC Gamer 17 Dec, The Loadout 15 Dec);
+# Epic Holiday Sale 10 Dec - 7 Jan, daily mystery free game from 17 Dec at 11am ET / 4pm UK, free for 24 hours (Beebom 18 Dec, Digital Citizen 4 Dec, The Loadout).
+# Names of single Epic giveaways are left out: the outlets disagree on them.
+_HOLI = ("2026-12-15", "2027-01-07")
+_wk_demos = [g for g in GAMES if g["slug"] in DEMO_NOW and g["date"] and g["date"] >= UPDATED]
+_wk_demos.sort(key=lambda g: g["date"])
+if _HOLI[0] <= UPDATED <= _HOLI[1]:
+    _wk_holi_rows = [
+        ("Steam Winter Sale", "17 December 2026 to 4 January 2027", "Runs until 10am PT (6pm UK) on Monday 4 January. Steam Awards voting is open during the sale; winners are named on 2 January."),
+        ("Epic Games Store Holiday Sale", "10 December 2026 to 7 January 2027", "A free mystery game every day from 17 December, unlocking at 11am ET (4pm UK) and free to keep if claimed within 24 hours."),
+    ]
+    _wk_holi_html = (f'<div class="sec-head" style="margin-top:28px" id="holidays"><h2>What can I play over the holidays while no new games come out?</h2></div>'
+        f'<p><strong>Short answer:</strong> the two big PC store sales run right through the gap, Epic gives away a free game every day, and several January and February 2027 games have free demos you can play now.</p>'
+        f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Sale</th><th style="text-align:left;padding:6px">Dates</th><th style="text-align:left;padding:6px">What to know</th></tr></thead><tbody>'
+        + "".join(f'<tr><td style="padding:6px;border-top:1px solid var(--rule)"><strong>{e(a)}</strong></td><td style="padding:6px;border-top:1px solid var(--rule)">{e(b)}</td><td style="padding:6px;border-top:1px solid var(--rule)">{e(c)}</td></tr>' for a, b, c in _wk_holi_rows)
+        + '</tbody></table></div>'
+        + (f'<p>Free demos of upcoming games, out now: ' + "; ".join(f'{_gname(g)} ({e(DEMO_NOW[g["slug"]])}, full game {e(_dnice(g["date"])[:-5])})' for g in _wk_demos) + '.</p>' if _wk_demos else '')
+        + (f'<p>The first launches after the break are on {e(_wk_dayname(_wk_after2[0]["date"]))} {e(_dnice(_wk_after2[0]["date"]))}: {", ".join(x["name"] for x in _wk_items if x["date"] == _wk_after2[0]["date"])}. '
+           f'Star them on the <a href="{href("months/january-2027.html", 0)}">January 2027 list</a> or add the date from the <a href="{href("calendar.html", 0)}">2027 calendar</a>.</p>' if not _wk_next and _wk_after2 else '')
+        + '<p class="muted" style="margin-bottom:28px">Sale dates from PC Gamer, The Loadout, Beebom and Digital Citizen, checked 19 December 2026. Console stores run their own holiday sales; check the PlayStation Store, Microsoft Store or Nintendo eShop for those.</p>')
+else:
+    _wk_holi_rows, _wk_holi_html = [], ""
 _wk_moved_html = ((f'<div class="sec-head" style="margin-top:28px"><h2>Which games were taken off this month\'s schedule?</h2><span class="muted">{len(DEC26_MOVED)}</span></div>'
                    f'<p>These were dated for December 2026 and have since been delayed into 2027, so they are not in the weeks above. Retail lists and older articles may still show the old date.</p>'
                    f'<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row"><span><strong>{_gname(g)}</strong><br><span class="muted">Was {e(_dnice(x[0])[:-5])} · {e((g.get("history") or [{}])[-1].get("text", ""))}</span></span><b>{e(nice_date(g))}</b></div>' for x, g in DEC26_MOVED)
@@ -4263,7 +4305,7 @@ wk_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Week by
            + (f'<div class="sec-head" style="margin-top:28px"><h2>What games came out last week?</h2><span class="muted">{len(_wk_prev)}</span></div>'
               f'<p>{e(_wk_prev_txt)} Missed one? Most new releases get their first discount in the next big store sale, such as the <a href="{href("steam-sale-dates.html", 0)}">Steam Winter Sale</a>.</p>'
               f'<div class="out" style="margin-bottom:28px">{"".join(_wk_row(x) for x in _wk_prev)}</div>' if _wk_prev else '')
-           + _wk_xmas_html + _wk_moved_html
+           + _wk_xmas_html + _wk_holi_html + _wk_moved_html
            + f'<div class="sec-head" style="margin-top:28px"><h2>When is the next big release?</h2></div>'
            + (f'<p>{_wk_nextbig["name"]} on {e(_wk_dayname(_wk_nextbig["date"]))} {e(nice_date({"date": _wk_nextbig["date"], "window": ""}))} ({e(", ".join(_wk_nextbig["plats"]))}).</p>'
               f'<div class="cdw"><span class="lbl">Countdown to {e(_wk_nextbig["title"])}</span><div class="cd" data-countdown="{_wk_nextbig["date"]}">'
@@ -4288,6 +4330,8 @@ wk_faq = [
     ("What games come out next week?", _wk_q2.strip()),
 ] + ([("What games came out last week?", _wk_prev_txt)] if _wk_prev else []) + (
     [("Are any games coming out over Christmas 2026?", _wk_xmas_txt)] if _wk_xmas_txt else []) + (
+    [("When does the Steam Winter Sale 2026 end?", "The Steam Winter Sale started on 17 December 2026 and ends on Monday 4 January 2027 at 10am Pacific (6pm UK). The Steam Awards winners are named on 2 January."),
+     ("Is Epic giving away free games over Christmas 2026?", "Yes. During the Epic Games Store Holiday Sale (10 December 2026 to 7 January 2027) a new mystery game is free every day from 17 December. Each one unlocks at 11am ET (4pm UK) and must be claimed within 24 hours.")] if _wk_holi_html else []) + (
     [("Which December 2026 games were delayed?", "; ".join(f"{g['title']}: was {_dnice(x[0])[:-5]}, now {nice_date(g)}" for x, g in DEC26_MOVED) + ".")] if DEC26_MOVED and _wk_today.month == 12 else []) + [
     (f"What new {_cn} games come out this week?", (f"{len(_wk_pl(_wk_now, _p))} in the week of {_wk_lab(_wk_this)}: {_wk_pl_txt(_wk_pl(_wk_now, _p))}." if _wk_pl(_wk_now, _p) else f"No tracked {_cn} launches in the week of {_wk_lab(_wk_this)}.")
      + (f" Next week: {_wk_pl_txt(_wk_pl(_wk_next, _p))}." if _wk_pl(_wk_next, _p) else "")) for _p, _cn in [("PS5", "PS5"), ("Switch 2", "Switch 2"), ("Xbox Series X|S", "Xbox"), ("PC", "PC")]

@@ -3707,7 +3707,9 @@
     "Copy Abilities are back and are used to get around: bomb jumps, climbing trees with a sword and racing across fields are all shown.",
     "The story: rescue a girl with mysterious powers from King Dedede. In the trailer Kirby cuts through the sky to reveal a new land behind a wall.",
     "It arrives in the year of Kirby's 35th anniversary (the first game came out in 1992).",
-    "HAL Laboratory, the studio behind every main Kirby game, is listed as developer. Nintendo publishes it."
+    "HAL Laboratory, the studio behind every main Kirby game, is listed as developer. Nintendo publishes it.",
+    "Price: $69.99 digital, $79.99 boxed in the US; the boxed copy is a Game-Key Card (God is a Geek, citing Nintendo's US store; Twisted Voxel).",
+    "The download is 9.7 GB, and Nintendo asks for at least 10 GB of free space; you need internet the first time you start it (God is a Geek, Twisted Voxel)."
    ],
    "history": [
     {
@@ -3717,6 +3719,10 @@
     {
      "when": "1 Dec 2026",
      "text": "Release date of 4 March 2027 revealed in a new trailer on the Nintendo Today app, with Kirby pink Joy-Con 2 controllers."
+    },
+    {
+     "when": "1 Dec 2026",
+     "text": "Price set: $69.99 digital, $79.99 boxed (Game-Key Card)."
     }
    ],
    "date": "2027-03-04",
@@ -3934,16 +3940,28 @@
     "PC",
     "Switch 2"
    ],
-   "dev": "",
-   "genre": "Platformer",
+   "dev": "Nano Park Studios / iam8bit",
+   "genre": "Slice-of-life RPG",
    "page": false,
-   "facts": [],
-   "history": [],
+   "facts": [
+    "Launches 8 March 2027 on Nintendo Switch 2 and PC (Steam) (Gematsu, RPG Site).",
+    "Developed by Nano Park Studios and published by iam8bit (Gematsu, RPG Site).",
+    "The Switch 2 version was announced at the Nintendo Indie World Showcase on 28 October 2026; PC was the original platform (Gematsu, RPG Site).",
+    "A free demo is out now on the Nintendo eShop (Switch 2) and Steam (Gematsu, RPG Site).",
+    "You play Cali and Kira, who train as Petal Runners (couriers), with an open world and minigames; the story is about growing up and letting go (iam8bit text via Gematsu, RPG Site).",
+    "No price has been announced (checked 19 Dec 2026)."
+   ],
+   "history": [
+    {
+     "when": "28 Oct 2026",
+     "text": "Dated 8 March 2027; Switch 2 version announced at Indie World (Gematsu, RPG Site)."
+    }
+   ],
    "date": "2027-03-08",
    "window": "",
    "month": 3,
    "status": "dated",
-   "about": "Platformer game launching in early 2027."
+   "about": "A Game Boy Color-style slice-of-life RPG: train as a courier in a sunny coastal city, make deliveries and meet people. Free demo out now on Switch 2 and Steam."
   },
   {
    "slug": "clutch",
@@ -4101,13 +4119,24 @@
     "Xbox Series X|S",
     "PC"
    ],
-   "dev": "Saber Interactive",
+   "dev": "Saber Interactive / Focus Entertainment",
    "genre": "Truck sim",
    "status": "dated",
    "page": false,
-   "about": "A new game launching on 11 March 2027.",
-   "facts": [],
-   "history": []
+   "about": "A trucking sim from Saber Interactive: drive a 40-ton semi on routes between Jacksonville and Savannah in the American South, working up from rookie to owner-operator.",
+   "facts": [
+    "Launches 11 March 2027 on PS5, Xbox Series X|S and PC (Steam). It was delayed from 2026 in August 2026 (Gematsu, Push Square).",
+    "Developed by Saber Interactive and published by Focus Entertainment (Gematsu, Push Square).",
+    "You haul cargo in a 40-ton semi across the coastal South, on routes from Jacksonville to Savannah inspired by the Florida-Georgia border, starting as a rookie and building up to an owner-operator (Focus Entertainment overview, via Gematsu).",
+    "The driving model covers truck weight, wear, brakes, torque, tires and transmission, with dynamic weather and road surfaces; there is also a story about a corporation expanding across the South and asynchronous multiplayer with company leaderboards (Focus Entertainment overview, via Gematsu).",
+    "No price has been announced (checked 19 Dec 2026)."
+   ],
+   "history": [
+    {
+     "when": "25 Aug 2026",
+     "text": "Delayed from 2026 to 11 March 2027 (Gematsu, Push Square)."
+    }
+   ]
   },
   {
    "slug": "my-arms-are-longer-now",
