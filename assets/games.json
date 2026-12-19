@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "games": [
   {
    "slug": "armatus",
@@ -84,6 +84,35 @@
      "text": "Delayed from 27 October 2026 to 7 January 2027."
     }
    ]
+  },
+  {
+   "slug": "everholm",
+   "title": "Everholm",
+   "date": "2027-01-07",
+   "window": "",
+   "month": 1,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S"
+   ],
+   "dev": "Chonky Loaf",
+   "genre": "Cozy life sim",
+   "status": "dated",
+   "page": false,
+   "about": "A cozy island life sim from Chonky Loaf, already out on PC, coming to PS5 and Xbox Series X|S on 7 January 2027.",
+   "facts": [
+    "Console versions out on 7 January 2027.",
+    "Coming to PS5, Xbox Series X|S and the original Switch; the PC version has been out on Steam since November 2024.",
+    "Mixes farming-town life with a procedurally generated Underworld to fight through.",
+    "Published by indie.io."
+   ],
+   "history": [
+    {
+     "when": "18 Dec 2026",
+     "text": "Console release date set for 7 January 2027."
+    }
+   ],
+   "sources": "Gematsu (18 Dec 2026), GameVicio, Critical Hits"
   },
   {
    "slug": "ember-and-blade",
@@ -2476,6 +2505,33 @@
    ]
   },
   {
+   "slug": "curse-warrior",
+   "title": "Curse Warrior",
+   "date": "2027-02-04",
+   "window": "",
+   "month": 2,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "guruguru",
+   "genre": "Dungeon-crawling RPG",
+   "status": "dated",
+   "page": false,
+   "about": "A dungeon-crawling RPG from guruguru and Nippon Ichi Software, already out on consoles, coming to PC on 4 February 2027.",
+   "facts": [
+    "PC version out on 4 February 2027 on Steam.",
+    "Launches alongside the free Echoes in Abyss update, an endlessly expanding dungeon separate from the story.",
+    "Published by Nippon Ichi Software; first released on PS5, PS4 and the original Switch."
+   ],
+   "history": [
+    {
+     "when": "18 Dec 2026",
+     "text": "PC release date set for 4 February 2027."
+    }
+   ],
+   "sources": "Gematsu (18 Dec 2026), RPGamer, Turn Based Lovers, Critical Hits"
+  },
+  {
    "slug": "sagas-of-lumin",
    "title": "Sagas of Lumin",
    "date": "2027-02-05",
@@ -2971,6 +3027,35 @@
    ]
   },
   {
+   "slug": "wheelmates",
+   "title": "WheelMates",
+   "date": "2027-02-17",
+   "window": "",
+   "month": 2,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S"
+   ],
+   "dev": "Firevolt",
+   "genre": "Co-op RC car adventure",
+   "status": "dated",
+   "page": false,
+   "about": "A two-player co-op adventure where you drive remote-control cars, already out on PC, coming to PS5 and Xbox Series X|S on 17 February 2027.",
+   "facts": [
+    "Console versions out on 17 February 2027.",
+    "The PC version has been out on Steam since September 2026.",
+    "Console versions include the first story DLC, The Attic Trials, at launch.",
+    "Cross-play across PC, PS5 and Xbox."
+   ],
+   "history": [
+    {
+     "when": "18 Dec 2026",
+     "text": "Console release date set for 17 February 2027."
+    }
+   ],
+   "sources": "Gematsu (18 Dec 2026), COGconnected, games.gg"
+  },
+  {
    "slug": "persona-4-revival",
    "title": "Persona 4 Revival",
    "date": "2027-02-18",
@@ -3327,6 +3412,36 @@
      "Yes. Nintendo and the press coverage say it runs at 60 fps on Switch 2 with more enemies on screen."
     ]
    ]
+  },
+  {
+   "slug": "the-detectorist-guild",
+   "title": "The Detectorist Guild",
+   "date": "2027-02-25",
+   "window": "",
+   "month": 2,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Full Stop Studios",
+   "genre": "Cozy metal-detecting RPG",
+   "status": "dated",
+   "page": false,
+   "about": "A cozy metal-detecting RPG set in a Yorkshire village in 1999, from Full Stop Studios and PQube, out on 25 February 2027.",
+   "facts": [
+    "Out on 25 February 2027 on every platform at once.",
+    "Coming to PS5, Xbox Series X|S, PC and the original Switch.",
+    "You play James, digging up artefacts around the fictional village of Shiverly.",
+    "Published by PQube, in a 2.5D mix of pixels and voxels."
+   ],
+   "history": [
+    {
+     "when": "Dec 2026",
+     "text": "Release date set for 25 February 2027 (announced as early 2027 in June 2026)."
+    }
+   ],
+   "sources": "Gematsu (Dec 2026), RPGamer, Insider Gaming, Critical Hits"
   },
   {
    "slug": "calame",

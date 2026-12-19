@@ -1222,3 +1222,12 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - Fixed: nothing needed.
 - Remaining / acceptable: /calendar webcal:// feed links (seo_audit.py flags them; they are valid subscribe links). Noindexed pages are the recovery prune.
 - IndexNow pending: none (no page changed).
+
+## 2026-12-19 DATA CHECK (daily, 17:41 UTC; RECOVERY MODE)
+- Checked: last run's left-out list first (Detectorist Guild, Everholm, WheelMates, Curse Warrior, Virtua Fighter Crossroads), "delayed to 2027" news (Duskbloods, No Rest for the Wicked, Lords of the Fallen II, Blighted, Outward 2 all already on the board), Gematsu December news. NOT read this run: Game Informer /2027, GameSpot, Shacknews calendars; the GamesRadar undated list; per-game searches for undated games (web budget).
+- Added (4, all page false, board now 214): Everholm consoles 7 Jan, PS5/Xbox (+ original Switch; PC since 2024) (Gematsu, GameVicio, Critical Hits); Curse Warrior PC 4 Feb (Gematsu, RPGamer, Turn Based Lovers, Critical Hits); WheelMates consoles 17 Feb, PS5/Xbox (PC since Sep 2026) (Gematsu, COGconnected, games.gg); The Detectorist Guild 25 Feb, PS5/Xbox/PC (+ original Switch) (Gematsu, RPGamer, Insider Gaming, Critical Hits).
+- No date changes to existing games.
+- Left out: Ever After Again Switch 2 version (no second source found yet); Virtua Fighter Crossroads (only "2027", no window); items from 18 Dec left-out list unchanged.
+- NEXT RUN, check first: Game Informer /2027, GameSpot, Shacknews calendars; GamesRadar undated list (Maneater 2, No Law, Rainbow Six Tactics, LEGO Skylines, Threads of Time, Kemuri, Out of Words, Alien Deathstorm, Senua, Vindictus, Sea of Remnants, Warlock: D&D, El Paso Elsewhere 2, Spine, The Lost Wild); Ever After Again Switch 2.
+- Checks: node --check OK; preview + live build (sitemap 41, unchanged); Playwright index, calendar, platforms/ps5, months/february-2027: 0 page errors.
+- IndexNow pending https://getdayonedrop.com/ https://getdayonedrop.com/calendar https://getdayonedrop.com/months/january-2027 https://getdayonedrop.com/months/february-2027
