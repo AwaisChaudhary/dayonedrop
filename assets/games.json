@@ -5540,7 +5540,8 @@
     "The Custom Chip system lets you pick support chips before a stage, such as a one-hit barrier, an auto-charging Mega Buster or a Rush jump boost.",
     "Override is a time-limited powered-up form for both heroes that refills as you defeat enemies.",
     "Mega Man and Proto Man amiibo launch alongside the game. Capcom has not said what they do yet.",
-    "2027 is the 40th anniversary of Mega Man, which started in 1987. Capcom ran a fan contest to design one of the new Robot Masters."
+    "2027 is the 40th anniversary of Mega Man, which started in 1987. Capcom ran a fan contest to design one of the new Robot Masters.",
+    "Prices: Standard $39.99 (£34.99, €39.99), Deluxe $49.99 (£44.99, €49.99) with extra Action Chips, a Roll / Dr. Light / Dr. Wily skin set and arranged music. Pre-orders get a helmetless skin and Prototype Support Chips. No early access and no collector's edition announced (Gematsu, GGRecon, God is a Geek, 16-17 Dec 2026)."
    ],
    "history": [
     {
@@ -5569,7 +5570,7 @@
    "month": 4,
    "status": "dated",
    "about": "The twelfth mainline Mega Man game: a classic 2D action platformer with a cel-shaded look and Proto Man as a second playable hero. It is out on 23 April 2027 on PS5, Xbox Series X|S, Switch 2, PC, PS4, Xbox One and Switch, in the series' 40th anniversary year.",
-   "sources": "Capcom via Gematsu (11 Dec 2025, 9 Sep 2026), VGC (12 Dec 2025), Final Weapon (9 Sep 2026), Worthplaying hands-on preview (23 Sep 2026); Gematsu, Siliconera, Final Weapon, Nintendo Everything (16 Dec 2026) for the day",
+   "sources": "Capcom via Gematsu (11 Dec 2025, 9 Sep 2026), VGC (12 Dec 2025), Final Weapon (9 Sep 2026), Worthplaying hands-on preview (23 Sep 2026); Gematsu, Siliconera, Final Weapon, Nintendo Everything (16 Dec 2026) for the day; prices: Gematsu (16 Dec 2026), GGRecon and God is a Geek (17 Dec 2026)",
    "seo_title": "Mega Man: Dual Override Release Date: 23 April 2027, Switch 2",
    "qa_note": "It is the twelfth mainline game, Proto Man is playable, and it also comes to PS4, Xbox One and Switch.",
    "faq": [
@@ -5616,11 +5617,22 @@
    ],
    "dev": "Halberd Studios",
    "genre": "Metroidvania",
-   "status": "dated",
+   "status": "delayed",
    "page": false,
-   "about": "A new game launching on 27 April 2027.",
-   "facts": [],
-   "history": []
+   "about": "A pixel-art, side-scrolling Metroidvania from Halberd Studios: you play detective Pablo Cruz, who has a deal with Death and can turn into La Sombra, in the Mexican-inspired town of Santa Mascota. Out on 27 April 2027.",
+   "facts": [
+    "Out on 27 April 2027 on PS5, Xbox Series X|S and PC (Steam), plus the original Switch.",
+    "It is also coming to Xbox Game Pass. Xbox has not said whether it is on Game Pass from day one.",
+    "It was planned for 2026 and was delayed to 27 April 2027 in August 2026.",
+    "A combat-focused 2D Metroidvania with pixel art, made by Halberd Studios."
+   ],
+   "history": [
+    {
+     "when": "Aug 2026",
+     "text": "Delayed from 2026 to 27 April 2027."
+    }
+   ],
+   "sources": "Gematsu (25 Aug 2026), VGChartz and TechTimes (Aug 2026), Niche Gamer (Aug 2026)"
   },
   {
    "slug": "pony-island-2-panda-circus",
@@ -5734,7 +5746,8 @@
     "It is the sequel to the 2023 Lords of the Fallen. You again move between two worlds, Axiom (the living) and Umbral (the dead), using the Umbral lamp.",
     "CI Games promises faster combat, more build options, brutal executions and dismemberment, more varied areas with their own enemy groups, and bigger boss fights.",
     "Online co-op with shared progression is planned for launch.",
-    "Pre-orders are open on PC, PS5 and Xbox Series X|S; the Switch 2 version is wishlist-only for now (GamingTrend)."
+    "Pre-orders are open on PC, PS5 and Xbox Series X|S; the Switch 2 version is wishlist-only for now (GamingTrend).",
+    "Prices: Standard $59.99 (the only boxed edition), Deluxe $69.99 and Ultimate $79.99, both digital. Ultimate includes the expansion planned for 2028. There is no collector's edition and no early access; pre-orders get the Crusader's Scythe and an emote (Worthplaying 10 Dec, GamerFuzion 11-13 Dec, EGW 12 Dec 2026)."
    ],
    "history": [
     {
@@ -5773,7 +5786,7 @@
    "about": "Lords of the Fallen II, the sequel to the 2023 soulslike, launches on 29 April 2027 on PS5, Xbox Series X|S, Switch 2 and PC.",
    "seo_title": "Lords of the Fallen 2 Release Date: 29 April 2027",
    "qa_note": "CI Games revealed the 29 April 2027 date at The Game Awards 2026, and on PC it is coming to Steam as well as the Epic Games Store.",
-   "sources": "CI Games at The Game Awards 2026 via PlayStation Blog, GamingTrend, GamesRadar and Wccftech (10 Dec 2026); CI Games CEO Marek Tyminski via Gematsu and eTeknix (24 Nov 2026), Gematsu, PC Gamer, Kotaku and Game Informer (June 2026 delay), Lords of the Fallen official site and Gematsu (Switch 2, 9 Jun 2026), GamesRadar+ and Wccftech (Epic deal ended, May 2026)",
+   "sources": "CI Games at The Game Awards 2026 via PlayStation Blog, GamingTrend, GamesRadar and Wccftech (10 Dec 2026); CI Games CEO Marek Tyminski via Gematsu and eTeknix (24 Nov 2026), Gematsu, PC Gamer, Kotaku and Game Informer (June 2026 delay), Lords of the Fallen official site and Gematsu (Switch 2, 9 Jun 2026), GamesRadar+ and Wccftech (Epic deal ended, May 2026); prices: Worthplaying (10 Dec 2026), GamerFuzion (13 Dec 2026), EGW (12 Dec 2026)",
    "faq": [
     [
      "What is the Lords of the Fallen 2 release date?",

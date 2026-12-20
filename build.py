@@ -874,6 +874,9 @@ PRICES = {
     "atelier-karia": ("$69.99, Digital Deluxe $79.99, Ultimate $114.99", "", ""),
     "hyrule-warriors-age-of-calamity-definitive-edition": ("$59.99 digital, $69.99 boxed", None, ""),
     "final-fantasy-xiv-evercold": ("$44.99 expansion, Digital Collector's $64.99 (FFXIV subscription needed)", "", "Any pre-order: early access from 19 February"),
+    # 20 Dec 2026 recovery pass (April 2027 page): Mega Man = Gematsu (16 Dec) + GGRecon + God is a Geek (17 Dec); Lords of the Fallen II = Worthplaying (10 Dec) + GamerFuzion (13 Dec) + EGW (12 Dec)
+    "mega-man-dual-override": ("$39.99, Deluxe $49.99", "", ""),
+    "lords-of-the-fallen-ii": ("$59.99, Deluxe $69.99, Ultimate $79.99", "", ""),
 }
 NO_XBOX_PRICE = {"terranigma", "eternal-anima", "muramasa-revenant-blades", "hyrule-warriors-age-of-calamity-definitive-edition"}  # price known for other consoles only
 def _price_first(t):
@@ -1179,7 +1182,7 @@ page("games.html", f"Upcoming Games 2027: All {len(GAMES)} Release Dates, Month 
      gi, 0, gi_faq, crumbs=[("Home", DOMAIN + "/"), ("All games", canon("games.html"))])
 
 # ---------------- GAME PAGES ----------------
-GP_TRACKED_ALL = {"armatus", "stranger-than-heaven", "persona-4-revival", "fable", "wo-long-2", "spyro-a-realm-beyond", "the-expanse-osiris-reborn", "state-of-decay-3", "at-fates-end", "clockwork-revolution", "grave-seasons", "erosion", "holstin", "tropico-7", "witchbrook", "frostrail"}
+GP_TRACKED_ALL = {"armatus", "stranger-than-heaven", "persona-4-revival", "fable", "wo-long-2", "spyro-a-realm-beyond", "the-expanse-osiris-reborn", "state-of-decay-3", "at-fates-end", "clockwork-revolution", "grave-seasons", "erosion", "holstin", "tropico-7", "witchbrook", "frostrail", "mariachi-legends"}
 PLAT_LINKS = [("platforms/" + s2 + ".html", p2) for p2, s2, l2 in PLAT_PAGES_FOOT]
 def _glink(g, depth=0):
     return f'<a href="{href("games/" + g["slug"] + ".html", depth)}">{e(g["title"])}</a>' if g["page"] else e(g["title"])
@@ -1847,6 +1850,26 @@ for plat, slug, long in PLAT_PAGES:
           f"All {len(games)} upcoming {long} games and new releases in 2027, month by month: exact release dates, exclusives, delays and countdowns. Updated {UPDATED}.")[:160],
          body, 1, faqs, crumbs=[("Home", DOMAIN + "/"), ("All games", canon("games.html")), (long + " games 2027", canon(f))])
 
+# Genre groups (moved above the month pages 20 Dec 2026 so month pages can use them)
+GENRE_GROUPS = [
+    ("horror", "Horror", "horror games", lambda s: "horror" in s),
+    ("shooter", "Shooters", "shooters", lambda s: "shooter" in s or "shoot 'em up" in s),
+    ("rpg", "RPGs", "RPGs", lambda s: "rpg" in s),
+    ("platformer", "Platformers and Metroidvanias", "platformers", lambda s: "platformer" in s or "metroidvania" in s),
+    # 14 Dec 2026: fighting, roguelite and survival groups split out of "other" (it held 41 games incl. Marvel's Iron Man and The Duskbloods); action/adventure now matches any action, adventure or stealth label.
+    ("fighting", "Fighting and beat 'em ups", "fighting games", lambda s: "fighting" in s or "beat 'em up" in s),
+    ("roguelite", "Roguelites and deckbuilders", "roguelites and deckbuilders", lambda s: "rogue" in s or "deckbuilder" in s or "auto-battler" in s),
+    ("action", "Action and adventure", "action and adventure games", lambda s: any(k in s for k in ("action", "adventure", "stealth", "soulslike"))),
+    ("survival", "Survival and crafting", "survival and crafting games", lambda s: "survival" in s or "crafting" in s),
+    ("sim", "Sims, strategy, sports and racing", "sims, strategy, sports and racing games", lambda s: any(k in s for k in ("sim", "builder", "racing", "strategy", "sport", "management"))),
+    ("other", "Puzzle, card and other games", "puzzle, card and other games", lambda s: True),
+]
+def _genre_key(g):
+    s = (g.get("genre") or "").lower()
+    for k, _, _, f in GENRE_GROUPS:
+        if f(s):
+            return k
+    return "other"
 # ---------------- MONTH PAGES ----------------
 month_urls = []
 for m in month_pages_list():
@@ -1939,6 +1962,21 @@ for m in month_pages_list():
         f'<p>{mname} has {_mcnt[m]} games on our board, the {["busiest", "second busiest", "third busiest", "fourth busiest", "fifth busiest", "sixth busiest", "seventh busiest", "eighth busiest", "ninth busiest", "tenth busiest", "eleventh busiest", "quietest"][_mrank - 1]} month of 2027 so far. Later months look quieter only because most publishers have not set exact days yet; they fill up after each showcase.</p>'
         f'<div class="out" style="margin-bottom:28px">' + "".join(f'<div class="row"><span>' + (f'<strong>{MONTHS[mm - 1]}</strong>' if mm == m else (f'<a href="{href(month_file(mm), 1)}">{MONTHS[mm - 1]}</a>' if month_file(mm) else MONTHS[mm - 1]))
         + f'<br><span style="display:inline-block;height:6px;border-radius:3px;background:var(--amber,#f5a623);width:{max(2, round(100 * _mcnt[mm] / _mmax))}%;max-width:100%"></span></span><b class="mono">{_mcnt[mm]}</b></div>' for mm in range(1, 13) if _mcnt[mm]) + '</div>')
+    # 20 Dec 2026 recovery pass (April 2027): genre mix of the month, computed with the same groups as /games-by-genre-2027.
+    _mgen = {}
+    for _g in sorted(games, key=lambda g: (g["slug"] not in BIG_WHY_SLUGS, g["date"] or "9999")):
+        _mgen.setdefault(_genre_key(_g), []).append(_g)
+    _mgen_rank = sorted(_mgen, key=lambda k: (-len(_mgen[k]), [x[0] for x in GENRE_GROUPS].index(k)))
+    _mgen_name = {k: n for k, n, _, _ in GENRE_GROUPS}
+    _mgen_low = {k: low for k, _, low, _ in GENRE_GROUPS}
+    _mgen_txt = (f"{mname} 2027 is strongest in {_mgen_low[_mgen_rank[0]]} ({len(_mgen[_mgen_rank[0]])} of {len(games)})"
+                 + (f", then {_mgen_low[_mgen_rank[1]]} ({len(_mgen[_mgen_rank[1]])})" if len(_mgen_rank) > 1 else "") + ".") if _mgen else ""
+    _mgen_html = ((f'<div class="sec-head"><h2>What kinds of games come out in {mname} 2027?</h2><span class="muted">{len(_mgen)} genres</span></div>'
+        f'<p>{e(_mgen_txt)} Each game counts once, by its announced genre; the biggest names are listed first.</p>'
+        f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Genre</th><th {_TH}>Games</th><th {_TH}>{mname} 2027 games</th></tr></thead><tbody>'
+        + "".join(f'<tr><td {_TD}><strong>{e(_mgen_name[k])}</strong></td><td {_TD} class="mono">{len(_mgen[k])}</td><td {_TD}>'
+                  + ", ".join(_glink(g, 1) for g in _mgen[k][:6]) + (f' <span class="muted">+{len(_mgen[k]) - 6} more</span>' if len(_mgen[k]) > 6 else "") + '</td></tr>' for k in _mgen_rank)
+        + f'</tbody></table></div><p class="muted" style="margin-bottom:28px">The whole year by genre is on <a href="{href("games-by-genre-2027.html", 1)}">2027 games by genre</a>.</p>') if len(_mgen) > 1 else "")
     _mpl = ("".join(f'<div class="row"><span><a href="{href("platforms/" + s2 + ".html", 1)}">{e(l2)}</a><br><span class="muted">{e(_mpl_n(p2))}</span></span><b>{pc[p2]} of {len(games)}</b></div>' for p2, s2, l2 in PLAT_PAGES))
     # 1 Dec 2026 recovery pass: single-console games and last-gen versions, computed from games.json
     _mone = [g for g in games if len(g["platforms"]) == 1 and g["slug"] not in PC_FIRST and g["slug"] not in PORTS]  # 19 Dec 2026: ports (007 First Light on Switch 2) are not exclusives
@@ -1994,7 +2032,7 @@ for m in month_pages_list():
             f'<p class="lead">Every video game launching in {mname} 2027 on PS5, Xbox Series X|S, PC and Switch 2, in date order. '
             f'Each date is checked against the publisher or two trusted outlets, and we mark delays as they happen.</p>'
             f'<p class="muted" style="margin:0">Last checked {e(UPDATED)} · Games per console: {platline}</p></div></header>'
-            f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_mq)}</span></div></div>{_motool}{blocks}{_mbig_html}{_mprice}{_msw_html}{_mwk}{_mcmp_html}{_mday_html}{_mchg_html}{_mextra}'
+            f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_mq)}</span></div></div>{_motool}{blocks}{_mbig_html}{_mprice}{_msw_html}{_mwk}{_mcmp_html}{_mgen_html}{_mday_html}{_mchg_html}{_mextra}'
             f'<div class="sec-head"><h2>How many {mname} 2027 games are on each console?</h2></div><div class="out" style="margin-bottom:28px">{_mpl}</div>'
             f'{_mexcl}{_mlg}'
             f'<p class="muted">See which weeks clash in the <a href="{href("release-clashes-2027.html", 1)}">2027 release clash finder</a>. Add any date to your calendar from the <a href="{href("calendar.html", 1)}">2027 calendar</a>, or star games on the <a href="{href("index.html", 1)}#board">departures board</a>.</p>'
@@ -2010,6 +2048,7 @@ for m in month_pages_list():
         (f"What games come out in {mname} 2027?", f"{len(games)} games are on our list for {mname} 2027, including " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in (_mbig + [x for x in games if x not in _mbig])[:5]) + ". The full list with dates and consoles is above."),
         (f"What is the first game out in {mname} 2027?", (f"{first['title']}, on {nice_date(first)}." if first else "No exact dates are confirmed yet.")),
         (f"What is the busiest week of {mname} 2027?", big_week),
+        (f"What kinds of games come out in {mname} 2027?", _mgen_txt + " " + "; ".join(f"{_mgen_name[k]}: {len(_mgen[k])}" for k in _mgen_rank) + "."),
         (f"Is {mname} a busy month for 2027 games?", f"{mname} has {_mcnt[m]} games on our list, ranking #{_mrank} of the 12 months of 2027 so far. Later months will grow as publishers set exact dates."),
         (f"What day of the week do {mname} 2027 games come out?", _mwd_txt),
         (f"Which {mname} 2027 games were delayed?", (f"{len(_mdel)}: " + ", ".join(g["title"] for g in _mdel) + ".") if _mdel else f"None of the {mname} 2027 games we track have been delayed so far."),
@@ -2659,25 +2698,6 @@ page("rpgs-2027.html", f"Every RPG Coming in 2027: Dates and Consoles ({len(_rpg
 
 # ---------------- 2027 GAMES BY GENRE (23 Nov 2026) ----------------
 # Groups every tracked game by its announced genre label (games.json "genre"). First matching group wins.
-GENRE_GROUPS = [
-    ("horror", "Horror", "horror games", lambda s: "horror" in s),
-    ("shooter", "Shooters", "shooters", lambda s: "shooter" in s or "shoot 'em up" in s),
-    ("rpg", "RPGs", "RPGs", lambda s: "rpg" in s),
-    ("platformer", "Platformers and Metroidvanias", "platformers", lambda s: "platformer" in s or "metroidvania" in s),
-    # 14 Dec 2026: fighting, roguelite and survival groups split out of "other" (it held 41 games incl. Marvel's Iron Man and The Duskbloods); action/adventure now matches any action, adventure or stealth label.
-    ("fighting", "Fighting and beat 'em ups", "fighting games", lambda s: "fighting" in s or "beat 'em up" in s),
-    ("roguelite", "Roguelites and deckbuilders", "roguelites and deckbuilders", lambda s: "rogue" in s or "deckbuilder" in s or "auto-battler" in s),
-    ("action", "Action and adventure", "action and adventure games", lambda s: any(k in s for k in ("action", "adventure", "stealth", "soulslike"))),
-    ("survival", "Survival and crafting", "survival and crafting games", lambda s: "survival" in s or "crafting" in s),
-    ("sim", "Sims, strategy, sports and racing", "sims, strategy, sports and racing games", lambda s: any(k in s for k in ("sim", "builder", "racing", "strategy", "sport", "management"))),
-    ("other", "Puzzle, card and other games", "puzzle, card and other games", lambda s: True),
-]
-def _genre_key(g):
-    s = (g.get("genre") or "").lower()
-    for k, _, _, f in GENRE_GROUPS:
-        if f(s):
-            return k
-    return "other"
 _gsort = lambda x: (x["month"], x["date"] or "9999")
 _gen = {k: sorted([g for g in GAMES if _genre_key(g) == k], key=_gsort) for k, _, _, _ in GENRE_GROUPS}
 _gen = {k: v for k, v in _gen.items() if v}
@@ -3941,10 +3961,40 @@ _dl_dec.sort(key=lambda g: (g["month"], g["date"] or "9999"))
 _dl_dec_html = ((f'<div class="sec-head"><h2>Which December 2026 games were delayed to 2027?</h2><span class="muted">{len(_dl_dec)}</span></div>'
                  f'<p class="muted">Games that were dated for December 2026 and moved into 2027. They are no longer on our <a href="{href("games-december-2026.html", 0)}">December 2026 list</a> or the <a href="{href("new-games-this-week.html", 0)}">this-week schedule</a>.</p>'
                  f'<div class="out" style="margin-bottom:28px">{"".join(_drow(g) for g in _dl_dec)}</div>') if _dl_dec else "")
+# 20 Dec 2026 recovery pass: how long each delay was, computed from exact old and new days in the history text.
+_DL_RE = _hre.compile(r"(\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d)")
+def _dl_len(g):
+    if not g["date"]: return None
+    new_d = datetime.date.fromisoformat(g["date"])
+    olds = []
+    for h in g.get("history", []):
+        for t in _DL_RE.findall(h.get("text", "")):
+            try: dd = datetime.datetime.strptime(t, "%d %B %Y").date()
+            except ValueError: continue
+            if dd < new_d: olds.append(dd)
+    if not olds: return None
+    o = min(olds)
+    return (o, new_d, (new_d - o).days)
+_dl_lens = sorted([(g,) + _dl_len(g) for g in _delayed if _dl_len(g) and g["slug"] not in PORTS], key=lambda x: -x[3])
+_dl_days = sorted(x[3] for x in _dl_lens)
+_dl_med = (_dl_days[len(_dl_days) // 2] if len(_dl_days) % 2 else (_dl_days[len(_dl_days) // 2 - 1] + _dl_days[len(_dl_days) // 2]) // 2) if _dl_days else 0
+def _dl_span(n): return f"{n} days" if n < 60 else f"about {round(n / 30.44)} months"
+_dl_len_txt = (f"{len(_dl_lens)} delayed games have both an exact old day and an exact new day. The typical (median) delay among them is {_dl_span(_dl_med)}; "
+               f"the longest is {_dl_lens[0][0]['title']} ({_dl_span(_dl_lens[0][3])}, from {_dnice(_dl_lens[0][1].isoformat())} to {_dnice(_dl_lens[0][2].isoformat())}) "
+               f"and the shortest is {_dl_lens[-1][0]['title']} ({_dl_span(_dl_lens[-1][3])}).") if _dl_lens else ""
+_dl_len_html = ((f'<div class="sec-head"><h2>How long were 2027 games delayed?</h2><span class="muted">{len(_dl_lens)} with exact dates</span></div>'
+                 f'<p>{e(_dl_len_txt)} {sum(1 for x in _dl_days if x <= 120)} of them slipped four months or less, which is the usual size of a "polish" delay.</p>'
+                 f'<p class="muted">Counted from the first exact day we logged for each game to its current day. Games that only had a season or a year before (for example "fall 2026") are left out, because the length of their delay is a guess.</p>'
+                 '<div style="overflow-x:auto;margin-bottom:28px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+                 '<th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">Was</th><th style="text-align:left;padding:6px">Now</th><th style="text-align:right;padding:6px">Delay</th></tr></thead><tbody>'
+                 + "".join(f'<tr><td style="padding:6px;border-top:1px solid var(--rule)">{_gname(g)}</td><td style="padding:6px;border-top:1px solid var(--rule);white-space:nowrap">{e(_dnice(o.isoformat()))}</td>'
+                           f'<td style="padding:6px;border-top:1px solid var(--rule);white-space:nowrap">{e(_dnice(n.isoformat()))}</td><td class="mono" style="padding:6px;text-align:right;border-top:1px solid var(--rule);white-space:nowrap">{e(_dl_span(dd))}</td></tr>' for g, o, n, dd in _dl_lens)
+                 + '</tbody></table></div>') if _dl_lens else "")
 _dl_win = len([g for g in _delayed if not g["date"]])
 _dl_quick = (f"{len(_delayed)} games on our 2027 board have been delayed: {len(_delayed) - _dl_win} now have an exact new date and {_dl_win} only a window. "
              + (f"The next delayed game to launch is {_dl_next['title']} on {nice_date(_dl_next)}. " if _dl_next else "")
              + (f"The most recent delay is {_dl_recent[0][1]['title']} ({_hist_lbl(_dl_recent[0][0])}: {_dl_recent[0][2]['text'].rstrip('.')}). " if _dl_recent else "")
+             + (f"The typical delay with exact dates is {_dl_span(_dl_med)}. " if _dl_lens else "")
              + (f"{len(_dl_multi)} have slipped more than once ({', '.join(g['title'] for g in _dl_multi)}). " if _dl_multi else "")
              + (f"{_dl_gta6[0][0]['title']} is the clearest GTA 6 delay: its developer named GTA 6 as the reason." if _dl_gta6 else ""))
 _dl_chips = ('<div class="chips" id="dl-plat" role="group" aria-label="Show one console" style="margin-bottom:12px"><button class="chip" type="button" data-p="all" aria-pressed="true">All consoles</button>'
@@ -3956,9 +4006,9 @@ delays_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Del
                f'<p class="muted" style="margin:0">Last checked {e(UPDATED)}</p></div></header>'
                f'<section><div class="wrap"><div class="out" style="margin-bottom:12px"><div class="row"><span><strong>Quick answer:</strong> {e(_dl_quick.strip())}</span></div></div><div class="sec-head"><h2>Which games have been delayed to 2027?</h2><span class="muted">{len(_delayed)}</span></div>'
                + _dl_chips + f'<div class="out" id="dl-list" style="margin-bottom:28px">{"".join(_drow(g) for g in _delayed)}</div>'
-               + _dl_recent_html + _dl_60_html + _dl_dec_html + _dc_html +
+               + _dl_recent_html + _dl_60_html + _dl_len_html + _dl_dec_html + _dc_html +
                f'<div class="sec-head"><h2>Which delayed games are on my console?</h2></div><div class="out" style="margin-bottom:28px">'
-               + "".join(f'<div class="row"><span><a href="{href("platforms/" + s2 + ".html", 0)}">{e(l2)}</a><br><span class="muted">{e(", ".join(g["title"] for g in _delayed if p2 in g["platforms"]) or "None right now")}</span></span>'
+               + "".join(f'<div class="row"><span><a href="{href("platforms/" + s2 + ".html", 0)}">{e(l2)}</a> <span class="muted">· use the console buttons above the main list to see them</span></span>'
                          f'<b>{sum(1 for g in _delayed if p2 in g["platforms"])} delayed</b></div>' for p2, s2, l2 in PLAT_PAGES_FOOT) +
                f'</div>' + _dl_next_html + _dl_loose_html + _dl_multi_html + _dl_gta6_html + _dl_early_html + f'<div class="sec-head"><h2>Which 2027 games were delayed to 2028?</h2></div>'
                f'<p>Tomb Raider: Catalyst is the big one: announced for 2027, it now follows in 2028, per Amazon Games (July 2026). The Witcher 4 was never a 2027 game; CD Projekt is targeting 2028. See every game aimed at 2028 on <a href="{href("games-2028.html", 0)}">games coming out in 2028</a>.</p>'
@@ -3980,6 +4030,7 @@ delays_faq = [
     ("Which games were delayed to 2027?", ("On our board: " + ", ".join(g["title"] for g in _delayed) + ".") if _delayed else "None of the games we track right now."),
     ("Is God of War Laufey delayed?", "Yes. It was planned for February 2027 and is now dated 20 May 2027 on PS5.") if any(g["slug"] == "god-of-war-laufey" for g in _delayed) else ("How do you track delays?", "We only mark a delay when the publisher or two trusted outlets confirm the new date."),
     ("What is the most recent game delay of 2027?", (f"{_dl_recent[0][1]['title']}: {_dl_recent[0][2]['text'].rstrip('.')} (announced {_hist_lbl(_dl_recent[0][0])})." if _dl_recent else "No recent delays on our board.")),
+    ("How long are 2027 games being delayed?", _dl_len_txt or "None of the delayed games we track has an exact old and new day yet."),
     ("How do you check delays?", "We only mark a game as delayed when the publisher or at least two trusted gaming news sites confirm the new date or window."),
     ("Which month has the most delayed games?", _dl_month_txt),
     (f"Which release dates changed in {MONTHS[_dc_mon.month - 1]} {_dc_mon.year}?", ("; ".join(f"{g['title']}: {h['text'].rstrip('.')}" for g, h in _dc_rows) + ".") if _dc_rows else "No tracked date changed this month yet."),
