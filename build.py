@@ -50,6 +50,22 @@ def canon(page):
 
 _INLINE_CSS = (pathlib.Path(__file__).resolve().parent / "assets" / "style.css").read_text()
 
+_DOD_JS = None
+
+def dod_asset(depth):
+    """Shared game index (window.DOD) for app.js: one cached file instead of ~33 KB inline on every page (CWV)."""
+    global _DOD_JS
+    js = "window.DOD=" + json.dumps({"games": [{k: g.get(k) for k in ("slug","title","platforms","date","window","month","page")} for g in GAMES]}, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    if js != _DOD_JS:
+        if _DOD_JS is not None:
+            print("WARN: window.DOD changed between pages; dod.js rewritten")
+        f = ROOT / "assets" / "dod.js"
+        if not f.exists() or f.read_text() != js:
+            f.write_text(js)
+        _DOD_JS = js
+    return asset("dod.js", depth)
+
+
 def asset(name, depth):
     return ("../" * depth if PREVIEW else "/") + "assets/" + name + "?v=" + v(name)
 
@@ -571,7 +587,7 @@ def page(file, title, desc, body, depth=0, faqs=None, crumbs=None, extra_ld=None
 </div>
 <p class="legal">DayOneDrop is an independent fan site and is not linked to any game publisher. Game names belong to their owners. Every date is checked against the publisher or platform holder plus a second trusted source (<a href="{href("about.html", depth)}#editorial">editorial policy</a>). Spotted an error? Email <a href="mailto:hello@zawntechnologies.com?subject=DayOneDrop">hello@zawntechnologies.com</a>. Last checked {e(UPDATED)}.</p>
 </div></footer>
-<script>window.DOD={json.dumps({"games": [{k: g.get(k) for k in ("slug","title","platforms","date","window","month","page")} for g in GAMES]}, ensure_ascii=False, separators=(",", ":"))};</script>
+<script src="{dod_asset(depth)}"></script>
 <script src="{asset("app.js", depth)}"></script>
 </body>
 </html>
@@ -1048,7 +1064,7 @@ cal = f'''<header class="hero"><div class="wrap"><span class="kicker">2027 calen
 {_mycal_tool}
 <div class="sec-head"><h2>How do I add one 2027 release date to my calendar?</h2><p class="muted">One tap, and your phone reminds you on launch day.</p></div>
 <details style="margin-bottom:8px"><summary style="cursor:pointer;font-weight:600">Show all {len(_cal_dated)} dated games with Google and Apple / Outlook buttons</summary>
-<div class="out" style="margin-top:10px">{"".join(f'<div class="row"><span>{e(g["title"])} · <span class="muted">{e(nice_date(g))}</span></span><span class="btns"><a class="btn sm" href="{gcal(g)}" rel="nofollow noopener" target="_blank">Google Calendar</a><a class="btn line sm" href="{ics(g)}" download="{g["slug"]}.ics">Apple / Outlook</a></span></div>' for g in _cal_dated)}</div></details>
+<div class="out" style="margin-top:10px" data-ics-stamp="{UPDATED.replace('-', '')}">{"".join(f'<div class="row"><span>{e(g["title"])} · <span class="muted">{e(nice_date(g))}</span></span><span class="btns"><a class="btn sm" href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fgetdayonedrop.com%2Ffeeds%2F2027-games.ics" data-gcal rel="nofollow noopener" target="_blank">Google Calendar</a><a class="btn line sm" href="/feeds/2027-games.ics" data-ics="{g["slug"]}|{g["date"].replace("-", "")}|{e(g["title"])}" download="{g["slug"]}.ics" rel="nofollow">Apple / Outlook</a></span></div>' for g in _cal_dated)}</div></details>
 <div class="sec-head" style="margin-top:28px"><h2>Related pages and tools</h2></div><ul>
 <li><a href="{href("backlog-planner-2027.html", 0)}">2027 backlog planner</a>: will you finish each game before the next launch?</li>
 <li><a href="{href("release-clashes-2027.html", 0)}">2027 release clashes</a>: which games land the same week</li>

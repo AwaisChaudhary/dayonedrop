@@ -1417,3 +1417,23 @@
   boxes.forEach(function (b) { if (saved.indexOf(b.value) > -1) b.checked = true; });
   draw();
 })();
+
+/* /calendar one-date buttons: the Google link and Apple / Outlook .ics are built here (were ~900 bytes of links per game inline, CWV page-weight trim). */
+(function () {
+  var wrap = document.querySelector("[data-ics-stamp]"); if (!wrap) return;
+  var stamp = wrap.getAttribute("data-ics-stamp");
+  function nextDay(ymd) {
+    var d = new Date(Date.UTC(+ymd.slice(0, 4), +ymd.slice(4, 6) - 1, +ymd.slice(6, 8) + 1));
+    return d.getUTCFullYear() + ("0" + (d.getUTCMonth() + 1)).slice(-2) + ("0" + d.getUTCDate()).slice(-2);
+  }
+  wrap.querySelectorAll("a[data-ics]").forEach(function (a) {
+    var p = a.getAttribute("data-ics").split("|"), slug = p[0], ymd = p[1], title = p.slice(2).join("|");
+    var body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DayOneDrop//EN", "BEGIN:VEVENT", "UID:" + slug + "@dayonedrop",
+      "DTSTAMP:" + stamp + "T000000Z", "DTSTART;VALUE=DATE:" + ymd, "DTEND;VALUE=DATE:" + nextDay(ymd),
+      "SUMMARY:" + title + " launches", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    a.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(body);
+    var gl = a.parentNode.querySelector("a[data-gcal]");
+    if (gl) gl.href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(title + " launches") + "&dates=" + ymd + "/" + nextDay(ymd)
+      + "&details=" + encodeURIComponent("Release day reminder from DayOneDrop. Dates can change, check getdayonedrop.com for the latest.");
+  });
+})();
