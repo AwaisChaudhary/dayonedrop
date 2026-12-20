@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "games": [
   {
    "slug": "armatus",
@@ -2174,7 +2174,8 @@
    "platforms": [
     "PS5",
     "Xbox Series X|S",
-    "PC"
+    "PC",
+    "Switch 2"
    ],
    "dev": "Spearhead Games",
    "genre": "Action RPG",
@@ -2182,17 +2183,22 @@
    "page": false,
    "about": "The follow-up to Stories: The Path of Destinies: an action RPG where the fox hero Reynardo can look into possible futures and go back on his choices.",
    "facts": [
-    "Out on 28 January 2027 on PS5, Xbox Series X|S and PC.",
+    "Out on 28 January 2027 on PS5, Xbox Series X|S, PC and Switch 2.",
     "Set ten years after the first game, but it stands on its own.",
-    "A free demo is on Steam."
+    "A free demo is on Steam.",
+    "The Switch 2 version was announced on 17 December 2026 and is a $14.99 digital release."
    ],
    "history": [
     {
      "when": "16 Dec 2026",
      "text": "Release date set for 28 January 2027."
+    },
+    {
+     "when": "17 Dec 2026",
+     "text": "Switch 2 version announced for the same 28 January 2027 date."
     }
    ],
-   "sources": "RPGamer, Insider Gaming (16 Dec 2026)"
+   "sources": "RPGamer, Insider Gaming (16 Dec 2026); Gematsu (17 Dec 2026), Nintendo Everything (18 Dec 2026)"
   },
   {
    "page": false,
@@ -2530,6 +2536,36 @@
     }
    ],
    "sources": "Gematsu (18 Dec 2026), RPGamer, Turn Based Lovers, Critical Hits"
+  },
+  {
+   "slug": "they-are-here-alien-abduction-horror",
+   "title": "They Are Here: Alien Abduction Horror",
+   "date": "2027-02-04",
+   "window": "",
+   "month": 2,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "DEKLAZON",
+   "genre": "First-person horror",
+   "status": "dated",
+   "page": false,
+   "about": "A story-led first-person horror game about an alien abduction, made by DEKLAZON and published by PQube.",
+   "facts": [
+    "Out on 4 February 2027 on PS5, Xbox Series X|S and PC (Steam and Epic Games Store).",
+    "Published by PQube.",
+    "A boxed PS5 edition can be pre-ordered in Europe and North America.",
+    "A Switch version is planned for later, with no date yet."
+   ],
+   "history": [
+    {
+     "when": "14 Dec 2026",
+     "text": "Release date set for 4 February 2027."
+    }
+   ],
+   "sources": "Gematsu (14 Dec 2026), KeenGamer (15 Dec 2026), PQube"
   },
   {
    "slug": "sagas-of-lumin",
@@ -3187,6 +3223,36 @@
     }
    ],
    "sources": "Gematsu and Nintendo Everything (15 Dec 2026), Steam and PlayStation Store listings"
+  },
+  {
+   "slug": "monster-jam-mania",
+   "title": "Monster Jam Mania",
+   "date": "2027-02-18",
+   "window": "",
+   "month": 2,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Milestone",
+   "genre": "Arcade monster truck racing",
+   "status": "dated",
+   "page": false,
+   "about": "An arcade monster truck game from Milestone with officially licensed Monster Jam trucks and an open area to drive around and wreck.",
+   "facts": [
+    "Out on 18 February 2027 on PS5, Xbox Series X|S, PC and Switch 2 (and the original Switch).",
+    "Over 60 licensed Monster Jam trucks, split into four families.",
+    "Includes a free-roam mode."
+   ],
+   "history": [
+    {
+     "when": "15 Dec 2026",
+     "text": "Announced with a 18 February 2027 release date."
+    }
+   ],
+   "sources": "Gematsu (15 Dec 2026), Nintendo Everything (15 Dec 2026), Worthplaying, Instant Gaming News"
   },
   {
    "window": "",
