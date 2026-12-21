@@ -1,3 +1,6 @@
+## WEEKLY FOCUS 2026-12-21 (Monday scorecard) - READ FIRST
+Week 14-20 Dec: 32 sessions (7-13 Dec: 33). AdSense still says 'Low-value content' (re-check 24 Dec). ONE change this week: deepen the 5 most-visited existing pages (/calendar, /games-like-gta-6, /new-games-this-week, /months/january-2027, /platforms/ps5) with original, dated release-tracking detail (what changed this week, confirmed vs rumoured dates with sources) so each page is clearly more than a list. No new pages.
+
 ## DEMAND RUN 2026-12-17 (scheduled quality run, evening) - existing pages only
 N154. DONE 17 Dec N152 for Xbox: price, early access and Game Pass value tables on /platforms/xbox-series. OPEN: same table for /platforms/switch-2 and /platforms/pc.
 N155. DONE 17 Dec 'different dates' table on /calendar (the date-confidence idea from the 14 Dec competitor watch). Re-check CAL_DISAGREE weekly; delete a row when the other list is corrected.
