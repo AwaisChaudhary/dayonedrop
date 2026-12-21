@@ -893,7 +893,11 @@ PRICES = {
     # 20 Dec 2026 recovery pass (April 2027 page): Mega Man = Gematsu (16 Dec) + GGRecon + God is a Geek (17 Dec); Lords of the Fallen II = Worthplaying (10 Dec) + GamerFuzion (13 Dec) + EGW (12 Dec)
     "mega-man-dual-override": ("$39.99, Deluxe $49.99", "", ""),
     "lords-of-the-fallen-ii": ("$59.99, Deluxe $69.99, Ultimate $79.99", "", ""),
+    # 21 Dec 2026 recovery pass (May 2027 page): Laufey = PlayStation Store + DLCompare; Eminence = Gematsu + Nintendo Store + KeenGamer (boxed Deluxe left out: $59.99 vs $69.99 in sources)
+    "god-of-war-laufey": ("$69.99, Digital Deluxe $79.99 (the $149.99 Collector's Box has no game in it)", "", ""),
+    "the-eminence-in-shadow-phantom-echoes": ("$59.99 digital, Digital Deluxe $69.99", "", "Digital Deluxe pre-order on PS5: 48 hours early"),
 }
+NO_PC_PRICE = {"terranigma", "eternal-anima", "muramasa-revenant-blades", "nioh-3-complete-edition"}  # price known for consoles only
 NO_XBOX_PRICE = {"terranigma", "eternal-anima", "muramasa-revenant-blades", "hyrule-warriors-age-of-calamity-definitive-edition"}  # price known for other consoles only
 def _price_first(t):
     """First dollar amount in a price line: the standard edition."""
@@ -1478,30 +1482,79 @@ def _plat_skip(plat):
             and not (plat == "PC" and ALREADY_OUT.get(g["slug"], ("", "", False))[2])]
 
 
-# PC specs: only official requirements reported by 2+ outlets (14 Dec 2026: Fable via PC Gamer 1/14 Sep 2026, DSOGaming 29 Aug 2026, TechSpot 30 Aug 2026).
+# PC specs: only official requirements reported by 2+ outlets. Fable = PC Gamer (1/14 Sep 2026), DSOGaming, TechSpot; Stranger Than Heaven = Wccftech, DSOGaming, Beebom (16 Dec 2026);
+# Persona 4 Revival = Wccftech, DSOGaming (17 Dec 2026), KitGuru; Tomb Raider = Steam page (19 Dec 2026) + iXBT (17 Nov 2026, specs raised since June); Exodus = Wccftech (27 Nov 2026), TechPowerUp, KitGuru; FF7 Revelation = Wccftech, Insider Gaming, RPG Site (11 Dec 2026); Lords of the Fallen II = Steam page, Outsider Gaming (12 Dec 2026). Metro 2039 status = Outsider Gaming (20 Dec), Windows Forum (14 Dec).
 PC_SPECS = [
     ("fable", "Minimum (Low)", "1080p, 30 fps", "Intel i7-6850K or AMD Ryzen 5 2600", "RTX 2060 / RTX 5050, RX 6600 or Intel Arc A580", "12 GB"),
     ("fable", "Medium", "1440p 30 fps or 1200p 60 fps", "Intel i5-11600KF or Ryzen 5 5600", "RTX 3060 Ti / RTX 5060 or RX 9060 XT", "16 GB"),
     ("fable", "High", "1440p, 60 fps", "Intel i7-12700K or Ryzen 7 7700X", "RTX 3080 Ti / RTX 5070, RX 9070 or RX 7900 XT", "16 GB"),
     ("fable", "Ultra", "4K, 60 fps", "Intel i9-13900K or Ryzen 9 7900X", "RTX 4080 / RTX 5080", "16 GB"),
 ]
-PC_SPECS_PENDING = ["stranger-than-heaven", "metro-2039", "tomb-raider-legacy-of-atlantis", "persona-4-revival", "wo-long-2", "exodus"]
+# slug: (storage GB, [(tier, target, CPU, GPU, RAM), ...])
+PC_SPECS_2 = [
+    ("stranger-than-heaven", 65, [("Minimum", "1080p Low, 40 fps, with upscaling", "Intel i5-8400 or Ryzen 5 2500X", "RTX 2060, RX 5600 XT or Arc A580", "10 GB"),
+                                  ("Recommended", "1080p High, 60 fps, no upscaling", "Intel i7-8700K or Ryzen 5 3600", "RTX 4070, RX 6700 XT or Arc B580", "16 GB")]),
+    ("tomb-raider-legacy-of-atlantis", 80, [("Minimum", "1080p Low, 30 fps, Balanced upscaling", "Intel i5-10400 or Ryzen 5 3600", "RTX 2070 or RX 5700", "16 GB"),
+                                            ("Recommended", "1080p High, 60 fps, Quality upscaling", "Intel i5-12400 or Ryzen 5 7600X", "RTX 3080 or RX 6800 XT", "16 GB")]),
+    ("persona-4-revival", 65, [("Minimum", "1080p Low, 30 fps", "Intel i7-10700K or Ryzen 5 3600", "GTX 1070 or RX 590", "16 GB"),
+                               ("Recommended", "1080p High, 60 fps", "Intel i7-12700K or Ryzen 7 7700X", "RTX 3070 Ti or RX 6750 XT", "16 GB")]),
+    ("exodus", 110, [("Minimum", "1080p, 30 fps", "Intel i5-10400 or Ryzen 5 3600", "RTX 2060 or RX 6600", "16 GB"),
+                     ("Recommended", "1440p, 60 fps", "Intel i7-11700 or Ryzen 5 7600", "RTX 3080 or RX 7700 XT", "16 GB"),
+                     ("4K", "4K, 60 fps", "Core Ultra 7 265K or Ryzen 7 9800X3D", "RTX 5080 or RX 9070 XT", "32 GB")]),
+    ("final-fantasy-vii-revelation", 250, [("Minimum", "1080p Low, 30 fps", "Intel i5-8400 or Ryzen 5 3600", "RTX 2060, RX 6600 or Arc A580", "16 GB"),
+                                           ("Recommended", "1080p Medium, 60 fps", "Intel i7-10700 or Ryzen 7 5700X", "RTX 3060 or RX 7600 XT", "16 GB"),
+                                           ("Ultra", "4K High, 60 fps", "Intel i7-12700 or Ryzen 7 7700", "RTX 5070 Ti or RX 7900 XTX", "16 GB")]),
+    ("lords-of-the-fallen-ii", 0, [("Minimum", "No target given", "Intel i5-8400 or Ryzen 5 2600", "RTX 2060 or RX 5700", "12 GB"),
+                                   ("Recommended", "No target given", "Intel i7-8700 or Ryzen 5 3600", "RTX 3080 or RX 6800 XT", "16 GB")]),
+]
+PC_SPECS_PENDING = ["metro-2039", "wo-long-2"]
 def _pc_specs_html():
     gs = {g["slug"]: g for g in GAMES}
     if "fable" not in gs: return "", []
     rows = "".join(f'<tr><td {_TD}>{e(t)}</td><td {_TD}>{e(r)}</td><td {_TD}>{e(c)}</td><td {_TD}>{e(gp)}</td><td {_TD}>{e(ram)}</td></tr>' for _s, t, r, c, gp, ram in PC_SPECS)
+    s2 = [(gs[s], gb, t) for s, gb, t in PC_SPECS_2 if s in gs]
+    rows2 = "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(nice_date(g))}, {f"{gb} GB" if gb else "size not listed"}</span></td><td {_TD}><strong>{e(t)}</strong><br><span class="muted">{e(r)}</span></td><td {_TD}>{e(gp)}</td><td {_TD}>{e(c)}</td><td {_TD}>{e(ram)}</td></tr>' for g, gb, ts in s2 for t, r, c, gp, ram in ts)
+    tot = sum(gb for _g, gb, _t in s2) + 135
     pend = [gs[x] for x in PC_SPECS_PENDING if x in gs]
-    html = (f'<div class="sec-head"><h2>What PC specs do the big 2027 games need?</h2></div>'
-            f'<p><strong>Short answer:</strong> {_glink(gs["fable"], 1)} ({e(nice_date(gs["fable"]))}) is the only big 2027 PC game with official requirements so far. '
-            f'An RTX 2060 or RX 6600 with 12 GB of RAM runs it at 1080p and 30 fps, an SSD is required (PC Gamer lists 135 GB), and Xbox says the targets are without upscaling (DLSS, FSR and XeSS are supported).</p>'
-            f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.9rem">'
+    _w = 'style="overflow-x:auto;margin-bottom:12px"'
+    _t = 'class="gen-table" style="width:100%;border-collapse:collapse;font-size:.9rem"'
+    html = (f'<div class="sec-head" id="pc-specs"><h2>What PC specs do the big 2027 games need?</h2><span class="muted">{len(s2) + 1} games</span></div>'
+            f'<p><strong>Short answer:</strong> a PC with an RTX 2070, a Ryzen 5 3600, 16 GB of RAM and Windows 11 meets the official minimum of all {len(s2) + 1} big 2027 games in this list, from Stranger Than Heaven in January to Lords of the Fallen II in April. '
+            f'Expect 1080p at 30 to 40 fps on low settings. For 1080p at 60 fps, the recommended card runs from an RTX 3060 (Final Fantasy VII Revelation, Medium settings) to an RTX 4070 (Stranger Than Heaven, High settings without upscaling).</p>'
+            f'<div {_w}><table {_t}><thead><tr><th {_TH}>Game</th><th {_TH}>Tier and target</th><th {_TH}>Graphics card</th><th {_TH}>CPU</th><th {_TH}>RAM</th></tr></thead><tbody>{rows2}</tbody></table></div>'
+            f'<ul style="margin-bottom:20px"><li><strong>Windows 10 is nearly out:</strong> of the games in the table, only Exodus still lists Windows 10. The others ask for Windows 11.</li>'
+            f'<li><strong>Tomb Raider went up:</strong> its Steam page asked for a GTX 1070 in June 2026. In November the minimum became an RTX 2070 or RX 5700, and an SSD is now required.</li>'
+            f'<li><strong>Disk space:</strong> the {len([1 for _g, gb, _t in s2 if gb]) + 1} games that list a size need about {tot} GB together. Final Fantasy VII Revelation alone needs 250 GB on an SSD.</li></ul>'
+            f'<h3 style="margin:14px 0 8px">Fable: official specs up to 4K</h3>'
+            f'<p>{_glink(gs["fable"], 1)} ({e(nice_date(gs["fable"]))}) has the most detailed list. An SSD is required (PC Gamer lists 135 GB), and Xbox says the targets are without upscaling (DLSS, FSR and XeSS are supported).</p>'
+            f'<div {_w}><table {_t}>'
             f'<thead><tr><th {_TH}>Fable tier</th><th {_TH}>Target</th><th {_TH}>CPU</th><th {_TH}>Graphics card</th><th {_TH}>RAM</th></tr></thead><tbody>{rows}</tbody></table></div>'
-            f'<p class="muted">Source: Playground Games / Xbox (Fable FAQ), as reported by PC Gamer and DSOGaming. Requirements can still change before launch.</p>'
-            + (f'<p>Not published yet: ' + ", ".join(_glink(g, 1) for g in pend) + '. Publishers usually post PC specs on the Steam page or their blog a few weeks before launch. We add each table here when it is official.</p>' if pend else ''))
-    faqs = [("What PC do I need for Fable?", "Officially, at least an Intel i7-6850K or Ryzen 5 2600, an RTX 2060 / RTX 5050, RX 6600 or Arc A580, 12 GB of RAM and an SSD for 1080p at 30 fps. "
+            f'<p class="muted">Sources: the Steam pages and Playground Games, as reported by PC Gamer, DSOGaming, Wccftech, KitGuru, Insider Gaming, TechPowerUp and others. Requirements can still change before launch.</p>'
+            + (f'<p>No full-game specs found yet: ' + ", ".join(_glink(g, 1) for g in pend) + '. Wo Long 2 has only listed specs for its September 2026 demo. Metro 2039 specs you may have seen (an RTX 4090 and 64 GB of RAM) were store placeholders that its developer called wrong; the team has only said it needs a graphics card with ray tracing.</p>' if pend else ''))
+    faqs = [("Can my PC run the big 2027 games?", "An RTX 2070, Ryzen 5 3600, 16 GB of RAM and Windows 11 meet the official minimum of " + ", ".join(g["title"] for g, _gb, _t in s2) + " and Fable, at 1080p and 30 to 40 fps where a target is given. For 1080p at 60 fps, the recommended cards are an RTX 4070 for Stranger Than Heaven, an RTX 3080 for Tomb Raider, an RTX 3070 Ti for Persona 4 Revival and an RTX 3060 for Final Fantasy VII Revelation."),
+            ("How big is Final Fantasy VII Revelation on PC?", "Square Enix asks for at least 250 GB of free space on an SSD at every settings level."),
+            ("What PC do I need for Fable?", "Officially, at least an Intel i7-6850K or Ryzen 5 2600, an RTX 2060 / RTX 5050, RX 6600 or Arc A580, 12 GB of RAM and an SSD for 1080p at 30 fps. "
              "For 1440p at 60 fps, Playground lists an i7-12700K or Ryzen 7 7700X with an RTX 3080 Ti / RTX 5070 or RX 9070, and 16 GB of RAM."),
-            ("Are PC system requirements out for Metro 2039 and Persona 4 Revival?", "Not yet. Neither 4A Games nor Atlus has published official PC specs yet. Persona 4 Revival will use Denuvo anti-tamper on PC.")]
+            ("Are PC system requirements out for Metro 2039?", "Not yet. Its Steam page only asks for a 64-bit PC. The RTX 4090 and 64 GB figures seen in October 2026 were store placeholders that the developer called wrong. The team has said it needs a graphics card with ray tracing.")]
     return html, faqs
+
+
+def _pc_prices(games):
+    """PC price table with early access and PC Game Pass (21 Dec 2026, DEMAND N154)."""
+    pr = [(g, "$49.99" if g["slug"] == "titan-quest-ii" else PRICES[g["slug"]][0], PRICES[g["slug"]][2]) for g in games if g["date"] and g["slug"] in PRICES and g["slug"] not in NO_PC_PRICE]
+    val = lambda t: _price_first(t) or 0
+    full = [g for g, t, _x in pr if val(t) >= 69.99]
+    cheap = sorted([(val(t), g) for g, t, _x in pr if 0 < val(t) < 50], key=lambda x: x[0])
+    gp = [(g, val(t)) for g, t, _x in pr if g["slug"] in GP_DAY_ONE]
+    early = [(g, x) for g, _t, x in pr if x and "on PS5" not in x]
+    rows = "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong></td><td {_TD} class="mono">{int(g["date"][8:])}&nbsp;{MONTHS[g["month"] - 1][:3]}</td><td {_TD}>{e(t)}</td><td {_TD}>{e(x) if x and "on PS5" not in x else "None listed"}</td><td {_TD}>{"Yes, day one" if g["slug"] in GP_DAY_ONE else "Not announced"}</td></tr>' for g, t, x in pr)
+    h = (f'<div class="sec-head" id="pc-prices"><h2>How much do 2027 PC games cost?</h2><span class="muted">{len(pr)} priced</span></div>'
+         f'<p><strong>Short answer:</strong> {len(full)} of the {len(pr)} priced PC games cost $69.99 for the standard edition. The cheaper ones are ' + ", ".join(f'{_glink(g, 1)} (${v:.2f})' for v, g in cheap) + f'. Ananta is free to play. {len(gp)} priced games join PC Game Pass on launch day; bought one by one they cost ${sum(v for _g, v in gp):,.2f}.</p>'
+         f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Game</th><th {_TH}>Out</th><th {_TH}>US price</th><th {_TH}>Play early?</th><th {_TH}>On PC Game Pass?</th></tr></thead><tbody>{rows}</tbody></table></div>'
+         f'<p class="muted" style="margin-bottom:28px">US prices from the publisher, an official store or at least two outlets, before tax. Collector\'s Editions can be console-only boxes, so check the store page. Games not listed have no confirmed PC price yet.</p>')
+    faqs = [("How much do 2027 PC games cost?", f"{len(full)} of the {len(pr)} PC games with a confirmed US price are $69.99: " + ", ".join(g["title"] for g in full) + ". Cheaper ones include " + ", ".join(f"{g['title']} (${v:.2f})" for v, g in cheap) + "."),
+            ("Which 2027 PC games can I play before launch day?", "With the right edition or pre-order: " + "; ".join(f"{g['title']} ({x})" for g, x in early) + ".")]
+    return h, faqs
 
 
 def _pc_already_html():
@@ -1802,7 +1855,7 @@ for plat, slug, long in PLAT_PAGES:
     other_links = " · ".join(f'<a href="{href("platforms/" + s2 + ".html", 1)}">{e(l2)}</a>' for p2, s2, l2 in PLAT_PAGES if p2 != plat)
     _soon_html, _soon = _plat_soon(plat, long, games)
     _more_html, _more_faqs = _plat_more(plat, long, games)
-    _ps5x = _ps5_extra(games) if plat == "PS5" else _xbox_prices(games) if plat == "Xbox Series X|S" else ("", [])
+    _ps5x = _ps5_extra(games) if plat == "PS5" else _xbox_prices(games) if plat == "Xbox Series X|S" else _pc_prices(games) if plat == "PC" else ("", [])
     _nbig = next((g for g in dated if g["slug"] in BIG_WHY_SLUGS and g["date"] >= UPDATED), None)
     body = (f'<header class="hero"><div class="wrap"><span class="kicker">{e(long)} lineup</span>'
             f'<h1>Upcoming {e(long)} games 2027:<br><span class="amber">every release date.</span></h1>'
@@ -1816,7 +1869,7 @@ for plat, slug, long in PLAT_PAGES:
                if excl else f'. None of them are {e(long)} exclusives right now.')
             + (f' {len(_soon)} {e(long)} games launch in the next 60 days.' if _soon else '')
             + (f' {sum(1 for g in games if g["slug"] in GP_TRACKED_ALL)} are confirmed for Game Pass, and most games from Xbox\'s own studios also come to PS5.' if plat == "Xbox Series X|S" else '')
-            + (f' Fable is the only big one with official PC specs so far (RTX 2060 or RX 6600 for 1080p at 30 fps), and {sum(1 for g in games if ALREADY_OUT.get(g["slug"], ("",))[0] == "1.0")} are already playable in Early Access.' if plat == "PC" and any(g["slug"] == "fable" for g in games) else '')
+            + (f' An RTX 2070, a Ryzen 5 3600 and 16 GB of RAM meet the <a href="#pc-specs">official minimum specs</a> of {len(PC_SPECS_2) + 1} big 2027 games, including Stranger Than Heaven, Fable and Final Fantasy VII Revelation. Most big games cost <a href="#pc-prices">$59.99 to $69.99</a>, and {sum(1 for g in games if ALREADY_OUT.get(g["slug"], ("",))[0] == "1.0")} are <a href="#already">already playable in Early Access</a>.' if plat == "PC" else '')
             + (f' Boxed copies of ' + (lambda xs: ', '.join(xs[:-1]) + ' and ' + xs[-1])([g["title"] for g in sorted([x for x in GAMES if x["slug"] in {c[0] for c in SW2_CARTS if c[1] == "key"}], key=lambda x: x["date"] or "9999")]) + ' are Game-Key Cards (download needed); <a href="#game-key-cards">see which have the full game on the cartridge</a>.' if plat == "Switch 2" else '')
             + (f' The next big {e(long)} release is {_glink(_nbig, 1)} on {e(nice_date(_nbig))} ({(datetime.date.fromisoformat(_nbig["date"]) - datetime.date.fromisoformat(UPDATED)).days} days).' if _nbig else '')
             + (f' Big releases cost $59.99 to $69.99: <a href="#xbox-prices">see Xbox prices</a> and <a href="#game-pass-value">whether Game Pass is cheaper</a>.' if plat == "Xbox Series X|S" else '')
@@ -1841,7 +1894,7 @@ for plat, slug, long in PLAT_PAGES:
             f'and every guide has one-tap calendar reminders.</p></div></section>')
     first = dated[0] if dated else None
     if excl:
-        ex = ", ".join(g["title"] for g in excl) + (" is" if len(excl) == 1 else " are") + f" only confirmed for {long} so far."
+        ex = f"{len(excl)} so far, including " * (len(excl) > 12) + ", ".join(g["title"] for g in (excl if len(excl) <= 12 else sorted(excl, key=lambda x: (x["slug"] not in BIG_WHY_SLUGS, not x["page"]))[:8])) + (" is" if len(excl) == 1 else " are") + f" only confirmed for {long} so far."
     else:
         ex = f"None of the 2027 games we track are {long} exclusives right now."
     skip = _plat_skip(plat)
@@ -1860,7 +1913,7 @@ for plat, slug, long in PLAT_PAGES:
         (f"Which 2027 games are not coming to {long}?", (f"{len(skip)} tracked games are not announced for {long}, including " + ", ".join(g["title"] for g in sorted(skip, key=lambda g: (g["slug"] not in BIG_WHY_SLUGS, not g["page"]))[:5]) + ". See our 2027 console exclusives page for the full list.") if skip else f"Every 2027 game we track is announced for {long}."),
     ]
     page(f, f"{long} Game Release Dates 2027: All {len(games)} Games | DayOneDrop",
-         (f"All {len(games)} PC games of 2027 by release date: PC-only games, Early Access games you can play now, Fable PC specs, delays and countdowns. Updated {UPDATED}." if plat == "PC" else
+         (f"All {len(games)} PC games of 2027 by release date: official PC specs, prices, PC Game Pass, Early Access games you can play now and delays. Updated {UPDATED}." if plat == "PC" else
           f"All {len(games)} PS5 games coming in 2027, month by month: release dates, prices, 60fps and PS5 Pro details, exclusives and delays. Updated {UPDATED}." if plat == "PS5" else
           f"All {len(games)} Xbox Series X|S games coming in 2027 by release date, with prices, early access, Game Pass day-one games and delays. Updated {UPDATED}." if plat == "Xbox Series X|S" else
           f"All {len(games)} upcoming {long} games and new releases in 2027, month by month: exact release dates, exclusives, delays and countdowns. Updated {UPDATED}.")[:160],
@@ -1887,6 +1940,19 @@ def _genre_key(g):
             return k
     return "other"
 # ---------------- MONTH PAGES ----------------
+# 21 Dec 2026 recovery pass: hand-checked buying notes per month (slug, pre-orders, early extras, good to know) and extra FAQs.
+MONTH_BUY_LEAD = {5: "<strong>Short answer:</strong> there is no rush. No May game sells early access except The Eminence in Shadow on PS5, and the God of War bonuses are items you unlock as you play. For Back 4 Blood 2, sign up for the free closed beta first and decide after it."}
+MONTH_BUY = {5: [
+    ("the-eminence-in-shadow-phantom-echoes", "Open", "48 hours of early access with the PS5 Digital Deluxe pre-order, plus in-game points", "Single player. Two extra character packs follow on 20 and 27 May, $6.99 each (Gematsu)"),
+    ("the-grimm-reapress-and-the-drearytale-monster", "Open for the boxed limited edition, $89.99 at NIS America", "Nothing in game listed", "Also on the original Switch. It came out in Japan on 30 April 2026"),
+    ("god-of-war-laufey", "Open", "Armor set, a cosmetic and a resource pack; no early access", "The $149.99 Collector's Box does not include the game"),
+    ("back-4-blood-2", "Not open, no price yet", "Closed beta in early 2027 for players aged 18+; sign-ups are open", "Four-player co-op. Solo works, but with no AI teammates and no offline mode"),
+    ("sword-and-fairy-the-twin-blades", "Not found", "Nothing announced", "Turn-based remake of 2007's Sword & Fairy 4, which never came West. No Xbox or Switch version announced"),
+]}
+MONTH_FAQ = {5: [
+    ("Is there a Back 4 Blood 2 beta?", "Yes. A closed beta is planned for early 2027 on PS5, Xbox Series X|S and PC, for players aged 18 and over. Sign-ups are open, but signing up does not guarantee a place. The full game is out on 27 May 2027."),
+    ("Does the God of War Laufey Collector's Box include the game?", "No. The $149.99 box has a light-up statue, a card deck and a mini artbook. The game is sold separately from $69.99."),
+]}
 month_urls = []
 for m in month_pages_list():
     f = "months/" + MONTH_SLUGS[m - 1] + ".html"
@@ -1936,7 +2002,8 @@ for m in month_pages_list():
     first = dated[0] if dated else None
     _mq = (f"{len(games)} games are set for {mname} 2027 ({len(dated)} with an exact date)"
            + (f", starting with {first['title']} on {nice_date(first)}" + (f" ({(datetime.date.fromisoformat(first['date']) - datetime.date.fromisoformat(UPDATED)).days} days away)" if first['date'] > UPDATED else "") if first else "")
-           + (". The big ones are " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _mbig[:5]) + "." if _mbig else ".")
+           + ((". The big one is " if len(_mbig) == 1 else ". The big ones are ") + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _mbig[:5]) + "." if _mbig else ".")
+           + (" Also in " + mname + ": " + ", ".join(f"{g['title']} on {p} ({int(pd[8:])} {mname})" for g_m, g, p, pd in [(g["month"], g, p, pd) for g in GAMES for p, pd in (g.get("plat_dates") or {}).items() if pd and pd[:7] == f"2027-{m:02d}"] if g_m != m) + "." if any(pd and pd[:7] == f"2027-{m:02d}" and g["month"] != m for g in GAMES for pd in (g.get("plat_dates") or {}).values()) else "")
            + (f" {', '.join(g['title'] for g in games if g.get('free'))} is free to play" + (f", and {len(_mgp)} games are on Xbox Game Pass." if _mgp else ".") if any(g.get("free") for g in games) else ""))
     _mwk = ""
     _bwk = datetime.date.fromisoformat(busiest[0]["date"]) if busiest else None
@@ -1954,7 +2021,7 @@ for m in month_pages_list():
     _mea = [g for g in games if g["slug"] in EA_LAUNCH]
     _mfree = [g for g in games if g.get("free")]
     _mprice = ""
-    if len(_mpr) >= 3:
+    if len(_mpr) >= 2:
         _mprice = (f'<div class="sec-head" id="prices"><h2>How much do {mname} 2027 games cost?</h2><span class="muted">{len(_mpr)} priced</span></div>'
                    f'<p>US prices for every {mname} game with a confirmed one' + (f'. {e(", ".join(g["title"] for g in _mfree))} is free to play' if _mfree else '') + (f', and {len(_mgp)} games are on Xbox Game Pass' if _mfree and _mgp else '') + f'.</p>{_mpt}'
                    f'<p class="muted" style="margin-bottom:28px">Each price comes from the publisher or at least two trusted outlets. Not listed means no confirmed price yet.</p>')
@@ -2010,6 +2077,22 @@ for m in month_pages_list():
         f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Game</th><th {_TH}>Out</th><th {_TH}>Boxed copy</th><th {_TH}>US price</th></tr></thead><tbody>'
         + "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(n)}</span></td><td {_TD} class="mono">{(str(datetime.date.fromisoformat(g["date"]).day) + "&nbsp;" + mname[:3]) if g["date"] else e(nice_date(g))}</td><td {_TD}>{e(_SW2_LAB[fm])}</td><td {_TD}>{e(pr)}</td></tr>' for g, fm, n, pr in _msw)
         + f'</tbody></table></div><p class="muted" style="margin-bottom:28px">Formats confirmed by the publisher or two trusted outlets. Every 2027 Switch 2 format we have checked is on the <a href="{href("platforms/switch-2.html", 1)}#game-key-cards">Switch 2 page</a>.</p>') if len(_msw) >= 2 else "")
+    # 21 Dec 2026 recovery pass (May 2027): games already out elsewhere that reach another console this month (plat_dates)
+    _mlate = sorted([(pd, p, g) for g in GAMES for p, pd in (g.get("plat_dates") or {}).items() if pd and pd[:7] == f"2027-{m:02d}" and g["month"] != m], key=lambda x: x[0])
+    _mlate_nice = lambda iso: f"{int(iso[8:])} {mname}"
+    _mlate_html = ((f'<div class="sec-head" id="later-versions"><h2>Which games reach another console in {mname} 2027?</h2><span class="muted">{len(_mlate)}</span></div>'
+        f'<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row"><span><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(p)} version. Out on {e(", ".join(x for x in g["platforms"] if x != p))} on {e(nice_date(g))}</span></span><b>{e(_mlate_nice(pd))}</b></div>' for pd, p, g in _mlate)
+        + f'</div><p class="muted" style="margin-bottom:28px">Not counted in the {len(games)} above, because the game itself launches in another month.</p>') if _mlate else "")
+    _mspring = sorted([g for g in GAMES if m == 5 and not g["date"] and g["window"] == "Spring 2027"], key=lambda g: (not g["page"], g["title"]))
+    _mspring_html = ((f'<div class="sec-head" id="spring"><h2>Which other games could still land in {mname} 2027?</h2><span class="muted">{len(_mspring)}</span></div>'
+        f'<p>These {len(_mspring)} games are promised for spring 2027 with no day yet. {mname} is one of the months that fits, but no publisher has said so; they could also come in March, April or early June.</p>'
+        f'<div class="out" style="margin-bottom:28px">' + "".join(f'<div class="row"><span><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(g["genre"])} · {e(", ".join(g["platforms"]))}</span></span><b>{e(g["window"])}</b></div>' for g in _mspring) + '</div>') if _mspring else "")
+    _mwant = [(next((g for g in games if g["slug"] == s), None), a, b_, c) for s, a, b_, c in MONTH_BUY.get(m, [])]
+    _mwant = [r for r in _mwant if r[0]]
+    _mwant_html = ((f'<div class="sec-head" id="pre-order"><h2>Should I pre-order any {mname} 2027 game, or wait?</h2></div>'
+        f'<p>{MONTH_BUY_LEAD[m]}</p><div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Game</th><th {_TH}>Pre-orders</th><th {_TH}>What you get early</th><th {_TH}>Good to know</th></tr></thead><tbody>'
+        + "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(nice_date(g))}</span></td><td {_TD}>{e(a)}</td><td {_TD}>{e(b_)}</td><td {_TD}>{e(c)}</td></tr>' for g, a, b_, c in _mwant)
+        + '</tbody></table></div><p class="muted" style="margin-bottom:28px">Checked against the PlayStation Store, Nintendo Store, Gematsu, RPG Site, Shacknews, GamesHub, Kotaku and Push Square. "Not found" means we found no pre-order page, not that none exists.</p>') if _mwant else "")
     _mlgs = [g for g in games if g.get("lastgen")]
     _lgn = lambda x: ", ".join("Switch 1" if y == "Switch" else y for y in x["lastgen"])
     _mlg = (f'<div class="sec-head"><h2>Which {mname} 2027 games are also on PS4, Xbox One or Switch 1?</h2><span class="muted">{len(_mlgs)}</span></div>'
@@ -2048,7 +2131,7 @@ for m in month_pages_list():
             f'<p class="lead">Every video game launching in {mname} 2027 on PS5, Xbox Series X|S, PC and Switch 2, in date order. '
             f'Each date is checked against the publisher or two trusted outlets, and we mark delays as they happen.</p>'
             f'<p class="muted" style="margin:0">Last checked {e(UPDATED)} · Games per console: {platline}</p></div></header>'
-            f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_mq)}</span></div></div>{_motool}{blocks}{_mbig_html}{_mprice}{_msw_html}{_mwk}{_mcmp_html}{_mgen_html}{_mday_html}{_mchg_html}{_mextra}'
+            f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_mq)}</span></div></div>{_motool}{blocks}{_mlate_html}{_mbig_html}{_mprice}{_mwant_html}{_mspring_html}{_msw_html}{_mwk}{_mcmp_html}{_mgen_html}{_mday_html}{_mchg_html}{_mextra}'
             f'<div class="sec-head"><h2>How many {mname} 2027 games are on each console?</h2></div><div class="out" style="margin-bottom:28px">{_mpl}</div>'
             f'{_mexcl}{_mlg}'
             f'<p class="muted">See which weeks clash in the <a href="{href("release-clashes-2027.html", 1)}">2027 release clash finder</a>. Add any date to your calendar from the <a href="{href("calendar.html", 1)}">2027 calendar</a>, or star games on the <a href="{href("index.html", 1)}#board">departures board</a>.</p>'
@@ -2071,11 +2154,11 @@ for m in month_pages_list():
         (f"Are any {mname} 2027 games on Xbox Game Pass?", ("Yes: " + ", ".join(g["title"] for g in _mgp) + ".") if _mgp else f"None of the {mname} 2027 games we track are confirmed for Game Pass yet."),
         (f"Which {mname} 2027 games are console exclusives?", (f"{len(_mone)} launch on only one platform: " + ", ".join(f"{g['title']} ({g['platforms'][0]})" for g in _mone) + ".") if _mone else f"None. Every {mname} 2027 game we track launches on at least two platforms."),
         (f"Which {mname} 2027 games are on PS4 or Switch 1?", (", ".join(f"{g['title']} ({_lgn(g)})" for g in _mlgs) + ".") if _mlgs else f"None of the {mname} 2027 games we track are confirmed for PS4, Xbox One or the original Switch."),
-    ] + ([(f"How much do {mname} 2027 games cost?", "US prices confirmed so far: " + "; ".join(f"{g['title']}: {p}" for g, p, _x in _mpr) + ".")] if len(_mpr) >= 3 else []) \
+    ] + ([(f"How much do {mname} 2027 games cost?", "US prices confirmed so far: " + "; ".join(f"{g['title']}: {p}" for g, p, _x in _mpr) + ".")] if len(_mpr) >= 2 else []) \
       + ([(f"Which {mname} 2027 Switch 2 games are Game-Key Cards?", ((_mand(_msw_key) + (" is a Game-Key Card" if len(_msw_key) == 1 else " are Game-Key Cards") + ", so the box holds a key and the game downloads. ") if _msw_key else "") + " ".join(f"{g['title']}: {_SW2_LAB[fm].lower()}, {pr}." for g, fm, n, pr in _msw if fm != "key"))] if len(_msw) >= 2 else []) \
-      + ([(f"Can I play any {mname} 2027 games early?", "Yes, with the right pre-order or edition: " + "; ".join(f"{g['title']} ({x})" for g, x in _mearly) + ".")] if _mearly else []) + [(f"Which {mname} 2027 games are on {l2}?", (f"{pc[p2]}, including {_mpl_n(p2)}. Use the console filter on this page for the full list.") if pc[p2] else f"None of the {mname} 2027 games we track are confirmed for {l2} yet.") for p2, s2, l2 in PLAT_PAGES if p2 in ("PS5", "Switch 2")]
+      + ([(f"Can I play any {mname} 2027 games early?", "Yes, with the right pre-order or edition: " + "; ".join(f"{g['title']} ({x})" for g, x in _mearly) + ".")] if _mearly else []) + ([(f"Which games come to another console in {mname} 2027?", "; ".join(f"{g['title']} on {p}, {_mlate_nice(pd)} 2027 (out on other systems on {nice_date(g)})" for pd, p, g in _mlate) + ".")] if _mlate else []) + [(f, a) for f, a in MONTH_FAQ.get(m, [])] + [(f"Which {mname} 2027 games are on {l2}?", (f"{pc[p2]}, including {_mpl_n(p2)}. Use the console filter on this page for the full list.") if pc[p2] else f"None of the {mname} 2027 games we track are confirmed for {l2} yet.") for p2, s2, l2 in PLAT_PAGES if p2 in ("PS5", "Switch 2")]
     page(f, f"Games Coming Out in {mname} 2027: All {len(games)} Release Dates | DayOneDrop",
-         (f"All {len(games)} video games releasing in {mname} 2027 on PS5, Xbox, PC and Switch 2, with dates, prices, Game Pass and early access. Checked {UPDATED}." if len(_mpr) >= 3 else
+         (f"All {len(games)} video games releasing in {mname} 2027 on PS5, Xbox, PC and Switch 2, with dates, prices, Game Pass and early access. Checked {UPDATED}." if len(_mpr) >= 2 else
           f"All {len(games)} video games releasing in {mname} 2027 on PS5, Xbox, PC and Switch 2, in date order with platforms and delays. Checked {UPDATED}.")[:160],
          body, 1, faqs, crumbs=[("Home", DOMAIN + "/"), ("2027 calendar", canon("calendar.html")), (f"{mname} 2027", canon(f))])
 
@@ -2610,6 +2693,7 @@ RPG_REMAKES = {
     "final-fantasy-vii-revelation": ("Remake", "Part three of the Final Fantasy VII remake project"),
     "lufia-i-ii-the-sinistrals-saga": ("Collection", "The two 1990s SNES Lufia games together"),
     "tales-of-the-abyss-reprise": ("Remake", "Full remake of the 2005 PlayStation 2 game, with real-time battles rebuilt"),
+    "sword-and-fairy-the-twin-blades": ("Remake", "Full remake of 2007's Sword & Fairy 4, a Chinese RPG that never came West"),
     "wandering-sword": ("New consoles", "The 2023 PC wuxia RPG comes to PS5, Xbox and Switch 2"),
     "nioh-3-complete-edition": ("New console", "Xbox debut of Nioh 3, as a Complete Edition"),
 }
@@ -4539,7 +4623,7 @@ _BG_PRICES = [("forza-horizon-6", "PS5: Standard $69.99, Deluxe $99.99, Premium 
               ("until-dawn-2", "Standard $49.99 / £44.99, Digital Deluxe $59.99 / £49.99"),
               ("the-duskbloods", "$69.99 (Game-Key Card or digital), $79.99 Digital Deluxe, $189.99 Collector's Edition"),
               ("stranger-than-heaven", PRICES["stranger-than-heaven"][0]), ("metro-2039", PRICES["metro-2039"][0]), ("tomb-raider-legacy-of-atlantis", PRICES["tomb-raider-legacy-of-atlantis"][0] + " (Deluxe pre-orders play 48 hours early)")]
-_BG_PRICES += [(s, PRICES[s][0] + (f" ({PRICES[s][2]})" if PRICES[s][2] else "")) for s in ("persona-4-revival", "fable", "wo-long-2", "spyro-a-realm-beyond", "exodus", "final-fantasy-vii-revelation", "injustice-3")]
+_BG_PRICES += [(s, PRICES[s][0] + (f" ({PRICES[s][2]})" if PRICES[s][2] else "")) for s in ("persona-4-revival", "fable", "wo-long-2", "spyro-a-realm-beyond", "exodus", "final-fantasy-vii-revelation", "injustice-3", "god-of-war-laufey")]
 _bg_priced = sorted([(_gbs[s], t) for s, t in _BG_PRICES if s in BIG_WHY_SLUGS and s in _gbs], key=lambda x: x[0]["date"] or "9999")
 _bg_preo = [g for g in _bg if g["slug"] not in dict(_BG_PRICES) and any("pre-order" in f.lower() and "no price" not in f.lower() for f in (g.get("facts") or []))]
 _bg_noprice = [g for g in _bg if g["slug"] not in dict(_BG_PRICES) and g not in _bg_preo]

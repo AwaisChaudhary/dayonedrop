@@ -573,7 +573,7 @@
     "It is a single-player game. No Switch 2 version has been announced.",
     "US prices: $69.99 Standard, $89.99 Deluxe and $129.99 for the Collector's Edition. No edition has early access.",
     "It is listed as PS5 Pro Enhanced on the PlayStation Store, but SEGA has not given frame rates.",
-    "Official PC requirements were still marked TBD when we checked on 17 December 2026."
+    "Official PC requirements (Steam, 16 December 2026): RTX 2060, RX 5600 XT or Arc A580 with 10 GB of RAM for 1080p Low at 40 fps with upscaling; RTX 4070, RX 6700 XT or Arc B580 with 16 GB for 1080p High at 60 fps without it. Windows 11 and 65 GB of storage."
    ],
    "history": [
     {
@@ -611,6 +611,10 @@
     [
      "How much is Stranger Than Heaven?",
      "$69.99 for the Standard Edition, $89.99 for the Deluxe Edition and $129.99 for the Collector's Edition in the US. It is also included in Xbox Game Pass Ultimate and PC Game Pass from launch day."
+    ],
+    [
+     "What PC do I need for Stranger Than Heaven?",
+     "At least an Intel i5-8400 or Ryzen 5 2500X, an RTX 2060, RX 5600 XT or Arc A580, 10 GB of RAM and Windows 11 for 1080p Low at 40 fps with upscaling. SEGA recommends an RTX 4070, RX 6700 XT or Arc B580 with 16 GB of RAM for 1080p High at 60 fps. It takes 65 GB."
     ]
    ]
   },
@@ -3053,7 +3057,8 @@
     "It's built by Crystal Dynamics together with Flying Wild Hog.",
     "It launches on four platforms at once, including Nintendo Switch 2.",
     "Price: $59.99 Standard and $69.99 Deluxe. Pre-ordering the Deluxe Edition gives 48 hours of early access (PlayStation Blog, Prima Games).",
-    "It is listed as PS5 Pro Enhanced on the PlayStation Store, with no frame rates given yet."
+    "It is listed as PS5 Pro Enhanced on the PlayStation Store, with no frame rates given yet.",
+    "Official PC requirements (Steam, raised in November 2026): RTX 2070 or RX 5700 for 1080p Low at 30 fps, RTX 3080 or RX 6800 XT for 1080p High at 60 fps, both with upscaling. 16 GB of RAM, Windows 11 and an 80 GB SSD install."
    ],
    "history": [
     {
@@ -3220,7 +3225,8 @@
     "PS5, Xbox Series X|S and PC get it on 18 February 2027.",
     "The Switch 2 version follows later, on 20 May 2027.",
     "Prices: Standard $69.99, Digital Deluxe $84.99, Digital Premium $99.99, boxed Collector's Edition $249.99. No edition includes early access.",
-    "It is on Game Pass Ultimate and PC Game Pass from launch day (Xbox Store, Prima Games)."
+    "It is on Game Pass Ultimate and PC Game Pass from launch day (Xbox Store, Prima Games).",
+    "Official PC requirements (Steam, December 2026): GTX 1070 or RX 590 for 1080p Low at 30 fps; RTX 3070 Ti or RX 6750 XT for 1080p High at 60 fps. Both need 16 GB of RAM, Windows 11 and 65 GB of storage."
    ],
    "history": [
     {
@@ -5438,7 +5444,8 @@
     "It was dated at gamescom Opening Night Live on 25 August 2026, for PS5, Xbox Series X|S and PC (Steam).",
     "The gamescom trailer introduced Salt, an octopus-like companion who joins your crew.",
     "Prices: Standard $69.99, Digital Deluxe $79.99.",
-    "A free demo has been out on PS5, Xbox Series X|S and PC since 10 December 2026. Demo progress does not carry over to the full game."
+    "A free demo has been out on PS5, Xbox Series X|S and PC since 10 December 2026. Demo progress does not carry over to the full game.",
+    "Official PC requirements (November 2026): RTX 2060 or RX 6600 for 1080p at 30 fps, RTX 3080 or RX 7700 XT for 1440p at 60 fps, RTX 5080 or RX 9070 XT for 4K at 60 fps. 110 GB on an SSD."
    ],
    "history": [
     {
@@ -5476,7 +5483,8 @@
     "Square Enix says the physical and digital versions launch on the same day.",
     "On Switch 2 the boxed copy is a Game-Key Card: the box holds a key and the game downloads to the console (Nintendo Life, GamesRadar).",
     "Prices: Standard $69.99, boxed Deluxe or digital Premium $99.99, digital Premium Plus $109.99, Collector's Edition $349.99 (FandomWire, TheGamer).",
-    "The digital Premium and Premium Plus editions start 24 hours early."
+    "The digital Premium and Premium Plus editions start 24 hours early.",
+    "Official PC requirements (Square Enix, 11 December 2026): RTX 2060 or RX 6600 for 1080p Low at 30 fps, RTX 3060 or RX 7600 XT for 1080p Medium at 60 fps, RTX 5070 Ti or RX 7900 XTX for 4K at 60 fps. Windows 11 and 250 GB on an SSD."
    ],
    "history": [
     {
@@ -5880,7 +5888,8 @@
     "CI Games promises faster combat, more build options, brutal executions and dismemberment, more varied areas with their own enemy groups, and bigger boss fights.",
     "Online co-op with shared progression is planned for launch.",
     "Pre-orders are open on PC, PS5 and Xbox Series X|S; the Switch 2 version is wishlist-only for now (GamingTrend).",
-    "Prices: Standard $59.99 (the only boxed edition), Deluxe $69.99 and Ultimate $79.99, both digital. Ultimate includes the expansion planned for 2028. There is no collector's edition and no early access; pre-orders get the Crusader's Scythe and an emote (Worthplaying 10 Dec, GamerFuzion 11-13 Dec, EGW 12 Dec 2026)."
+    "Prices: Standard $59.99 (the only boxed edition), Deluxe $69.99 and Ultimate $79.99, both digital. Ultimate includes the expansion planned for 2028. There is no collector's edition and no early access; pre-orders get the Crusader's Scythe and an emote (Worthplaying 10 Dec, GamerFuzion 11-13 Dec, EGW 12 Dec 2026).",
+    "Official PC requirements (Steam): RTX 2060 or RX 5700 with 12 GB of RAM as a minimum, RTX 3080 or RX 6800 XT with 16 GB recommended. Windows 11."
    ],
    "history": [
     {
@@ -6409,7 +6418,9 @@
     "First console game for The Eminence in Shadow series.",
     "Developed by Team Caravan; published by Aiming, NIS America and Clouded Leopard Entertainment.",
     "Action roguelite with multiple playable characters and a voiced story mode.",
-    "Release date: 13 May 2027 on PS5, Switch 2 and PC."
+    "Release date: 13 May 2027 on PS5, Switch 2 and PC.",
+    "US prices: $59.99 digital Standard, $69.99 Digital Deluxe (Gematsu, Nintendo Store, KeenGamer). Single player.",
+    "Pre-ordering the Digital Deluxe on PS5 gives 48 hours of early access."
    ],
    "history": [
     {
@@ -6474,7 +6485,9 @@
     "After her death she ends up in the Everywhen, an afterlife realm where she fights creatures from several mythologies.",
     "Her story runs alongside the 2018 God of War and God of War Ragnar\u00f6k.",
     "It's made by Santa Monica Studio, the team behind every main God of War game.",
-    "Only PS5 has been announced. No PC version has been confirmed yet."
+    "Only PS5 has been announced. No PC version has been confirmed yet.",
+    "US prices: $69.99 Standard and $79.99 Digital Deluxe. The $149.99 Collector's Box (light-up statue, 51-card Oracle Deck, mini artbook) does not include the game. No edition has early access (PlayStation Store, DLCompare).",
+    "Pre-orders are open. Any edition adds the Last Wish armor set, a golden look for Phranque and a resource pack."
    ],
    "history": [
     {
@@ -6513,6 +6526,10 @@
     [
      "Do I need to play God of War 2018 and Ragnar\u00f6k first?",
      "It helps. Laufey's story runs alongside both games, so playing them first gives the most context."
+    ],
+    [
+     "How much is God of War Laufey?",
+     "$69.99 for the Standard Edition and $79.99 for the Digital Deluxe Edition in the US. The $149.99 Collector's Box does not include the game, so you buy that separately."
     ]
    ]
   },
@@ -6534,7 +6551,9 @@
    "about": "Turtle Rock's co-op zombie horde shooter sequel: make your own Cleaner and fight the Ridden solo or with up to three friends.",
    "facts": [
     "Launches 27 May 2027 on PS5, Xbox Series X|S and PC (Steam), announced at The Game Awards 2026 (Game Informer, Kotaku, Shacknews).",
-    "A closed beta is planned before launch, and sign-ups are open (Shacknews, Kotaku)."
+    "A closed beta is planned for early 2027 on PS5, Xbox Series X|S and PC, for players aged 18 and over. Sign-ups are open (Shacknews, GamesHub).",
+    "Up to four players in co-op. You can play solo, but there are no AI teammates and no offline mode (GamesHub, Pixel Herald, PlayFront).",
+    "No price or pre-orders yet."
    ],
    "history": [
     {
@@ -6554,11 +6573,12 @@
     "PC"
    ],
    "dev": "Up Software (Denmu Editions, CubeGame)",
-   "genre": "Action RPG",
+   "genre": "Turn-based RPG",
    "status": "dated",
    "page": false,
-   "about": "A new entry in the long-running Chinese fantasy RPG series, out on PS5 and PC on 28 May 2027.",
+   "about": "A full remake of 2007's Sword & Fairy 4, a much-loved Chinese turn-based RPG that never came West. Archer Yun Tianhe and tomb raider Han Lingsha set out to learn who his parents were.",
    "facts": [
+    "It is a remake of 2007's Sword & Fairy 4, with turn-based battles, rebuilt in Unreal Engine 5 (Kotaku, RPG Site, Insider Gaming).",
     "Out 28 May 2027 on PS5 and PC (Steam, Epic Games Store), dated at The Game Awards 2026 (RPG Site, Inven Global, VGC).",
     "Developed by Up Software and published by Denmu Editions and CubeGame."
    ],

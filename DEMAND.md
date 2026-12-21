@@ -1,3 +1,7 @@
+## DEMAND RUN 2026-12-21 (scheduled quality run, evening) - existing pages only
+N157. DONE 21 Dec 'What PC specs do the big 2027 games need?' on /platforms/pc now covers 7 games. Evidence: Wccftech, DSOGaming, KitGuru, TechPowerUp and PC Gamer each run one article per game; none compares them. RE-CHECK WEEKLY: Metro 2039 (4 Feb, specs due), Wo Long 2 (4 Mar), Spyro (2 Apr: GTX 1060 / RTX 2080 on System Requirements Lab + Vandal, official status unclear), Injustice 3 (none found).
+N158. OPEN: /months/june-2027 has had no dedicated pass (2 dated games on the last day of June); do it next with /platforms/switch-2 prices.
+
 ## COMPETITOR WATCH 21 Dec 2026 (daily; GameRant 2027 calendar (upd. 17 Dec), Dexerto 2027 calendar (upd. 11 Dec, only part of the table loads), Wikipedia 2027 list (stored copy 14 Dec); gameinformer.com/2027 could NOT be read this run)
 We have 216 games on the board (143 dated, 141 of them January to June 2027), 149 html files (41 in the sitemap). We carry almost every dated title on GameRant's list; the gaps are ports and DLC.
 1. GAP: Ys VIII: Lacrimosa of Dana, Switch 2, 25 Feb 2027 (Gematsu + RPG Site + GameRant) is not on our board. Plan: next data run adds it.
@@ -10,7 +14,7 @@ We have 216 games on the board (143 dated, 141 of them January to June 2027), 14
 Week 14-20 Dec: 32 sessions (7-13 Dec: 33). AdSense still says 'Low-value content' (re-check 24 Dec). ONE change this week: deepen the 5 most-visited existing pages (/calendar, /games-like-gta-6, /new-games-this-week, /months/january-2027, /platforms/ps5) with original, dated release-tracking detail (what changed this week, confirmed vs rumoured dates with sources) so each page is clearly more than a list. No new pages.
 
 ## DEMAND RUN 2026-12-17 (scheduled quality run, evening) - existing pages only
-N154. DONE 17 Dec N152 for Xbox: price, early access and Game Pass value tables on /platforms/xbox-series. OPEN: same table for /platforms/switch-2 and /platforms/pc.
+N154. DONE 17 Dec N152 for Xbox: price, early access and Game Pass value tables on /platforms/xbox-series. DONE 21 Dec for /platforms/pc (prices, early access, PC Game Pass). OPEN: same table for /platforms/switch-2.
 N155. DONE 17 Dec 'different dates' table on /calendar (the date-confidence idea from the 14 Dec competitor watch). Re-check CAL_DISAGREE weekly; delete a row when the other list is corrected.
 N156. OPEN: Xbox Developer Direct (likely announced early January, two weeks ahead): update /platforms/xbox-series the same day.
 
