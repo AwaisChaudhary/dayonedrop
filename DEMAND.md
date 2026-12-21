@@ -1,3 +1,11 @@
+## COMPETITOR WATCH 21 Dec 2026 (daily; GameRant 2027 calendar (upd. 17 Dec), Dexerto 2027 calendar (upd. 11 Dec, only part of the table loads), Wikipedia 2027 list (stored copy 14 Dec); gameinformer.com/2027 could NOT be read this run)
+We have 216 games on the board (143 dated, 141 of them January to June 2027), 149 html files (41 in the sitemap). We carry almost every dated title on GameRant's list; the gaps are ports and DLC.
+1. GAP: Ys VIII: Lacrimosa of Dana, Switch 2, 25 Feb 2027 (Gematsu + RPG Site + GameRant) is not on our board. Plan: next data run adds it.
+2. GAP: Resident Evil Requiem 'Echoes of Spencer' DLC, 19 Mar 2027 on PS5, Xbox Series X|S, Switch 2 and PC (Gematsu, Wccftech, GameRant; shown at The Game Awards) is missing from /dlc-2027. High interest: next run adds it there and to /months/march-2027. This may also explain the 14 Dec question about GameSpot listing 'Resident Evil Veronica' on 19 Mar: same day, different game. Keep Veronica at 'Fall 2027'.
+3. GAP: Villion: Code (26 Jan; GameRant + Wikipedia) and The Grimm Reapress and the Drearytale Monster (13 May; Dexerto + Wikipedia, was single-source): confirm each with the publisher or Gematsu, then add. Skip 'Pathologic 3, 9 Jan 2027' (GameRant only; looks like last year's date).
+4. CHECK: Tales of Tuscany: we say 2 Feb (Gematsu, RPGamer), Wikipedia says 22 Feb. Re-check with the publisher; if it stands, add it to the 'different dates' table on /calendar. GameRant still shows Romancing SaGa 3 on the old 16 Feb date.
+5. BETTER-THAN-THEM (new): 'Which version, which day?' table on /calendar: games whose consoles launch on different dates (Persona 4 Revival 18 Feb, but Switch 2 on 20 May). GameRant and Wikipedia just list the game twice; one table answers it. plat_dates in games.json already holds the data.
+
 ## WEEKLY FOCUS 2026-12-21 (Monday scorecard) - READ FIRST
 Week 14-20 Dec: 32 sessions (7-13 Dec: 33). AdSense still says 'Low-value content' (re-check 24 Dec). ONE change this week: deepen the 5 most-visited existing pages (/calendar, /games-like-gta-6, /new-games-this-week, /months/january-2027, /platforms/ps5) with original, dated release-tracking detail (what changed this week, confirmed vs rumoured dates with sources) so each page is clearly more than a list. No new pages.
 
