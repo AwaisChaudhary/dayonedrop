@@ -14,7 +14,7 @@ We have 216 games on the board (143 dated, 141 of them January to June 2027), 14
 Week 14-20 Dec: 32 sessions (7-13 Dec: 33). AdSense still says 'Low-value content' (re-check 24 Dec). ONE change this week: deepen the 5 most-visited existing pages (/calendar, /games-like-gta-6, /new-games-this-week, /months/january-2027, /platforms/ps5) with original, dated release-tracking detail (what changed this week, confirmed vs rumoured dates with sources) so each page is clearly more than a list. No new pages.
 
 ## DEMAND RUN 2026-12-17 (scheduled quality run, evening) - existing pages only
-N154. DONE 17 Dec N152 for Xbox: price, early access and Game Pass value tables on /platforms/xbox-series. DONE 21 Dec for /platforms/pc (prices, early access, PC Game Pass). OPEN: same table for /platforms/switch-2.
+N154. DONE 17 Dec N152 for Xbox: price, early access and Game Pass value tables on /platforms/xbox-series. DONE 21 Dec for /platforms/pc (prices, early access, PC Game Pass). DONE 22 Dec /platforms/switch-2 (SW2_PRICES: Switch-2-specific prices only + PS5 comparison). OPEN: add Switch 2 prices for Wo Long 2, Spyro, Injustice 3, Lords of the Fallen II, Persona 4 Revival once a Switch 2 listing shows them.
 N155. DONE 17 Dec 'different dates' table on /calendar (the date-confidence idea from the 14 Dec competitor watch). Re-check CAL_DISAGREE weekly; delete a row when the other list is corrected.
 N156. OPEN: Xbox Developer Direct (likely announced early January, two weeks ahead): update /platforms/xbox-series the same day.
 

@@ -1580,7 +1580,7 @@ SW2_CARTS = [
     ("kirby-and-the-world-beyond", "key", "Published by Nintendo; 9.7 GB download; a matching pink Joy-Con 2 set launches alongside", "$69.99 digital, $79.99 boxed"),
     ("the-duskbloods", "key", "Standard and Collector's Edition both use a Game-Key Card", "$69.99"),
     ("007-first-light", "key", "Deluxe Edition with four gadgets and four outfits", "$69.99 (Deluxe)"),
-    ("final-fantasy-vii-revelation", "key", "Same format as the first two parts of the remake trilogy on Switch 2", "Not in our sources yet"),
+    ("final-fantasy-vii-revelation", "key", "Same format as the first two parts of the remake trilogy on Switch 2", "$69.99"),
 ]
 _SW2_LAB = {"key": "Game-Key Card (download needed)", "cart": "Full game on the cartridge", "split": "Depends on region", "": "Not confirmed yet"}
 def _sw2_carts():
@@ -1601,6 +1601,55 @@ def _sw2_carts():
             ("Which 2027 Switch 2 games have the full game on the cartridge?", "So far only in North America: " + ", ".join(r[0]["title"] for r in rows if r[1] in ("cart", "split")) + ". In Europe and Japan, Muramasa: Revenant Blades is a Game-Key Card."),
             ("Is Metroid Ravenous a Game-Key Card?", "Nintendo has not said. It costs $59.99 digital and $69.99 physical in the US, and the $119.99 Special Edition includes the physical game, a SteelBook and a Samus amiibo.")]
     return html, faqs
+
+
+# Switch 2 prices (22 Dec 2026 recovery pass, DEMAND N154): only prices checked FOR the Switch 2 version.
+# FF7 Revelation + Tomb Raider = Nintendo eShop US via Deku Deals + GameStop (+ Best Buy for Tomb Raider, + Gematsu Jun 2026); Mega Man Deluxe = eShop via Deku Deals + Best Buy;
+# others = Switch 2 lines already in PRICES (Nintendo store / Gematsu / Nintendo Life, see comments there). (slug, Switch 2 US price, PS5 standard price or "" if same/unknown)
+SW2_PRICES = [
+    ("terranigma", "$44.99 boxed, Gaia Edition $199.99", ""),
+    ("metroid-ravenous", "$59.99 digital, $69.99 boxed, Special Edition $119.99", ""),
+    ("muramasa-revenant-blades", "$59.99", "$49.99"),
+    ("romancing-saga-3-destinies-united", "$59.99, Digital Deluxe $79.99", ""),
+    ("tomb-raider-legacy-of-atlantis", "$59.99, Deluxe $69.99", ""),
+    ("hyrule-warriors-age-of-calamity-definitive-edition", "$59.99 digital, $69.99 boxed", ""),
+    ("eternal-anima", "$59.99", "$49.99"),
+    ("kirby-and-the-world-beyond", "$69.99 digital, $79.99 boxed", ""),
+    ("the-duskbloods", "$69.99, Digital Deluxe $79.99, Collector's Edition $189.99", ""),
+    ("final-fantasy-vii-revelation", "$69.99, Premium $99.99, Premium Plus $109.99", ""),
+    ("mega-man-dual-override", "$39.99, Deluxe $49.99", ""),
+    ("the-eminence-in-shadow-phantom-echoes", "$59.99 digital, Digital Deluxe $69.99", ""),
+]
+def _sw2_cmp(g, t, ps):
+    if ps: return "PS5: " + e(ps) + ", so Switch 2 costs more"
+    if g["platforms"] == ["Switch 2"]: return "Only on Switch 2"
+    pr = PRICES.get(g["slug"])
+    if pr and pr[1] is not None and "PS5" in g["platforms"] and _price_first(pr[1] or pr[0]) == _price_first(t): return "Same as PS5"
+    return "No PS5 price to compare"
+def _sw2_prices(games):
+    gs = {g["slug"]: g for g in games}
+    rows = sorted([(gs[s], t, ps) for s, t, ps in SW2_PRICES if s in gs], key=lambda r: r[0]["date"] or "9999")
+    val = lambda t: _price_first(t) or 0
+    full = [g for g, t, _p in rows if val(t) >= 69.99]
+    mid = [g for g, t, _p in rows if 50 <= val(t) < 69.99]
+    dear = [(g, t, ps) for g, t, ps in rows if ps]
+    early = [(g, PRICES[g["slug"]][2]) for g, _t, _p in rows if g["slug"] in PRICES and PRICES[g["slug"]][2] and "PS5" not in PRICES[g["slug"]][2]]
+    unpriced = [g for g in games if g["date"] and g["slug"] in BIG_WHY_SLUGS and g["slug"] != "persona-4-revival" and g["slug"] not in {r[0] for r in SW2_PRICES}]
+    tr = "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong></td><td {_TD} class="mono">{int(g["date"][8:])}&nbsp;{MONTHS[g["month"] - 1][:3]}</td><td {_TD}>{e(t)}</td><td {_TD}>{_sw2_cmp(g, t, ps)}</td></tr>' for g, t, ps in rows)
+    h = (f'<div class="sec-head" id="switch-2-prices"><h2>How much do 2027 Switch 2 games cost?</h2><span class="muted">{len(rows)} priced</span></div>'
+         f'<p><strong>Short answer:</strong> {len(full)} of the {len(rows)} 2027 Switch 2 games with a confirmed Switch 2 price cost $69.99 for the standard edition: ' + ", ".join(_glink(g, 1) for g in full) + '. '
+         f'{len(mid)} cost $59.99, including Metroid Ravenous (digital) and Tomb Raider: Legacy of Atlantis, and Mega Man: Dual Override is the cheapest big release at $39.99. '
+         f'Boxed Nintendo games cost $10 more than the download.</p>'
+         f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Game</th><th {_TH}>Out</th><th {_TH}>Switch 2 US price</th><th {_TH}>Compared with PS5</th></tr></thead><tbody>{tr}</tbody></table></div>'
+         f'<p class="muted" style="margin-bottom:12px">Prices checked for the Switch 2 version itself, from the US Nintendo eShop, the publisher or at least two outlets and US retailers, before tax. A multiplatform price is not copied over unless the Switch 2 listing matches it. '
+         + (f'Big Switch 2 games with no Switch 2 price yet: ' + ", ".join(_glink(g, 1) for g in unpriced) + '. ' if unpriced else '')
+         + 'Persona 4 Revival (Switch 2 on 20 May 2027) has no US Switch 2 price yet.</p>'
+         f'<h3 style="margin:14px 0 8px">Do Switch 2 versions cost more than PS5?</h3>'
+         f'<p style="margin-bottom:28px">Mostly not. Final Fantasy VII Revelation, Tomb Raider: Legacy of Atlantis and Romancing SaGa 3 cost the same on every console. The exceptions so far are ' + " and ".join(f'{_glink(g, 1)} ({e(t.split(",")[0])} on Switch 2, {e(ps)} on PS5)' for g, t, ps in dear) + '. '
+         + ('You can play early on Switch 2 with the right edition of ' + "; ".join(f'{_glink(g, 1)} ({e(x)})' for g, x in early) + '.' if early else '') + '</p>')
+    faqs = [("How much do 2027 Switch 2 games cost?", f"{len(full)} of the {len(rows)} 2027 Switch 2 games with a confirmed price are $69.99: " + ", ".join(g["title"] for g in full) + ". Most others are $59.99; Mega Man: Dual Override is $39.99. Boxed Nintendo games cost $10 more than the download, for example Kirby and the World Beyond at $69.99 digital and $79.99 boxed."),
+            ("Are Switch 2 games more expensive than PS5 games in 2027?", "Usually the price is the same. " + " ".join(f"{g['title']} is {t.split(',')[0]} on Switch 2 and {ps} on PS5." for g, t, ps in dear) + " Final Fantasy VII Revelation ($69.99) and Tomb Raider: Legacy of Atlantis ($59.99) cost the same on Switch 2.")]
+    return h, faqs
 
 
 def _plat_extra(plat, long, games, excl):
@@ -1855,7 +1904,7 @@ for plat, slug, long in PLAT_PAGES:
     other_links = " · ".join(f'<a href="{href("platforms/" + s2 + ".html", 1)}">{e(l2)}</a>' for p2, s2, l2 in PLAT_PAGES if p2 != plat)
     _soon_html, _soon = _plat_soon(plat, long, games)
     _more_html, _more_faqs = _plat_more(plat, long, games)
-    _ps5x = _ps5_extra(games) if plat == "PS5" else _xbox_prices(games) if plat == "Xbox Series X|S" else _pc_prices(games) if plat == "PC" else ("", [])
+    _ps5x = _ps5_extra(games) if plat == "PS5" else _xbox_prices(games) if plat == "Xbox Series X|S" else _pc_prices(games) if plat == "PC" else _sw2_prices(games) if plat == "Switch 2" else ("", [])
     _nbig = next((g for g in dated if g["slug"] in BIG_WHY_SLUGS and g["date"] >= UPDATED), None)
     body = (f'<header class="hero"><div class="wrap"><span class="kicker">{e(long)} lineup</span>'
             f'<h1>Upcoming {e(long)} games 2027:<br><span class="amber">every release date.</span></h1>'
@@ -1870,7 +1919,7 @@ for plat, slug, long in PLAT_PAGES:
             + (f' {len(_soon)} {e(long)} games launch in the next 60 days.' if _soon else '')
             + (f' {sum(1 for g in games if g["slug"] in GP_TRACKED_ALL)} are confirmed for Game Pass, and most games from Xbox\'s own studios also come to PS5.' if plat == "Xbox Series X|S" else '')
             + (f' An RTX 2070, a Ryzen 5 3600 and 16 GB of RAM meet the <a href="#pc-specs">official minimum specs</a> of {len(PC_SPECS_2) + 1} big 2027 games, including Stranger Than Heaven, Fable and Final Fantasy VII Revelation. Most big games cost <a href="#pc-prices">$59.99 to $69.99</a>, and {sum(1 for g in games if ALREADY_OUT.get(g["slug"], ("",))[0] == "1.0")} are <a href="#already">already playable in Early Access</a>.' if plat == "PC" else '')
-            + (f' Boxed copies of ' + (lambda xs: ', '.join(xs[:-1]) + ' and ' + xs[-1])([g["title"] for g in sorted([x for x in GAMES if x["slug"] in {c[0] for c in SW2_CARTS if c[1] == "key"}], key=lambda x: x["date"] or "9999")]) + ' are Game-Key Cards (download needed); <a href="#game-key-cards">see which have the full game on the cartridge</a>.' if plat == "Switch 2" else '')
+            + (f' Boxed copies of ' + (lambda xs: ', '.join(xs[:-1]) + ' and ' + xs[-1])([g["title"] for g in sorted([x for x in GAMES if x["slug"] in {c[0] for c in SW2_CARTS if c[1] == "key"}], key=lambda x: x["date"] or "9999")]) + ' are Game-Key Cards (download needed); <a href="#game-key-cards">see which have the full game on the cartridge</a>. Big Switch 2 releases cost <a href="#switch-2-prices">$59.99 to $69.99</a>, usually the same as on PS5.' if plat == "Switch 2" else '')
             + (f' The next big {e(long)} release is {_glink(_nbig, 1)} on {e(nice_date(_nbig))} ({(datetime.date.fromisoformat(_nbig["date"]) - datetime.date.fromisoformat(UPDATED)).days} days).' if _nbig else '')
             + (f' Big releases cost $59.99 to $69.99: <a href="#xbox-prices">see Xbox prices</a> and <a href="#game-pass-value">whether Game Pass is cheaper</a>.' if plat == "Xbox Series X|S" else '')
             + (' Big releases cost $49.99 to $69.99: <a href="#ps5-prices">see PS5 prices</a> and <a href="#ps5-pro">which games run at 60fps</a>.' if plat == "PS5" else '')
@@ -4623,13 +4672,24 @@ _BG_PRICES = [("forza-horizon-6", "PS5: Standard $69.99, Deluxe $99.99, Premium 
               ("until-dawn-2", "Standard $49.99 / £44.99, Digital Deluxe $59.99 / £49.99"),
               ("the-duskbloods", "$69.99 (Game-Key Card or digital), $79.99 Digital Deluxe, $189.99 Collector's Edition"),
               ("stranger-than-heaven", PRICES["stranger-than-heaven"][0]), ("metro-2039", PRICES["metro-2039"][0]), ("tomb-raider-legacy-of-atlantis", PRICES["tomb-raider-legacy-of-atlantis"][0] + " (Deluxe pre-orders play 48 hours early)")]
-_BG_PRICES += [(s, PRICES[s][0] + (f" ({PRICES[s][2]})" if PRICES[s][2] else "")) for s in ("persona-4-revival", "fable", "wo-long-2", "spyro-a-realm-beyond", "exodus", "final-fantasy-vii-revelation", "injustice-3", "god-of-war-laufey")]
+_BG_PRICES += [(s, PRICES[s][0] + (f" ({PRICES[s][2]})" if PRICES[s][2] else "")) for s in ("persona-4-revival", "fable", "wo-long-2", "spyro-a-realm-beyond", "exodus", "final-fantasy-vii-revelation", "injustice-3", "god-of-war-laufey", "kirby-and-the-world-beyond", "mega-man-dual-override", "lords-of-the-fallen-ii")]  # last 3 added 22 Dec 2026 (PRICES sources)
 _bg_priced = sorted([(_gbs[s], t) for s, t in _BG_PRICES if s in BIG_WHY_SLUGS and s in _gbs], key=lambda x: x[0]["date"] or "9999")
 _bg_preo = [g for g in _bg if g["slug"] not in dict(_BG_PRICES) and any("pre-order" in f.lower() and "no price" not in f.lower() for f in (g.get("facts") or []))]
 _bg_noprice = [g for g in _bg if g["slug"] not in dict(_BG_PRICES) and g not in _bg_preo]
+_bg_pv = {g["slug"]: _price_first(t.replace("PS5: Standard ", "")) for g, t in _bg_priced if _price_first(t)}
+# 22 Dec 2026 recovery pass: play-early / try-now block (computed from PRICES early-access lines, DEMO_NOW and EA_LAUNCH; all 2-source checked)
+_bg_early = [(g, PRICES[g["slug"]][2]) for g in _bg if g["slug"] in PRICES and PRICES[g["slug"]][2]]
+_bg_demo = [(g, DEMO_NOW[g["slug"]]) for g in _bg if g["slug"] in DEMO_NOW]
+_bg_early_html = (f'<div class="sec-head" id="play-early"><h2>Can I play any of the biggest 2027 games early?</h2><span class="muted">{len(_bg_early) + len(_bg_demo)} ways</span></div>'
+    f'<p><strong>Short answer:</strong> yes, {len(_bg_early)} of our picks let you start before launch day if you buy a pricier edition, and {"a free demo is" if len(_bg_demo) == 1 else str(len(_bg_demo)) + " free demos are"} out now. Early access is usually 1 to 5 days and costs $10 to $50 more than the standard edition, so it only pays off if you wanted the extras anyway.</p>'
+    f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Game</th><th {_TH}>Launch</th><th {_TH}>How to play early</th><th {_TH}>Edition prices (US)</th></tr></thead><tbody>'
+    + "".join(f'<tr><td {_TD}>{_gname(g)}</td><td {_TD}>{e(nice_date(g))}</td><td {_TD}>{e(x)}</td><td {_TD}>{e(PRICES[g["slug"]][0])}</td></tr>' for g, x in _bg_early)
+    + "".join(f'<tr><td {_TD}>{_gname(g)}</td><td {_TD}>{e(nice_date(g))}</td><td {_TD}>Free demo out now on {e(x)}</td><td {_TD}>{e(PRICES[g["slug"]][0]) if g["slug"] in PRICES else "Not announced"}</td></tr>' for g, x in _bg_demo)
+    + '</tbody></table></div>'
+    f'<p class="muted" style="margin-bottom:28px">Early access is confirmed by the publisher or a store listing plus at least one trusted outlet. Times are usually midnight local time or a set global hour, so check the store page. Game Pass members do not get early access unless they also buy the upgrade.</p>')
 _bg_price_html = (f'<div class="sec-head"><h2>How much do the biggest 2027 games cost?</h2><span class="muted">{len(_bg_priced)} priced</span></div>'
-    f'<p><strong>Short answer:</strong> standard editions of the big 2027 games priced so far cost $49.99 to $69.99: Until Dawn 2 is the cheapest at $49.99, Metroid Ravenous is $59.99 digital, Tomb Raider: Legacy of Atlantis and Spyro: A Realm Beyond are $59.99, and the rest, including Fable, Exodus, Final Fantasy VII Revelation and The Duskbloods, are $69.99. '
-    f'{len(_bg_priced)} of our {len(_bg)} picks have a confirmed price, {len(_bg_preo)} more {'takes' if len(_bg_preo) == 1 else 'take'} pre-orders, and {len(_bg_noprice)} have no price yet.</p>'
+    f'<p><strong>Short answer:</strong> standard editions of the big 2027 games priced so far cost ${min(_bg_pv.values()):.2f} to ${max(_bg_pv.values()):.2f}. {sum(1 for v in _bg_pv.values() if v >= 69.99)} of the {len(_bg_priced)} are $69.99, including Fable, Exodus, Final Fantasy VII Revelation and The Duskbloods. The cheaper ones are ' + _and([f"{_gbs[k]['title']} (${v:.2f})" for k, v in sorted(_bg_pv.items(), key=lambda x: x[1]) if v < 69.99]) + '. '
+    f'{len(_bg_priced)} of our {len(_bg)} picks have a confirmed price' + (f', {len(_bg_preo)} more {"takes" if len(_bg_preo) == 1 else "take"} pre-orders,' if _bg_preo else '') + f' and {len(_bg_noprice)} have no price yet.</p>'
     f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Game</th><th {_TH}>Out</th><th {_TH}>US price by edition</th></tr></thead><tbody>'
     + "".join(f'<tr><td {_TD}>{_gname(g)}</td><td {_TD}>{e(nice_date(g))}</td><td {_TD}>{e(t)}</td></tr>' for g, t in _bg_priced)
     + '</tbody></table></div>'
@@ -4670,7 +4730,7 @@ bg_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Biggest
            f'<p class="lead">The 2027 games from the biggest series and studios, in release order, with the date, the consoles and one line on why each one matters. Filter by your console, see what is coming up next, then make your own top list and share it.</p>'
            f'<p class="muted" style="margin:0">Last checked {e(UPDATED)} · dates confirmed by publishers or two trusted outlets · our picks, not a sales forecast</p></div></header>'
            f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_bg_quick)}</span></div></div>'
-           f'<div class="sec-head"><h2>When do the biggest games of 2027 come out?</h2><span class="muted">{len(_bg_dated)} dated · {len(_bg_open)} season or year only</span></div>{_bg_chips}<div id="bg-list">{_bg_secs}</div>{_bg_ev_html}{_bg_tga_html if _bg_tga_live else _bg_tga_post}{_bg_price_html}{_bg_chg_html}{_bg_plan}</div></section>'
+           f'<div class="sec-head"><h2>When do the biggest games of 2027 come out?</h2><span class="muted">{len(_bg_dated)} dated · {len(_bg_open)} season or year only</span></div>{_bg_chips}<div id="bg-list">{_bg_secs}</div>{_bg_ev_html}{_bg_tga_html if _bg_tga_live else _bg_tga_post}{_bg_price_html}{_bg_early_html}{_bg_chg_html}{_bg_plan}</div></section>'
            + AD.format("big-mid") +
            f'<section><div class="wrap">{_bg_tool}</div></section>'
            f'<section><div class="wrap">'
@@ -4699,7 +4759,8 @@ bg_faq = [
     ("When does Persona 4 Revival come out on Switch 2?", "On 20 May 2027. PS5, Xbox Series X|S and PC get it first, on 18 February 2027."),
     ("When does Pokémon Winds and Waves come out?", "Sometime in 2027 on Switch 2. No month or exact date has been announced yet."),
     ("Which 2027 games are nominated for Most Anticipated Game at The Game Awards 2026?", "Fable, Final Fantasy VII Revelation, God of War Laufey and Resident Evil Veronica. The fifth nominee, The Witcher 4, is targeting 2028. The winner " + ("is named on 10 December 2026." if _bg_tga_live else "was The Witcher 4, so none of the 2027 nominees won.")),
-    ("How much do the biggest 2027 games cost?", "Standard editions priced so far cost $49.99 to $69.99. Confirmed: " + "; ".join(f"{g['title']}: {t}" for g, t in _bg_priced) + ". The others have no confirmed price yet."),
+    ("Can I play the biggest 2027 games early?", "Yes, with the right edition: " + "; ".join(f"{g['title']} ({x})" for g, x in _bg_early) + (". Free demo out now: " + ", ".join(f"{g['title']} ({x})" for g, x in _bg_demo) if _bg_demo else "") + "."),
+    ("How much do the biggest 2027 games cost?", f"Standard editions priced so far cost ${min(_bg_pv.values()):.2f} to ${max(_bg_pv.values()):.2f}. Confirmed: " + "; ".join(f"{g['title']}: {t}" for g, t in _bg_priced) + ". The others have no confirmed price yet."),
     ("What is FromSoftware releasing in 2027?", "Two games: The Duskbloods, an 8-player online action game only on Switch 2, out 18 March 2027 at $69.99, and Armored Core: Prisoner's Vigil, made with Bandai Namco for PS5, Xbox Series X|S and PC, due in 2027 with no exact date yet."),
     ("When does Resident Evil Veronica come out?", "Fall 2027 on PS5, Xbox Series X|S, PC and Switch 2, Capcom confirmed at The Game Awards 2026. No exact date yet."),
 ]
