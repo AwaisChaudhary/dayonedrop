@@ -1303,3 +1303,9 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41; every indexable page 700+ words of main text except /about, /contact, /privacy, /terms, which are excluded by rule).
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on switch-2, biggest-games-2027, ps5, pc, index: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/platforms/switch-2 https://getdayonedrop.com/biggest-games-2027
+
+## 2026-12-23 AUDIT (daily technical SEO pass, 09:11 PKT)
+- Found (149 files / 41 indexable, sitemap 41 URLs): 0 issues. Checked: seo_audit.py (https:// domain) plus duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in, img alt/width/height, FAQPage JSON-LD vs visible text, BreadcrumbList, robots.txt + sitemap.xml validity, noindex vs sitemap, canonical/og:url = clean URL, hreflang, internal links.
+- Fixed: nothing needed. No page changed.
+- Remaining / acceptable: calendar.html webcal:// subscribe links point to feeds/*.ics files that exist (audit flags the webcal scheme only).
+- IndexNow pending: none (no page changed).
