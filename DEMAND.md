@@ -1,3 +1,11 @@
+## ADSENSE FOCUS 2026-12-23 (overrides WEEKLY FOCUS until AdSense approves)
+AdSense rejected getdayonedrop.com on 2 Dec 2026 for "Low-value content" (re-review is Awais's call). Every quality pass until then must add ORIGINAL value a release-date list elsewhere does not have, on the 41 indexed pages, strongest first (calendar, platform pages, biggest-games-2027, games-like-gta-6, month pages, game pages):
+- our own analysis: "worth buying day one?" verdicts with reasons, what to play before it, price/edition comparisons, delay-risk notes based on the game's history
+- own tools/data: filters, countdowns, computed tables (e.g. games per month per platform), the .ics calendar
+- clear author/method box: who checks dates, how (publisher or 2+ outlets), last checked
+- remove copy that just restates press releases; no new pages; keep noindex on the 108 pruned pages
+Log each pass under "ADSENSE PASS <date>" in CONTENT-LOG.md.
+
 ## DEMAND RUN 2026-12-21 (scheduled quality run, evening) - existing pages only
 N157. DONE 21 Dec 'What PC specs do the big 2027 games need?' on /platforms/pc now covers 7 games. Evidence: Wccftech, DSOGaming, KitGuru, TechPowerUp and PC Gamer each run one article per game; none compares them. RE-CHECK WEEKLY: Metro 2039 (4 Feb, specs due), Wo Long 2 (4 Mar), Spyro (2 Apr: GTX 1060 / RTX 2080 on System Requirements Lab + Vandal, official status unclear), Injustice 3 (none found).
 N158. OPEN: /months/june-2027 has had no dedicated pass (2 dated games on the last day of June); do it next with /platforms/switch-2 prices.
