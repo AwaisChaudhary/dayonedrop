@@ -1285,3 +1285,12 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41; no page under the limit in the last audits).
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on 17 pages: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/platforms/pc https://getdayonedrop.com/months/may-2027 https://getdayonedrop.com/rpgs-2027 https://getdayonedrop.com/biggest-games-2027
+
+## 2026-12-22 DATA CHECK (daily, 17:41 UTC; RECOVERY MODE)
+- Checked: last run's left-out list first (Out of Words, Arcane Eats, Virtua Fighter Crossroads); "delayed to 2027" news (Outward 2, Witchbrook, No Rest for the Wicked, Demi, Duskbloods, Corpse Party II, Golf With Your Friends 2, Prison Architect 2 all already tracked); Gematsu 21 Jan 2027 date announcements; Output Lag TGA 2026 release-date list (11 Dec) and GameTechReport calendar (22 Dec), every Jan-Apr 2027 entry cross-checked against the board: all match our dates and platforms. NOT read: Game Informer /2027, GameSpot calendar, rest of the GamesRadar undated list (web budget).
+- Added (2, both page false, board now 236): Talaka 21 Jan 2027, PS5/Xbox/Switch 2/PC (+ PS4, Xbox One, Switch), Potato Kid / Acclaim (Gematsu 8 Dec, GamesBeat 9 Dec, Acclaim press release); Out of Words, early 2027 (delayed from 2026), PS5/Xbox/Switch 2/PC, Kong Orange + WiredFly / Epic Games Publishing (Vice 29 May, Tom's Hardware Italia 31 Oct).
+- No date changes to existing games.
+- Left out: Arcane Eats (still no dated source beyond GamesRadar; Steam says 2027); Virtua Fighter Crossroads (platforms still not confirmed); Shadowstone EA 21 Jan PC (Gematsu only); Resident Evil Fragments 19 Mar (Output Lag only, no platforms); Space Marine 2 Switch 2 / inZOI PS5 / Cronos Lazarus (DLC or ports, windows unclear in source); Medium Rare, Pain(t) (no second source).
+- NEXT RUN, check first: Game Informer /2027; GamesRadar undated list (Sea of Remnants, El Paso Elsewhere 2, Spine, The Lost Wild, Vindictus, Guild Wars 3, Greak 2, Ninjala 2, Pikuniku 2, Tenjutsu, Uncanyon, Yakoh Shinobi Ops); Resident Evil Fragments platforms.
+- Checks: node --check OK; preview + live build (sitemap 41, unchanged); Playwright index, calendar, platforms/ps5, months/january-2027: 0 page errors.
+- IndexNow pending https://getdayonedrop.com/ https://getdayonedrop.com/calendar https://getdayonedrop.com/months/january-2027 https://getdayonedrop.com/months/march-2027

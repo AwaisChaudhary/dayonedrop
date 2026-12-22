@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "games": [
   {
    "slug": "armatus",
@@ -1195,6 +1195,42 @@
    "status": "dated",
    "about": "A first-person survival shooter in a frozen world where your armoured steam train is your moving base. Solo or co-op, starting in Early Access.",
    "sources": "Gematsu (3 Dec 2026), MassivelyOP (4 Dec 2026), PlayDay.one (4 Dec 2026)"
+  },
+  {
+   "slug": "talaka",
+   "title": "Talaka",
+   "date": "2027-01-21",
+   "window": "",
+   "month": 1,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "lastgen": [
+    "PS4",
+    "Xbox One",
+    "Switch"
+   ],
+   "dev": "Potato Kid (published by Acclaim)",
+   "genre": "Roguelite action",
+   "status": "dated",
+   "page": false,
+   "about": "Talaka is a hand-painted roguelite action game rooted in Afro-Brazilian mythology: you play a young warrior trying to restore balance to the myths of the Orishas, out on 21 January 2027.",
+   "facts": [
+    "Out 21 January 2027 on PS5, Xbox Series X|S, Switch 2 and PC (Steam).",
+    "Also coming to PS4, Xbox One and the original Switch on the same day.",
+    "Developed by Potato Kid and published by Acclaim.",
+    "Orisha companions grant blessings that change your weapons and skills between runs."
+   ],
+   "history": [
+    {
+     "when": "Dec 2026",
+     "text": "Release date set for 21 January 2027 on all platforms."
+    }
+   ],
+   "sources": "Gematsu (8 Dec 2026), GamesBeat (9 Dec 2026), Acclaim press release"
   },
   {
    "slug": "ardenfall",
@@ -5283,6 +5319,37 @@
     }
    ],
    "sources": "Chorus Worldwide press release (7 May 2026), ComicBook (9 May 2026), Game*Spark"
+  },
+  {
+   "slug": "out-of-words",
+   "title": "Out of Words",
+   "date": null,
+   "window": "Early 2027",
+   "month": 3,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Kong Orange and WiredFly (published by Epic Games Publishing)",
+   "genre": "Co-op adventure",
+   "status": "delayed",
+   "page": false,
+   "about": "Out of Words (once called Vokabulantis) is a two-player stop-motion co-op adventure in which Kurt and Karla search for their lost voices. It slipped from 2026 to early 2027.",
+   "facts": [
+    "Due in early 2027 on PS5, Xbox Series X|S, Switch 2 and PC (Epic Games Store). No exact day yet.",
+    "Co-op only: two players, local or online, with cross-play.",
+    "Handmade stop-motion look, made by Kong Orange and WiredFly; Epic Games Publishing is the publisher.",
+    "Not announced for PS4, Xbox One or the original Switch."
+   ],
+   "history": [
+    {
+     "when": "May 2026",
+     "text": "Delayed from 2026 to early 2027."
+    }
+   ],
+   "sources": "Vice (29 May 2026), Tom's Hardware Italia (31 Oct 2026)"
   },
   {
    "slug": "toxic-crusaders",
