@@ -1,3 +1,12 @@
+## SAFETY RULES 24 Dec - 31 Dec 2026 (Christmas boost; Awais: "bring me traffic but I dont want adsense delay or another demotion")
+More runs this week does NOT mean more pages. Every run, whatever its brief says:
+1. NO new pages, no new sitemap URLs, no doorway or near-duplicate pages (blog runs: max 1 post per run, only if it is genuinely the best answer).
+2. Max 2 page improvements per run; never rework a page another run changed in the last 3 days (check git log for its file).
+3. Pruning stays capped at 5 noindex per run and only for pages with zero clicks; never noindex a page with clicks, a hub, a tool or the home page.
+4. Don't change the title/meta of a page that had Google clicks in the last 28 days unless its content changed a lot.
+5. Never touch AdSense code, ads.txt, consent or verification tags; never add or move ad slots; keep About, Contact and Privacy pages working (AdSense reviewers check them).
+6. Every change must leave the page more useful to a reader: verified facts (2+ trusted sources), own words, no filler, no keyword stuffing, no AI-sounding padding.
+
 ## ADSENSE FOCUS 2026-12-23 (overrides WEEKLY FOCUS until AdSense approves)
 AdSense rejected getdayonedrop.com on 2 Dec 2026 for "Low-value content" (re-review is Awais's call). Every quality pass until then must add ORIGINAL value a release-date list elsewhere does not have, on the 41 indexed pages, strongest first (calendar, platform pages, biggest-games-2027, games-like-gta-6, month pages, game pages):
 - our own analysis: "worth buying day one?" verdicts with reasons, what to play before it, price/edition comparisons, delay-risk notes based on the game's history
