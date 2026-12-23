@@ -1328,3 +1328,10 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41; every indexable page above the limit except /about, /contact, /privacy, /terms, excluded by rule).
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on months/june-2027, later-2027, index, calendar: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/months/june-2027 https://getdayonedrop.com/later-2027 https://getdayonedrop.com/calendar https://getdayonedrop.com/
+
+## 2026-12-24 AUDIT (daily technical SEO pass, 04:30 PKT)
+- Found (149 files / 41 indexable, sitemap 41 URLs): 0 issues. Checked: seo_audit.py (https:// domain) plus duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in, img alt/width/height, FAQPage JSON-LD vs visible text, BreadcrumbList, robots.txt + sitemap.xml validity, noindex vs sitemap, canonical/og:url = clean URL, hreflang, internal links. Rebuild matched committed source (only date/?v= token churn, reverted).
+- Fixed: nothing needed. No page changed.
+- Remaining / acceptable: calendar.html webcal:// subscribe links point to feeds/*.ics files that exist (audit flags the webcal scheme only); 108 noindexed pages are the recovery prune.
+- Checks: Playwright 390px /calendar: 0 page errors, no overflow.
+- IndexNow pending: none (no page changed).
