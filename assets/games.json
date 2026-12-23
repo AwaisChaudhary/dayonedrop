@@ -6829,16 +6829,27 @@
     "Xbox Series X|S",
     "PC"
    ],
-   "dev": "",
-   "genre": "Action",
+   "dev": "Teyon (published by Nacon)",
+   "genre": "Action RPG",
    "page": false,
-   "facts": [],
-   "history": [],
+   "facts": [
+    "Due in summer 2027 on PS5, Xbox Series X|S and PC (Steam, Microsoft Store); no exact day yet (Gematsu, RPG Site, 26-27 Mar 2026).",
+    "Developed by Teyon and published by Nacon. It is an Xbox Play Anywhere game.",
+    "A first-person, single-player action RPG in a semi-open New York, set in the World of Darkness universe, with a cell of companions.",
+    "No price, pre-orders or Game Pass deal announced yet."
+   ],
+   "history": [
+    {
+     "when": "26 Mar 2026",
+     "text": "Announced at the Xbox Partner Preview for summer 2027."
+    }
+   ],
    "date": null,
-   "window": "Mid 2027",
-   "month": 6,
+   "window": "Summer 2027",
+   "month": 7,
    "status": "window",
-   "about": "Hunter: The Reckoning \u2013 Deathwish is set for Mid 2027."
+   "about": "A first-person, single-player action RPG set in New York in the World of Darkness universe, from Teyon and Nacon, due in summer 2027.",
+   "sources": "Gematsu (26 Mar 2026), RPG Site (27 Mar 2026)"
   },
   {
    "slug": "horizon-steel-frontiers",

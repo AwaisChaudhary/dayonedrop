@@ -1989,6 +1989,15 @@ def _genre_key(g):
             return k
     return "other"
 # ---------------- MONTH PAGES ----------------
+# 23 Dec 2026 recovery/AdSense pass (June 2027): our own delay-risk read per game, built only from each game's history on the tracker.
+MONTH_RISK_LEAD = {6: "<strong>Short answer:</strong> Rustown looks the safest bet, because its exact day has not moved since October 2026. Squadron 42 has a fixed day too, but 30 June is the last day of the quarter Cloud Imperium promised, so any slip pushes it out of the window. Of the games without a day, Chronoscript has already been delayed once, and Horizon Steel Frontiers is the one to watch most closely."}
+MONTH_RISK = {6: [
+    ("rustown", "Likely on time", "Plotrick set 30 June 2027 in October 2026 (Gematsu) and the date has not changed since. Xbox and PC only, so there are fewer versions to finish."),
+    ("squadron-42", "Watch", "Exact day announced by Cloud Imperium on 16 December 2026, and backers played it in October 2026. But it has been in the works since the Star Citizen crowdfunding of 2012, it already slipped out of 2026, and 30 June is the very end of its Q2 window. GamesBeat noted a prediction market giving it only a 52% chance of being out by that day."),
+    ("the-backworld", "Likely in the window", "A demo is already on Steam and the Q2 2027 window was only set in November 2026. With no day yet, it could still land in April or May rather than June."),
+    ("chronoscript-the-endless-end", "Watch", "Already delayed once, from 2026 to early summer 2027, to act on demo feedback, and an Xbox version was added in October 2026. Early summer has no day yet, so June or July are both possible."),
+    ("horizon-steel-frontiers", "Could slip", "NCSOFT promises the first half of 2027, which ends on 30 June, but it has given no day and had hinted at an earlier launch before settling on this window. Online games often run more tests before launch, which can push the date."),
+]}
 # 21 Dec 2026 recovery pass: hand-checked buying notes per month (slug, pre-orders, early extras, good to know) and extra FAQs.
 MONTH_BUY_LEAD = {5: "<strong>Short answer:</strong> there is no rush. No May game sells early access except The Eminence in Shadow on PS5, and the God of War bonuses are items you unlock as you play. For Back 4 Blood 2, sign up for the free closed beta first and decide after it."}
 MONTH_BUY = {5: [
@@ -2001,6 +2010,10 @@ MONTH_BUY = {5: [
 MONTH_FAQ = {5: [
     ("Is there a Back 4 Blood 2 beta?", "Yes. A closed beta is planned for early 2027 on PS5, Xbox Series X|S and PC, for players aged 18 and over. Sign-ups are open, but signing up does not guarantee a place. The full game is out on 27 May 2027."),
     ("Does the God of War Laufey Collector's Box include the game?", "No. The $149.99 box has a light-up statue, a card deck and a mini artbook. The game is sold separately from $69.99."),
+], 6: [
+    ("Will Squadron 42 be delayed again?", "Cloud Imperium has not said so. It set 30 June 2027 on 16 December 2026, with VR support at launch, after moving the game out of 2026. That day is the last of the Q2 window it promised, so we rate it one to watch rather than a sure thing."),
+    ("Can I pre-order Squadron 42?", "Not yet. No price, editions or pre-orders have been announced. You can wishlist it on Steam; it also launches on Cloud Imperium's own RSI platform."),
+    ("Is Hunter: The Reckoning - Deathwish coming out in June 2027?", "Not confirmed. Teyon and Nacon say summer 2027 on PS5, Xbox Series X|S and PC, with no month or day, so we list it with the later-2027 games until a date is set."),
 ]}
 month_urls = []
 for m in month_pages_list():
@@ -2142,6 +2155,12 @@ for m in month_pages_list():
         f'<p>{MONTH_BUY_LEAD[m]}</p><div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Game</th><th {_TH}>Pre-orders</th><th {_TH}>What you get early</th><th {_TH}>Good to know</th></tr></thead><tbody>'
         + "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(nice_date(g))}</span></td><td {_TD}>{e(a)}</td><td {_TD}>{e(b_)}</td><td {_TD}>{e(c)}</td></tr>' for g, a, b_, c in _mwant)
         + '</tbody></table></div><p class="muted" style="margin-bottom:28px">Checked against the PlayStation Store, Nintendo Store, Gematsu, RPG Site, Shacknews, GamesHub, Kotaku and Push Square. "Not found" means we found no pre-order page, not that none exists.</p>') if _mwant else "")
+    _mrisk = [(next((g for g in games if g["slug"] == s_), None), v, w) for s_, v, w in MONTH_RISK.get(m, [])]
+    _mrisk = [r_ for r_ in _mrisk if r_[0]]
+    _mrisk_html = ((f'<div class="sec-head" id="delay-risk"><h2>Will the {mname} 2027 games keep their dates?</h2><span class="muted">our read</span></div>'
+        f'<p>{MONTH_RISK_LEAD[m]}</p><div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Game</th><th {_TH}>Our verdict</th><th {_TH}>Why</th></tr></thead><tbody>'
+        + "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(nice_date(g))}</span></td><td {_TD}><strong>{e(v)}</strong></td><td {_TD}>{e(w)}</td></tr>' for g, v, w in _mrisk)
+        + f'</tbody></table></div><p class="muted" style="margin-bottom:28px">How we judge it: an exact day is safer than a window, a demo or hands-on is safer than none, and a past delay raises the risk. This is DayOneDrop\'s own reading of each game\'s history, not a publisher statement. Every move is logged on the <a href="{href("delayed-games-2027.html", 1)}">2027 delay tracker</a>.</p>') if _mrisk else "")
     _mlgs = [g for g in games if g.get("lastgen")]
     _lgn = lambda x: ", ".join("Switch 1" if y == "Switch" else y for y in x["lastgen"])
     _mlg = (f'<div class="sec-head"><h2>Which {mname} 2027 games are also on PS4, Xbox One or Switch 1?</h2><span class="muted">{len(_mlgs)}</span></div>'
@@ -2180,7 +2199,7 @@ for m in month_pages_list():
             f'<p class="lead">Every video game launching in {mname} 2027 on PS5, Xbox Series X|S, PC and Switch 2, in date order. '
             f'Each date is checked against the publisher or two trusted outlets, and we mark delays as they happen.</p>'
             f'<p class="muted" style="margin:0">Last checked {e(UPDATED)} · Games per console: {platline}</p></div></header>'
-            f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_mq)}</span></div></div>{_motool}{blocks}{_mlate_html}{_mbig_html}{_mprice}{_mwant_html}{_mspring_html}{_msw_html}{_mwk}{_mcmp_html}{_mgen_html}{_mday_html}{_mchg_html}{_mextra}'
+            f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_mq)}</span></div></div>{_motool}{blocks}{_mlate_html}{_mbig_html}{_mprice}{_mwant_html}{_mrisk_html}{_mspring_html}{_msw_html}{_mwk}{_mcmp_html}{_mgen_html}{_mday_html}{_mchg_html}{_mextra}'
             f'<div class="sec-head"><h2>How many {mname} 2027 games are on each console?</h2></div><div class="out" style="margin-bottom:28px">{_mpl}</div>'
             f'{_mexcl}{_mlg}'
             f'<p class="muted">See which weeks clash in the <a href="{href("release-clashes-2027.html", 1)}">2027 release clash finder</a>. Add any date to your calendar from the <a href="{href("calendar.html", 1)}">2027 calendar</a>, or star games on the <a href="{href("index.html", 1)}#board">departures board</a>.</p>'
@@ -2284,10 +2303,28 @@ _l_cons = ('<div class="sec-head"><h2>How many later-2027 games are on each cons
 _l_ports_html = (('<div class="sec-head"><h2>Which games reach another console later in 2027?</h2></div><p>These games launch earlier on one platform and arrive on another in this part of the year.</p><div class="out" style="margin-bottom:28px">'
                   + "".join(f'<div class="row"><span><strong>{e(g["title"])}</strong> on {e(p)}<br><span class="muted">First launch: {e(nice_date(g))} on {e(", ".join(x for x in g["platforms"] if x != p))}</span></span><b>{_lnice(pd)}</b></div>' for pd, p, g in _l_ports)
                   + '</div>') if _l_ports else "")
-_l_del_html = (('<div class="sec-head"><h2>Which later-2027 games have already been delayed?</h2></div>'
-                f'<p>{len(_l_del_loose)} games on this page have slipped at least once and still have no exact day. They are worth watching most closely, because a game without a day can still move again. '
-                f'Full details are on the <a href="{href("delayed-games-2027.html", 0)}">2027 delay tracker</a>.</p><div class="out" style="margin-bottom:28px">'
-                + "".join(_lrow(g) for g in _l_del_loose) + '</div>') if _l_del_loose else "")
+# 23 Dec 2026 recovery/AdSense pass: our own 2028-slip risk tiers, computed from each game's window and delay history (replaces the plain delayed list)
+_TC0 = 'style="padding:6px;border-top:1px solid var(--rule);vertical-align:top"'
+_l_last_h = lambda g: next((h.get("text", "") for h in reversed(g.get("history") or []) if any(k in h.get("text", "").lower() for k in ("delay", "moved", "2027 window", "missing"))), (g.get("history") or [{}])[-1].get("text", ""))
+_l_risk = [
+    ("Highest", "Only \"2027\", and already delayed at least once", [g for g in _late if not g["date"] and g in _l_tba and g["status"] == "delayed"]),
+    ("High", "Only \"2027\", no delay yet", [g for g in _late if not g["date"] and g in _l_tba and g["status"] != "delayed"]),
+    ("Watch", "Has a season or month, but already delayed once", [g for g in _l_win if g["status"] == "delayed"]),
+    ("Lower", "Exact day, or a season or month with no delay so far", [g for g in _late if g["date"] or (g in _l_win and g["status"] != "delayed")]),
+]
+_l_risk_top = _l_risk[0][2]
+_l_del_html = ('<div class="sec-head" id="slip-risk"><h2>Which later-2027 games are most likely to slip into 2028?</h2><span class="muted">our read</span></div>'
+    f'<p><strong>Short answer:</strong> the {len(_l_risk_top)} games below that have no month <em>and</em> have already been delayed once are the likeliest to move into 2028. '
+    f'A game with only "2027" has no public deadline inside the year, and a studio that has slipped before has shown its plans can change. '
+    f'Games with an exact day or a named season are steadier, and some publishers go further: Square Enix\'s directors said in August 2026 that Kingdom Hearts IV will not leave 2027.</p>'
+    '<div style="overflow-x:auto;margin-bottom:16px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Risk</th><th style="text-align:left;padding:6px">Rule</th><th style="text-align:left;padding:6px">Games</th></tr></thead><tbody>'
+    + "".join(f'<tr><td {_TC0}><strong>{t}</strong></td><td {_TC0}>{e(r)}</td><td {_TC0} class="mono">{len(gs)}</td></tr>' for t, r, gs in _l_risk)
+    + '</tbody></table></div>'
+    + ((f'<h3 style="margin:0 0 8px">Highest risk: no month and already delayed ({len(_l_risk_top)})</h3><div style="overflow-x:auto;margin-bottom:16px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">What moved</th><th style="text-align:left;padding:6px">Consoles</th></tr></thead><tbody>'
+        + "".join(f'<tr><td {_TC0}><strong>{(chr(60) + "a href=" + chr(34) + href("games/" + g["slug"] + ".html", 0) + chr(34) + ">" + e(g["title"]) + chr(60) + "/a>") if g["page"] else e(g["title"])}</strong></td><td {_TC0}>{e(_l_last_h(g) or "Moved into 2027")}</td><td {_TC0}>{e(", ".join(g["platforms"]))}</td></tr>' for g in sorted(_l_risk_top, key=lambda g: (not g["page"], g["title"])))
+        + '</tbody></table></div>') if _l_risk_top else "")
+    + ((f'<p><strong>Watch:</strong> ' + ", ".join(f'{e(g["title"])} ({e(g["window"])})' for g in _l_risk[2][2]) + '. They have a season or month, but have moved before.</p>') if _l_risk[2][2] else "")
+    + f'<p class="muted" style="margin-bottom:28px">How we judge it: DayOneDrop\'s own reading, built only from each game\'s release window and its delay history on our tracker, not from publisher statements or rumours. A game moves down a tier the day it gets a month or an exact date. Every move is logged on the <a href="{href("delayed-games-2027.html", 0)}">2027 delay tracker</a>.</p>')
 _TC = 'style="padding:6px;border-top:1px solid var(--rule);vertical-align:top"'
 _l_tga_html = (('<div class="sec-head"><h2>What did The Game Awards 2026 change for later-2027 games?</h2><span class="muted">' + str(len(_l_tga_g)) + '</span></div>'
                 f'<p>The show on 10 December 2026 was the last big showcase of the year. For the second half of 2027 it mostly added new games and narrowed windows; '
@@ -2326,6 +2363,7 @@ _lfaq = [
     ("What did The Game Awards 2026 announce for late 2027?", (_ljoin([f"{g['title']} ({nice_date(g)})" for g, h in sorted(_l_tga_g, key=lambda x: (x[0]['month'], x[0]['title']))]) + ". " + ("None of them got an exact day." if not any(g["date"] for g, h in _l_tga_g) else "")) if _l_tga_g else "Nothing for the second half of 2027."),
     ("Which 2027 games have no release date yet?", (f"{len(_l_tba)} games are confirmed for 2027 with no month, including " + ", ".join(g["title"] for g in _l_tba[:8]) + ". The full list is above.") if _l_tba else "Every tracked game has at least a window."),
     ("Which later-2027 games have already been delayed?", (f"{len(_l_del_loose)}: " + ", ".join(g["title"] for g in _l_del_loose) + ".") if _l_del_loose else "None of the undated later-2027 games we track have been delayed so far."),
+    ("Which later-2027 games could slip into 2028?", (f"By our reading, the {len(_l_risk_top)} games with no month that have already been delayed once: " + ", ".join(g["title"] for g in _l_risk_top) + f". Another {len(_l_risk[1][2])} have only \"2027\" and no delay yet. Games with an exact day or a season are steadier.") if _l_risk_top else "None of the later-2027 games combine a year-only window with a past delay right now."),
     ("When is Kingdom Hearts 4 coming out?", "Square Enix says late 2027 on PS5, Xbox Series X|S, PC and Switch 2, with no exact day yet. Its directors said in August 2026 that it will not slip out of 2027."),
     ("When will later 2027 dates be announced?", "The Game Awards on 10 December 2026 has passed without exact days for the second half of 2027. The next chances are an Xbox Developer Direct (usually late January, not announced yet), Nintendo Directs and State of Play streams, then Summer Game Fest and the Xbox Games Showcase in June and gamescom in August."),
 ]
