@@ -1309,3 +1309,12 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - Fixed: nothing needed. No page changed.
 - Remaining / acceptable: calendar.html webcal:// subscribe links point to feeds/*.ics files that exist (audit flags the webcal scheme only).
 - IndexNow pending: none (no page changed).
+
+## 2026-12-23 DATA CHECK (daily, 17:41 UTC; RECOVERY MODE)
+- Checked: last run's left-out list first (Resident Evil Fragments is an animated anthology, not a game: dropped; Sea of Remnants from the GamesRadar undated list); "delayed to 2027" news (Duskbloods, Fable, Lords of the Fallen II, Blighted already tracked; Skyblivion is a fan mod); Gaming Route daily news 21 and 22 Dec (Ever After Again Switch 2, Detectorist Guild, Hyrule Warriors DE, Curse of the Crimson Stag all match the board); Calame (still February 2027, no day). NOT read: Game Informer /2027, GameSpot calendar, rest of the GamesRadar undated list (web budget).
+- Added (2, both page false, board now 238): Sea of Remnants, early 2027, PS5/Xbox/PC (+ iOS/Android), free-to-play, Joker Studio / NetEase (Gematsu 25 Aug publisher announcement, Worthplaying preview 11 Dec); God Save Birmingham, Steam Early Access March 2027, PC, Ocean Drive Studio, now published by Devolver Digital (Gematsu 21 Dec, Worthplaying 21 Dec, dlcompare 7 Dec).
+- No date changes to existing games.
+- Left out: Curse of the Crimson Stag Switch 2 (Gematsu lists it at launch on 18 Jan; KeenGamer says Switch with a free Switch 2 upgrade later: sources disagree, kept PS5/Xbox/PC); The Detectorist Guild original Switch version (not a tracked platform); Naruto: Ninja Duel (mobile only); Witch the Showdown (2027, no window); Full Belly Breakout (2027 PC, Gematsu only); Professor Layton and the New World of Steam (year not stated in the Gematsu page read).
+- NEXT RUN, check first: Curse of the Crimson Stag Switch 2 timing; Game Informer /2027; GamesRadar undated list (El Paso Elsewhere 2, Spine, The Lost Wild, Vindictus, Guild Wars 3, Greak 2, Ninjala 2, Pikuniku 2, Tenjutsu, Uncanyon, Yakoh Shinobi Ops); God Save Birmingham exact day.
+- Checks: node --check OK; preview + live build (sitemap 41, unchanged); Playwright index, calendar, platforms/ps5, months/march-2027: 0 page errors.
+- IndexNow pending https://getdayonedrop.com/ https://getdayonedrop.com/calendar https://getdayonedrop.com/months/march-2027 https://getdayonedrop.com/platforms/pc

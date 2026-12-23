@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "games": [
   {
    "slug": "armatus",
@@ -5078,6 +5078,33 @@
    "about": "No Rest for the Wicked's full 1.0 release, including the PS5 version, is set for March 2027."
   },
   {
+   "slug": "god-save-birmingham",
+   "title": "God Save Birmingham",
+   "date": null,
+   "window": "March 2027",
+   "month": 3,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Ocean Drive Studio (published by Devolver Digital)",
+   "genre": "Survival",
+   "status": "window",
+   "page": false,
+   "about": "A physics-driven zombie survival game set in medieval Birmingham in 1359, where you play the last person left alive in town. It enters Steam Early Access in March 2027.",
+   "facts": [
+    "Early Access on PC (Steam) in March 2027; no exact day yet.",
+    "Devolver Digital picked up publishing in December 2026; Kakao Games was the earlier publisher.",
+    "No console versions announced."
+   ],
+   "history": [
+    {
+     "when": "Dec 2026",
+     "text": "Early Access window set for March 2027; Devolver Digital named publisher."
+    }
+   ],
+   "sources": "Gematsu (21 Dec 2026), Worthplaying (21 Dec 2026), dlcompare (7 Dec 2026)"
+  },
+  {
    "slug": "becrowned",
    "title": "BECROWNED",
    "platforms": [
@@ -5350,6 +5377,36 @@
     }
    ],
    "sources": "Vice (29 May 2026), Tom's Hardware Italia (31 Oct 2026)"
+  },
+  {
+   "slug": "sea-of-remnants",
+   "title": "Sea of Remnants",
+   "date": null,
+   "window": "Early 2027",
+   "month": 3,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Joker Studio (published by NetEase Games)",
+   "genre": "RPG",
+   "status": "window",
+   "page": false,
+   "about": "A free-to-play turn-based ocean RPG: an amnesiac puppet sailor crosses a sea of strange islands to win back lost people and memories, with each voyage played as a roguelike run.",
+   "facts": [
+    "Due in early 2027 on PS5, Xbox Series X|S and PC (Steam, Epic Games Store, Microsoft Store); no exact day yet.",
+    "Also coming to iOS and Android.",
+    "Free-to-play.",
+    "The Xbox Series version was announced in August 2026, alongside the early 2027 window."
+   ],
+   "history": [
+    {
+     "when": "Aug 2026",
+     "text": "Release window set for early 2027; Xbox Series version announced."
+    }
+   ],
+   "sources": "Gematsu (25 Aug 2026), Worthplaying preview (11 Dec 2026), ComicBook (25 Jul 2026)"
   },
   {
    "slug": "toxic-crusaders",
