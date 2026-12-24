@@ -4421,13 +4421,51 @@ _gp_news_html = (f'<div class="sec-head" style="margin-top:28px"><h2>What change
         ("11 Dec", "Spyro: A Realm Beyond listed for 2 April 2027 on Game Pass lists, day one on Ultimate and PC Game Pass", "Spyro now shows as Game Pass day one"),
         ("17 Dec", f'<a href="{href("games/witchbrook.html", 0)}">Witchbrook</a> and Tropico 7 (both 28 Jan) and Frostrail (21 Jan, PC only) checked against two or more sources each', "All three join this list as day-one games, so January 2027 has five"),
         ("17 Dec", f'<a href="{href("games/persona-4-revival.html", 0)}">Persona 4 Revival</a> (18 Feb) checked again: day one on Ultimate and PC Game Pass (Xbox Store, Prima Games, Beebom)', "It now shows as Game Pass day one"),
+        ("22-24 Dec", "Pure Xbox, TrueAchievements, Gamerpapers and Screen Rant round up six games confirmed for Game Pass in January 2027; Xbox's own January wave post is still to come", "Our January list below matches theirs; Nubby's Number Factory (14 Jan) is the one game it adds, as a console launch"),
+        ("24 Dec", "Xbox Developer Direct 2027 still not announced; Pure Xbox and New Game Network both expect mid to late January", "Watch for Fable (23 Feb, day one) and new Game Pass dates there"),
     ])
     + '</tbody></table></div>'
     '<p class="muted" style="margin-top:8px">Sources: Pure Xbox (4 Dec 2026), GamesRadar and GodisaGeek (10 Dec 2026), Digital Citizen (Xbox Games Showcase, June 2026) and gg.deals (11 Dec 2026); Gematsu, VGChartz, Chucklefish, PlayDay.one and Xboxygen for the 17 December additions. Neowin calls the 1 December list the final Game Pass wave of 2026, so the next list should cover January.</p>')
+# --- 24 Dec 2026 evening quality pass (ADSENSE PASS): January 2027 wave + our own "is Ultimate worth it" maths ---
+# January list: Screen Rant (24 Dec 2026, citing TrueAchievements) + Gamerpapers (22 Dec 2026, citing Pure Xbox); both list the same 6 games and dates.
+# Nubby's Number Factory (14 Jan, console launch of a game already on PC; Ultimate, Premium, PC Game Pass per Screen Rant) is not on our 2027 board, so it is a text row only.
+GP_JAN_EXTRA = [("2027-01-14", "Nubby's Number Factory", "Ultimate, Premium and PC Game Pass", "Console launch of a roguelike already on PC; not a new 2027 game, so it is not on our board")]
+_gp_jan = [g for g in _gp_dated if g["month"] == 1 and g["slug"] in GP_DAY_ONE]
+_gp_jan_rows = sorted([(g["date"], _gname(g), ("PC Game Pass only" if g["platforms"] == ["PC"] else "Ultimate and PC Game Pass"), e(g.get("about") or "")) for g in _gp_jan]
+                      + [(d, e(t), tr, e(w)) for d, t, tr, w in GP_JAN_EXTRA])
+_gp_jan_html = (f'<div class="sec-head" style="margin-top:28px"><h2>Which games join Game Pass in January 2027?</h2><span class="muted">{len(_gp_jan_rows)}</span></div>'
+                f'<p>{len(_gp_jan_rows)} are confirmed so far, all on launch day. Xbox has not posted its official January wave yet (as of 24 December); it usually names the first half of the month in its first week, so expect more older games to be added then.</p>'
+                '<div style="overflow-x:auto"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Date</th><th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">Plans</th><th style="text-align:left;padding:6px">What it is</th></tr></thead><tbody>'
+                + "".join(f'<tr><td {_GPC} class="mono">{int(d[8:])}&nbsp;Jan</td><td {_GPC}><strong>{n}</strong></td><td {_GPC}>{e(tr)}</td><td {_GPC}>{w}</td></tr>' for d, n, tr, w in _gp_jan_rows)
+                + '</tbody></table></div>'
+                '<p class="muted" style="margin-top:8px">Sources: Screen Rant (24 Dec 2026, from TrueAchievements) and Gamerpapers (22 Dec 2026, from Pure Xbox), which list the same six games and dates; tiers for our tracked games were checked earlier against Xbox Wire, Gematsu and the publishers. Stranger Than Heaven is 15 January on Xbox; its Steam page shows 14 January.</p>')
+# Our own value check: standard US price of each dated day-one game (PRICES) vs months of Ultimate / PC Game Pass from January.
+_gp_val = [(g, _price_first(PRICES[g["slug"]][0])) for g in _gp_dated if g["slug"] in GP_DAY_ONE and g["slug"] in PRICES and g["platforms"] != ["PC"]]
+_gp_val = [(g, v) for g, v in _gp_val if v]
+_GP_ULT, _GP_PC = 22.99, 13.99
+_gp_val_rows, _run = [], 0.0
+for _m in sorted({g["month"] for g, _ in _gp_val}):
+    _gs = [(g, v) for g, v in _gp_val if g["month"] == _m]
+    _run += sum(v for _, v in _gs)
+    _gp_val_rows.append((_m, _gs, _run, _GP_ULT * _m, _GP_PC * _m))
+_gp_val_html = ""
+if _gp_val_rows:
+    _last = _gp_val_rows[-1]
+    _be = next((r for r in _gp_val_rows if r[2] >= r[3]), None)
+    _gp_val_html = (f'<div class="sec-head" style="margin-top:28px"><h2>Is Game Pass Ultimate worth it for the first months of 2027?</h2></div>'
+        f'<p>For the big day-one games, yes, if you would buy at least two of them. We added up the standard US price of every dated 2027 game that is confirmed for Game Pass on launch day and has a price, and compared it with paying for Game Pass from January. '
+        f'By the end of {MONTHS[_last[0] - 1]}, buying those {sum(len(r[1]) for r in _gp_val_rows)} games would cost <strong>${_last[2]:,.2f}</strong>; Ultimate for the same {_last[0]} months costs <strong>${_last[3]:,.2f}</strong> and PC Game Pass ${_last[4]:,.2f}.'
+        + (f' Ultimate already costs less than buying them by the end of {MONTHS[_be[0] - 1]}.' if _be else '') + '</p>'
+        '<div style="overflow-x:auto"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">By the end of</th><th style="text-align:left;padding:6px">Day-one games added (standard price)</th><th style="text-align:left;padding:6px">Buying them, running total</th><th style="text-align:left;padding:6px">Ultimate from Jan</th><th style="text-align:left;padding:6px">PC Game Pass from Jan</th></tr></thead><tbody>'
+        + "".join(f'<tr><td {_GPC}>{e(MONTHS[m - 1])} 2027</td><td {_GPC}>{e(", ".join(g["title"] + " $" + format(v, ".2f") for g, v in gs))}</td><td {_GPC} class="mono">${run:,.2f}</td><td {_GPC} class="mono">${u:,.2f}</td><td {_GPC} class="mono">${pc:,.2f}</td></tr>' for m, gs, run, u, pc in _gp_val_rows)
+        + '</tbody></table></div>'
+        '<p class="muted" style="margin-top:8px">How we work it out: standard-edition US prices from our <a href="' + href("biggest-games-2027.html", 0) + '">2027 price checks</a>, Game Pass at the April 2026 prices above, no sales or regional pricing. Frostrail (PC Game Pass only, no price found) and games without a price are left out. '
+        'What the sum does not show: Game Pass games can leave the service, Deluxe-edition extras and early access are not included, and on PS5 you have to buy every one of these games. If you only want one big game, buying it once is cheaper than four or more months of Ultimate.</p>')
 _gp_quick = (f"{_gp_total} games are announced for Xbox Game Pass in 2027 so far. The first ones are "
              + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _gp_dated[:2]) + (f" and {_gp_dated[2]['title']} ({nice_date(_gp_dated[2])})" if len(_gp_dated) > 2 else "")
              + ". " + _and_list([g["title"] for g in _gp if g["slug"] in GP_DAY_ONE]) + " are confirmed for Game Pass on launch day."
-             + (f" The next Game Pass launch is {_gp_n['title']} on {nice_date(_gp_n)}." if _gp_n else ""))
+             + (f" The next Game Pass launch is {_gp_n['title']} on {nice_date(_gp_n)}." if _gp_n else "")
+             + (f" Buying the priced day-one games out by {MONTHS[_gp_val_rows[-1][0] - 1]} would cost ${_gp_val_rows[-1][2]:,.2f}, against ${_gp_val_rows[-1][3]:,.2f} for Ultimate over the same months." if _gp_val_rows else ""))
 gp_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Xbox Game Pass</span>'
            f'<h1>Every 2027 game coming to<br><span class="amber">Xbox Game Pass.</span></h1>'
            f'<p class="lead">Fable, Persona 4 Revival, Wo Long 2 and more are heading to Game Pass in 2027. Here is every confirmed game, when it arrives, '
@@ -4454,7 +4492,7 @@ gp_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Xbox Ga
            f'<p>These tracked 2027 games are coming to Xbox or PC but are not announced for Game Pass, so plan to buy them: '
            f'{e(", ".join(g["title"] for g in _xb_buy[:14]))}{" and more" if len(_xb_buy) > 14 else ""}. Publishers can add games to Game Pass later.</p>'
            f'<p class="muted">Which Game Pass plan gets new games on launch day can change, so check Xbox\'s own Game Pass page before you subscribe.</p>'
-           + _gp_news_html + _gp_plans_html + _gp_extra + _gp_dec_html +
+           + _gp_news_html + _gp_jan_html + _gp_plans_html + _gp_val_html + _gp_extra + _gp_dec_html +
            f'<div class="sec-head" style="margin-top:28px"><h2>Related pages and tools</h2></div><ul>'
            f'<li><a href="{href("new-games-this-week.html", 0)}">New games this week</a>, week by week, with an Xbox filter</li>'
            f'<li><a href="{href("platforms/xbox-series.html", 0)}">Every Xbox Series X|S game coming in 2027</a></li>'
@@ -4473,7 +4511,9 @@ gp_faq = [
     ("What games are coming to Game Pass in December 2026?", f"{len(GP_DEC26)} in the first wave, including The Outer Worlds 2 on Premium (2 Dec), The Precinct (8 Dec), Schedule I (10 Dec) and Doki Doki Literature Club Plus! (15 Dec)."),
     ("Is Spyro: A Realm Beyond on Game Pass day one?", "Yes. Spyro: A Realm Beyond launches on 2 April 2027 and is on Game Pass Ultimate and PC Game Pass from launch day. It is also coming to PS5 and Switch 2, where you buy it."),
     ("Is the Knights of the Old Republic Remake on Game Pass?", "Not confirmed. An early Xbox Store listing on 10 December 2026 showed a Game Pass tag, but the page was pulled the same day. We add it to this list once Xbox or the publisher confirms it."),
-    ("Which games join Game Pass in January 2027?", (lambda xs: f"{len(xs)} tracked games so far, all on launch day: " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in xs) + ". Frostrail is on PC Game Pass only.")([g for g in _gp_dated if g["month"] == 1])),
+    ("Which games join Game Pass in January 2027?", (lambda xs: f"{len(xs)} tracked games so far, all on launch day: " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in xs) + ". Frostrail is on PC Game Pass only, and the console version of Nubby's Number Factory also joins on 14 January.")([g for g in _gp_dated if g["month"] == 1])),
+    ("Is Game Pass Ultimate worth it in early 2027?", (f"If you want two or more of the big day-one games, yes. Buying the {sum(len(r[1]) for r in _gp_val_rows)} priced day-one games out by the end of {MONTHS[_gp_val_rows[-1][0] - 1]} costs ${_gp_val_rows[-1][2]:,.2f} at standard US prices; Ultimate from January to then costs ${_gp_val_rows[-1][3]:,.2f}. For a single game, buying it is cheaper." if _gp_val_rows else "It depends on how many day-one games you want.")),
+    ("Is Nubby's Number Factory on Game Pass?", "Yes. Its console version joins Game Pass Ultimate, Premium and PC Game Pass on 14 January 2027, according to Screen Rant and Gamerpapers."),
     ("Are Grave Seasons, Erosion and Holstin on Game Pass?", "Yes. All three are Game Pass titles: Grave Seasons on 9 March 2027, Erosion on 2 April 2027 and Holstin in summer 2027."),
     ("Are Game Pass games also on PS5?", f"Many are. {', '.join(g['title'] for g in _gp_ps5)} are also coming to PS5, where you buy them."),
 ]

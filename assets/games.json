@@ -693,7 +693,7 @@
     "It launches the same day on PS5, Xbox Series X|S and PC (Steam and Epic Games Store). The console versions are new; Early Access was PC only.",
     "Grimlore Games, the studio behind SpellForce 3, is making it. THQ Nordic is publishing it.",
     "Early Access on PC started on 1 August 2025, about a year and a half before the full launch.",
-    "Price: $49.99 / \u20ac49.99 on PC, $59.99 / \u20ac59.99 on PS5 and Xbox Series X|S.",
+    "Price: $49.99 / €49.99 on PC, $59.99 / €59.99 on PS5 and Xbox Series X|S.",
     "Version 1.0 adds new content on top of Early Access, but THQ Nordic has not listed exactly what yet. More lands and features are promised after launch.",
     "You build a hybrid class by combining two masteries, and set the challenge with Rituals.",
     "A pre-order with bonuses has been teased but not detailed yet."
@@ -722,7 +722,7 @@
     ],
     [
      "How much does Titan Quest 2 cost?",
-     "$49.99 / \u20ac49.99 on PC and $59.99 / \u20ac59.99 on PS5 and Xbox Series X|S."
+     "$49.99 / €49.99 on PC and $59.99 / €59.99 on PS5 and Xbox Series X|S."
     ],
     [
      "Is Titan Quest 2 still in Early Access?",
@@ -1084,7 +1084,7 @@
   },
   {
    "slug": "broken-sword-the-smoking-mirror-reforged",
-   "title": "Broken Sword: The Smoking Mirror \u2013 Reforged",
+   "title": "Broken Sword: The Smoking Mirror – Reforged",
    "date": "2027-01-21",
    "window": "21 January 2027",
    "month": 1,
@@ -1270,15 +1270,15 @@
    "facts": [
     "Standard and Deluxe editions launch on PS5 on 26 January 2027.",
     "Premium Edition (or Premium Upgrade) owners get early access from 21 January 2027, five days earlier.",
-    "PS5 prices in the US: Standard $69.99, Deluxe $99.99, Premium $119.99. In Europe: \u20ac69.99, \u20ac99.99 and \u20ac119.99.",
+    "PS5 prices in the US: Standard $69.99, Deluxe $99.99, Premium $119.99. In Europe: €69.99, €99.99 and €119.99.",
     "It is set in Japan and is the same game that came out on Xbox Series X|S and PC on 19 May 2026, with all 550+ cars, including those added after launch.",
     "The PS5 version is made by Panic Button with Playground Games and Turn 10 Studios.",
     "Cross-play and cross-save with the Xbox and Steam versions, so you can keep your progress if you switch. Player-made content (EventLab races, liveries, tuning setups, prefabs, garages and estates) is shared across platforms too.",
     "A disc version is sold at retailers on launch day, unlike Forza Horizon 5's digital-only PS5 launch.",
     "Two modes on a base PS5: 4K Quality at 30fps and a 60fps Performance mode. Playground has not said what the PS5 Pro adds.",
-    "The first paid expansion launches on 21 January 2027 on every platform at the same time. It is not free: it comes with the Premium Edition or can be bought separately.",
+    "The first paid expansion, Racers Paradise, launches on 21 January 2027 on every platform, PS5 included. It adds Okinawa, the biggest map of any Forza Horizon expansion, and 10 new cars. It comes with the Premium Edition, the Premium Upgrade or the Expansions Bundle, or can be bought on its own (price not announced).",
     "Pre-ordering any edition adds a pre-tuned Ferrari J50 to your garage after the prologue.",
-    "A free content update for all players arrives around the PS5 launch; details are due closer to release."
+    "A free update for every player arrives on 21 January 2027: customizable underglow lighting (a first for the series), 14 new color-shift and foil paints, new music on Anjuna Radio, new facial hair and makeup, and HDR improvements."
    ],
    "history": [
     {
@@ -1296,23 +1296,53 @@
    "status": "delayed",
    "about": "The PS5 version of the open-world racing game set in Japan, already out on Xbox and PC.",
    "seo_title": "Forza Horizon 6 PS5 Release Date: 26 Jan 2027, Early Access",
-   "qa_note": "Premium Edition owners can start five days early, on 21 January 2027. PS5 prices start at $69.99 (Standard), and the PS5 version has cross-play and cross-save with Xbox and Steam, plus a disc version.",
+   "qa_note": "Premium Edition owners can start five days early, on 21 January 2027, the same day the Racers Paradise expansion (Okinawa) arrives. PS5 prices start at $69.99, and the PS5 version has cross-play and cross-save with Xbox and Steam, plus a disc version.",
    "sections": [
+    {
+     "h": "Should you buy Forza Horizon 6 on PS5 on day one?",
+     "p": "Our verdict: yes for most PS5 racing fans, with the Standard Edition. This is not a gamble on an unfinished game: it has been out on Xbox and PC since May 2026, was nominated at The Game Awards 2026, and the PS5 version starts with every car added since launch. The PS5 date has already moved once (from 2026 to January), but with about a month to go, pre-orders open and a disc version announced, a second delay looks unlikely. Here is how we would decide.",
+     "rows": [
+      [
+       "You play racing games and only own a PS5",
+       "Buy day one; Standard ($69.99) has the full map, cars and modes"
+      ],
+      [
+       "You want the Okinawa expansion straight away",
+       "Premium ($119.99): it adds Racers Paradise and early access from 21 Jan, plus Expansion 2 later"
+      ],
+      [
+       "You already play it on Xbox or PC",
+       "No need: cross-save means your progress is already there, and the new expansion and free update arrive on your version the same day"
+      ],
+      [
+       "You want to know how it runs on PS5 Pro",
+       "Wait for reviews; Playground has not said what the Pro adds"
+      ],
+      [
+       "You are on a slow or capped connection",
+       "Check your space and data first: the Xbox version needed about 135 GB"
+      ],
+      [
+       "You are still enjoying Forza Horizon 5 on PS5",
+       "No rush: FH6 is a new map (Japan), not an upgrade to your FH5 save"
+      ]
+     ]
+    },
     {
      "h": "How much is Forza Horizon 6 on PS5, and what is in each edition?",
      "p": "US and euro prices as reported when PS5 pre-orders opened on 8 October 2026; check the PlayStation Store for your region. Only the Premium Edition (or the Premium Upgrade) gets early access.",
      "rows": [
       [
-       "Standard Edition ($69.99 / \u20ac69.99)",
+       "Standard Edition ($69.99 / €69.99)",
        "The full game, 26 January 2027"
       ],
       [
-       "Deluxe Edition ($99.99 / \u20ac99.99)",
+       "Deluxe Edition ($99.99 / €99.99)",
        "Full game, Welcome Pack and Car Pass, 26 January 2027"
       ],
       [
-       "Premium Edition ($119.99 / \u20ac119.99)",
-       "Full game, VIP Membership, Welcome Pack, Car Pass, Time Attack Car Pack, Italian Passion Car Pack, Expansion 1 and Expansion 2 (later date). Play from 21 January 2027"
+       "Premium Edition ($119.99 / €119.99)",
+       "Full game, VIP Membership, Welcome Pack, Car Pass, Time Attack Car Pack, Italian Passion Car Pack, Expansion 1 (Racers Paradise) and Expansion 2 (later date). Play from 21 January 2027"
       ],
       [
        "Premium Upgrade",
@@ -1334,7 +1364,7 @@
       ],
       [
        "Expansion 1",
-       "Included; launches 21 Jan 2027 on every platform"
+       "Racers Paradise (Okinawa), included; launches 21 Jan 2027 on every platform"
       ],
       [
        "Expansion 2",
@@ -1393,6 +1423,62 @@
      ]
     },
     {
+     "h": "What is in the Racers Paradise expansion?",
+     "p": "Racers Paradise is the first of two paid expansions. It launches on 21 January 2027, the same day PS5 Premium early access starts, so Premium owners on PS5 can play it from their first day.",
+     "rows": [
+      [
+       "Map",
+       "Okinawa: Reef Coast, Tropical Forest, Farmlands and the city of Naha; Playground calls it its largest expansion map yet"
+      ],
+      [
+       "Cars",
+       "10 new cars, including the 1988 Nissan 200SX Safari Rally car and the 2024 Ferrari SF90 XX Stradale"
+      ],
+      [
+       "Island Boss",
+       "Tae-jun Kinjo, played by Sung Kang (Han in the Fast and Furious films), who also narrates new 1v1 Challenge Races"
+      ],
+      [
+       "New event type",
+       "Knockout Races: the last three players are knocked out at regular intervals"
+      ],
+      [
+       "Other activities",
+       "Four Racing Scenes, 3 Time Attack circuits, a Drift Attack circuit, a Drag Meet, 2 Car Meets, 8 photo challenges and a new Horizon Story"
+      ],
+      [
+       "How to get it",
+       "Premium Edition, Premium Upgrade or Expansions Bundle; also sold on its own from 21 Jan (price not announced). The Game Pass base game does not include it"
+      ]
+     ]
+    },
+    {
+     "h": "What does the free 21 January update add for everyone?",
+     "p": "You do not need the expansion for these. They arrive for every player on 21 January, the day PS5 early access starts.",
+     "rows": [
+      [
+       "Underglow",
+       "Customizable underglow lighting, a first for Forza Horizon"
+      ],
+      [
+       "Paints",
+       "14 new advanced paints, including color-shift and foil"
+      ],
+      [
+       "Music",
+       "New tracks on Anjuna Radio"
+      ],
+      [
+       "Characters",
+       "New facial hair and makeup options"
+      ],
+      [
+       "Display",
+       "HDR presentation improvements (and ultrawide fixes on PC)"
+      ]
+     ]
+    },
+    {
      "h": "Forza Horizon 6 PS5 key dates",
      "rows": [
       [
@@ -1408,7 +1494,7 @@
        "21 Jan 2027"
       ],
       [
-       "Expansion 1, all platforms",
+       "Racers Paradise expansion, all platforms",
        "21 Jan 2027"
       ],
       [
@@ -1425,7 +1511,7 @@
    "faq": [
     [
      "How much is Forza Horizon 6 on PS5?",
-     "In the US the Standard Edition is $69.99, Deluxe is $99.99 and Premium is $119.99. In Europe they are \u20ac69.99, \u20ac99.99 and \u20ac119.99."
+     "In the US the Standard Edition is $69.99, Deluxe is $99.99 and Premium is $119.99. In Europe they are €69.99, €99.99 and €119.99."
     ],
     [
      "Is the Forza Horizon 6 Premium Edition worth it on PS5?",
@@ -1456,15 +1542,27 @@
      "Yes. A base PS5 has a 60fps Performance mode and a 4K 30fps Quality mode. PS5 Pro details have not been shared."
     ],
     [
-     "Is the first Forza Horizon 6 expansion free?",
-     "No. Expansion 1 launches on 21 January 2027 on all platforms and comes with the Premium Edition or can be bought separately. A separate free update for everyone is also planned."
-    ],
-    [
      "What is the Forza Horizon 6 pre-order bonus?",
      "A pre-tuned Ferrari J50, added to your garage after you finish the prologue."
+    ],
+    [
+     "Should I buy Forza Horizon 6 on PS5 on day one?",
+     "If you like racing games and only play on PS5, yes: it is a finished game that has been out on Xbox and PC since May 2026, and the PS5 version starts with every car added since. Standard ($69.99) is the value pick; Premium ($119.99) only makes sense if you want the Racers Paradise expansion and five days of early access."
+    ],
+    [
+     "What is Forza Horizon 6 Racers Paradise?",
+     "The first paid expansion. It launches on 21 January 2027 on all platforms, including PS5, and adds Okinawa, 10 new cars, Knockout Races and an Island Boss played by Sung Kang. It comes with the Premium Edition or can be bought separately."
+    ],
+    [
+     "Is the first Forza Horizon 6 expansion free?",
+     "No. Racers Paradise comes with the Premium Edition, Premium Upgrade or Expansions Bundle, or can be bought on its own. A separate free update for everyone on 21 January adds underglow lighting, new paints and music."
+    ],
+    [
+     "How much space does Forza Horizon 6 need on PS5?",
+     "Playground has not published the PS5 size yet. On Xbox Series X|S the install was about 135 GB, so plan for at least that much free space."
     ]
    ],
-   "sources": "Forza.net PS5 pre-order announcement (8 Oct 2026); Game Informer (8 Oct 2026); GamingBolt (8 Oct 2026, US prices); God is a Geek (9 Oct 2026, US and euro prices); PCQuest (14 Oct 2026, US prices); AR-PAY (euro prices); PSU (date, early access). Checked 12 Dec 2026"
+   "sources": "Forza.net PS5 pre-order announcement (8 Oct 2026); Game Informer (8 Oct 2026); GamingBolt (8 Oct 2026, US prices); God is a Geek (9 Oct 2026, US and euro prices); PCQuest (14 Oct 2026, US prices); AR-PAY (euro prices); PSU (date, early access); Racers Paradise and the free update: Gematsu, Push Square and Dexerto (11 Dec 2026); Xbox install size: Pure Xbox (1 May 2026). Checked 24 Dec 2026"
   },
   {
    "slug": "everything-is-crab",
@@ -1657,7 +1755,7 @@
     "A side-scrolling 2D Metroid, the next 2D game after Metroid Dread (2021) and just over a year after Metroid Prime 4: Beyond.",
     "Samus is ambushed by unknown attackers and stranded on an unfamiliar moon, deep in labyrinthine ruins, and has to fight her way out.",
     "The hook is 'eat or be eaten': Samus uses 'newly awakened Metroid instincts' to devour enemies, and can take some of their powers.",
-    "Prices in the US: $59.99 digital, $69.99 physical, and $119.99 for the Special Edition. UK: \u00a349.99 digital, \u00a358.99 physical at the Nintendo Store, \u00a399.99 Special Edition.",
+    "Prices in the US: $59.99 digital, $69.99 physical, and $119.99 for the Special Edition. UK: £49.99 digital, £58.99 physical at the Nintendo Store, £99.99 Special Edition.",
     "The Special Edition includes the physical game, a SteelBook case and a Samus (Metroid Suit) amiibo.",
     "The Special Edition sold out at US and UK retailers within hours of pre-orders opening on 10 September 2026.",
     "Two more amiibo launch the same day: Samus and a larger-than-usual Chozo Statue. Nintendo says what they unlock will be explained later.",
@@ -1684,15 +1782,15 @@
      "rows": [
       [
        "Digital (eShop)",
-       "$59.99 / \u00a349.99 / \u20ac59.99"
+       "$59.99 / £49.99 / €59.99"
       ],
       [
        "Physical, standard",
-       "$69.99 / \u00a358.99"
+       "$69.99 / £58.99"
       ],
       [
        "Special Edition",
-       "$119.99 / \u00a399.99"
+       "$119.99 / £99.99"
       ],
       [
        "Special Edition contents",
@@ -1775,7 +1873,7 @@
     ],
     [
      "How much is Metroid Ravenous?",
-     "$59.99 digital and $69.99 physical in the US, \u00a349.99 digital and \u00a358.99 physical (Nintendo Store) in the UK. The Special Edition is $119.99 / \u00a399.99."
+     "$59.99 digital and $69.99 physical in the US, £49.99 digital and £58.99 physical (Nintendo Store) in the UK. The Special Edition is $119.99 / £99.99."
     ],
     [
      "Who is making Metroid Ravenous?",
@@ -1819,7 +1917,7 @@
    "facts": [
     "Launches 28 January 2027 on PS5, Xbox Series X|S, PC and Switch 2 (Gematsu, Nintendo Life).",
     "The Switch 2 version was announced in September 2026 for the same day as the other versions (Gematsu, Worthplaying).",
-    "Price: $54.99 / \u00a349.99 / \u20ac54.99 Standard, $69.99 / \u00a359.99 / \u20ac69.99 Deluxe (Kalypso on Steam).",
+    "Price: $54.99 / £49.99 / €54.99 Standard, $69.99 / £59.99 / €69.99 Deluxe (Kalypso on Steam).",
     "Deluxe Edition owners can play 48 hours early.",
     "On Xbox Game Pass Ultimate and PC Game Pass from launch day (Gematsu, VGChartz, Xboxygen)."
    ],
@@ -1849,7 +1947,7 @@
     "Single-player only: there is no online or local co-op.",
     "It runs at 30 frames per second on both PS5 and PS5 Pro, with no graphics modes to choose from. PS5 Pro adds PSSR upscaling, better post-processing and extra ray tracing, but not a higher frame rate.",
     "Standard and Digital Deluxe editions. Pre-orders opened on 10 September 2026.",
-    "Costs $49.99 / \u00a344.99 for the Standard Edition and $59.99 / \u00a349.99 for the Digital Deluxe Edition, cheaper than the usual $69.99 for a new PlayStation game.",
+    "Costs $49.99 / £44.99 for the Standard Edition and $59.99 / £49.99 for the Digital Deluxe Edition, cheaper than the usual $69.99 for a new PlayStation game.",
     "PlayStation's 75-minute showcase on 11 December 2026 showed the first extended gameplay, with the audience voting on choices, plus a panel with the cast and Firesprite.",
     "You need 66 GB of free space, plus room for updates."
    ],
@@ -1885,7 +1983,7 @@
    "status": "dated",
    "about": "Until Dawn 2 is a standalone sequel to the 2015 choice-driven horror game. A crew of fake ghost-hunting YouTubers heads to an abandoned island resort, and your choices decide who survives. PS5 only, from Firesprite.",
    "seo_title": "Until Dawn 2 Release Date: 28 January 2027 (PS5 Only)",
-   "qa_note": "It costs $49.99 (\u00a344.99), is single-player only with eight playable characters, and runs at 30fps on both PS5 and PS5 Pro. No PC version has been announced.",
+   "qa_note": "It costs $49.99 (£44.99), is single-player only with eight playable characters, and runs at 30fps on both PS5 and PS5 Pro. No PC version has been announced.",
    "sections": [
     {
      "h": "Who is in the Until Dawn 2 cast?",
@@ -1946,11 +2044,11 @@
      "p": "Prices from GamingBolt (US) and Push Square (UK), both from 10 September 2026 when pre-orders opened. The Standard Edition is $20 below the usual $69.99 for a new PlayStation game.",
      "rows": [
       [
-       "Standard Edition: $49.99 / \u00a344.99",
+       "Standard Edition: $49.99 / £44.99",
        "The game"
       ],
       [
-       "Digital Deluxe Edition: $59.99 / \u00a349.99",
+       "Digital Deluxe Edition: $59.99 / £49.99",
        "The game, the Y2K Neon Vibes Pack (themed outfits for all eight playable characters) and Dioramas of Death (a gallery of every death scene)"
       ],
       [
@@ -1992,7 +2090,7 @@
     ],
     [
      "How much is Until Dawn 2?",
-     "$49.99 in the US and \u00a344.99 in the UK for the Standard Edition. The Digital Deluxe Edition is $59.99 / \u00a349.99 and adds the Y2K Neon Vibes outfit pack and the Dioramas of Death gallery."
+     "$49.99 in the US and £44.99 in the UK for the Standard Edition. The Digital Deluxe Edition is $59.99 / £49.99 and adds the Y2K Neon Vibes outfit pack and the Dioramas of Death gallery."
     ],
     [
      "Is Until Dawn 2 on PS4?",
@@ -2058,7 +2156,7 @@
     "Companions include humans, abhumans, psykers, a Pariah and xenos such as a Kroot. Each one helps in fights and gives advice during investigations.",
     "A beta is running on Steam for people who bought a Founder's Pack, Developer's Digital Pack or Collector's Edition. It closes on 7 January 2027.",
     "No digital price or Game Pass status has been announced.",
-    "Boxed copies for PS5 ($59.99 / \u00a349.99) and Switch 2 ($69.99 / \u00a359.99, full game on the cartridge) come later, on 30 April 2027."
+    "Boxed copies for PS5 ($59.99 / £49.99) and Switch 2 ($69.99 / £59.99, full game on the cartridge) come later, on 30 April 2027."
    ],
    "history": [
     {
@@ -2493,7 +2591,7 @@
     "4A Games is developing it and Deep Silver is publishing it.",
     "It launches the same day on PS5, Xbox Series X|S and PC (Steam and Epic).",
     "The date was revealed at a PlayStation State of Play in September 2026.",
-    "US prices: $69.99 Standard (\u00a359.99), $99.99 Digital Deluxe with the 2027 story expansion, and $299.99 for the Collector's Edition. No edition has early access.",
+    "US prices: $69.99 Standard (£59.99), $99.99 Digital Deluxe with the 2027 story expansion, and $299.99 for the Collector's Edition. No edition has early access.",
     "It has a 60fps Performance mode with ray tracing on PS5, PS5 Pro and Xbox Series X; the publisher gives a 4K target."
    ]
   },
@@ -2517,7 +2615,7 @@
     "Marvelous promises new combat and weapon systems, extra modes, over 100 swords to forge and up to 4K resolution.",
     "New English voice acting and an updated translation, plus a Reminisce (classic) mode with the Vita versions in improved graphics, a gallery, character viewer and replay mode.",
     "US prices: $49.99 on PS5 and Switch, $59.99 on Switch 2 (full game on the cartridge, not a game-key card). Limited Edition $89.99 / $99.99 with an art book, CD and a small folding screen.",
-    "Europe: \u20ac49.99 / \u00a344.99 standard; Limited Edition \u20ac69.99 / \u00a359.99 with an art book. Physical pre-orders are open; digital prices are not announced yet.",
+    "Europe: €49.99 / £44.99 standard; Limited Edition €69.99 / £59.99 with an art book. Physical pre-orders are open; digital prices are not announced yet.",
     "Only the North American Switch 2 boxed copy has the full game on the cartridge; in Europe and Japan it is a Game-Key Card (Vandal, RPG Site, Nintendo Life)."
    ],
    "history": [
@@ -2560,7 +2658,7 @@
     ],
     [
      "How much is Muramasa: Revenant Blades?",
-     "In the US, $49.99 on PS5 and Switch and $59.99 on Switch 2; Limited Editions are $89.99 and $99.99. In Europe, \u20ac49.99 / \u00a344.99."
+     "In the US, $49.99 on PS5 and Switch and $59.99 on Switch 2; Limited Editions are $89.99 and $99.99. In Europe, €49.99 / £44.99."
     ],
     [
      "Does Muramasa: Revenant Blades have English voice acting?",
@@ -3585,7 +3683,7 @@
     "Includes all Expansion Pass content, taking the playable cast from 18 to 21 fighters.",
     "GameShare: one copy lets a friend join split-screen on one console, on a second console nearby, or online through GameChat.",
     "Switch 1 owners can buy the Switch 2 version at a discount on the eShop and carry their save data over. It is a separate game, not a Switch 2 Edition upgrade pack.",
-    "UK price: \u00a349.99, or \u00a324.99 with the Switch 1 owner discount (TheSixthAxis). No US price was given in the sources we checked."
+    "UK price: £49.99, or £24.99 with the Switch 1 owner discount (TheSixthAxis). No US price was given in the sources we checked."
    ],
    "history": [
     {
@@ -4091,7 +4189,7 @@
     "Fast third-person mech action: high-speed fights across large ground and air zones, against enemies far bigger than your Gundam.",
     "You pilot the Gundam Helix as the ace RE-X. You customise its weapons, frame, thrusters, Apocalypse Units (AP-U) and colours; each weapon has its own moves and skills.",
     "Other characters: Vii (a Haro assist unit), Sofia, April (captain of the ship Stellarvane), Big Paul (sand pirate leader) and Elaine (a knight commander).",
-    "Prices: Standard $59.99 / \u00a349.99 / \u20ac59.99; Deluxe $79.99 / \u00a364.99 / \u20ac79.99 (Mission Reward Booster, 14-colour pack, premium mod skins, digital art and music).",
+    "Prices: Standard $59.99 / £49.99 / €59.99; Deluxe $79.99 / £64.99 / €79.99 (Mission Reward Booster, 14-colour pack, premium mod skins, digital art and music).",
     "Physical Launch Edition (poster, reversible cover, Gundam Card Game promo card) and a Collector's Edition with an HG 1/144 Gundam Helix model kit. Pre-order bonus: early unlock of the Earth Blue colour scheme."
    ],
    "history": [
@@ -4127,7 +4225,7 @@
     ],
     [
      "How much is Gundam Rogue Orbit?",
-     "$59.99 / \u00a349.99 / \u20ac59.99 for the Standard Edition and $79.99 / \u00a364.99 / \u20ac79.99 for the Deluxe Edition."
+     "$59.99 / £49.99 / €59.99 for the Standard Edition and $79.99 / £64.99 / €79.99 for the Deluxe Edition."
     ],
     [
      "Do I need to know Gundam to play Rogue Orbit?",
@@ -4582,7 +4680,7 @@
     "PS5, Xbox Series X|S and PC (Steam and Epic Games Store) got the game on 27 May 2026.",
     "It is an origin story: a young James Bond as a recruit in MI6's training programme.",
     "Developed and published by IO Interactive, the studio behind Hitman.",
-    "The Switch 2 Deluxe Edition costs $69.99 / \u00a369.99 / \u20ac69.99 and adds four gadgets and four outfits.",
+    "The Switch 2 Deluxe Edition costs $69.99 / £69.99 / €69.99 and adds four gadgets and four outfits.",
     "Pre-ordering the Switch 2 version gives early access to a GoldenEye suit, a nod to the Nintendo 64 classic.",
     "IO says the extra time is going into polish and performance on Switch 2.",
     "The Switch 2 boxed copy is a Game-Key Card, so the game downloads after you insert it (My Nintendo News, LevelUp, Nintendo Life)."
@@ -5806,7 +5904,7 @@
     "Override is a time-limited powered-up form for both heroes that refills as you defeat enemies.",
     "Mega Man and Proto Man amiibo launch alongside the game. Capcom has not said what they do yet.",
     "2027 is the 40th anniversary of Mega Man, which started in 1987. Capcom ran a fan contest to design one of the new Robot Masters.",
-    "Prices: Standard $39.99 (\u00a334.99, \u20ac39.99), Deluxe $49.99 (\u00a344.99, \u20ac49.99) with extra Action Chips, a Roll / Dr. Light / Dr. Wily skin set and arranged music. Pre-orders get a helmetless skin and Prototype Support Chips. No early access and no collector's edition announced (Gematsu, GGRecon, God is a Geek, 16-17 Dec 2026)."
+    "Prices: Standard $39.99 (£34.99, €39.99), Deluxe $49.99 (£44.99, €49.99) with extra Action Chips, a Roll / Dr. Light / Dr. Wily skin set and arranged music. Pre-orders get a helmetless skin and Prototype Support Chips. No early access and no collector's edition announced (Gematsu, GGRecon, God is a Geek, 16-17 Dec 2026)."
    ],
    "history": [
     {
@@ -6607,7 +6705,7 @@
     "It was revealed at PlayStation's State of Play in June 2026.",
     "Faye, also known as Laufey, is the main hero for the first time. She is Kratos' wife and Atreus' mother, who died before the 2018 game.",
     "After her death she ends up in the Everywhen, an afterlife realm where she fights creatures from several mythologies.",
-    "Her story runs alongside the 2018 God of War and God of War Ragnar\u00f6k.",
+    "Her story runs alongside the 2018 God of War and God of War Ragnarök.",
     "It's made by Santa Monica Studio, the team behind every main God of War game.",
     "Only PS5 has been announced. No PC version has been confirmed yet.",
     "US prices: $69.99 Standard and $79.99 Digital Deluxe. The $149.99 Collector's Box (light-up statue, 51-card Oracle Deck, mini artbook) does not include the game. No edition has early access (PlayStation Store, DLCompare).",
@@ -6648,7 +6746,7 @@
      "Faye, also called Laufey: Kratos' wife and Atreus' mother. It is the first main God of War game where you do not play as Kratos."
     ],
     [
-     "Do I need to play God of War 2018 and Ragnar\u00f6k first?",
+     "Do I need to play God of War 2018 and Ragnarök first?",
      "It helps. Laufey's story runs alongside both games, so playing them first gives the most context."
     ],
     [
@@ -6823,7 +6921,7 @@
   },
   {
    "slug": "hunter-the-reckoning-deathwish",
-   "title": "Hunter: The Reckoning \u2013 Deathwish",
+   "title": "Hunter: The Reckoning – Deathwish",
    "platforms": [
     "PS5",
     "Xbox Series X|S",
@@ -7459,7 +7557,7 @@
       ],
       [
        "Kingdom Hearts HD 2.8 Final Chapter Prologue",
-       "Dream Drop Distance HD, 0.2 Birth by Sleep and the \u03c7 Back Cover movie"
+       "Dream Drop Distance HD, 0.2 Birth by Sleep and the χ Back Cover movie"
       ],
       [
        "Kingdom Hearts III + Re Mind",
@@ -7505,46 +7603,46 @@
   },
   {
    "slug": "pokemon-winds-and-waves",
-   "title": "Pok\u00e9mon Winds and Waves",
+   "title": "Pokémon Winds and Waves",
    "platforms": [
     "Switch 2"
    ],
-   "dev": "Game Freak / Nintendo / The Pok\u00e9mon Company",
+   "dev": "Game Freak / Nintendo / The Pokémon Company",
    "genre": "RPG",
    "page": true,
    "facts": [
     "Coming in 2027, with one worldwide launch day. No month or exact date has been announced yet.",
     "Only on Nintendo Switch 2. No Switch 1 version has been announced.",
-    "These are the Generation 10 main Pok\u00e9mon games, made by Game Freak.",
-    "Like other main Pok\u00e9mon games there are two versions: Pok\u00e9mon Winds and Pok\u00e9mon Waves.",
+    "These are the Generation 10 main Pokémon games, made by Game Freak.",
+    "Like other main Pokémon games there are two versions: Pokémon Winds and Pokémon Waves.",
     "The three starters are Browt (Grass), Pombon (Fire) and Gecqua (Water).",
     "The region is an open world of windswept islands and a wide ocean, and the reveal teased exploring underwater.",
-    "Announced at the Pok\u00e9mon Presents on 27 February 2026, Pok\u00e9mon Day and the series' 30th anniversary."
+    "Announced at the Pokémon Presents on 27 February 2026, Pokémon Day and the series' 30th anniversary."
    ],
    "history": [
     {
      "when": "27 Feb 2026",
-     "text": "Announced for Switch 2 in 2027 at the Pok\u00e9mon Presents."
+     "text": "Announced for Switch 2 in 2027 at the Pokémon Presents."
     }
    ],
    "date": null,
    "window": "2027",
    "month": 12,
    "status": "window",
-   "about": "Pok\u00e9mon Winds and Pok\u00e9mon Waves are the Generation 10 Pok\u00e9mon games, set on windswept islands and a huge ocean. They come only to Switch 2.",
+   "about": "Pokémon Winds and Pokémon Waves are the Generation 10 Pokémon games, set on windswept islands and a huge ocean. They come only to Switch 2.",
    "sources": "Nintendo, Gematsu, RPG Site, Nintendo Life, Game Informer",
    "faq": [
     [
-     "Is Pok\u00e9mon Winds and Waves on the original Switch?",
+     "Is Pokémon Winds and Waves on the original Switch?",
      "No. It has only been announced for Nintendo Switch 2."
     ],
     [
-     "What are the starters in Pok\u00e9mon Winds and Waves?",
+     "What are the starters in Pokémon Winds and Waves?",
      "Browt (Grass type), Pombon (Fire type) and Gecqua (Water type)."
     ],
     [
-     "What is the difference between Pok\u00e9mon Winds and Pok\u00e9mon Waves?",
-     "They are two versions of the same Generation 10 game, released on the same day. As in past Pok\u00e9mon games, version differences have not been fully shown yet."
+     "What is the difference between Pokémon Winds and Pokémon Waves?",
+     "They are two versions of the same Generation 10 game, released on the same day. As in past Pokémon games, version differences have not been fully shown yet."
     ]
    ]
   },
