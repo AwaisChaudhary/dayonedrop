@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "games": [
   {
    "slug": "armatus",
@@ -9252,6 +9252,92 @@
     }
    ],
    "sources": "Gematsu (2 Jun 2026), Worthplaying, PlayStation Blog"
+  },
+  {
+   "slug": "el-paso-elsewhere-2",
+   "title": "El Paso, Elsewhere 2",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Strange Scaffold",
+   "genre": "Shooter",
+   "status": "window",
+   "page": false,
+   "about": "A sequel to the 2023 slow-motion shooter, again from Strange Scaffold, this time sending a vampire hero into a strange otherworld.",
+   "facts": [
+    "Set for 2027 on Xbox Series X|S and PC (Steam); no month yet.",
+    "A free PC demo arrived for Steam Next Fest in October 2026."
+   ],
+   "history": [
+    {
+     "when": "7 Jun 2026",
+     "text": "Announced for Xbox Series X|S and PC."
+    },
+    {
+     "when": "15 Oct 2026",
+     "text": "Release window set for 2027; PC demo released."
+    }
+   ],
+   "sources": "Game Informer (15 Oct 2026), Gematsu (7 Jun 2026), GamesRadar"
+  },
+  {
+   "slug": "ninja-jajamaru-yokai-night-parade",
+   "title": "Ninja JaJaMaru: Yokai Night Parade",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PS5",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "City Connection",
+   "genre": "Action RPG",
+   "status": "window",
+   "page": false,
+   "about": "A top-down hack-and-slash dungeon game that brings back the 1980s arcade ninja JaJaMaru, with hundreds of weapons and ninja arts to collect.",
+   "facts": [
+    "Set for 2027 on PS5, Switch 2 and PC (Steam); no month yet."
+   ],
+   "history": [
+    {
+     "when": "24 Aug 2026",
+     "text": "Announced; release window set for 2027."
+    }
+   ],
+   "sources": "Gematsu (24 Aug 2026), RPG Site, Famitsu"
+  },
+  {
+   "slug": "greak-2-alliance-of-the-storms",
+   "title": "Greak 2: Alliance of the Storms",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Navegante Entertainment",
+   "genre": "Metroidvania",
+   "status": "window",
+   "page": false,
+   "about": "A hand-drawn co-op metroidvania sequel to Greak: Memories of Azur, built for two players.",
+   "facts": [
+    "Set for 2027 on PS5, Xbox Series X|S and PC; also announced for the original Switch.",
+    "No Switch 2 version announced yet."
+   ],
+   "history": [
+    {
+     "when": "Aug 2026",
+     "text": "Announced at gamescom; release window set for 2027."
+    }
+   ],
+   "sources": "Gematsu (Aug 2026), GamingBolt, GamesRadar"
   }
  ]
 }

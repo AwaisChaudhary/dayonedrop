@@ -1335,3 +1335,12 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - Remaining / acceptable: calendar.html webcal:// subscribe links point to feeds/*.ics files that exist (audit flags the webcal scheme only); 108 noindexed pages are the recovery prune.
 - Checks: Playwright 390px /calendar: 0 page errors, no overflow.
 - IndexNow pending: none (no page changed).
+
+## 2026-12-24 DATA CHECK (daily, 05:41 UTC; RECOVERY MODE)
+- Checked: last run's left-out list first (Curse of the Crimson Stag Switch 2; GamesRadar undated list: El Paso Elsewhere 2, Greak 2, plus Ninja JaJaMaru from Gematsu); "delayed to 2027" news (Duskbloods, Fable, Lords of the Fallen II, Blighted already tracked; Skyblivion is a fan mod); January 2027 dates for Armatus, Danganronpa 2x2, Fate/Extra Record match the board. NOT read: Game Informer /2027, GameSpot calendar (web budget).
+- Added (3, all page false, board now 241): El Paso, Elsewhere 2, 2027, Xbox/PC, Strange Scaffold (Game Informer 15 Oct, Gematsu, GamesRadar list); Ninja JaJaMaru: Yokai Night Parade, 2027, PS5/Switch 2/PC, City Connection (Gematsu 24 Aug, RPG Site); Greak 2: Alliance of the Storms, 2027, PS5/Xbox/PC (+ original Switch), Navegante (Gematsu, GamingBolt, Shazoo).
+- No date changes to existing games.
+- Left out: Curse of the Crimson Stag Switch 2 (still disagree: Gematsu 16 Dec and ingame.de, which credits Gematsu, list Switch 2 at launch 18 Jan; KeenGamer 20 Dec says Switch with a free Switch 2 upgrade: kept PS5/Xbox/PC).
+- NEXT RUN, check first: Curse of the Crimson Stag Switch 2; Game Informer /2027; GamesRadar undated list (Spine, The Lost Wild, Vindictus, Guild Wars 3, Ninjala 2, Pikuniku 2, Tenjutsu, Uncanyon, Yakoh Shinobi Ops); God Save Birmingham exact day.
+- Checks: node --check OK; preview + live build (sitemap 41, unchanged); Playwright index, calendar, platforms/ps5, games: 0 page errors.
+- IndexNow pending https://getdayonedrop.com/ https://getdayonedrop.com/calendar https://getdayonedrop.com/later-2027 https://getdayonedrop.com/platforms/pc
