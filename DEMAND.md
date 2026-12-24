@@ -1,7 +1,7 @@
 ## SAFETY RULES 24 Dec - 31 Dec 2026 (Christmas boost; Awais: "bring me traffic but I dont want adsense delay or another demotion")
 More runs this week does NOT mean more pages. Every run, whatever its brief says:
 1. NO new pages, no new sitemap URLs, no doorway or near-duplicate pages (blog runs: max 1 post per run, only if it is genuinely the best answer).
-2. Max 2 page improvements per run; never rework a page another run changed in the last 3 days (check git log for its file).
+2. Runs are 6x a day from 25 Dec (Awais: "Run SEO 6-12 times a day ... dont keep adding extra pages. I dont want demotion"): max 1 page improvement per run, max 6 pages changed per site per day (count today's commits in git log first; if 6 reached, do only checks/IndexNow and log "daily cap reached"); never rework a page another run changed in the last 3 days (check git log for its file).
 3. Pruning stays capped at 5 noindex per run and only for pages with zero clicks; never noindex a page with clicks, a hub, a tool or the home page.
 4. Don't change the title/meta of a page that had Google clicks in the last 28 days unless its content changed a lot.
 5. Never touch AdSense code, ads.txt, consent or verification tags; never add or move ad slots; keep About, Contact and Privacy pages working (AdSense reviewers check them).
