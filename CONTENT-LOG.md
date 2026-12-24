@@ -1353,3 +1353,12 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41; only trust pages are short).
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on calendar, platforms/ps5, index: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/calendar https://getdayonedrop.com/platforms/ps5
+
+## 2026-12-24 (scheduled SEO run, midday, RECOVERY MODE quality pass #40 / ADSENSE PASS 2026-12-24; no new pages, no new sitemap URLs)
+- Picked 2 priority pages whose last quality pass was 17 Dec (7 days) and not reworked in the last 3 days (Christmas safety rules): /platforms/xbox-series and /months/january-2027 (WEEKLY FOCUS page). Calendar and PS5 were done this morning; Feb-June, PC, Switch 2, biggest-games and games-like-gta-6 were reworked 18-23 Dec.
+- QUALITY https://getdayonedrop.com/platforms/xbox-series : new H2 'Which big 2027 Xbox games could still be delayed?' (_ps5_risk now takes a platform: 19 big Xbox games, 9 likely on time, 3 dated but moved before, 7 season/year only, with days left and last tracker change; tier counts for every Xbox game; method note; new FAQ). Quick answer links to it. Developer Direct paragraph refreshed: still not announced (24 Dec); Pure Xbox (13 Dec) and New Game Network (15 Dec) both estimate Thu 14 or 21 Jan 2027; Fable 23 Feb the likely headliner. Title/meta unchanged.
+- QUALITY https://getdayonedrop.com/months/january-2027 : new H2 'Will the January 2027 games keep their dates?' (MONTH_RISK[1]): own verdict + reason for 12 games (8 likely on time: Stranger Than Heaven, Danganronpa 2x2, Ananta, Titan Quest II, Forza Horizon 6 PS5, Metroid Ravenous, Until Dawn 2, Dark Heresy; 4 watch: Witchbrook, Usual June, Caladrius 2, Emberville), built from each game's sourced history on the tracker; notes Wandering Sword already left January (21 Jan -> 18 Mar, Gematsu 11 Dec). 2 new FAQs (January delays, Developer Direct). Title/meta unchanged.
+- Checked: no January 2027 date changes found beyond Wandering Sword (already on the board); Xbox Developer Direct 2027 still unannounced.
+- THIN PAGES: none pruned (sitemap 41; only trust pages are short, excluded by rule).
+- Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on platforms/xbox-series, months/january-2027, platforms/ps5, index: 0 page errors, 0 overflow.
+- IndexNow pending https://getdayonedrop.com/platforms/xbox-series https://getdayonedrop.com/months/january-2027

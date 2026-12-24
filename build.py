@@ -1693,7 +1693,7 @@ def _plat_extra(plat, long, games, excl):
         out += _xbox_extra(games)
         out += (f'<div class="sec-head" id="developer-direct"><h2>Is there an Xbox Developer Direct in January 2027?</h2></div>'
                 f'<p>Probably, but Microsoft had not announced one when we checked on {e(UPDATED)}. The show has run every January since it started: 25 January 2023, 18 January 2024, 23 January 2025 and 22 January 2026. '
-                f'The last three were all on a Thursday, and the 2023 and 2026 shows were announced two weeks ahead. Pure Xbox expects 14 or 21 January 2027; that is its estimate, not an Xbox date. Fable and Clockwork Revolution are the obvious candidates, but no line-up is confirmed.</p>')
+                f'The last three were all on a Thursday, and the 2023 and 2026 shows were announced two weeks ahead. Pure Xbox (13 December) and New Game Network (15 December) both expect Thursday 14 or 21 January 2027; that is their estimate from past years, not an Xbox date. Fable (23 February) is the likely headliner, and Forza Horizon 6 reaches PS5 the same month. Fable and Clockwork Revolution are the obvious candidates, but no line-up is confirmed.</p>')
         _xbox_faqs.append(("When is the Xbox Developer Direct 2027?", "Microsoft has not announced it. Past shows were on 25 January 2023, 18 January 2024, 23 January 2025 and 22 January 2026, so mid to late January 2027 is likely. The 2026 show was announced two weeks before it aired."))
         out += (f'<div class="sec-head"><h2>When is the next Xbox Games Showcase?</h2></div>'
                 f'<p>Microsoft has not announced the 2027 show yet. Every showcase since 2023 aired on a Sunday in early June. See <a href="{href("xbox-games-showcase-2027.html", 1)}">Xbox Games Showcase 2027</a> for past dates and the Xbox games still waiting for a release date.</p>')
@@ -1817,7 +1817,7 @@ def _risk_why(g):
     dt = [h for h in hs if any(k in h.get("text", "").lower() for k in ("dated", "date", "window", "set for", "for 2027", "2027 on"))]
     h = (mv or dt or hs or [{}])[-1]
     return (f'{h.get("when", "")}: {h.get("text", "")}'.strip(": ")) if h else ""
-def _ps5_risk(games):
+def _ps5_risk(games, long="PS5", anchor="ps5-delays"):
     big = [g for g in games if g["slug"] in BIG_WHY_SLUGS]
     if not big: return "", []
     t0 = datetime.date.fromisoformat(UPDATED)
@@ -1829,19 +1829,19 @@ def _ps5_risk(games):
     watch = [g for g in big if _risk_tier(g)[0] == 1]
     loose = [g for g in big if _risk_tier(g)[0] >= 2]
     def _days(g): return f'{(datetime.date.fromisoformat(g["date"]) - t0).days} days' if g["date"] and g["date"] >= UPDATED else ("Out" if g["date"] else "No day yet")
-    h = (f'<div class="sec-head" id="ps5-delays"><h2>Which big 2027 PS5 games could still be delayed?</h2><span class="muted">our read</span></div>'
-         f'<p><strong>Short answer:</strong> of our {len(big)} biggest PS5 games of 2027, {len(safe)} have an exact day that has never moved, so they are the safest bets. '
+    h = (f'<div class="sec-head" id="{anchor}"><h2>Which big 2027 {e(long)} games could still be delayed?</h2><span class="muted">our read</span></div>'
+         f'<p><strong>Short answer:</strong> of our {len(big)} biggest {e(long)} games of 2027, {len(safe)} have an exact day that has never moved, so they are the safest bets. '
          + (f'{len(watch)} have a day but slipped before ({e(", ".join(g["title"] for g in watch[:4]))}{" and more" if len(watch) > 4 else ""}). ' if watch else '')
          + (f'{len(loose)} still have only a season or a year ({e(", ".join(g["title"] for g in loose[:4]))}{" and more" if len(loose) > 4 else ""}), and those are the ones most likely to move.' if loose else '')
          + '</p><div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
-         + f'<th {_TH}>Game</th><th {_TH}>PS5 date</th><th {_TH}>Our read</th><th {_TH}>Last change on our tracker</th></tr></thead><tbody>'
+         + f'<th {_TH}>Game</th><th {_TH}>{e(long)} date</th><th {_TH}>Our read</th><th {_TH}>Last change on our tracker</th></tr></thead><tbody>'
          + "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong></td><td {_TD}>{e(nice_date(g))}<br><span class="muted">{_days(g)}</span></td><td {_TD}><strong>{e(_risk_tier(g)[1])}</strong><br><span class="muted">{e(_risk_tier(g)[2])}</span></td><td {_TD}>{e(_risk_why(g))}</td></tr>' for g in big)
          + '</tbody></table></div>'
-         + f'<p>Across all {len(games)} PS5 games we track: ' + "; ".join(f'{len(tiers[k])} {e(k[1].lower())}' for k in tk) + '.</p>'
+         + f'<p>Across all {len(games)} {e(long)} games we track: ' + "; ".join(f'{len(tiers[k])} {e(k[1].lower())}' for k in tk) + '.</p>'
          + f'<p class="muted" style="margin-bottom:28px">How we judge it: this is DayOneDrop\'s own reading, built only from each game\'s release window and its delay history on our tracker, not from rumours or insider claims. '
            f'A game that has slipped before is not doomed to slip again, but it has shown its plans can change. A game moves up a tier the day it gets an exact date, and down one if it is delayed again. '
            f'Every delay is logged on the <a href="{href("delayed-games-2027.html", 1)}">2027 delay tracker</a>, and the <a href="{href("calendar.html", 1)}">2027 calendar</a> updates the same day.</p>')
-    faqs = [("Which 2027 PS5 games could be delayed?", (f"By our reading, the big PS5 games without an exact day are the likeliest to move: " + ", ".join(f"{g['title']} ({g['window']})" for g in loose[:6]) + ". " if loose else "")
+    faqs = [(f"Which 2027 {long} games could be delayed?", (f"By our reading, the big {long} games without an exact day are the likeliest to move: " + ", ".join(f"{g['title']} ({g['window']})" for g in loose[:6]) + ". " if loose else "")
              + (f"{', '.join(g['title'] for g in watch[:5])} have exact days but have been delayed before. " if watch else "")
              + (f"The safest bets are the ones with a day that has never moved, such as {', '.join(g['title'] for g in safe[:4])}." if safe else ""))]
     return h, faqs
@@ -1975,7 +1975,7 @@ for plat, slug, long in PLAT_PAGES:
     other_links = " · ".join(f'<a href="{href("platforms/" + s2 + ".html", 1)}">{e(l2)}</a>' for p2, s2, l2 in PLAT_PAGES if p2 != plat)
     _soon_html, _soon = _plat_soon(plat, long, games)
     _more_html, _more_faqs = _plat_more(plat, long, games)
-    _ps5r = _ps5_risk(games) if plat == "PS5" else ("", [])
+    _ps5r = _ps5_risk(games) if plat == "PS5" else _ps5_risk(games, "Xbox", "xbox-delays") if plat == "Xbox Series X|S" else ("", [])
     _ps5x = _ps5_extra(games) if plat == "PS5" else _xbox_prices(games) if plat == "Xbox Series X|S" else _pc_prices(games) if plat == "PC" else _sw2_prices(games) if plat == "Switch 2" else ("", [])
     _nbig = next((g for g in dated if g["slug"] in BIG_WHY_SLUGS and g["date"] >= UPDATED), None)
     body = (f'<header class="hero"><div class="wrap"><span class="kicker">{e(long)} lineup</span>'
@@ -1993,10 +1993,10 @@ for plat, slug, long in PLAT_PAGES:
             + (f' An RTX 2070, a Ryzen 5 3600 and 16 GB of RAM meet the <a href="#pc-specs">official minimum specs</a> of {len(PC_SPECS_2) + 1} big 2027 games, including Stranger Than Heaven, Fable and Final Fantasy VII Revelation. Most big games cost <a href="#pc-prices">$59.99 to $69.99</a>, and {sum(1 for g in games if ALREADY_OUT.get(g["slug"], ("",))[0] == "1.0")} are <a href="#already">already playable in Early Access</a>.' if plat == "PC" else '')
             + (f' Boxed copies of ' + (lambda xs: ', '.join(xs[:-1]) + ' and ' + xs[-1])([g["title"] for g in sorted([x for x in GAMES if x["slug"] in {c[0] for c in SW2_CARTS if c[1] == "key"}], key=lambda x: x["date"] or "9999")]) + ' are Game-Key Cards (download needed); <a href="#game-key-cards">see which have the full game on the cartridge</a>. Big Switch 2 releases cost <a href="#switch-2-prices">$59.99 to $69.99</a>, usually the same as on PS5.' if plat == "Switch 2" else '')
             + (f' The next big {e(long)} release is {_glink(_nbig, 1)} on {e(nice_date(_nbig))} ({(datetime.date.fromisoformat(_nbig["date"]) - datetime.date.fromisoformat(UPDATED)).days} days).' if _nbig else '')
-            + (f' Big releases cost $59.99 to $69.99: <a href="#xbox-prices">see Xbox prices</a> and <a href="#game-pass-value">whether Game Pass is cheaper</a>.' if plat == "Xbox Series X|S" else '')
+            + (f' Big releases cost $59.99 to $69.99: <a href="#xbox-prices">see Xbox prices</a> and <a href="#game-pass-value">whether Game Pass is cheaper</a>, and <a href="#xbox-delays">which big games could still be delayed</a>.' if plat == "Xbox Series X|S" else '')
             + (' Big releases cost $49.99 to $69.99: <a href="#ps5-prices">see PS5 prices</a>, <a href="#ps5-pro">which games run at 60fps</a> and <a href="#ps5-delays">which big games could still be delayed</a>.' if plat == "PS5" else '')
             + f'</span></div></div>'
-            + _plat_glance(plat, long, games) + _plat_big(plat, long, games) + _soon_html + _ps5x[0] + (_ps5r[0] if plat == "PS5" else "") + _pf_tool(plat, long, games)
+            + _plat_glance(plat, long, games) + _plat_big(plat, long, games) + _soon_html + _ps5x[0] + _ps5r[0] + _pf_tool(plat, long, games)
             + ('<nav class="chips" aria-label="Jump to month" style="margin-bottom:22px">' + "".join(f'<a class="chip" style="text-decoration:none" href="#m{m}">{"No date yet" if m == 13 else MONTHS[m - 1][:3] + " 2027"}</a>' for m in sorted(by_month)) + '</nav>')
             + f'{blocks}'
             + _plat_extra(plat, long, games, excl) + _more_html +
@@ -2064,7 +2064,23 @@ def _genre_key(g):
 # ---------------- MONTH PAGES ----------------
 # 23 Dec 2026 recovery/AdSense pass (June 2027): our own delay-risk read per game, built only from each game's history on the tracker.
 MONTH_RISK_LEAD = {6: "<strong>Short answer:</strong> Rustown looks the safest bet, because its exact day has not moved since October 2026. Squadron 42 has a fixed day too, but 30 June is the last day of the quarter Cloud Imperium promised, so any slip pushes it out of the window. Of the games without a day, Chronoscript has already been delayed once, and Horizon Steel Frontiers is the one to watch most closely."}
-MONTH_RISK = {6: [
+MONTH_RISK_LEAD[1] = ("<strong>Short answer:</strong> almost all of them should. The January games are two to five weeks away, most already take pre-orders, and several are finished games coming to new consoles. "
+    "The ones to watch are the games that have already slipped once: Witchbrook (first planned for 2025), Usual June, Caladrius 2 and Crystals of Irm. Wandering Sword has already left January: on 11 December it moved from 21 January to 18 March 2027.")
+_MRISK_JAN = [
+    ("stranger-than-heaven", "Likely on time", "Dated at Summer Game Fest on 5 June 2026 and unchanged since. It is also a day-one Game Pass game."),
+    ("danganronpa-2x2", "Likely on time", "It already slipped once, out of 2026, but the 14 January day has held since September 2026 and digital pre-orders opened on 10 December at $59.99."),
+    ("ananta", "Likely on time", "Free-to-play, dated at Gamescom in August 2026 with 17 million pre-registrations. Online launches can still have a rough first week, but the day itself has not moved."),
+    ("titan-quest-ii", "Likely on time", "Playable in Early Access on PC since August 2025. 19 January is the full 1.0 launch, and the PS5 and Xbox versions are the new part."),
+    ("forza-horizon-6", "Likely on time", "The game came out on Xbox and PC in May 2026. The PS5 version moved once, from late 2026 to 26 January, and early access starts 21 January for Premium owners."),
+    ("metroid-ravenous", "Likely on time", "Nintendo dated it in September 2026 together with a Special Edition and three amiibo. The amiibo and boxed editions are planned around that day, which makes a late move costly."),
+    ("until-dawn-2", "Likely on time", "Pre-orders have been open since September, PlayStation held a 75-minute gameplay showcase on 11 December, and the PS5 store FAQ already lists the frame rate."),
+    ("warhammer-40-000-dark-heresy", "Likely on time", "Owlcat has run an alpha and then a Steam beta since December 2025. Only the Switch 2 version is left without a date."),
+    ("witchbrook", "Watch", "First planned for 2025, then 2026. The 28 January date set at Indie World in October has held so far, and it is a day-one Game Pass game, but it has the longest delay history of the month."),
+    ("usual-june", "Watch", "Already moved from 28 October 2026 to 20 January 2027, and an Xbox version was added for the same day four days later."),
+    ("caladrius-2-dark-element", "Watch", "Moved from 10 December 2026 to 27 January 2027 in November. A second slip would not be a surprise, though it is only a few weeks out."),
+    ("emberville", "Watch", "An Early Access launch that already moved from 27 October 2026 to 7 January 2027. Early Access dates move more easily than full launches."),
+]
+MONTH_RISK = {1: _MRISK_JAN, 6: [
     ("rustown", "Likely on time", "Plotrick set 30 June 2027 in October 2026 (Gematsu) and the date has not changed since. Xbox and PC only, so there are fewer versions to finish."),
     ("squadron-42", "Watch", "Exact day announced by Cloud Imperium on 16 December 2026, and backers played it in October 2026. But it has been in the works since the Star Citizen crowdfunding of 2012, it already slipped out of 2026, and 30 June is the very end of its Q2 window. GamesBeat noted a prediction market giving it only a 52% chance of being out by that day."),
     ("the-backworld", "Likely in the window", "A demo is already on Steam and the Q2 2027 window was only set in November 2026. With no day yet, it could still land in April or May rather than June."),
@@ -2080,7 +2096,10 @@ MONTH_BUY = {5: [
     ("back-4-blood-2", "Not open, no price yet", "Closed beta in early 2027 for players aged 18+; sign-ups are open", "Four-player co-op. Solo works, but with no AI teammates and no offline mode"),
     ("sword-and-fairy-the-twin-blades", "Not found", "Nothing announced", "Turn-based remake of 2007's Sword & Fairy 4, which never came West. No Xbox or Switch version announced"),
 ]}
-MONTH_FAQ = {5: [
+MONTH_FAQ = {1: [
+    ("Will any January 2027 games be delayed?", "Most should launch on time: the big ones are only weeks away and take pre-orders. The ones we would watch are those that already slipped once: Witchbrook (28 Jan), Usual June (20 Jan), Caladrius 2 (27 Jan) and Emberville (7 Jan, Early Access). Wandering Sword already moved out of January, from 21 January to 18 March 2027."),
+    ("Is the Xbox Developer Direct in January 2027?", "Not announced yet. The show aired in late January in 2023, 2024, 2025 and 2026, and Pure Xbox expects Thursday 14 or 21 January 2027. Fable, out 23 February, is the likely headliner."),
+], 5: [
     ("Is there a Back 4 Blood 2 beta?", "Yes. A closed beta is planned for early 2027 on PS5, Xbox Series X|S and PC, for players aged 18 and over. Sign-ups are open, but signing up does not guarantee a place. The full game is out on 27 May 2027."),
     ("Does the God of War Laufey Collector's Box include the game?", "No. The $149.99 box has a light-up statue, a card deck and a mini artbook. The game is sold separately from $69.99."),
 ], 6: [
