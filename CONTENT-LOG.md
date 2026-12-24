@@ -1362,3 +1362,11 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41; only trust pages are short, excluded by rule).
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on platforms/xbox-series, months/january-2027, platforms/ps5, index: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/platforms/xbox-series https://getdayonedrop.com/months/january-2027
+
+## 2026-12-24 DATA CHECK (daily, 17:41 UTC; RECOVERY MODE)
+- Checked: Curse of the Crimson Stag Switch 2 (Inven Global 16 Dec: PS5/Xbox/Switch/PC with a free Switch 2 upgrade; Gematsu lists Switch 2 at launch: still disagree, kept PS5/Xbox/PC); God Save Birmingham (Gematsu, Instant Gaming, dlcompare: still March 2027 Early Access, no day); "delayed to 2027" news (Duskbloods, Fable, Lords of the Fallen II, Blighted, UNDEFEATED: Genesis, Marvel 1943 all already tracked or covered); GamesRadar undated list: Guild Wars 3, The Lost Wild, Vindictus. NOT read: Game Informer /2027, GameSpot calendar (web budget).
+- Added (2, both page false, board now 243): The Lost Wild, 2027, PS5/PC, Great Ape Games / Annapurna (PlayStation Blog 2 Jun 2026, Gematsu, Game Informer preview); Vindictus: Defying Fate, 2027, PS5/PC, Nexon (RPG Site, Noisy Pixel, Insider Gaming, Final Weapon 14 Nov 2026).
+- No date changes to existing games.
+- Left out: Guild Wars 3 (only a closed beta is set for fall 2027, no launch window); Curse of the Crimson Stag Switch 2 (sources disagree, see above).
+- NEXT RUN, check first: Game Informer /2027; GameSpot calendar; GamesRadar undated list (Spine, Ninjala 2, Pikuniku 2, Tenjutsu, Uncanyon, Yakoh Shinobi Ops); God Save Birmingham exact day; Crimson Stag Switch 2.
+- Checks: node --check OK; preview + live build (sitemap 41, unchanged); Playwright index, calendar, platforms/ps5, games: 0 page errors.

@@ -9338,6 +9338,60 @@
     }
    ],
    "sources": "Gematsu (Aug 2026), GamingBolt, GamesRadar"
+  },
+  {
+   "slug": "the-lost-wild",
+   "title": "The Lost Wild",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PS5",
+    "PC"
+   ],
+   "dev": "Great Ape Games",
+   "genre": "Survival horror",
+   "status": "window",
+   "page": false,
+   "about": "A first-person survival horror game about escaping a remote jungle where dinosaurs hunt you, published by Annapurna Interactive.",
+   "facts": [
+    "Set for 2027 on PS5 and PC; no month yet.",
+    "No Xbox or Switch 2 version announced."
+   ],
+   "history": [
+    {
+     "when": "2 Jun 2026",
+     "text": "Shown again with a 2027 release window for PS5 and PC."
+    }
+   ],
+   "sources": "PlayStation Blog (2 Jun 2026), Gematsu (Jun 2026), Game Informer preview"
+  },
+  {
+   "slug": "vindictus-defying-fate",
+   "title": "Vindictus: Defying Fate",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PS5",
+    "PC"
+   ],
+   "dev": "Nexon",
+   "genre": "Action RPG",
+   "status": "window",
+   "page": false,
+   "about": "A free-to-play online action RPG from Nexon that rebuilds the Vindictus series with heavy, close-up melee combat.",
+   "facts": [
+    "Set for 2027 on PS5 and PC (Steam); no month yet.",
+    "Free to play."
+   ],
+   "history": [
+    {
+     "when": "Nov 2026",
+     "text": "New cinematic and gameplay trailers; 2027 release on PS5 and PC confirmed."
+    }
+   ],
+   "sources": "RPG Site (Nov 2026), Noisy Pixel, Insider Gaming, Final Weapon (14 Nov 2026)"
   }
  ]
 }
