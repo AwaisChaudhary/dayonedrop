@@ -1041,14 +1041,39 @@ CAL_DISAGREE = [
     ("wandering-sword", "2027-03-18", "20 January (Shacknews)", "The console versions were delayed on 11 December."),
     ("revamp", "Spring 2027", "25 March (Game Informer), 27 March (Shacknews)", "The studio told Gematsu it can no longer confirm 25 March, so we show spring until there is a firm day."),
     ("lords-of-the-fallen-ii", "2027-04-29", "27 April (Game Informer)", "CI Games announced 29 April at The Game Awards."),
+    # 24 Dec 2026: Wikipedia's 2027 list shows 22 Feb; Gematsu (2 Nov 2026, title and text) and RPGamer (3 Nov 2026) both give 2 February.
+    ("tales-of-tuscany", "2027-02-02", "22 February (Wikipedia)", "Gematsu and RPGamer both reported 2 February when Top Hat Studios set the date in November. An early Gematsu web address said 22 February, which looks like the source of the mix-up."),
 ]
 _cal_by = {g["slug"]: g for g in GAMES}
 _cal_dis = [(_cal_by[s], o, w) for s, d, o, w in CAL_DISAGREE if s in _cal_by and d in (_cal_by[s]["date"], _cal_by[s]["window"])]
 _cal_dis_sec = (f'<div class="sec-head" id="different-dates"><h2>Why does another site show a different 2027 date?</h2><span class="muted">{len(_cal_dis)} games</span></div>'
-    f'<p>Often because a game moved after that list was written. We compared this calendar with the 2027 lists at Game Informer, Shacknews and GameRant on 17 December 2026. These games had different days:</p>'
+    f'<p>Often because a game moved after that list was written. We compared this calendar with the 2027 lists at Game Informer, Shacknews and GameRant on 17 December 2026, and with Wikipedia\'s 2027 list on 24 December. These games had different days:</p>'
     '<div style="overflow-x:auto;margin-bottom:10px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>' + "".join(f'<th {_CT}>{x}</th>' for x in ("Game", "Our date", "Also seen as", "Why we use ours")) + '</tr></thead><tbody>'
     + "".join(f'<tr><td {_CD}><strong>{_cal_glink(g)}</strong></td><td {_CD}>{e(nice_date(g))}</td><td {_CD}>{e(o)}</td><td {_CD}><span style="display:inline-block;min-width:190px">{e(w)}</span></td></tr>' for g, o, w in _cal_dis) + '</tbody></table></div>'
     f'<p class="muted" style="margin-bottom:28px">A one-day difference is normally a time zone: a midnight launch in Japan or Europe is still the day before in the US. Found a date you think is wrong? <a href="{href("contact.html", 0)}">Tell us</a> and we will check it.</p>') if _cal_dis else ""
+def _lnice_cal(iso): return nice_date({"date": iso, "window": ""})
+# 24 Dec 2026 recovery/AdSense pass: one table for games whose versions launch on different days
+# (games.json plat_dates for staggered 2027 launches + ALREADY_OUT ports/editions; facts already 2-source checked there).
+_cal_ver = []
+for g in GAMES:
+    for p2, d2 in (g.get("plat_dates") or {}).items():
+        if d2 and g["date"]:
+            _cal_ver.append((g, f"{nice_date(g)} on " + ", ".join(dict(CAL_PLATS)[x] for x in g["platforms"] if x != p2), _lnice_cal(d2) + " on " + dict(CAL_PLATS)[p2], "Later console version, same game"))
+    if g["slug"] in ALREADY_OUT and ALREADY_OUT[g["slug"]][0] in ("port", "edition"):
+        k_, where_, _pc = ALREADY_OUT[g["slug"]]
+        _cal_ver.append((g, "Already out: " + where_, nice_date(g) + " on " + ", ".join(dict(CAL_PLATS)[x] for x in g["platforms"]), "New console version" if k_ == "port" else "New edition"))
+_cal_ver.sort(key=lambda x: (x[0]["date"] or "9999", x[0]["title"]))
+_cal_ver_n = len({g["slug"] for g, *_r in _cal_ver})
+_cal_ver_sec = (f'<div class="sec-head" id="which-version"><h2>Which version of a 2027 game comes out on which day?</h2><span class="muted">{_cal_ver_n} games</span></div>'
+    f'<p><strong>Short answer:</strong> most 2027 games launch on every console the same day, but {_cal_ver_n} on this calendar do not. '
+    f'Some are new console versions of games you can already play elsewhere, such as 007 First Light, which reaches Switch 2 almost ten months after PS5, Xbox and PC. '
+    + ''.join(f'{e(g["title"])} is a new 2027 game whose launch is split: {e(a)} first, then {e(b)}. ' for g, a, b, c in _cal_ver if c.startswith("Later console"))
+    + f'Other lists often show these games twice or only once; here each one has a single row with both days.</p>'
+    '<div style="overflow-x:auto;margin-bottom:10px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>' + "".join(f'<th {_CT}>{x}</th>' for x in ("Game", "First out", "2027 launch", "What it is")) + '</tr></thead><tbody>'
+    + "".join(f'<tr><td {_CD}><strong>{_cal_glink(g)}</strong></td><td {_CD}>{e(a)}</td><td {_CD}>{e(b)}</td><td {_CD}>{e(c)}</td></tr>' for g, a, b, c in _cal_ver) + '</tbody></table></div>'
+    f'<p class="muted" style="margin-bottom:28px">On the month grid above, each game sits in the month its 2027 version arrives, and a console that gets a game later is shown again in its own month. '
+    f'Already own a game on another system? Check the store page for a paid or free upgrade before you buy again; most of these publishers have not announced one. '
+    f'Games leaving Early Access in 2027 are listed on the <a href="{href("platforms/pc.html", 0)}#already">PC 2027 page</a>.</p>') if _cal_ver else ""
 cal = f'''<header class="hero"><div class="wrap"><span class="kicker">2027 calendar</span><h1>The 2027 game<br><span class="amber">release calendar.</span></h1>
 <p class="lead">Every confirmed date, month by month. Highlighted days have a launch. Games with only a season or year are listed in their likely month.</p>
 <p class="muted" style="margin:0">Last checked {e(UPDATED)} · {len(_cal_dated)} exact dates{f' · <a href="#changes">{_cal_wk_n} games changed in the last 7 days</a>' if _cal_wk_n else ''}</p></div></header>
@@ -1063,6 +1088,7 @@ cal = f'''<header class="hero"><div class="wrap"><span class="kicker">2027 calen
 {_cal_pm_tbl}
 <p class="muted" style="margin-bottom:28px">Exact dates by quarter: {_cal_q[0]} in January to March, {_cal_q[1]} in April to June, {_cal_q[2]} in July to September and {_cal_q[3]} in October to December. The back half of 2027 fills up as publishers announce dates, usually at summer showcases.</p>
 {_cal_recent_sec}
+{_cal_ver_sec}
 {_cal_dis_sec}
 {_feed_sec}
 {_mycal_tool}
@@ -1081,7 +1107,8 @@ cal_faq = [
     ("Can I subscribe to the 2027 game release calendar?", f"Yes. Subscribe free in Google Calendar, Apple Calendar or Outlook to all {_feed_n['2027-games']} dated 2027 games, or to only PS5, Xbox, PC or Switch 2. It updates itself when a date changes."),
     ("Can I make a calendar with only the 2027 games I want?", "Yes. In the 'Can I make a calendar with only the games I want?' tool on this page, tick your games (or load your starred list), then download one .ics file for Apple Calendar, Outlook or Google Calendar. It is a one-off file, so use a subscription if you want delays to update automatically."),
     ("What are the biggest game release dates in 2027?", ", ".join(f"{g['title']} ({int(g['date'][8:])} {MONTHS[g['month'] - 1]})" for g in _cal_big if g["slug"] in _CAL_TOP) + "."),
-    *([("Why do 2027 release dates differ between sites?", "Often one list still has the old date after a game moved. On 17 December 2026 we found " + str(len(_cal_dis)) + " games with a different day on Game Informer, Shacknews or GameRant, such as " + _cal_dis[min(2, len(_cal_dis) - 1)][0]["title"] + ". The table on this page shows both dates and why we use ours.")] if _cal_dis else []),
+    *([("Why do 2027 release dates differ between sites?", "Often one list still has the old date after a game moved, or copied a typo. In our 17 and 24 December 2026 checks we found " + str(len(_cal_dis)) + " games with a different day on Game Informer, Shacknews, GameRant or Wikipedia, such as " + _cal_dis[min(2, len(_cal_dis) - 1)][0]["title"] + ". The table on this page shows both dates and why we use ours.")] if _cal_dis else []),
+    *([("Do all versions of a 2027 game come out on the same day?", f"Most do, but {_cal_ver_n} games on our 2027 calendar do not. " + "; ".join(f"{g['title']} ({a[0].lower() + a[1:]}; then {b})" for g, a, b, _c in _cal_ver[:4]) + ". The full list is in the 'Which version of a 2027 game comes out on which day?' table on this page.")] if _cal_ver else []),
     ("Which console has the most 2027 games?", f"{_cal_pm_top[1]}, with {_cal_ptot[_cal_pm_top[0]]} of the {len(GAMES)} games we track. " + ", ".join(f"{s}: {_cal_ptot[p]}" for p, s in CAL_PLATS if p != _cal_pm_top[0]) + "."),
     ("Can I see only PS5, Xbox, PC or Switch 2 games on the calendar?", "Yes. Tap a console above the month grid and the calendar shows only that console's launch days and games. Your choice is remembered on this device."),
     *([("What is the latest 2027 release date change?", f"{_cal_recent[0][1]['title']}: {_cal_recent[0][2]['text']} ({_hist_lbl(_cal_recent[0][0])}).")] if _cal_recent else []),
@@ -1776,6 +1803,50 @@ def _ps5_extra(games):
     return h, faqs
 
 
+# 24 Dec 2026 recovery/AdSense pass (PS5 page): our own delay-risk read, computed only from each game's date/window and delay history in games.json.
+def _risk_moved(g): return g["status"] == "delayed" or any(any(k in h.get("text", "").lower() for k in ("delay", "moved", "pushed")) for h in (g.get("history") or []))
+def _risk_tier(g):
+    if g["date"]:
+        return (0, "Likely on time", "Exact day, never delayed") if not _risk_moved(g) else (1, "Watch", "Exact day, but it has moved before")
+    if _yr_only(g):
+        return (3, "Could slip to 2028", "Only \"2027\" so far" + (", and delayed before" if _risk_moved(g) else ""))
+    return (2, "Could still move", "Season or month only, no exact day")
+def _risk_why(g):
+    hs = g.get("history") or []
+    mv = [h for h in hs if any(k in h.get("text", "").lower() for k in ("delay", "moved", "pushed"))]
+    dt = [h for h in hs if any(k in h.get("text", "").lower() for k in ("dated", "date", "window", "set for", "for 2027", "2027 on"))]
+    h = (mv or dt or hs or [{}])[-1]
+    return (f'{h.get("when", "")}: {h.get("text", "")}'.strip(": ")) if h else ""
+def _ps5_risk(games):
+    big = [g for g in games if g["slug"] in BIG_WHY_SLUGS]
+    if not big: return "", []
+    t0 = datetime.date.fromisoformat(UPDATED)
+    big = sorted(big, key=lambda g: (_risk_tier(g)[0], g["date"] or "9999", g["title"]))
+    tiers = {}
+    for g in games: tiers.setdefault(_risk_tier(g)[:2], []).append(g)
+    tk = sorted(tiers, key=lambda k: k[0])
+    safe = [g for g in big if _risk_tier(g)[0] == 0]
+    watch = [g for g in big if _risk_tier(g)[0] == 1]
+    loose = [g for g in big if _risk_tier(g)[0] >= 2]
+    def _days(g): return f'{(datetime.date.fromisoformat(g["date"]) - t0).days} days' if g["date"] and g["date"] >= UPDATED else ("Out" if g["date"] else "No day yet")
+    h = (f'<div class="sec-head" id="ps5-delays"><h2>Which big 2027 PS5 games could still be delayed?</h2><span class="muted">our read</span></div>'
+         f'<p><strong>Short answer:</strong> of our {len(big)} biggest PS5 games of 2027, {len(safe)} have an exact day that has never moved, so they are the safest bets. '
+         + (f'{len(watch)} have a day but slipped before ({e(", ".join(g["title"] for g in watch[:4]))}{" and more" if len(watch) > 4 else ""}). ' if watch else '')
+         + (f'{len(loose)} still have only a season or a year ({e(", ".join(g["title"] for g in loose[:4]))}{" and more" if len(loose) > 4 else ""}), and those are the ones most likely to move.' if loose else '')
+         + '</p><div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+         + f'<th {_TH}>Game</th><th {_TH}>PS5 date</th><th {_TH}>Our read</th><th {_TH}>Last change on our tracker</th></tr></thead><tbody>'
+         + "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong></td><td {_TD}>{e(nice_date(g))}<br><span class="muted">{_days(g)}</span></td><td {_TD}><strong>{e(_risk_tier(g)[1])}</strong><br><span class="muted">{e(_risk_tier(g)[2])}</span></td><td {_TD}>{e(_risk_why(g))}</td></tr>' for g in big)
+         + '</tbody></table></div>'
+         + f'<p>Across all {len(games)} PS5 games we track: ' + "; ".join(f'{len(tiers[k])} {e(k[1].lower())}' for k in tk) + '.</p>'
+         + f'<p class="muted" style="margin-bottom:28px">How we judge it: this is DayOneDrop\'s own reading, built only from each game\'s release window and its delay history on our tracker, not from rumours or insider claims. '
+           f'A game that has slipped before is not doomed to slip again, but it has shown its plans can change. A game moves up a tier the day it gets an exact date, and down one if it is delayed again. '
+           f'Every delay is logged on the <a href="{href("delayed-games-2027.html", 1)}">2027 delay tracker</a>, and the <a href="{href("calendar.html", 1)}">2027 calendar</a> updates the same day.</p>')
+    faqs = [("Which 2027 PS5 games could be delayed?", (f"By our reading, the big PS5 games without an exact day are the likeliest to move: " + ", ".join(f"{g['title']} ({g['window']})" for g in loose[:6]) + ". " if loose else "")
+             + (f"{', '.join(g['title'] for g in watch[:5])} have exact days but have been delayed before. " if watch else "")
+             + (f"The safest bets are the ones with a day that has never moved, such as {', '.join(g['title'] for g in safe[:4])}." if safe else ""))]
+    return h, faqs
+
+
 def _plat_soon(plat, long, games):
     """Next-60-days table for a platform page (8 Dec 2026 recovery quality pass)."""
     t0 = datetime.date.fromisoformat(UPDATED)
@@ -1904,6 +1975,7 @@ for plat, slug, long in PLAT_PAGES:
     other_links = " · ".join(f'<a href="{href("platforms/" + s2 + ".html", 1)}">{e(l2)}</a>' for p2, s2, l2 in PLAT_PAGES if p2 != plat)
     _soon_html, _soon = _plat_soon(plat, long, games)
     _more_html, _more_faqs = _plat_more(plat, long, games)
+    _ps5r = _ps5_risk(games) if plat == "PS5" else ("", [])
     _ps5x = _ps5_extra(games) if plat == "PS5" else _xbox_prices(games) if plat == "Xbox Series X|S" else _pc_prices(games) if plat == "PC" else _sw2_prices(games) if plat == "Switch 2" else ("", [])
     _nbig = next((g for g in dated if g["slug"] in BIG_WHY_SLUGS and g["date"] >= UPDATED), None)
     body = (f'<header class="hero"><div class="wrap"><span class="kicker">{e(long)} lineup</span>'
@@ -1922,9 +1994,9 @@ for plat, slug, long in PLAT_PAGES:
             + (f' Boxed copies of ' + (lambda xs: ', '.join(xs[:-1]) + ' and ' + xs[-1])([g["title"] for g in sorted([x for x in GAMES if x["slug"] in {c[0] for c in SW2_CARTS if c[1] == "key"}], key=lambda x: x["date"] or "9999")]) + ' are Game-Key Cards (download needed); <a href="#game-key-cards">see which have the full game on the cartridge</a>. Big Switch 2 releases cost <a href="#switch-2-prices">$59.99 to $69.99</a>, usually the same as on PS5.' if plat == "Switch 2" else '')
             + (f' The next big {e(long)} release is {_glink(_nbig, 1)} on {e(nice_date(_nbig))} ({(datetime.date.fromisoformat(_nbig["date"]) - datetime.date.fromisoformat(UPDATED)).days} days).' if _nbig else '')
             + (f' Big releases cost $59.99 to $69.99: <a href="#xbox-prices">see Xbox prices</a> and <a href="#game-pass-value">whether Game Pass is cheaper</a>.' if plat == "Xbox Series X|S" else '')
-            + (' Big releases cost $49.99 to $69.99: <a href="#ps5-prices">see PS5 prices</a> and <a href="#ps5-pro">which games run at 60fps</a>.' if plat == "PS5" else '')
+            + (' Big releases cost $49.99 to $69.99: <a href="#ps5-prices">see PS5 prices</a>, <a href="#ps5-pro">which games run at 60fps</a> and <a href="#ps5-delays">which big games could still be delayed</a>.' if plat == "PS5" else '')
             + f'</span></div></div>'
-            + _plat_glance(plat, long, games) + _plat_big(plat, long, games) + _soon_html + _ps5x[0] + _pf_tool(plat, long, games)
+            + _plat_glance(plat, long, games) + _plat_big(plat, long, games) + _soon_html + _ps5x[0] + (_ps5r[0] if plat == "PS5" else "") + _pf_tool(plat, long, games)
             + ('<nav class="chips" aria-label="Jump to month" style="margin-bottom:22px">' + "".join(f'<a class="chip" style="text-decoration:none" href="#m{m}">{"No date yet" if m == 13 else MONTHS[m - 1][:3] + " 2027"}</a>' for m in sorted(by_month)) + '</nav>')
             + f'{blocks}'
             + _plat_extra(plat, long, games, excl) + _more_html +
@@ -1956,6 +2028,7 @@ for plat, slug, long in PLAT_PAGES:
         *([(f"What is the next big {long} release?", f"{_nbig['title']} on {nice_date(_nbig)}, from our biggest-games-of-2027 picks.")] if _nbig else []),
         (f"How many {long} games come out in the next 60 days?", f"{len(_soon)} dated {long} games launch in the 60 days from {UPDATED}" + (f", starting with {_soon[0][1]['title']} on {nice_date(_soon[0][1])}." if _soon else ".")),
         *_ps5x[1],
+        *_ps5r[1],
         *_more_faqs,
         *((_pc_specs_html()[1] + _pc_already_html()[1]) if plat == "PC" else []),
         *(list(_xbox_faqs) if plat == "Xbox Series X|S" else []),
