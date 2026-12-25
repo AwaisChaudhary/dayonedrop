@@ -1394,3 +1394,12 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41; only trust pages are short, excluded by rule).
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on games-like-gta-6, index: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/games-like-gta-6
+
+## 2026-12-25 DATA CHECK (daily, 05:41 UTC; RECOVERY MODE)
+- Checked: last run's list first: GamesRadar undated list (Spine, Ninjala 2, Pikuniku 2, Tenjutsu, Yakoh Shinobi Ops); Curse of the Crimson Stag Switch 2; "delayed to 2027" news (Fable, Duskbloods, Lords of the Fallen II, No Rest for the Wicked, Bloodstained: The Scarlet Engagement, God of War: Laufey, He-Man, Marvel 1943: all already tracked or covered). NOT read: Game Informer /2027, GameSpot calendar, Uncanyon, God Save Birmingham exact day (web budget).
+- Added (5, all page false, board now 248): Ninjala 2: The Uncharted Planet, spring 2027, Switch 2 only, GungHo (Gematsu 9 Jun, Final Weapon, GungHo PR); SPINE, summer 2027, PS5/Xbox/PC, Nekki (Gematsu 26 Aug, Game Informer 27 Aug; Switch 2 after launch, not listed); Pikuniku 2, 2027, Switch 2/PC, Sectordub / Devolver (Gematsu 9 Jun, Devolver, Gamereactor); Tenjutsu, 2027, Switch 2/PC, Deepnight Games / Devolver (Inven Global 28 Oct, VGChartz); Yakoh Shinobi Ops, 2027, PS5/PC, Acquire / Shueisha Games (PlayStation Blog + Gematsu 12 Feb, Famitsu).
+- No date changes to existing games.
+- Left out: Curse of the Crimson Stag Switch 2 (still unclear: leinetal24 says Switch 2 and Switch on 18 Jan, Inven Global/KeenGamer say Switch with a free Switch 2 upgrade; kept PS5/Xbox/PC).
+- NEXT RUN, check first: Game Informer /2027; GameSpot calendar; Uncanyon; God Save Birmingham exact day; Crimson Stag Switch 2.
+- Checks: node --check OK; preview + live build (sitemap 41, unchanged); Playwright index, calendar, platforms/ps5: 0 page errors.
+- IndexNow pending https://getdayonedrop.com/ https://getdayonedrop.com/calendar https://getdayonedrop.com/later-2027

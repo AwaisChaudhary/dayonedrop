@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "games": [
   {
    "slug": "armatus",
@@ -6621,6 +6621,32 @@
    "sources": "Gematsu, GamingBolt (26 Aug 2026), VGChartz"
   },
   {
+   "slug": "ninjala-2-the-uncharted-planet",
+   "title": "Ninjala 2: The Uncharted Planet",
+   "date": null,
+   "window": "Spring 2027",
+   "month": 4,
+   "platforms": [
+    "Switch 2"
+   ],
+   "dev": "GungHo Online Entertainment",
+   "genre": "Action adventure",
+   "status": "window",
+   "page": false,
+   "about": "A sequel to the free-to-play ninja brawler that swaps online battles for a story-led open-world adventure, made only for Switch 2.",
+   "facts": [
+    "Set for spring 2027 on Switch 2 only; no exact day yet.",
+    "The story comes in two parts; the second chapter has no date."
+   ],
+   "history": [
+    {
+     "when": "9 Jun 2026",
+     "text": "Announced in a Nintendo Direct for spring 2027 on Switch 2."
+    }
+   ],
+   "sources": "Gematsu (9 Jun 2026), Final Weapon (9 Jun 2026), GungHo press release"
+  },
+  {
    "slug": "the-eminence-in-shadow-phantom-echoes",
    "title": "The Eminence in Shadow: Phantom Echoes",
    "date": "2027-05-13",
@@ -7227,6 +7253,34 @@
     }
    ],
    "sources": "Gematsu (28 Oct 2026), RPG Site (29 Oct 2026), press release"
+  },
+  {
+   "slug": "spine",
+   "title": "SPINE",
+   "date": null,
+   "window": "Summer 2027",
+   "month": 7,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Nekki",
+   "genre": "Action",
+   "status": "window",
+   "page": false,
+   "about": "A cyberpunk gun-fu brawler that mixes close-range gunplay and martial arts with camera work styled like an action film.",
+   "facts": [
+    "Set for summer 2027 on PS5, Xbox Series X|S and PC.",
+    "A Switch 2 version is planned for after launch, with no window yet."
+   ],
+   "history": [
+    {
+     "when": "26 Aug 2026",
+     "text": "Given a summer 2027 window for PS5, Xbox Series X|S and PC."
+    }
+   ],
+   "sources": "Gematsu (26 Aug 2026), Game Informer (27 Aug 2026), Insider Gaming"
   },
   {
    "slug": "showa-american-story",
@@ -9490,6 +9544,87 @@
     }
    ],
    "sources": "RPG Site (Nov 2026), Noisy Pixel, Insider Gaming, Final Weapon (14 Nov 2026)"
+  },
+  {
+   "slug": "pikuniku-2",
+   "title": "Pikuniku 2",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "Switch 2",
+    "PC"
+   ],
+   "dev": "Sectordub",
+   "genre": "Adventure",
+   "status": "window",
+   "page": false,
+   "about": "A 3D sequel to the odd, cheerful puzzle adventure Pikuniku, published by Devolver Digital.",
+   "facts": [
+    "Set for 2027 on Switch 2 and PC; no month yet.",
+    "No PS5 or Xbox version announced."
+   ],
+   "history": [
+    {
+     "when": "9 Jun 2026",
+     "text": "Announced for 2027 on Switch 2 and PC."
+    }
+   ],
+   "sources": "Gematsu (9 Jun 2026), Devolver Digital, Gamereactor"
+  },
+  {
+   "slug": "tenjutsu",
+   "title": "Tenjutsu",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "Switch 2",
+    "PC"
+   ],
+   "dev": "Deepnight Games",
+   "genre": "Action roguelite",
+   "status": "window",
+   "page": false,
+   "about": "A martial-arts action roguelite from Deepnight Games, published by Devolver Digital.",
+   "facts": [
+    "Set for 2027 on Switch 2 and PC; no month yet.",
+    "No PS5 or Xbox version announced."
+   ],
+   "history": [
+    {
+     "when": "29 Oct 2026",
+     "text": "Shown in a Nintendo Direct with a 2027 window for Switch 2 and PC."
+    }
+   ],
+   "sources": "Inven Global (28 Oct 2026), VGChartz, Devolver Digital"
+  },
+  {
+   "slug": "yakoh-shinobi-ops",
+   "title": "Yakoh Shinobi Ops",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PS5",
+    "PC"
+   ],
+   "dev": "Acquire",
+   "genre": "Stealth action",
+   "status": "window",
+   "page": false,
+   "about": "A four-player co-op ninja stealth game from Acquire, the studio behind the original Tenchu, published by Shueisha Games.",
+   "facts": [
+    "Set for 2027 on PS5 and PC; no month yet.",
+    "No Xbox or Switch 2 version announced."
+   ],
+   "history": [
+    {
+     "when": "12 Feb 2026",
+     "text": "Announced at State of Play for 2027 on PS5 and PC."
+    }
+   ],
+   "sources": "PlayStation Blog (12 Feb 2026), Gematsu (12 Feb 2026), Famitsu"
   }
  ]
 }
