@@ -1386,3 +1386,11 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - Remaining / acceptable: calendar.html webcal:// subscribe links point to feeds/*.ics files that exist (audit flags the webcal scheme only); 108 noindexed pages are the recovery prune; home page has no BreadcrumbList by design.
 - Checks: Playwright 390px /calendar (served over local HTTP): 0 page errors, no overflow.
 - IndexNow pending: none (no page changed).
+
+## 2026-12-25 (scheduled SEO run, morning, RECOVERY MODE quality pass #42 / ADSENSE PASS 2026-12-25; no new pages, no new sitemap URLs)
+- Christmas safety rules: 1 page this run (first page change of 25 Dec). Picked /games-like-gta-6 (WEEKLY FOCUS top-5 page, last quality pass 18 Dec); calendar, platform, biggest-games and month pages were reworked 21-24 Dec or are under the 3-day rule.
+- QUALITY https://getdayonedrop.com/games-like-gta-6 : new H2 'How long does each game like GTA 6 take to beat?' (LIKE_LENGTH in build.py): story-only and story+side hours for 6 picks, shortest first, each from 2+ sources (HowLongToBeat averages via GTA BOOM Sep 2026 + Pro Game Guides; Prima Games, Gamepressure; GameSpot, Push Square; PC Gamer, GamesRadar+; Insider Gaming/Hangar 13, Sportskeeda), with our own 'who it suits' read; new H2 'How did we pick these games?' (method, sources, no paid picks, last checked, link to editorial policy); GTA 6 Online answer re-checked 25 Dec (still unannounced; Xboxygen 19 Dec, PlayDay 21 Dec); quick answer links to the length table; 2 new FAQs (shortest pick, GTA V story length). Title/meta unchanged (page has clicks).
+- Left out: Yakuza 0 length (Twinfinite 2017 only), Mafia: The Old Country 100% (~25 h, Insider Gaming only), RDR2 completionist (sources too far apart).
+- THIN PAGES: none pruned (sitemap 41; only trust pages are short, excluded by rule).
+- Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on games-like-gta-6, index: 0 page errors, 0 overflow.
+- IndexNow pending https://getdayonedrop.com/games-like-gta-6

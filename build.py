@@ -4055,8 +4055,22 @@ LIKE_COMPARE = [
 ]
 # 18 Dec 2026 recovery pass: GTA 6 Online timing. Kotaku report 9 Dec 2026 (via Dexerto, Digital Trends, TechPowerUp): not before summer 2027, maybe as a beta,
 # could slip; Rockstar did not comment. Earlier Bloomberg report: multiplayer expected in 2027. Nothing official from Rockstar or Take-Two.
-GTA6_ONLINE = ("Rockstar has not announced GTA 6 Online or a date. Kotaku reported on 9 December 2026 that the online mode is not expected before summer 2027, "
+# 25 Dec 2026 re-check: still nothing official (Xboxygen 19 Dec and PlayDay 21 Dec both list the date as unconfirmed; an alleged 20 Dec datamine was disputed).
+GTA6_ONLINE = ("Rockstar has not announced GTA 6 Online or a date (re-checked 25 December 2026). Kotaku reported on 9 December 2026 that the online mode is not expected before summer 2027, "
                "possibly starting as a beta, and that it could slip later; Rockstar did not comment. Until then, GTA Online on GTA V is still running.")
+# 25 Dec 2026 quality pass: how long each pick takes. Hours rounded from 2+ sources each: HowLongToBeat averages as reported by GTA BOOM (Sep 2026) and
+# Pro Game Guides; Prima Games and Gamepressure (GTA V); GameSpot and Push Square (RDR2); PC Gamer and GamesRadar+ (Cyberpunk); GamesRadar+ (RDR, Dec 2025);
+# Insider Gaming (developer Hangar 13's figure) and Sportskeeda (Mafia). Single-source figures (Yakuza 0, Mafia 100%) are left out.
+LIKE_LENGTH = [
+    # (game, story only h (lo, hi), story + side h (lo, hi) or None, fits)
+    ("Mafia: The Old Country", (10, 12), None, "A weekend or two. The shortest pick here, and all story."),
+    ("Cyberpunk 2077", (15, 20), (40, 50), "Short if you rush the plot, but the side jobs are the best part, so plan for 40+ hours."),
+    ("Red Dead Redemption", (17, 20), (25, 35), "A good two-week game before moving on to Red Dead 2."),
+    ("Grand Theft Auto V", (30, 32), (47, 55), "About a month of evenings. Add GTA Online and it never ends."),
+    ("Red Dead Redemption 2", (45, 51), (65, 90), "The longest single story here. Best if this will be your only game for a while."),
+    ("Grand Theft Auto: The Trilogy - The Definitive Edition", (62, 66), (89, 96), "Three games in one (GTA III 15-16 h, Vice City 17-19 h, San Andreas 30-31 h). Play Vice City first if you only want the GTA 6 connection."),
+]
+def _hrs(r): return "" if not r else (f"{r[0]} h" if r[0] == r[1] else f"{r[0]}-{r[1]} h")
 _like_online = [x for x in LIKE_COMPARE if x[3].startswith("Yes")]
 _like_plat = {x[0]: x[1] for x in LIKE_GTA}
 _LIKE_LABEL = {"crime": "Crime story", "chaos": "Open-world chaos", "cars": "Cars and chases", "story": "Big story", "detail": "Detailed world", "rpg": "RPG choices"}
@@ -4085,7 +4099,7 @@ like_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Games
              f'<p class="muted" style="margin:0">Last checked {e(UPDATED)}</p></div></header>'
              f'<section><div class="wrap"><div class="out" style="margin-bottom:12px"><div class="row"><span><strong>Quick answer:</strong> the best games like GTA 6 are '
              f'GTA V and Red Dead Redemption 2 (same studio), Cyberpunk 2077, Mafia: The Old Country and Sleeping Dogs. For the classic Vice City, play the GTA Trilogy Definitive Edition. On Switch 2, try Cyberpunk 2077 or Red Dead Redemption. On phones, buy GTA: San Andreas or Red Dead Redemption (both left Netflix Games); '
-             f'on Roblox, try Jailbreak. For online play while GTA 6 Online is still unannounced, GTA Online and Red Dead Online are the closest. GTA 6 itself is not on PC yet. The next GTA-style game is Stranger Than Heaven, a crime drama due in 2027.</span></div></div>'
+             f'on Roblox, try Jailbreak. For online play while GTA 6 Online is still unannounced, GTA Online and Red Dead Online are the closest. GTA 6 itself is not on PC yet. The next GTA-style game is Stranger Than Heaven, a crime drama due in 2027. Short on time? Mafia: The Old Country is the shortest pick (about 10-12 hours); see <a href="#how-long">how long each game takes</a>.</span></div></div>'
              f'<div class="tool" id="like-tool" style="margin-bottom:24px"><h2 style="font-size:1.5rem;margin-top:0">Which game like GTA 6 should I play?</h2>'
              f'<p class="muted">Pick your platform and the part of GTA 6 you liked most. The list below narrows to matching games, and your choice is remembered on this device.</p>{_like_chips}'
              f'<p class="mono amber" id="like-count" aria-live="polite" style="margin:12px 0 0">{len(LIKE_GTA)} games</p></div>'
@@ -4118,6 +4132,12 @@ like_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Games
              + f'<tr><td style="padding:6px;border-top:1px solid var(--rule)"><strong>Jailbreak and other Roblox city games</strong></td><td style="padding:6px;border-top:1px solid var(--rule)">Free online servers, cops and robbers roleplay</td><td style="padding:6px;border-top:1px solid var(--rule)">Roblox on PC, phones, Xbox and PlayStation</td></tr>'
              f'</tbody></table></div>'
              f'<p class="muted" style="margin-bottom:28px">GTA Online on GTA V is the closest match: the same studio, cars, heists and businesses. We update this answer the day Rockstar announces GTA 6 Online. Rockstar news after GTA 6: <a href="{href("after-gta-6.html", 0)}">what to play after GTA 6</a>.</p>'
+             f'<div class="sec-head" id="how-long"><h2>How long does each game like GTA 6 take to beat?</h2><span class="muted">shortest first</span></div>'
+             f'<p>If GTA 6 took you weeks, the next game should fit the time you have left. Story-only hours and story-plus-side-content hours for the six picks with figures from at least two sources, with our read on who each suits:</p>'
+             f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">Story only</th><th style="text-align:left;padding:6px">Story + side content</th><th style="text-align:left;padding:6px">Our read</th></tr></thead><tbody>'
+             + "".join(f'<tr><td style="padding:6px;border-top:1px solid var(--rule)"><strong>{e(a)}</strong></td><td style="padding:6px;border-top:1px solid var(--rule)" class="mono">{e(_hrs(b))}</td><td style="padding:6px;border-top:1px solid var(--rule)" class="mono">{e(_hrs(c) or "not enough data")}</td><td style="padding:6px;border-top:1px solid var(--rule)">{e(d)}</td></tr>' for a, b, c, d in LIKE_LENGTH) +
+             f'</tbody></table></div>'
+             f'<p class="muted" style="margin-bottom:28px">Hours are rounded ranges, not our own playthroughs. Sources: HowLongToBeat player averages as reported by GTA BOOM (September 2026) and Pro Game Guides; Prima Games and Gamepressure (GTA V); GameSpot and Push Square (Red Dead 2); PC Gamer and GamesRadar+ (Cyberpunk 2077); GamesRadar+ (Red Dead Redemption); Insider Gaming and Sportskeeda (Mafia, from developer Hangar 13). Picks with only one source, such as Yakuza 0, are left out until a second one agrees. Planning several games? The <a href="{href("backlog-planner-2027.html", 0)}">2027 backlog planner</a> shows what you can finish before each new release.</p>'
              f'<div class="sec-head"><h2>Is there a game better than GTA 6?</h2></div>'
              f'<p>No game has a bigger, busier modern city than Leonida, but some do one thing better. Pick by what you want more of:</p>'
              f'<div style="overflow-x:auto;margin-bottom:28px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">If you want</th><th style="text-align:left;padding:6px">Play</th><th style="text-align:left;padding:6px">Why</th></tr></thead><tbody>'
@@ -4130,6 +4150,9 @@ like_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Games
              f'<div class="sec-head"><h2>Still playing GTA 6?</h2></div>'
              f'<p>Our sister site <a href="https://neoncoast.org/map" rel="noopener">NeonCoast</a> has the interactive GTA 6 map, every cheat code, '
              f'<a href="https://neoncoast.org/best-early-cars" rel="noopener">the best early cars</a> and a 100% checklist.</p>'
+             f'<div class="sec-head" style="margin-top:28px"><h2>How did we pick these games?</h2></div>'
+             f'<p>Every pick shares at least one big thing with GTA 6: an open city or region, a crime story, cars, or free-roaming chaos. Each one appears on at least two published "games like GTA" lists (Red Bull, Beebom, Green Man Gaming, Gaming.net, Sportskeeda, Pro Game Guides), and platforms are checked against the official store pages as they are sold today, not at launch. '
+             f'Dates for upcoming games come from our <a href="{href("calendar.html", 0)}">2027 release calendar</a>, where every date needs the publisher or two trusted outlets. We do not take payment for picks. Last checked {e(UPDATED)} by the DayOneDrop team; see <a href="{href("about.html", 0)}">how we check dates</a>.</p>'
              f'<div class="sec-head" style="margin-top:28px"><h2>Related pages and tools</h2></div><ul>'
              f'<li><a href="{href("after-gta-6.html", 0)}">What to play after GTA 6</a>: the next big releases in date order</li>'
              f'<li><a href="{href("gta-6-pc-release-date.html", 0)}">GTA 6 PC release date</a>: what is known and a PC date estimator</li>'
@@ -4153,6 +4176,8 @@ like_faq = [
     ("Is there a GTA-style game coming in 2027?", "Stranger Than Heaven is the closest: a 20th-century Japanese crime drama from Ryu Ga Gotoku Studio. No other open-world crime game has a 2027 date yet."),
     ("What game like GTA 6 can I play on Switch 2?", _plat_list("switch") + ". GTA 6 is not on Switch 2."),
     ("When does GTA 6 Online come out?", GTA6_ONLINE),
+    ("Which game like GTA 6 is the shortest?", "Mafia: The Old Country: about 10-12 hours for the story. Cyberpunk 2077's main plot takes 15-20 hours, but 40-50 with side jobs. Red Dead Redemption 2 is the longest single story here at roughly 45-51 hours."),
+    ("How long is GTA V's story mode?", "About 30-32 hours for the story alone and 47-55 hours with side missions, by HowLongToBeat averages and Prima Games. Seeing everything takes close to 80 hours."),
     ("What games like GTA 6 can I play online with friends?", "; ".join(f"{a} ({d.replace('Yes: ', '')})" for a, _b, _c, d in _like_online) + ". On Roblox, Jailbreak is free and online."),
 ]
 page("games-like-gta-6.html", "Games Like GTA 6: Best Picks for PS5, PC, Android and Roblox | DayOneDrop",
