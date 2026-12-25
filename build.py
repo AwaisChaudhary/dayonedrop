@@ -4727,6 +4727,48 @@ if _HOLI[0] <= UPDATED <= _HOLI[1]:
         + '<p class="muted" style="margin-bottom:28px">Sale dates from PC Gamer, The Loadout, Beebom and Digital Citizen, checked 19 December 2026. Console stores run their own holiday sales; check the PlayStation Store, Microsoft Store or Nintendo eShop for those.</p>')
 else:
     _wk_holi_rows, _wk_holi_html = [], ""
+# 25 Dec 2026 recovery/AdSense pass: "buy day one or wait?" for the next three weeks of launches.
+# Our own read, computed only from data already checked in games.json / PRICES / DEMO_NOW / GP_DAY_ONE / EA_LAUNCH / PORTS (each sourced where it is defined).
+_wk_bstart = next((x["date"] for x in _wk_items if x["date"] >= UPDATED), None)
+_wk_bg = []
+if _wk_bstart:
+    _wk_bend = (_wk_mon(_wk_bstart) + datetime.timedelta(days=20)).isoformat()
+    _wk_bg = sorted([g for g in GAMES if g["date"] and _wk_bstart <= g["date"] <= _wk_bend], key=lambda g: (g["date"], g["title"]))
+def _wk_verdict(g):
+    s, p = g["slug"], PRICES.get(g["slug"], ("", "", ""))
+    pf = _price_first(p[0]) if p[0] else None
+    if g.get("free"): return "Just download it", "Free to play, so there is nothing to lose on launch day."
+    if s in PORTS: return "Only if you don't own it", PORTS[s]
+    if s in EA_LAUNCH: return "Wait for 1.0", "Launches in PC Early Access, so it is unfinished on day one. Buy now only if you enjoy testing and giving feedback." + (" It is also on PC Game Pass from launch day, the cheapest way to try it." if s in GP_DAY_ONE else "")
+    if s in GP_DAY_ONE: return "Play it on Game Pass", "On Game Pass Ultimate and PC Game Pass from launch day: try it there before paying full price."
+    if s in DEMO_NOW: return "Try the demo first", f"A free demo is out now on {DEMO_NOW[s]}, so you can decide before launch."
+    if pf is not None and pf <= 30: return "Low risk", f"Costs {(f"${pf:,.2f}")} at launch, well under a full-price game."
+    if pf is not None: return "Wait for reviews", f"Costs {(f"${pf:,.2f}")} with no demo or subscription option announced. Unless you already love the series, read the first reviews."
+    return "Wait for reviews", "No price, demo or subscription deal announced yet."
+_wk_bsel = [g for g in _wk_bg if g["slug"] in BIG_WHY_SLUGS or g["page"] or g["slug"] in PRICES or g["slug"] in DEMO_NOW or g["slug"] in GP_DAY_ONE or g["slug"] in EA_LAUNCH or g["slug"] in PORTS or g.get("free")]
+_wk_bcnt = {k: sum(1 for g in _wk_bg if c(g)) for k, c in (("demo", lambda g: g["slug"] in DEMO_NOW), ("gp", lambda g: g["slug"] in GP_DAY_ONE),
+                                                              ("ea", lambda g: g["slug"] in EA_LAUNCH), ("moved", lambda g: _risk_tier(g)[0] == 1))}
+_BTD = 'style="padding:6px;border-top:1px solid var(--rule);vertical-align:top"'
+if _wk_bsel:
+    _wk_brange = f"{_dnice(_wk_bstart)[:-5]} to {_dnice(_wk_bend)}"
+    _wk_buy_q = (f"Of the {len(_wk_bg)} games launching from {_wk_brange}, {_wk_bcnt['gp']} {'is' if _wk_bcnt['gp'] == 1 else 'are'} on Game Pass from day one, {_wk_bcnt['demo']} {'has' if _wk_bcnt['demo'] == 1 else 'have'} a free demo out now, "
+                 f"{_wk_bcnt['ea']} start in unfinished PC Early Access and {_wk_bcnt['moved']} {'has' if _wk_bcnt['moved'] == 1 else 'have'} already been delayed at least once.")
+    _wk_buy_html = (f'<div class="sec-head" style="margin-top:28px" id="day-one"><h2>Should I buy the next new games on day one?</h2><span class="muted">our read</span></div>'
+        f'<p><strong>Short answer:</strong> {e(_wk_buy_q)} The table gives our call for the {len(_wk_bsel)} that matter most: the big releases plus every game with a confirmed price, demo, Game Pass deal or Early Access start.</p>'
+        f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+        f'<th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">Out</th><th style="text-align:left;padding:6px">US price</th><th style="text-align:left;padding:6px">Date record</th><th style="text-align:left;padding:6px">Our call</th></tr></thead><tbody>'
+        + "".join(f'<tr><td {_BTD}><strong>{_gname(g)}</strong><br><span class="muted">{e(", ".join(g["platforms"]))}</span></td>'
+                  f'<td {_BTD} class="mono">{e(_wk_dayname(g["date"])[:3])}&nbsp;{e(_dm(datetime.date.fromisoformat(g["date"])))}</td>'
+                  f'<td {_BTD}>{e(PRICES[g["slug"]][0]) if g["slug"] in PRICES else ("Free" if g.get("free") else "Not announced")}'
+                  + (f'<br><span class="muted">{e(PRICES[g["slug"]][2])}</span>' if g["slug"] in PRICES and PRICES[g["slug"]][2] else '') + '</td>'
+                  f'<td {_BTD}>{e(_risk_tier(g)[1])}<br><span class="muted">{e(_risk_tier(g)[2])}</span></td>'
+                  f'<td {_BTD}><strong class="amber">{e(_wk_verdict(g)[0])}</strong><br>{e(_wk_verdict(g)[1])}</td></tr>' for g in _wk_bsel)
+        + '</tbody></table></div>'
+        f'<p class="muted" style="margin-bottom:28px">How we make the call: free games first, then ports, Early Access starts, Game Pass day-one games, free demos and price, in that order. '
+        f'Prices are standard US store prices from the publisher or two trusted outlets; "Watch" means the game already moved once. This is our opinion, not a review: nobody has played the final games yet. '
+        f'Checked {e(UPDATED)} by the DayOneDrop team (<a href="{href("about.html", 0)}#editorial">how we check dates</a>). More prices are on the <a href="{href("months/january-2027.html", 0)}">January 2027 page</a>.</p>')
+else:
+    _wk_buy_q, _wk_buy_html = "", ""
 _wk_moved_html = ((f'<div class="sec-head" style="margin-top:28px"><h2>Which games were taken off this month\'s schedule?</h2><span class="muted">{len(DEC26_MOVED)}</span></div>'
                    f'<p>These were dated for December 2026 and have since been delayed into 2027, so they are not in the weeks above. Retail lists and older articles may still show the old date.</p>'
                    f'<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row"><span><strong>{_gname(g)}</strong><br><span class="muted">Was {e(_dnice(x[0])[:-5])} · {e((g.get("history") or [{}])[-1].get("text", ""))}</span></span><b>{e(nice_date(g))}</b></div>' for x, g in DEC26_MOVED)
@@ -4751,7 +4793,7 @@ wk_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Week by
            + (f'<div class="sec-head" style="margin-top:28px"><h2>What games came out last week?</h2><span class="muted">{len(_wk_prev)}</span></div>'
               f'<p>{e(_wk_prev_txt)} Missed one? Most new releases get their first discount in the next big store sale, such as the <a href="{href("steam-sale-dates.html", 0)}">Steam Winter Sale</a>.</p>'
               f'<div class="out" style="margin-bottom:28px">{"".join(_wk_row(x) for x in _wk_prev)}</div>' if _wk_prev else '')
-           + _wk_xmas_html + _wk_holi_html + _wk_moved_html
+           + _wk_xmas_html + _wk_holi_html + _wk_buy_html + _wk_moved_html
            + f'<div class="sec-head" style="margin-top:28px"><h2>When is the next big release?</h2></div>'
            + (f'<p>{_wk_nextbig["name"]} on {e(_wk_dayname(_wk_nextbig["date"]))} {e(nice_date({"date": _wk_nextbig["date"], "window": ""}))} ({e(", ".join(_wk_nextbig["plats"]))}).</p>'
               f'<div class="cdw"><span class="lbl">Countdown to {e(_wk_nextbig["title"])}</span><div class="cd" data-countdown="{_wk_nextbig["date"]}">'
@@ -4778,6 +4820,9 @@ wk_faq = [
     [("Are any games coming out over Christmas 2026?", _wk_xmas_txt)] if _wk_xmas_txt else []) + (
     [("When does the Steam Winter Sale 2026 end?", "The Steam Winter Sale started on 17 December 2026 and ends on Monday 4 January 2027 at 10am Pacific (6pm UK). The Steam Awards winners are named on 2 January."),
      ("Is Epic giving away free games over Christmas 2026?", "Yes. During the Epic Games Store Holiday Sale (10 December 2026 to 7 January 2027) a new mystery game is free every day from 17 December. Each one unlocks at 11am ET (4pm UK) and must be claimed within 24 hours.")] if _wk_holi_html else []) + (
+    [("Should I buy the next new games on day one?", _wk_buy_q + " Play Game Pass games there first, try demos before launch, wait for version 1.0 of Early Access games and read reviews before paying full price."),
+     ("Which upcoming games have a free demo?", ("; ".join(f"{g['title']}: demo on {DEMO_NOW[g['slug']]}, full game out {_dnice(g['date'])}" for g in _wk_demos) + ".") if _wk_demos else "None of the next launches has a demo out yet.")]
+    if _wk_buy_html else []) + (
     [("Which December 2026 games were delayed?", "; ".join(f"{g['title']}: was {_dnice(x[0])[:-5]}, now {nice_date(g)}" for x, g in DEC26_MOVED) + ".")] if DEC26_MOVED and _wk_today.month == 12 else []) + [
     (f"What new {_cn} games come out this week?", (f"{len(_wk_pl(_wk_now, _p))} in the week of {_wk_lab(_wk_this)}: {_wk_pl_txt(_wk_pl(_wk_now, _p))}." if _wk_pl(_wk_now, _p) else f"No tracked {_cn} launches in the week of {_wk_lab(_wk_this)}.")
      + (f" Next week: {_wk_pl_txt(_wk_pl(_wk_next, _p))}." if _wk_pl(_wk_next, _p) else "")) for _p, _cn in [("PS5", "PS5"), ("Switch 2", "Switch 2"), ("Xbox Series X|S", "Xbox"), ("PC", "PC")]

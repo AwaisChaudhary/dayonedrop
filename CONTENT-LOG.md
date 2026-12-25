@@ -1446,3 +1446,11 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - NEXT RUN, check first: Game Informer /2027; GameSpot calendar; Crimson Stag Switch 2; God Save Birmingham exact day.
 - Checks: node --check OK; preview + live build (sitemap 41, unchanged); Playwright index, calendar, platforms/ps5: 0 page errors.
 - IndexNow pending https://getdayonedrop.com/ https://getdayonedrop.com/calendar https://getdayonedrop.com/later-2027
+
+## 2026-12-25 (scheduled SEO run, 20:19 PKT, RECOVERY MODE + SAFETY RULES; 1 page per run, no new pages, no new sitemap URLs)
+- Picked /new-games-this-week: a WEEKLY FOCUS top-5 page, last own pass 19 Dec (not touched by today's 5 quality passes or in the last 3 days); searched most in the holiday gap.
+- ADSENSE PASS 2026-12-25 / QUALITY https://getdayonedrop.com/new-games-this-week : new H2 'Should I buy the next new games on day one?' (#day-one, "our read"): computed for the first 3 weeks of launches after today (now 7-24 Jan 2027, 36 games) with a short answer (3 on Game Pass day one, 1 demo out now, 7 PC Early Access starts, 4 delayed before) and a 15-row table (big releases + every game with a checked price, demo, Game Pass, Early Access or port flag): platforms, day, US price + early-access edition, date record (from _risk_tier), our call with reason (rule order: free > port > Early Access (+PC Game Pass note) > Game Pass day one > demo > price <= $30 > wait for reviews). Method/author note linking the editorial policy. +2 FAQs (day-one buying, which upcoming games have a free demo). Uses only data already sourced in games.json / PRICES / DEMO_NOW / GP_DAY_ONE / EA_LAUNCH / PORTS; no new facts, title/meta unchanged. Block moves on by itself with each build.
+- THIN PAGES: none pruned (sitemap 41, unchanged; no zero-click thin page left in the sitemap per the 18 Dec audit).
+- Daily count: 6th page changed today (cap 8).
+- Checks: node --check OK; preview + live build (sitemap 41); FAQ JSON-LD parses (16 Q); Playwright 1280/390 on new-games-this-week, index, calendar: 0 page errors, 0 overflow.
+- IndexNow pending https://getdayonedrop.com/new-games-this-week
