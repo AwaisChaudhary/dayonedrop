@@ -1454,3 +1454,12 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - Daily count: 6th page changed today (cap 8).
 - Checks: node --check OK; preview + live build (sitemap 41); FAQ JSON-LD parses (16 Q); Playwright 1280/390 on new-games-this-week, index, calendar: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/new-games-this-week
+
+## 2026-12-25 (scheduled SEO run, 23:20 PKT, RECOVERY MODE + SAFETY RULES; 1 page per run, no new pages, no new sitemap URLs)
+- Daily count: 7th page changed today (cap 8). Every priority page (calendar, platforms, biggest-games, games-like-gta-6, month pages) had its own pass 20-25 Dec, so picked /games/metroid-ravenous: indexed game page, launches 28 Jan 2027, thinnest indexed game page (~1,360 words), own pass last 12 Dec.
+- ADSENSE PASS 2026-12-25 / QUALITY https://getdayonedrop.com/games/metroid-ravenous : new H2 'When is the Metroid Ravenous Direct, and what should you expect?' (7 Jan 2027, 6am PT / 9am ET / 2pm GMT, ~15 min; Nintendo Wire + Shacknews 15 Dec; our-read rows on what to watch for: amiibo, drain mechanic, Game-Key Card question); H2 'Should you buy Metroid Ravenous on day one?' (our read: delay risk, value, Special Edition stock, verdict); H2 'What should you play before Metroid Ravenous?' (Dread, Super Metroid on NSO, Fusion on NSO+EP since Mar 2023 (Nintendo, Gematsu, VGC), Zero Mission on NSO+EP since Jun 2024 (Game Informer, Nintendo Life), Prime 4, Samus Returns 3DS note). Facts + history: Direct announced 15 Dec; NoA 21 Dec drain-life clip (My Nintendo News); Famitsu most-wanted #5, 260 votes, 13 Dec (Nintendo Everything). Quick answer, 3 new FAQs, sources line 'Checked 25 Dec 2026'. Date unchanged (Nintendo store: 1/28/27).
+- Left out: Nintendo Everything 'new details leaked' story and Nintendo Wire 8 Dec leak article (not readable / leak, unverified); Prime 4 Beyond prices (not re-checked).
+- THIN PAGES: none pruned (sitemap 41, unchanged).
+- Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on games/metroid-ravenous, index, calendar: 0 page errors, 0 overflow.
+- NEXT: update this page right after the 7 Jan Direct (amiibo functions, Game-Key Card answer).
+- IndexNow pending https://getdayonedrop.com/games/metroid-ravenous

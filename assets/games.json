@@ -1752,20 +1752,35 @@
    "page": true,
    "facts": [
     "Launches 28 January 2027, only on Nintendo Switch 2. It is not coming to the original Switch.",
+    "Nintendo will air a roughly 15-minute Metroid Ravenous Direct on 7 January 2027 at 6am PT / 9am ET / 2pm GMT, three weeks before launch, with 'new information about the game' (Nintendo Wire, Shacknews).",
     "A side-scrolling 2D Metroid, the next 2D game after Metroid Dread (2021) and just over a year after Metroid Prime 4: Beyond.",
     "Samus is ambushed by unknown attackers and stranded on an unfamiliar moon, deep in labyrinthine ruins, and has to fight her way out.",
+    "A short clip Nintendo of America posted on 21 December 2026 shows Samus using 'the power of the Metroids to drain life energy from foes' (Nintendo of America, My Nintendo News).",
     "The hook is 'eat or be eaten': Samus uses 'newly awakened Metroid instincts' to devour enemies, and can take some of their powers.",
     "Prices in the US: $59.99 digital, $69.99 physical, and $119.99 for the Special Edition. UK: £49.99 digital, £58.99 physical at the Nintendo Store, £99.99 Special Edition.",
     "The Special Edition includes the physical game, a SteelBook case and a Samus (Metroid Suit) amiibo.",
     "The Special Edition sold out at US and UK retailers within hours of pre-orders opening on 10 September 2026.",
     "Two more amiibo launch the same day: Samus and a larger-than-usual Chozo Statue. Nintendo says what they unlock will be explained later.",
     "Single-player only. Estimated download size 20.2 GB. HDR and 120Hz output on compatible TVs.",
-    "Made by MercurySteam, the studio behind Metroid Dread. The studio signalled its involvement right after the reveal (Nintendo Wire, My Nintendo News, GamesRadar), though Nintendo's own store page does not name a developer."
+    "Made by MercurySteam, the studio behind Metroid Dread. The studio signalled its involvement right after the reveal (Nintendo Wire, My Nintendo News, GamesRadar), though Nintendo's own store page does not name a developer.",
+    "Japanese interest is rising: it entered Famitsu's weekly most-wanted chart at #5 (260 votes) in the 13 December 2026 issue, its first time in the top five (Famitsu via Nintendo Everything)."
    ],
    "history": [
     {
      "when": "9 Sep 2026",
      "text": "Announced and dated for 28 January 2027 at a Nintendo Direct, with pre-orders, the Special Edition and three amiibo."
+    },
+    {
+     "when": "13 Dec 2026",
+     "text": "Enters Famitsu's most-wanted top five in Japan for the first time (#5, 260 votes)."
+    },
+    {
+     "when": "15 Dec 2026",
+     "text": "Nintendo announces a 15-minute Metroid Ravenous Direct for 7 January 2027. The 28 January date is unchanged."
+    },
+    {
+     "when": "21 Dec 2026",
+     "text": "Nintendo of America shows Samus draining enemies' life energy with Metroid powers in a new clip."
     }
    ],
    "date": "2027-01-28",
@@ -1774,8 +1789,98 @@
    "status": "dated",
    "about": "The next 2D Metroid adventure starring Samus Aran, made for Switch 2.",
    "seo_title": "Metroid Ravenous Release Date: 28 Jan 2027 (Switch 2)",
-   "qa_note": "It costs $59.99 digital or $69.99 physical in the US. The $119.99 Special Edition with a SteelBook and an exclusive amiibo is sold out at most stores.",
+   "qa_note": "A 15-minute Metroid Ravenous Direct airs on 7 January 2027 (6am PT / 2pm GMT). It costs $59.99 digital or $69.99 physical in the US; the $119.99 Special Edition is sold out at most stores.",
    "sections": [
+    {
+     "h": "When is the Metroid Ravenous Direct, and what should you expect?",
+     "p": "Nintendo announced a Direct just for this game on 15 December 2026. It has only promised 'new information about the game'; the rows marked 'our read' are what we expect, based on how Nintendo handled single-game Directs before big launches.",
+     "rows": [
+      [
+       "Date",
+       "Thursday 7 January 2027"
+      ],
+      [
+       "Time",
+       "6am PT, 9am ET, 2pm GMT (7pm PKT)"
+      ],
+      [
+       "Length",
+       "About 15 minutes"
+      ],
+      [
+       "Days before launch",
+       "21"
+      ],
+      [
+       "Where to watch",
+       "Nintendo's official YouTube channels"
+      ],
+      [
+       "Our read: likely to be explained",
+       "What the amiibo unlock (Nintendo has said details come later), how draining enemies works, and the boss and area line-up"
+      ],
+      [
+       "Our read: worth watching for",
+       "Whether the boxed copy is a full game card or a Game-Key Card, which Nintendo has still not said"
+      ]
+     ]
+    },
+    {
+     "h": "Should you buy Metroid Ravenous on day one?",
+     "p": "Our read, not a review: no one outside Nintendo has played it yet. We will update this after the Direct and the first reviews.",
+     "rows": [
+      [
+       "Delay risk",
+       "Low. Nintendo dated it 4.5 months ahead, opened pre-orders with a Special Edition and three amiibo, and is running a launch Direct three weeks out."
+      ],
+      [
+       "Track record",
+       "MercurySteam's last 2D Metroid, Metroid Dread (2021), launched on time and to strong reviews."
+      ],
+      [
+       "Best value",
+       "Digital at $59.99 unless you want to resell, lend or collect: physical is $10 more."
+      ],
+      [
+       "Wait if",
+       "You only want the Special Edition: it is sold out, so watch for restocks rather than paying scalper prices."
+      ],
+      [
+       "Our verdict",
+       "Pre-order digital if you loved Metroid Dread; otherwise watch the 7 January Direct, then decide. Nothing in the launch plan points to a slip."
+      ]
+     ]
+    },
+    {
+     "h": "What should you play before Metroid Ravenous?",
+     "p": "You don't need to play anything first, but these are the 2D Metroid games you can still play legally on Switch 2 today.",
+     "rows": [
+      [
+       "Metroid Dread (2021)",
+       "The direct 2D predecessor by the same studio. Switch game, playable on Switch 2; still sold on the eShop and at retail."
+      ],
+      [
+       "Super Metroid (1994)",
+       "Included with any Nintendo Switch Online membership (SNES library)."
+      ],
+      [
+       "Metroid Fusion (2002)",
+       "Nintendo Switch Online + Expansion Pack (Game Boy Advance library), added March 2023."
+      ],
+      [
+       "Metroid: Zero Mission (2004)",
+       "Nintendo Switch Online + Expansion Pack (Game Boy Advance library), added June 2024. A remake of the first Metroid."
+      ],
+      [
+       "Metroid Prime 4: Beyond (2025)",
+       "The 3D series' latest; not a direct story lead-in to Ravenous, but the most recent Samus adventure."
+      ],
+      [
+       "Metroid: Samus Returns (2017)",
+       "MercurySteam's first Metroid, but it was a 3DS game and the 3DS eShop is closed, so only physical copies remain."
+      ]
+     ]
+    },
     {
      "h": "How much is Metroid Ravenous, and what comes with the Special Edition?",
      "p": "US and UK prices from Nintendo's store and major retailers. Nintendo has not said whether the boxed copy is a full game card or a Game-Key Card; early reports noted no Game-Key Card banner on the box.",
@@ -1898,9 +2003,21 @@
     [
      "What do the Metroid Ravenous amiibo do?",
      "Nintendo says amiibo details will come later. Its store page says the Chozo Statues in the game offer secrets and powers to upgrade Samus's suit."
+    ],
+    [
+     "When is the Metroid Ravenous Direct?",
+     "Thursday 7 January 2027 at 6am PT, 9am ET and 2pm GMT. Nintendo says it runs about 15 minutes and covers only Metroid Ravenous."
+    ],
+    [
+     "Will Metroid Ravenous be delayed?",
+     "Nothing points to it. The 28 January 2027 date has not moved since the September reveal, pre-orders and amiibo are on sale, and a launch Direct is set for 7 January."
+    ],
+    [
+     "Do I need to play Metroid Dread before Metroid Ravenous?",
+     "No, but it is the closest game to it: the last 2D Metroid, made by the same studio, and it runs on Switch 2. Super Metroid, Metroid Fusion and Metroid: Zero Mission are on Nintendo Switch Online."
     ]
    ],
-   "sources": "Nintendo.com US store page (date, digital price, Special Edition, amiibo, file size, rating); Gematsu (9 Sep 2026 Nintendo Direct); GamesRadar (10 Sep 2026, prices, sell-out); Notebookcheck (10 Sep 2026, sell-out, resale); Nintendo Life (pre-order guide, prices); Engadget; Wccftech; Nintendo Wire, My Nintendo News (MercurySteam). Checked 12 Dec 2026"
+   "sources": "Nintendo.com US store page (date, digital price, Special Edition, amiibo, file size, rating); Gematsu (9 Sep 2026 Nintendo Direct); GamesRadar (10 Sep 2026, prices, sell-out); Notebookcheck (10 Sep 2026, sell-out, resale); Nintendo Life (pre-order guide, prices); Engadget; Wccftech; Nintendo Wire, My Nintendo News (MercurySteam); Nintendo Wire and Shacknews (15 Dec 2026, Metroid Ravenous Direct); My Nintendo News (22 Dec 2026, drain clip); Nintendo Everything (Famitsu chart, 13 Dec 2026); Nintendo, Gematsu, VGC (Metroid Fusion on NSO, Mar 2023); Game Informer, Nintendo Life (Zero Mission on NSO, Jun 2024). Checked 25 Dec 2026"
   },
   {
    "slug": "tropico-7",
