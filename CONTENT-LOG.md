@@ -1471,3 +1471,15 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41, unchanged; only trust pages are short, excluded by rule).
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on games/until-dawn-2, months/january-2027, index: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/games/until-dawn-2 https://getdayonedrop.com/months/january-2027
+
+## 2026-12-26 AUDIT (daily technical SEO pass, 04:15 PKT)
+
+- Found (149 files / 41 indexable, sitemap 41 URLs): 0 issues. Checked: seo_audit.py (https:// domain) plus duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in from indexable pages, img alt/width/height, FAQPage JSON-LD vs visible text, BreadcrumbList, JSON-LD parse, robots.txt + sitemap.xml validity, noindex vs sitemap, canonical/og:url = clean URL, hreflang, internal links; plus html lang, viewport, og:title/description/image, missing local assets (css/js/img/pdf/ics) and og:image files. Rebuild matched committed source.
+
+- Fixed: nothing needed. No page changed.
+
+- Remaining / acceptable: calendar.html webcal:// subscribe links point to feeds/*.ics files that exist (audit flags the webcal scheme only); 108 noindexed pages are the recovery prune; home page has no BreadcrumbList by design.
+
+- Checks: Playwright 390px /biggest-games-2027 and /calendar (local HTTP): 0 page errors, no overflow.
+
+- IndexNow pending: none (no page changed).
