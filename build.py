@@ -2073,7 +2073,7 @@ _MRISK_JAN = [
     ("titan-quest-ii", "Likely on time", "Playable in Early Access on PC since August 2025. 19 January is the full 1.0 launch, and the PS5 and Xbox versions are the new part."),
     ("forza-horizon-6", "Likely on time", "The game came out on Xbox and PC in May 2026. The PS5 version moved once, from late 2026 to 26 January, and early access starts 21 January for Premium owners."),
     ("metroid-ravenous", "Likely on time", "Nintendo dated it in September 2026 together with a Special Edition and three amiibo. The amiibo and boxed editions are planned around that day, which makes a late move costly."),
-    ("until-dawn-2", "Likely on time", "Pre-orders have been open since September, PlayStation held a 75-minute gameplay showcase on 11 December, and the PS5 store FAQ already lists the frame rate."),
+    ("until-dawn-2", "Likely on time", "Firesprite said it went gold on 17 December, six weeks before launch. Pre-orders have been open since September and PlayStation held a 75-minute gameplay showcase on 11 December."),
     ("warhammer-40-000-dark-heresy", "Likely on time", "Owlcat has run an alpha and then a Steam beta since December 2025. Only the Switch 2 version is left without a date."),
     ("witchbrook", "Watch", "First planned for 2025, then 2026. The 28 January date set at Indie World in October has held so far, and it is a day-one Game Pass game, but it has the longest delay history of the month."),
     ("usual-june", "Watch", "Already moved from 28 October 2026 to 20 January 2027, and an Xbox version was added for the same day four days later."),

@@ -1463,3 +1463,11 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on games/metroid-ravenous, index, calendar: 0 page errors, 0 overflow.
 - NEXT: update this page right after the 7 Jan Direct (amiibo functions, Game-Key Card answer).
 - IndexNow pending https://getdayonedrop.com/games/metroid-ravenous
+
+## 2026-12-26 (scheduled SEO run, 07:19 PKT, RECOVERY MODE + SAFETY RULES; 1 page per run, no new pages, no new sitemap URLs)
+- Daily count: 1st page changed on 26 Dec (cap 8). Every priority page (calendar, platforms, biggest-games, games-like-gta-6, month pages) had its own pass 20-25 Dec, so picked /games/until-dawn-2: indexed game page with GSC impressions, launches 28 Jan 2027, own pass last 11 Dec.
+- ADSENSE PASS 2026-12-26 / QUALITY https://getdayonedrop.com/games/until-dawn-2 : new H2 'Should you buy Until Dawn 2 on day one?' (our read: delay risk, price vs $69.99, what to check in reviews, same-day clash with Metroid Ravenous, verdict); new H2 'What should you play before Until Dawn 2?' (Until Dawn 2024 remake / 2015 original, The Quarry, Dispatch for AdHoc's writing). DATA: gone gold 17 Dec 2026 (Firesprite on X via Push Square + Insider Gaming); composer Blanck Mass, 'tropical horror' score, theme 'Your Eyes' by Ella Boh streaming 18 Dec (Proven Gamer, iHorror, 3DM); showcase history line; physical + digital pre-orders. Quick answer adds gone gold; 3 new FAQs (gone gold, pre-order, music), showcase FAQ updated; January delay-risk reason updated. Sources 'Checked 26 Dec 2026'. Title/meta unchanged (page has impressions).
+- Left out: play time (no official figure), PSU gold article (not readable), Insider Gaming's 'pre-order as of September 10' wording (ambiguous).
+- THIN PAGES: none pruned (sitemap 41, unchanged; only trust pages are short, excluded by rule).
+- Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on games/until-dawn-2, months/january-2027, index: 0 page errors, 0 overflow.
+- IndexNow pending https://getdayonedrop.com/games/until-dawn-2 https://getdayonedrop.com/months/january-2027
