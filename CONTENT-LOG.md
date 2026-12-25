@@ -1428,3 +1428,12 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41; only trust pages are short, excluded by rule).
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on months/february-2027, games/metro-2039, index: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/months/february-2027
+
+## 2026-12-25 (scheduled SEO run, evening, RECOVERY MODE quality pass #46 / ADSENSE PASS 2026-12-25; no new pages, no new sitemap URLs)
+- Christmas safety rules: 1 page this run (5th page change of 25 Dec, cap 8). Calendar, platforms, biggest-games, games-like-gta-6, January, February and June were reworked 22-25 Dec, so picked /months/march-2027 (indexed, own pass last 19 Dec, oldest of the month pages).
+- QUALITY https://getdayonedrop.com/months/march-2027 : new H2 'Will the March 2027 games keep their dates?' (MONTH_RISK[3] in build.py, our read) with a short answer and a 17-game verdict table (Likely on time / Watch / Could slip, reasons from each game's delay history: Kirby, Wo Long 2, Eternal Anima, Gundam Rogue Orbit, Cassette Beasts 2002, State of Decay 3 EA, Clutch, Into the Dead 1.0, Talos Principle III, Road Kings, Shadow of the Road, The Duskbloods, 007 First Light Switch 2, Wandering Sword, Baptiste, No Rest for the Wicked, God Save Birmingham); 3 new FAQs (will any March games be delayed; is State of Decay 3 fully out on 2 March; when is No Rest for the Wicked 1.0) in FAQ JSON-LD.
+- Re-checked 25 Dec, no new delays: Wo Long 2 (PlayStation Blog, Gematsu, RPG Site), The Duskbloods (Game Informer, Siliconera), State of Decay 3 EA 2 Mar (Gematsu, Game Informer, GamesBeat), No Rest for the Wicked March 2027 (Push Square, Game Informer, Gematsu), Clutch pre-orders open (Focus Entertainment blog, Gaming Trend), Gundam Rogue Orbit (Bandai Namco, Gematsu).
+- Left out: whether the State of Decay 3 closed beta has started (no source found); demo claims for Baptiste.
+- THIN PAGES: none pruned (sitemap 41; only trust pages are short, excluded by rule).
+- Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on months/march-2027, index: 0 page errors, 0 overflow.
+- IndexNow pending https://getdayonedrop.com/months/march-2027

@@ -2107,6 +2107,30 @@ _MRISK_FEB = [
     ("calame", "Could slip", "Nextale says February 2027 on PS5, Xbox and PC but has given no day, and the game already moved from 2026. Without a day five weeks out, March is possible."),
 ]
 MONTH_RISK[2] = _MRISK_FEB
+
+# 25 Dec 2026 recovery/AdSense pass (March 2027): our own delay-risk read, from each game's history on the tracker; re-checked 25 Dec against Gematsu, Game Informer, Push Square, the PlayStation Blog and Focus Entertainment (no new delays found).
+MONTH_RISK_LEAD[3] = ("<strong>Short answer:</strong> most of the big ones look safe. Kirby and the World Beyond, Wo Long 2, Gundam Rogue Orbit and Eternal Anima have all held dates set in September 2026 or earlier, with prices and editions already on sale. "
+    "The ones to watch are the games that have slipped before: The Duskbloods, 007 First Light on Switch 2, Wandering Sword, Baptiste and Road Kings, plus State of Decay 3, which changed publisher weeks before its date was set. No Rest for the Wicked still has no exact day in March.")
+_MRISK_MAR = [
+    ("kirby-and-the-world-beyond", "Likely on time", "Nintendo set 4 March on 1 December 2026 together with the price ($69.99 digital, $79.99 boxed) and Kirby pink Joy-Con 2 controllers that launch the same day. Hardware tied to a date makes a late move costly."),
+    ("wo-long-2", "Likely on time", "Dated on 16 September 2026 and never moved. A playable alpha demo went out the same day, prices are set, and it is a day-one Game Pass game. Launching on four systems at once, Switch 2 included, is the only real risk."),
+    ("eternal-anima", "Likely on time", "Dated in the September 2026 Nintendo Direct with North American prices ($49.99 on PS5, $59.99 on Switch 2) and the full game on the Switch 2 cartridge. The date has not changed since."),
+    ("gundam-rogue-orbit", "Likely on time", "Bandai Namco dated it at the 3 September 2026 State of Play with editions and prices, showed it playable at gamescom and released a long gameplay walkthrough in October. No move so far."),
+    ("cassette-beasts-2002", "Likely on time", "It went from a March 2027 window to an exact day, 4 March, in December. Narrowing a window rather than leaving it is a good sign."),
+    ("state-of-decay-3", "Watch", "2 March is a PC Early Access start, not the full launch, and it was set only on 2 December 2026, after Undead Labs left Xbox and Secret Mode took over publishing. Early Access dates move more easily, and the PS5 and Xbox versions have no date at all."),
+    ("clutch", "Watch", "Dated at The Game Awards on 10 December 2026 and pre-orders are open, with a Premium start on 3 March. It is the first game from a new studio, Maverick Games, on its own in-house physics engine, so it has no track record yet."),
+    ("into-the-dead-our-darkest-days", "Likely on time", "The game has been playable in PC Early Access since April 2025. 10 March is the 1.0 release plus the console versions, dated on 16 December after a March window set in August."),
+    ("the-talos-principle-iii", "Likely on time", "Devolver set 11 March on 3 December 2026 and added an Xbox version at the same time. It has not slipped since it was announced for 2027."),
+    ("road-kings", "Watch", "Already delayed once, from 2026 to 11 March, in August 2026. When we last checked (19 December) there was still no price, which is late for a game less than three months out."),
+    ("shadow-of-the-road", "Watch", "Moved in October 2026 from 12 November, only weeks before launch, to 10 March 2027. A second late slip would not be a surprise."),
+    ("the-duskbloods", "Likely on time", "It slipped once, from 2026, after a network test in August showed lag and balance problems. But FromSoftware set 18 March at The Game Awards, and Nintendo opened pre-orders for a Collector's Edition, a Limited Edition Switch 2 and an amiibo the next day: hardware and figures are hard to move."),
+    ("007-first-light", "Watch", "The PS5, Xbox and PC versions came out in May 2026, but the Switch 2 version has been delayed three times. 18 March has held since 14 October and pre-orders are open, yet this version has the longest slip record of the month."),
+    ("wandering-sword", "Watch", "The console versions moved from 21 January to 18 March on 11 December 2026, only six weeks before launch, for Switch performance work and translation proofreading. That is their second delay."),
+    ("baptiste", "Watch", "Delayed in November 2026 from fall 2026 to 25 March, and it is launching on four systems at once (PS5, Xbox Series X|S, Switch 2 and PC).."),
+    ("no-rest-for-the-wicked", "Could slip", "Moon Studios moved the 1.0 and PS5 launch from October 2026 to March 2027 in September, and says 1.0 roughly doubles the size of the game (Push Square). With no exact day under three months out, April is possible."),
+    ("god-save-birmingham", "Could slip", "An Early Access window of March 2027 with no day, and Devolver only took over publishing in December 2026. New publishers often re-plan launch timing."),
+]
+MONTH_RISK[3] = _MRISK_MAR
 # 21 Dec 2026 recovery pass: hand-checked buying notes per month (slug, pre-orders, early extras, good to know) and extra FAQs.
 MONTH_BUY_LEAD = {5: "<strong>Short answer:</strong> there is no rush. No May game sells early access except The Eminence in Shadow on PS5, and the God of War bonuses are items you unlock as you play. For Back 4 Blood 2, sign up for the free closed beta first and decide after it."}
 MONTH_BUY = {5: [
@@ -2122,6 +2146,10 @@ MONTH_FAQ = {1: [
 ], 2: [
     ("Will any February 2027 games be delayed?", "Most of the big ones look safe: Metro 2039 went gold on 1 December 2026, Romancing SaGa 3 and Demi and the Fractured Dream moved earlier, and Persona 4 Revival, Fable and Final Fantasy XIV: Evercold take pre-orders. We would watch Outward 2 (Early Access, 8 Feb), The Road of Dust and Sorrow (19 Feb) and Company of Heroes: Definitive Edition (11 Feb), which have slipped before, and Calame, which has no exact day."),
     ("Has Metro 2039 gone gold?", "Yes. 4A Games announced on 1 December 2026 that Metro 2039 has gone gold on PS5, Xbox Series X|S and PC (Insider Gaming, KeenGamer, Notebookcheck). It launches on 4 February 2027 and no edition has early access."),
+], 3: [
+    ("Will any March 2027 games be delayed?", "None has been delayed since its March date was set, as of 25 December 2026. The big Nintendo games (Kirby and the World Beyond on 4 March, The Duskbloods on 18 March) and Wo Long 2 (4 March) take pre-orders and look safe. We would watch the games that slipped before: 007 First Light on Switch 2, Wandering Sword, Baptiste, Road Kings and Shadow of the Road, plus No Rest for the Wicked, which still has no exact day."),
+    ("Is State of Decay 3 fully out on 2 March 2027?", "No. 2 March is the start of Early Access on PC only (Steam Early Access and Xbox PC Game Preview). The PS5 and Xbox Series X|S versions come with the full launch, which has no date yet."),
+    ("When does No Rest for the Wicked 1.0 come out?", "In March 2027, on PC and PS5, with no exact day announced. Moon Studios delayed it from October 2026 in September. Xbox and Switch 2 versions have no date."),
 ], 5: [
     ("Is there a Back 4 Blood 2 beta?", "Yes. A closed beta is planned for early 2027 on PS5, Xbox Series X|S and PC, for players aged 18 and over. Sign-ups are open, but signing up does not guarantee a place. The full game is out on 27 May 2027."),
     ("Does the God of War Laufey Collector's Box include the game?", "No. The $149.99 box has a light-up statue, a card deck and a mini artbook. The game is sold separately from $69.99."),
