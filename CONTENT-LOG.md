@@ -1411,3 +1411,11 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41; only trust pages are short, excluded by rule).
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on gta-6-pc-release-date, index: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/gta-6-pc-release-date
+
+## 2026-12-25 (scheduled SEO run, RECOVERY MODE quality pass #44 / ADSENSE PASS 2026-12-25; no new pages, no new sitemap URLs)
+- Christmas safety rules: 1 page this run (3rd page change of 25 Dec). Every priority page was reworked 18-25 Dec, so picked /which-console-2027 (indexed tool page, post-Christmas console buyers, last pass 11 Dec).
+- QUALITY https://getdayonedrop.com/which-console-2027 : new H2 'How much does each console cost in December 2026?' (WC_PRICES in build.py: 9 models with US list price, disc drive and last change: Switch 2 $499.99 since 1 Sep 2026; Series S 512GB $499.99 / 1TB $599.99, Series X Digital $749.99, Series X $799.99 since Aug 2026; PS5 Digital $599.99, PS5 $649.99, PS5 Pro $899.99 since 2 Apr 2026; Steam Machine $1,049). Sources: TheStreet/Yahoo Finance 28 Mar, Vice 1 Apr, Pure Xbox 26 Jun, GamesRadar+ 3 Aug, PC Gamer / Game Informer / VGC / Nintendo Life (Switch 2), Tom's Guide 8 Nov 2026. New H2 'Which console is the best value for 2027 games?' (our own sum: cheapest model / big and tracked 2027 games per system; Series S ~$26 and PS5 Digital ~$27 per big game, Switch 2 ~$33, Steam Machine ~$52; best pair PS5 + Switch 2 = $1,099.98), method note, subscription caveat. Quick answer adds the value line + anchor link; 'What does this picker not cover?' updated; 2 new FAQs (console prices Dec 2026, best value). Title/meta unchanged.
+- Left out: UK/EU console prices (only GamesRadar+ gives some, Switch 2 UK change unconfirmed there); Xbox Series X 2TB (reported discontinued, no current price); bundle prices (retailer listings only); GamesRadar+ 'PS5 Pro nearly $1,000' wording (other sources say $899.99).
+- THIN PAGES: none pruned (sitemap 41; only trust pages are short, excluded by rule).
+- Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on which-console-2027, index, tools: 0 page errors, 0 overflow.
+- IndexNow pending https://getdayonedrop.com/which-console-2027
