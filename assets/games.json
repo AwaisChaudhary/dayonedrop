@@ -9630,6 +9630,88 @@
     }
    ],
    "sources": "PlayStation Blog (12 Feb 2026), Gematsu (12 Feb 2026), Famitsu"
+  },
+  {
+   "slug": "uncanyon",
+   "title": "Uncanyon",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Graceful Decay",
+   "genre": "Puzzle adventure",
+   "status": "window",
+   "page": false,
+   "about": "A puzzle-first adventure from the team behind Maquette, published by Annapurna Interactive, where you blend alternate versions of a canyon world to solve its puzzles.",
+   "facts": [
+    "Set for 2027 on PS5, Xbox Series X|S, Switch 2 and PC; no month yet.",
+    "Published by Annapurna Interactive."
+   ],
+   "history": [
+    {
+     "when": "3 Sep 2026",
+     "text": "Announced for 2027 on PS5, Xbox Series X|S, Switch 2 and PC."
+    }
+   ],
+   "sources": "PlayStation Blog (3 Sep 2026), Gematsu (3 Sep 2026), Worthplaying, Nintendo Everything"
+  },
+  {
+   "slug": "serial-world",
+   "title": "Serial World",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Serial Project",
+   "genre": "Roguelike RPG",
+   "status": "delayed",
+   "page": false,
+   "about": "A roguelike dungeon crawler RPG published by Kakehashi Games, coming to PC through Steam.",
+   "facts": [
+    "Moved from 2026 to 2027 on PC; no month yet.",
+    "No console versions announced."
+   ],
+   "history": [
+    {
+     "when": "23 Dec 2026",
+     "text": "Delayed from 2026 to 2027."
+    }
+   ],
+   "sources": "Gematsu (23 Dec 2026), Kakehashi Games"
+  },
+  {
+   "slug": "haruka-beyond-the-stars",
+   "title": "HARUKA: Beyond the Stars",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PS5",
+    "PC"
+   ],
+   "dev": "atelier mimina",
+   "genre": "Action RPG",
+   "status": "delayed",
+   "page": false,
+   "about": "A science-fiction action RPG from atelier mimina, published by PLAYISM.",
+   "facts": [
+    "Moved from 2026 to 2027 on PS5 and PC (also original Switch); no month yet.",
+    "A crowdfunding campaign runs 22 January to 7 March 2027 to pay for extra polish, voice acting and live music."
+   ],
+   "history": [
+    {
+     "when": "23 Dec 2026",
+     "text": "Delayed from 2026 to 2027; crowdfunding campaign announced."
+    }
+   ],
+   "sources": "Gematsu (23 Dec 2026), atelier mimina Steam post, Niche Gamer, DualShockers"
   }
  ]
 }

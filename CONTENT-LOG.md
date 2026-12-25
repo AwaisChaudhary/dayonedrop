@@ -1437,3 +1437,12 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41; only trust pages are short, excluded by rule).
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on months/march-2027, index: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/months/march-2027
+
+## 2026-12-25 DATA CHECK (daily, 17:41 UTC; RECOVERY MODE)
+- Checked: last run's list (Uncanyon, God Save Birmingham exact day, Game Informer /2027 search, Crimson Stag Switch 2 not re-read); "delayed to 2027" news (Serial World, HARUKA, The Duskbloods, Corpse Party II, Golf With Your Friends 2: last three already tracked).
+- Added (3, all page false, board now 251): Uncanyon, 2027, PS5/Xbox/Switch 2/PC, Graceful Decay / Annapurna (PlayStation Blog + Gematsu 3 Sep, Worthplaying, Nintendo Everything); Serial World, delayed 2026 -> 2027, PC, Serial Project / Kakehashi Games (Gematsu 23 Dec, publisher announcement); HARUKA: Beyond the Stars, delayed 2026 -> 2027, PS5/PC (+ original Switch, not a tracked platform), atelier mimina / PLAYISM (Gematsu 23 Dec, developer Steam post, Niche Gamer, DualShockers).
+- No date changes to existing games. God Save Birmingham: still March 2027 Early Access, no exact day (Gematsu 3 Dec).
+- Left out: Curse of the Crimson Stag Switch 2 (still unresolved, not re-read); Game Informer /2027 and GameSpot calendar pages not read this run (search only).
+- NEXT RUN, check first: Game Informer /2027; GameSpot calendar; Crimson Stag Switch 2; God Save Birmingham exact day.
+- Checks: node --check OK; preview + live build (sitemap 41, unchanged); Playwright index, calendar, platforms/ps5: 0 page errors.
+- IndexNow pending https://getdayonedrop.com/ https://getdayonedrop.com/calendar https://getdayonedrop.com/later-2027
