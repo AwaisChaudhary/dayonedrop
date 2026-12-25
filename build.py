@@ -2087,6 +2087,26 @@ MONTH_RISK = {1: _MRISK_JAN, 6: [
     ("chronoscript-the-endless-end", "Watch", "Already delayed once, from 2026 to early summer 2027, to act on demo feedback, and an Xbox version was added in October 2026. Early summer has no day yet, so June or July are both possible."),
     ("horizon-steel-frontiers", "Could slip", "NCSOFT promises the first half of 2027, which ends on 30 June, but it has given no day and had hinted at an earlier launch before settling on this window. Online games often run more tests before launch, which can push the date."),
 ]}
+# 25 Dec 2026 recovery/AdSense pass (February 2027): our own delay-risk read, from each game's history on the tracker plus the 1 Dec 2026 Metro 2039 gold news (Insider Gaming, KeenGamer, Notebookcheck).
+MONTH_RISK_LEAD[2] = ("<strong>Short answer:</strong> most of the big ones should. Metro 2039 is already finished (it went gold on 1 December 2026), Romancing SaGa 3 and Demi and the Fractured Dream moved earlier, not later, and Persona 4 Revival, Fable, Hyrule Warriors and Final Fantasy XIV: Evercold all take pre-orders. "
+    "The ones to watch are the games that slipped close to launch before: Outward 2's Early Access, The Road of Dust and Sorrow and Company of Heroes: Definitive Edition. Calame still has no exact day.")
+_MRISK_FEB = [
+    ("metro-2039", "Likely on time", "4A Games announced on 1 December 2026 that the game has gone gold on PS5, Xbox Series X|S and PC, which means the launch version is finished. Its window moved once, from winter 2026 to February 2027, but 4 February has held since September."),
+    ("romancing-saga-3-destinies-united", "Likely on time", "Square Enix moved it 12 days earlier in November 2026, from 16 to 4 February. A game that moves up is close to done. The Digital Deluxe early start on 1 February is fixed to that date too."),
+    ("muramasa-revenant-blades", "Likely on time", "Dated in September 2026 together with prices, a Limited Edition and the English cast. It is a new version of a finished 2009 game, and the full game ships on the Switch 2 cartridge, so the boxed copies are planned around 4 February."),
+    ("demi-and-the-fractured-dream", "Likely on time", "Annapurna moved it 16 days earlier in December 2026, from 27 to 11 February. That is the opposite of a warning sign."),
+    ("tomb-raider-legacy-of-atlantis", "Watch", "Already delayed once, from 2026 to 12 February 2027, when the Switch 2 version was added. The day has held since June and the Deluxe pre-order with 48 hours of early access is open, but launching on four platforms at once is the hardest version of a release."),
+    ("persona-4-revival", "Likely on time", "Dated at the Xbox Games Showcase in June 2026 and never moved. It is a day-one Game Pass game and the official PC requirements went up on Steam in December. Only the Switch 2 version comes later, on 20 May."),
+    ("final-fantasy-xiv-evercold", "Likely on time", "It already moved once, from January to 23 February, but Square Enix announced that months ahead at Fan Festival in October. Pre-orders have been open since 4 November and early access is set for 19 February."),
+    ("fable", "Likely on time", "Its move from 2026 to 2027 was a scheduling choice: Xbox said it wanted the game to have a window of its own. 23 February has held since June, Premium buyers already have a five-day early start on 18 February, and it is a day-one Game Pass game."),
+    ("hyrule-warriors-age-of-calamity-definitive-edition", "Likely on time", "Published by Nintendo, with pre-orders open since the 9 September 2026 Direct. It builds on a game that came out in 2020."),
+    ("atelier-karia", "Likely on time", "Dated in September 2026 with a boxed Standard and a Premium Box edition announced. The date has not moved since."),
+    ("outward-2", "Watch", "Early Access was delayed in June 2026, less than a month before its July launch, because Nine Dots said it was not yet good enough to charge money for. 8 February has held since October, and Early Access dates move more easily than full launches."),
+    ("the-road-of-dust-and-sorrow", "Watch", "Moved in November 2026 from 3 December, only weeks before launch, to 19 February. It still has five versions to finish (including the original Switch) plus a physical PS5 edition."),
+    ("company-of-heroes-definitive-edition", "Watch", "First planned for autumn 2026, then early 2027. The exact day, 11 February, was only set on 17 December 2026, so it has the least time on the board of any dated February game."),
+    ("calame", "Could slip", "Nextale says February 2027 on PS5, Xbox and PC but has given no day, and the game already moved from 2026. Without a day five weeks out, March is possible."),
+]
+MONTH_RISK[2] = _MRISK_FEB
 # 21 Dec 2026 recovery pass: hand-checked buying notes per month (slug, pre-orders, early extras, good to know) and extra FAQs.
 MONTH_BUY_LEAD = {5: "<strong>Short answer:</strong> there is no rush. No May game sells early access except The Eminence in Shadow on PS5, and the God of War bonuses are items you unlock as you play. For Back 4 Blood 2, sign up for the free closed beta first and decide after it."}
 MONTH_BUY = {5: [
@@ -2099,6 +2119,9 @@ MONTH_BUY = {5: [
 MONTH_FAQ = {1: [
     ("Will any January 2027 games be delayed?", "Most should launch on time: the big ones are only weeks away and take pre-orders. The ones we would watch are those that already slipped once: Witchbrook (28 Jan), Usual June (20 Jan), Caladrius 2 (27 Jan) and Emberville (7 Jan, Early Access). Wandering Sword already moved out of January, from 21 January to 18 March 2027."),
     ("Is the Xbox Developer Direct in January 2027?", "Not announced yet. The show aired in late January in 2023, 2024, 2025 and 2026, and Pure Xbox expects Thursday 14 or 21 January 2027. Fable, out 23 February, is the likely headliner."),
+], 2: [
+    ("Will any February 2027 games be delayed?", "Most of the big ones look safe: Metro 2039 went gold on 1 December 2026, Romancing SaGa 3 and Demi and the Fractured Dream moved earlier, and Persona 4 Revival, Fable and Final Fantasy XIV: Evercold take pre-orders. We would watch Outward 2 (Early Access, 8 Feb), The Road of Dust and Sorrow (19 Feb) and Company of Heroes: Definitive Edition (11 Feb), which have slipped before, and Calame, which has no exact day."),
+    ("Has Metro 2039 gone gold?", "Yes. 4A Games announced on 1 December 2026 that Metro 2039 has gone gold on PS5, Xbox Series X|S and PC (Insider Gaming, KeenGamer, Notebookcheck). It launches on 4 February 2027 and no edition has early access."),
 ], 5: [
     ("Is there a Back 4 Blood 2 beta?", "Yes. A closed beta is planned for early 2027 on PS5, Xbox Series X|S and PC, for players aged 18 and over. Sign-ups are open, but signing up does not guarantee a place. The full game is out on 27 May 2027."),
     ("Does the God of War Laufey Collector's Box include the game?", "No. The $149.99 box has a light-up statue, a card deck and a mini artbook. The game is sold separately from $69.99."),

@@ -1419,3 +1419,12 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41; only trust pages are short, excluded by rule).
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on which-console-2027, index, tools: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/which-console-2027
+
+## 2026-12-25 (scheduled SEO run, RECOVERY MODE quality pass #45 / ADSENSE PASS 2026-12-25; no new pages, no new sitemap URLs)
+- Christmas safety rules: 1 page this run (4th page change of 25 Dec). Calendar, platforms, biggest-games, games-like-gta-6, January and June were reworked 22-25 Dec, so picked /months/february-2027 (indexed, own pass last ~12 Dec, only shared template/data rebuilds since).
+- QUALITY https://getdayonedrop.com/months/february-2027 : new H2 'Will the February 2027 games keep their dates?' (MONTH_RISK[2] in build.py, our read) with a short answer and a 14-game verdict table (Likely on time / Watch / Could slip, with reasons from each game's delay history); 2 new FAQs (will any February games be delayed; has Metro 2039 gone gold) in FAQ JSON-LD.
+- DATA: Metro 2039 went gold on 1 Dec 2026 on PS5, Xbox Series X|S and PC (Insider Gaming 1 Dec, KeenGamer 2 Dec, Notebookcheck 4 Dec): added to facts + history.
+- Left out: 'gone gold' claims for Persona 4 Revival, Fable, Tomb Raider (no source found); IGN's 3-4 hour level length (second-hand only).
+- THIN PAGES: none pruned (sitemap 41; only trust pages are short, excluded by rule).
+- Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on months/february-2027, games/metro-2039, index: 0 page errors, 0 overflow.
+- IndexNow pending https://getdayonedrop.com/months/february-2027
