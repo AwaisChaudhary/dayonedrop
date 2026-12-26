@@ -1478,3 +1478,11 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - Remaining / acceptable: calendar.html webcal:// subscribe links point to feeds/*.ics files that exist (audit flags the webcal scheme only); 108 noindexed pages are the recovery prune; home page has no BreadcrumbList by design.
 - Checks: Playwright 390px /biggest-games-2027 and /calendar (local HTTP): 0 page errors, no overflow.
 - IndexNow pending: none (no page changed).
+
+## 2026-12-26 (scheduled SEO run, 10:19 PKT, RECOVERY MODE + SAFETY RULES; 1 page per run, no new pages, no new sitemap URLs)
+- Daily count: 2nd page changed on 26 Dec (cap 8). Picked /months/april-2027: own pass last 20 Dec, and the only Jan-Jun month page still without a 'will they keep their dates' verdict table (Jan, Feb, Mar, Jun done 23-25 Dec; May next).
+- ADSENSE PASS 2026-12-26 / QUALITY https://getdayonedrop.com/months/april-2027 : new H2 'Will the April 2027 games keep their dates?' with short answer and our verdict + reason for 15 games (FFVII Revelation, Exodus, Spyro, Mega Man: Dual Override, Injustice 3 likely on time; Lords of the Fallen II, Toxic Crusaders, Stronghold 4 EA, Mariachi Legends, Psycho Dead watch; ReVamp, Warhammer Blood Bowl, Turok: Origins could slip), built from each game's history on the tracker. 3 new FAQs (delays, demos/beta, Injustice 3 early access). Dates re-checked 26 Dec: FFVII Revelation 8 Apr (PlayStation Blog, RPG Site, VGC), Exodus 7 Apr + demo (RPG Site, VGC, RPGamer), Lords of the Fallen II (GamesRadar, Nintendo Life); no new April delays found. Data 'updated' -> 2026-12-26. Title/meta unchanged.
+- THIN PAGES: none pruned (sitemap 41, unchanged).
+- Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on months/april-2027, index, calendar: 0 page errors, 0 overflow.
+- NEXT: same verdict table for /months/may-2027.
+- IndexNow pending https://getdayonedrop.com/months/april-2027

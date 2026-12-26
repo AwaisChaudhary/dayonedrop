@@ -2131,6 +2131,28 @@ _MRISK_MAR = [
     ("god-save-birmingham", "Could slip", "An Early Access window of March 2027 with no day, and Devolver only took over publishing in December 2026. New publishers often re-plan launch timing."),
 ]
 MONTH_RISK[3] = _MRISK_MAR
+
+# 26 Dec 2026 recovery/AdSense pass (April 2027): our own delay-risk read, from each game's history on the tracker; dates re-checked 26 Dec against the PlayStation Blog, RPG Site, Game Informer, VGC, GamesRadar and Nintendo Life (no new delays found).
+MONTH_RISK_LEAD[4] = ("<strong>Short answer:</strong> the biggest April games look safe. Final Fantasy VII Revelation has held 8 April since September 2026 on all four systems, Exodus has a free demo out and pre-orders open, and Spyro, Mega Man: Dual Override and Injustice 3 all have prices and editions on sale. "
+    "Lords of the Fallen II is the one to watch: it has been delayed twice already. Toxic Crusaders, Stronghold 4 and Mariachi Legends also arrive in April only after slipping, and ten more games promise spring 2027 with no day at all.")
+_MRISK_APR = [
+    ("final-fantasy-vii-revelation", "Likely on time", "Square Enix set 8 April at the 3 September 2026 State of Play, opened pre-orders the same day and has since published official PC specs (11 December). The date has not moved, and it launches on PS5, Xbox, Switch 2 and PC at once, boxed and digital."),
+    ("exodus", "Likely on time", "Dated 7 April at gamescom in August 2026 and never moved. A free demo has been out on PS5, Xbox and PC since 10 December, pre-orders are open and PC specs are official. A public demo four months out usually means the game is close to done."),
+    ("spyro-a-realm-beyond", "Likely on time", "It went from a spring window to an exact day, 2 April, at The Game Awards, with prices ($59.99 and $69.99) and a Game Pass day-one launch. Narrowing a window rather than leaving it is a good sign."),
+    ("mega-man-dual-override", "Likely on time", "Capcom set 23 April on 16 December 2026 with prices, a Deluxe Edition and amiibo. Capcom has a strong record of hitting announced dates, and the window narrowed from 2027 to spring before the day was set."),
+    ("injustice-3", "Likely on time", "Revealed with its 27 April date at The Game Awards, with three editions on sale and a pre-order beta planned for March 2027. A beta a month before launch can expose problems, so watch the news after it."),
+    ("lords-of-the-fallen-ii", "Watch", "Delayed twice already: from fall 2026 to early 2027 in June 2026, then to April in November. 29 April has held since 10 December, pre-orders are open, and the Switch 2 version is still wishlist-only. A third slip would hit the Switch 2 version first."),
+    ("toxic-crusaders", "Watch", "It was set for 4 December 2025 and slipped more than a year to 1 April 2027, a new date given only on 17 December 2026. A free Steam demo is out, which helps, but this is a long slip record."),
+    ("stronghold-4", "Watch", "The Early Access start moved from 7 December 2026 to 20 April 2027 in November to add more content. Early Access dates move more easily than full launches."),
+    ("mariachi-legends", "Watch", "Delayed from 2026 to 27 April 2027 in August. Xbox has also not said whether its Game Pass launch is on day one."),
+    ("erosion", "Likely on time", "A smaller game dated on 3 December 2026 after a public Steam playtest that ended on 14 December. The date is new and has not moved."),
+    ("psycho-dead", "Watch", "Already moved once, from winter 2026 to 15 April 2027. The new day was set in November 2026 and has held since, but no demo or pre-orders have been announced."),
+    ("melty-blood-twi-lumina", "Likely on time", "Aniplex set 22 April back in September 2026 and has not changed it. It is also coming to PS4 and the original Switch on the same day."),
+    ("revamp", "Could slip", "It was dated 25 March, then lost that date in December when the console versions were announced. Digital Sun told Gematsu any delay would be very small, so April or May is likely."),
+    ("warhammer-blood-bowl", "Could slip", "Spring 2027 with no day, after slipping from spring 2026 to Q4 2026 and then again in November. A third delay is possible."),
+    ("turok-origins", "Could slip", "Delayed from fall 2026 to spring 2027 in August, and still no exact day. Spring ends in June, so April is far from certain."),
+]
+MONTH_RISK[4] = _MRISK_APR
 # 21 Dec 2026 recovery pass: hand-checked buying notes per month (slug, pre-orders, early extras, good to know) and extra FAQs.
 MONTH_BUY_LEAD = {5: "<strong>Short answer:</strong> there is no rush. No May game sells early access except The Eminence in Shadow on PS5, and the God of War bonuses are items you unlock as you play. For Back 4 Blood 2, sign up for the free closed beta first and decide after it."}
 MONTH_BUY = {5: [
@@ -2150,6 +2172,10 @@ MONTH_FAQ = {1: [
     ("Will any March 2027 games be delayed?", "None has been delayed since its March date was set, as of 25 December 2026. The big Nintendo games (Kirby and the World Beyond on 4 March, The Duskbloods on 18 March) and Wo Long 2 (4 March) take pre-orders and look safe. We would watch the games that slipped before: 007 First Light on Switch 2, Wandering Sword, Baptiste, Road Kings and Shadow of the Road, plus No Rest for the Wicked, which still has no exact day."),
     ("Is State of Decay 3 fully out on 2 March 2027?", "No. 2 March is the start of Early Access on PC only (Steam Early Access and Xbox PC Game Preview). The PS5 and Xbox Series X|S versions come with the full launch, which has no date yet."),
     ("When does No Rest for the Wicked 1.0 come out?", "In March 2027, on PC and PS5, with no exact day announced. Moon Studios delayed it from October 2026 in September. Xbox and Switch 2 versions have no date."),
+], 4: [
+    ("Will any April 2027 games be delayed?", "None has been delayed since its April day was set, as of 26 December 2026. Final Fantasy VII Revelation (8 April), Exodus (7 April), Spyro: A Realm Beyond (2 April), Mega Man: Dual Override (23 April) and Injustice 3 (27 April) look safe. Lords of the Fallen II (29 April) has already slipped twice, so it is the one we would watch, along with Toxic Crusaders, Stronghold 4's Early Access and Mariachi Legends."),
+    ("Is there a demo for any April 2027 game?", "Yes. Exodus has a free demo on PS5, Xbox Series X|S and PC (since 10 December 2026; progress does not carry over), and Toxic Crusaders has a free demo on Steam. Injustice 3 pre-orders include access to a beta in March 2027."),
+    ("Can I play Injustice 3 early?", "Yes, with the Premium Edition ($109.99), which starts five days early on 22 April 2027. The Standard Edition ($69.99) launches on 27 April on PS5, Xbox Series X|S, Switch 2 and PC."),
 ], 5: [
     ("Is there a Back 4 Blood 2 beta?", "Yes. A closed beta is planned for early 2027 on PS5, Xbox Series X|S and PC, for players aged 18 and over. Sign-ups are open, but signing up does not guarantee a place. The full game is out on 27 May 2027."),
     ("Does the God of War Laufey Collector's Box include the game?", "No. The $149.99 box has a light-up statue, a card deck and a mini artbook. The game is sold separately from $69.99."),
