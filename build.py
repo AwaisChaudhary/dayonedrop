@@ -1686,7 +1686,7 @@ def _plat_extra(plat, long, games, excl):
     if excl: out += f'<div class="sec-head"><h2>Which 2027 games are only on {e(long)}?</h2><span class="muted">{len(excl)}</span></div><div class="out" style="margin-bottom:28px">{ex_rows}</div>'
     late = [g for g in games if g["slug"] in PORTS]
     if late:
-        out += (f'<div class="sec-head"><h2>Which games are coming to {e(long)} late?</h2><span class="muted">{len(late)}</span></div>'
+        out += (f'<div class="sec-head" id="late"><h2>Which games are coming to {e(long)} late?</h2><span class="muted">{len(late)}</span></div>'
                 f'<p class="muted">These are already out on other systems. The {e(long)} version lands in 2027.</p>'
                 f'<div class="out" style="margin-bottom:28px">{"".join(plat_row(g, 1, plat) for g in late)}</div>')
     if plat == "Xbox Series X|S":
@@ -1719,7 +1719,7 @@ def _plat_extra(plat, long, games, excl):
                 f'See <a href="{href("black-friday-game-sales-2026.html", 1)}">Black Friday 2026 game sales</a> for live "ends in" timers.</p>')
     if plat == "Switch 2":
         out += (_sw2_carts()[0] + f'<div class="sec-head"><h2>When is the next Nintendo Direct?</h2></div>'
-                f'<p>Nintendo has not announced it yet; the last full Direct was on 9 September 2026, and none had been announced when we checked on {e(UPDATED)}. See <a href="{href("nintendo-direct.html", 1)}">Nintendo Direct</a> for every 2026 show and the Switch 2 games still waiting for a date.</p>')
+                + (f'<p>The next one is the <strong>Metroid Ravenous Direct on 7 January 2027</strong> (6am PT / 9am ET / 2pm GMT, about 15 minutes), a single-game show announced on 15 December 2026 (Shacknews, Game Informer, Nintendo Everything); see <a href="{href("games/metroid-ravenous.html", 1)}">what to expect from it</a>. ' if UPDATED < "2027-01-08" else '<p>') + f'No full Nintendo Direct had been announced when we checked on {e(UPDATED)}; the last full Direct was on 9 September 2026. See <a href="{href("nintendo-direct.html", 1)}">Nintendo Direct</a> for every 2026 show and the Switch 2 games still waiting for a date.</p>')
     skip = _plat_skip(plat)
     big_skip = [g for g in skip if g["slug"] in BIG_WHY_SLUGS]
     show = (big_skip or skip)[:8]
@@ -1871,6 +1871,35 @@ def _pc_risk(games):
     return h, faqs
 
 
+# 26 Dec 2026 recovery/AdSense pass (Switch 2 page): the same delay-risk read as PS5/Xbox/PC, plus a Switch-2-only check computed from games.json:
+# which Switch 2 versions slipped on their own while the other versions kept their dates (history text), and which got a later Switch 2 date (plat_dates).
+# Re-checked 26 Dec 2026: 007 First Light Switch 2 18 Mar 2027 (Gematsu, Nintendo Life, VGC); Persona 4 Revival Switch 2 20 May 2027 (Gematsu, Game Informer, RPG Site);
+# Aliens: Fireteam Elite 2 Switch 2 9 Mar 2027 (Gematsu, Nintendo Everything). No new Switch-2-only delays found.
+def _sw2_split(g):
+    return [h for h in (g.get("history") or []) if _hre.search(r"switch 2 version (split off|delayed|moved)", h.get("text", "").lower())]
+def _sw2_risk(games):
+    h, faqs = _ps5_risk(games, "Switch 2", "switch-2-delays")
+    if not h: return h, faqs
+    split = sorted([g for g in games if _sw2_split(g)], key=lambda g: g["date"] or "9999")
+    later = sorted([g for g in games if (g.get("plat_dates") or {}).get("Switch 2")], key=lambda g: g["plat_dates"]["Switch 2"])
+    orig = {g["slug"]: g for g in GAMES}  # platform lists carry the Switch 2 date; the other consoles' date is in the master list
+    def _d(d): return nice_date({"date": d, "window": "", "month": int(d[5:7])})
+    rows = "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong></td><td {_TD}>{e(nice_date(g))}</td><td {_TD}>{len(_sw2_split(g))} Switch-2-only change{"s" if len(_sw2_split(g)) != 1 else ""}<br><span class="muted">{e(_sw2_split(g)[-1]["text"])}</span></td></tr>' for g in split)
+    rows += "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong></td><td {_TD}>{e(_d(g["plat_dates"]["Switch 2"]))}</td><td {_TD}>Announced later than the other versions<br><span class="muted">Other versions: {e(nice_date(orig.get(g["slug"], g)))}</span></td></tr>' for g in later)
+    if not rows: return h, faqs
+    h += (f'<h3 style="margin:14px 0 8px">Are Switch 2 versions more likely to be delayed?</h3>'
+          f'<p><strong>Our read: for multi-platform games, yes, a little.</strong> On our tracker, {len(split)} Switch 2 version{"s" if len(split) != 1 else ""} slipped on {"their" if len(split) != 1 else "its"} own while the other consoles kept their dates'
+          + (f', and {len(later)} more {"were" if len(later) != 1 else "was"} announced with a later Switch 2 date from the start' if later else '') + '. '
+          + 'The pattern is the same each time: the publisher ships on PS5, Xbox and PC first and gives the Switch 2 version extra time for performance. Nintendo\'s own 2027 games are mostly Switch 2 only, so they have no other version to wait for.</p>'
+          + f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Game</th><th {_TH}>Switch 2 date</th><th {_TH}>What happened</th></tr></thead><tbody>{rows}</tbody></table></div>'
+          + '<p class="muted" style="margin-bottom:28px">What this means if you play on Switch 2: for a third-party game, trust the date only once the publisher names a Switch 2 day, and wait for a Switch 2 performance test before you pre-order. '
+          + f'Games that reach Switch 2 after the other consoles are listed in <a href="#late">the late-ports section below</a>; every delay is on the <a href="{href("delayed-games-2027.html", 1)}">2027 delay tracker</a>.</p>')
+    if split:
+        faqs.append(("Are Switch 2 versions of 2027 games delayed more often?", f"Sometimes. On our tracker, " + (lambda xs: ", ".join(xs[:-1]) + " and " + xs[-1] if len(xs) > 1 else xs[0])([g["title"] for g in split]) + (" had its" if len(split) == 1 else " had their") + " Switch 2 version delayed on its own while the other versions kept their dates"
+                     + (f", and {', '.join(g['title'] for g in later)} got a later Switch 2 date from the start" if later else "") + ". Nintendo's own 2027 games are mostly Switch 2 only, so they have no other version to wait for."))
+    return h, faqs
+
+
 def _plat_soon(plat, long, games):
     """Next-60-days table for a platform page (8 Dec 2026 recovery quality pass)."""
     t0 = datetime.date.fromisoformat(UPDATED)
@@ -1937,7 +1966,7 @@ def _plat_more(plat, long, games):
         faqs.append(("When is the next State of Play in 2027?", "Sony has not announced it. The last full State of Play aired on 3 September 2026, and in 2026 the shows ran in February, June, August (a Phantom Blade Zero special) and September."))
     if plat == "Switch 2":
         faqs.extend(_sw2_carts()[1])
-        faqs.append(("When is the next Nintendo Direct?", "Nintendo has not announced one. The last full Nintendo Direct aired on 9 September 2026 and revealed Metroid Ravenous for 28 January 2027. Nintendo usually announces a Direct only a day or two before it airs."))
+        faqs.append(("When is the next Nintendo Direct?", ("A Metroid Ravenous Direct airs on 7 January 2027 at 6am PT / 9am ET / 2pm GMT and runs about 15 minutes. No full Nintendo Direct has been announced. " if UPDATED < "2027-01-08" else "Nintendo has not announced one. ") + "The last full Nintendo Direct aired on 9 September 2026 and revealed Metroid Ravenous for 28 January 2027. Nintendo usually announces a Direct only a day or two before it airs."))
     return out, faqs
 
 
@@ -1999,7 +2028,7 @@ for plat, slug, long in PLAT_PAGES:
     other_links = " · ".join(f'<a href="{href("platforms/" + s2 + ".html", 1)}">{e(l2)}</a>' for p2, s2, l2 in PLAT_PAGES if p2 != plat)
     _soon_html, _soon = _plat_soon(plat, long, games)
     _more_html, _more_faqs = _plat_more(plat, long, games)
-    _ps5r = _ps5_risk(games) if plat == "PS5" else _ps5_risk(games, "Xbox", "xbox-delays") if plat == "Xbox Series X|S" else _pc_risk(games) if plat == "PC" else ("", [])
+    _ps5r = _ps5_risk(games) if plat == "PS5" else _ps5_risk(games, "Xbox", "xbox-delays") if plat == "Xbox Series X|S" else _pc_risk(games) if plat == "PC" else _sw2_risk(games) if plat == "Switch 2" else ("", [])
     _ps5x = _ps5_extra(games) if plat == "PS5" else _xbox_prices(games) if plat == "Xbox Series X|S" else _pc_prices(games) if plat == "PC" else _sw2_prices(games) if plat == "Switch 2" else ("", [])
     _nbig = next((g for g in dated if g["slug"] in BIG_WHY_SLUGS and g["date"] >= UPDATED), None)
     body = (f'<header class="hero"><div class="wrap"><span class="kicker">{e(long)} lineup</span>'
@@ -2015,7 +2044,7 @@ for plat, slug, long in PLAT_PAGES:
             + (f' {len(_soon)} {e(long)} games launch in the next 60 days.' if _soon else '')
             + (f' {sum(1 for g in games if g["slug"] in GP_TRACKED_ALL)} are confirmed for Game Pass, and most games from Xbox\'s own studios also come to PS5.' if plat == "Xbox Series X|S" else '')
             + (f' An RTX 2070, a Ryzen 5 3600 and 16 GB of RAM meet the <a href="#pc-specs">official minimum specs</a> of {len(PC_SPECS_2) + 1} big 2027 games, including Stranger Than Heaven, Fable and Final Fantasy VII Revelation. Most big games cost <a href="#pc-prices">$59.99 to $69.99</a>, and {sum(1 for g in games if ALREADY_OUT.get(g["slug"], ("",))[0] == "1.0")} are <a href="#already">already playable in Early Access</a>. Every big dated PC game launches the same day as on consoles; see <a href="#pc-delays">which could still be delayed</a>.' if plat == "PC" else '')
-            + (f' Boxed copies of ' + (lambda xs: ', '.join(xs[:-1]) + ' and ' + xs[-1])([g["title"] for g in sorted([x for x in GAMES if x["slug"] in {c[0] for c in SW2_CARTS if c[1] == "key"}], key=lambda x: x["date"] or "9999")]) + ' are Game-Key Cards (download needed); <a href="#game-key-cards">see which have the full game on the cartridge</a>. Big Switch 2 releases cost <a href="#switch-2-prices">$59.99 to $69.99</a>, usually the same as on PS5.' if plat == "Switch 2" else '')
+            + (f' Boxed copies of ' + (lambda xs: ', '.join(xs[:-1]) + ' and ' + xs[-1])([g["title"] for g in sorted([x for x in GAMES if x["slug"] in {c[0] for c in SW2_CARTS if c[1] == "key"}], key=lambda x: x["date"] or "9999")]) + ' are Game-Key Cards (download needed); <a href="#game-key-cards">see which have the full game on the cartridge</a>. Big Switch 2 releases cost <a href="#switch-2-prices">$59.99 to $69.99</a>, usually the same as on PS5. See <a href="#switch-2-delays">which big Switch 2 games could still be delayed</a>.' if plat == "Switch 2" else '')
             + (f' The next big {e(long)} release is {_glink(_nbig, 1)} on {e(nice_date(_nbig))} ({(datetime.date.fromisoformat(_nbig["date"]) - datetime.date.fromisoformat(UPDATED)).days} days).' if _nbig else '')
             + (f' Big releases cost $59.99 to $69.99: <a href="#xbox-prices">see Xbox prices</a> and <a href="#game-pass-value">whether Game Pass is cheaper</a>, and <a href="#xbox-delays">which big games could still be delayed</a>.' if plat == "Xbox Series X|S" else '')
             + (' Big releases cost $49.99 to $69.99: <a href="#ps5-prices">see PS5 prices</a>, <a href="#ps5-pro">which games run at 60fps</a> and <a href="#ps5-delays">which big games could still be delayed</a>.' if plat == "PS5" else '')

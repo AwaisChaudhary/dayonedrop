@@ -1514,3 +1514,11 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses (20 Q); Playwright 1280/390 on months/may-2027, index: 0 page errors, 0 overflow.
 - NEXT: Jan-Jun month verdict tables all done; next passes go back to /calendar (.ics wishlist idea) and game pages.
 - IndexNow pending https://getdayonedrop.com/months/may-2027
+
+## 2026-12-26 (scheduled SEO run, 19:19 PKT, RECOVERY MODE + SAFETY RULES; 1 page per run, no new pages, no new sitemap URLs)
+- Daily count: 5th page changed on 26 Dec (cap 8). Picked /platforms/switch-2: priority platform page, own pass last 22 Dec (outside the 3-day rule), and the only platform page still without the 'could still be delayed' read that PS5, Xbox and PC have.
+- ADSENSE PASS 2026-12-26 / QUALITY https://getdayonedrop.com/platforms/switch-2 : new H2 'Which big 2027 Switch 2 games could still be delayed?' (#switch-2-delays, same method as PS5/Xbox/PC: 15 big Switch 2 games, 8 likely on time, 3 watch, 4 season/year only) and new H3 'Are Switch 2 versions more likely to be delayed?' (_sw2_risk in build.py, computed from history + plat_dates: 007 First Light Switch 2 slipped on its own twice, now 18 Mar 2027 (Gematsu, Nintendo Life, VGC); Aliens: Fireteam Elite 2 Switch 2 slipped to 9 Mar 2027 (Gematsu, Nintendo Everything); Persona 4 Revival Switch 2 announced later, 20 May vs 18 Feb (Gematsu, Game Informer, RPG Site)), with our advice for Switch 2 buyers. Quick answer links #switch-2-delays; 2 new FAQs.
+- FIX (same page): 'When is the next Nintendo Direct?' H2 + FAQ said none was announced; now names the Metroid Ravenous Direct, 7 Jan 2027, 6am PT / 9am ET / 2pm GMT, ~15 min (Shacknews, Game Informer, Nintendo Everything), falling back to the old wording after 7 Jan. Late-ports H2 gets id="late" for the new in-page link. Title/meta unchanged.
+- THIN PAGES: none pruned (sitemap 41, unchanged).
+- Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on platforms/switch-2, platforms/ps5, index: 0 page errors, 0 overflow.
+- IndexNow pending https://getdayonedrop.com/platforms/switch-2
