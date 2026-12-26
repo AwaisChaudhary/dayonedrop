@@ -2707,6 +2707,88 @@ if _cl_next:
     _quick += f" The next crowded week starts {_dm(_cl_next[0][0])} ({_cl_until(_cl_next[0][0])}), with " + ", ".join(g["title"] for g in _cl_next[0][1][:3]) + ("." if len(_cl_next[0][1]) <= 3 else f" and {len(_cl_next[0][1]) - 3} more.")
 if _cl_new_crowd:
     _quick += f" In the last 3 weeks {len(_cl_new_crowd)} newly dated or moved games landed in a week with other launches, such as {_cl_new_crowd[0][1]['title']} ({short_date(_cl_new_crowd[0][1])})."
+# Quality pass 27 Dec 2026 (recovery / ADSENSE PASS): our own buy-first call for top-pick pairs that share a console and launch within 7 days.
+# Built only from data already sourced elsewhere in this file: dates and history (games.json), PRICES, GP_DAY_ONE, DEMO_NOW, PORTS and _risk_tier.
+_CL_PLAT_SHORT = {"PS5": "PS5", "Xbox Series X|S": "Xbox", "PC": "PC", "Switch 2": "Switch 2"}
+_cl_top = sorted([g for g in GAMES if g["slug"] in BIG_WHY_SLUGS and g["date"]], key=lambda x: x["date"])
+_cl_tp = []
+for _i, _a in enumerate(_cl_top):
+    for _b in _cl_top[_i + 1:]:
+        _d = _dd(_a, _b)
+        _sh = [p for p in PLATS if p in _a["platforms"] and p in _b["platforms"] and not any(f"The {p} version follows later" in str(_f) for _f in (_a.get("facts") or []) + (_b.get("facts") or []))]
+        if _d <= 7 and _sh:
+            _cl_tp.append((_a, _b, _d, _sh))
+def _cl_pf(g):
+    return _price_first(PRICES[g["slug"]][0]) if g["slug"] in PRICES and PRICES[g["slug"]][0] else None
+def _cl_hold(a, b2):
+    ta, tb = _risk_tier(a), _risk_tier(b2)
+    gold = [g["title"] for g in (a, b2) if _risk_gold(g)]
+    moved = [g for g in (a, b2) if _risk_tier(g)[0] == 1]
+    if len(gold) == 2: return "Almost certain", "Both games have gone gold (finished)."
+    if moved:
+        return "Could break up", " and ".join(g["title"] for g in moved) + (" has" if len(moved) == 1 else " have") + " moved date before, so one more slip would end this clash."
+    return "Likely", "Both have an exact day that has never moved" + (f"; {gold[0]} has already gone gold." if gold else ".")
+def _cl_call(a, b2, d, sh):
+    tip = []
+    gp = [g for g in (a, b2) if g["slug"] in GP_DAY_ONE]
+    port = [g for g in (a, b2) if g["slug"] in PORTS]
+    if port:
+        o = b2 if port[0] is a else a
+        return (f"Start with {o['title']}", f"{port[0]['title']} is already out on Xbox and PC; this is the PS5 version. If you played it there, there is no clash for you.")
+    if gp and any(p in sh for p in ("Xbox Series X|S", "PC")):
+        o = b2 if gp[0] is a else a
+        head = f"Buy {o['title']}" if len(gp) == 1 else "Both on Game Pass"
+        tip.append(f"On Xbox or PC, {' and '.join(g['title'] for g in gp)} {'is' if len(gp) == 1 else 'are'} on Game Pass from launch day, so subscribers only need to buy " + o["title"] + "." if len(gp) == 1 else f"On Xbox or PC, {gp[0]['title']} and {gp[1]['title']} are both on Game Pass from launch day, so subscribers can play both without buying either.")
+        if [p for p in sh if p not in ("Xbox Series X|S", "PC")]:
+            tip.append("On " + " and ".join(_CL_PLAT_SHORT[p] for p in sh if p not in ("Xbox Series X|S", "PC")) + " it is a straight choice.")
+        return head, " ".join(tip)
+    for g in (a, b2):
+        if g["slug"] in DEMO_NOW:
+            tip.append(f"{g['title']} has a free demo now, so try it before you choose.")
+    ea = [(g, PRICES[g["slug"]][2]) for g in (a, b2) if g["slug"] in PRICES and PRICES[g["slug"]][2]]
+    for g, t in ea:
+        tip.append(f"Early access for {g['title']}: {t}.")
+    pa, pb = _cl_pf(a), _cl_pf(b2)
+    if pa and pb and abs(pa - pb) >= 5:
+        ch = a if pa < pb else b2
+        tip.append(f"If budget decides, {ch['title']} is ${abs(pa - pb):.0f} cheaper at standard price.")
+    if d == 0:
+        head = "Pick one for launch day"
+    elif d <= 3:
+        head = f"Only {d} day{'s' if d != 1 else ''} apart: pick one"
+    else:
+        head = f"{a['title']} first, {d} days before {b2['title']}"
+    if _risk_tier(b2)[0] > _risk_tier(a)[0] and d > 0:
+        tip.append(f"{b2['title']} is the one more likely to move, so do not plan around it yet.")
+    elif _risk_tier(a)[0] > _risk_tier(b2)[0]:
+        tip.append(f"{a['title']} is the one more likely to move, so the order could still flip.")
+    return head, " ".join(tip) or "No demo, Game Pass deal or early access to split them, so it comes down to which series you care about more."
+_cl_tp_rows = [(a, b2, d, sh, _cl_hold(a, b2), _cl_call(a, b2, d, sh)) for a, b2, d, sh in _cl_tp]
+_cl_tp_hold = {}
+for _r in _cl_tp_rows: _cl_tp_hold.setdefault(_r[4][0], []).append(_r)
+_cl_tp_both = [(_cl_pf(a), _cl_pf(b2)) for a, b2, d, sh, h, c in _cl_tp_rows]
+_cl_tp_q = ""
+if _cl_tp_rows:
+    _cl_tp_q = (f"{len(_cl_tp_rows)} pairs of our biggest 2027 games launch within a week of each other on the same console. "
+                + (f"{len(_cl_tp_hold.get('Almost certain', []))} " + ("clash is" if len(_cl_tp_hold.get('Almost certain', [])) == 1 else "clashes are") + " almost certain because both games are finished, " if _cl_tp_hold.get('Almost certain') else "")
+                + f"{len(_cl_tp_hold.get('Likely', []))} look likely to hold and {len(_cl_tp_hold.get('Could break up', []))} could still break up because one game has moved before. "
+                + "Game Pass, early-access editions and price settle most of them; the table gives our call for each.")
+_cl_tp_html = ""
+if _cl_tp_rows:
+    _cl_tp_html = (f'<div class="sec-head" id="buy-first"><h2>Two big games in one week: which should I buy first?</h2><span class="muted">our read</span></div>'
+        f'<p><strong>Short answer:</strong> {e(_cl_tp_q)}</p>'
+        f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+        f'<th {_TH}>The clash</th><th {_TH}>On</th><th {_TH}>Both for</th><th {_TH}>Will it happen?</th><th {_TH}>Our call</th></tr></thead><tbody>'
+        + "".join(f'<tr><td {_TD}><strong>{_gname(a)}</strong> ({e(short_date(a))})<br>and <strong>{_gname(b2)}</strong> ({e(short_date(b2))})<br><span class="muted">{"same day" if d == 0 else str(d) + (" day" if d == 1 else " days") + " apart"}</span></td>'
+                  f'<td {_TD}>{e(", ".join(_CL_PLAT_SHORT[p] for p in sh))}</td>'
+                  f'<td {_TD}>{("$%.2f" % (_cl_pf(a) + _cl_pf(b2))) if _cl_pf(a) and _cl_pf(b2) else "Price TBC"}</td>'
+                  f'<td {_TD}><strong>{e(h[0])}</strong><br><span class="muted">{e(h[1])}</span></td>'
+                  f'<td {_TD}><strong class="amber">{e(c[0])}</strong><br>{e(c[1])}</td></tr>' for a, b2, d, sh, h, c in _cl_tp_rows)
+        + '</tbody></table></div>'
+        f'<p class="muted" style="margin-bottom:28px">How we make the call: we only list pairs from our <a href="{href("biggest-games-2027.html", 0)}">biggest games of 2027</a> that share at least one console, because a clash only costs you if you own both versions. '
+        f'"Both for" adds the two standard-edition prices in US dollars. "Will it happen?" uses each game\'s delay history on our <a href="{href("delayed-games-2027.html", 0)}">delay tracker</a>: a game that has gone gold is finished, and one that moved before can move again. '
+        f'Game Pass, demo, early-access and price details come from the publisher or two trusted outlets. This is our opinion, not a review: nobody has played the final games yet. '
+        f'Checked {e(UPDATED)} by the DayOneDrop team (<a href="{href("about.html", 0)}#editorial">how we check dates</a>). For a buy-or-wait call on each game on its own, see <a href="{href("biggest-games-2027.html", 0)}#pre-order">should I pre-order</a>.</p>')
 clash_tool = f'''<div class="tool" id="clash-tool"><h2 style="font-size:1.5rem;margin-top:0">Do my games clash?</h2>
 <p class="muted">Tick the games you plan to buy (your ★ list is ticked for you). We show which ones land close together and how many days you get between each launch.</p>
 <label for="clash-gap">Count it as a clash if games are within</label>
@@ -2742,7 +2824,7 @@ clash_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Clas
               f'</div><div class="sec-head"><h2>Which big 2027 games launch within a week of each other?</h2><span class="muted">{len(_big_pairs)} pairs</span></div>'
               f'<p class="muted">Big games here means games with a full DayOneDrop release guide. Days between the two launches on the right. The console buttons above also filter this list to pairs that are both on your console.</p><p class="mono amber" id="bp-count" aria-live="polite" style="margin:0 0 8px"></p><div class="out" id="bp-list" style="margin-bottom:28px">'
               + ("".join(f'<div class="row" data-plat="{e(_bp_plat(a, b2))}"><span>{_gname(a)} ({e(short_date(a))}) and {_gname(b2)} ({e(short_date(b2))})</span><b>{"same day" if d == 0 else str(d) + (" day" if d == 1 else " days")}</b></div>' for a, b2, d in _big_pairs) or '<div class="empty">No big games launch within a week of each other yet.</div>') +
-              f'</div><div class="sec-head"><h2>When is the quietest stretch of 2027?</h2></div>'
+              '</div>' + _cl_tp_html + f'<div class="sec-head"><h2>When is the quietest stretch of 2027?</h2></div>'
               f'<p class="muted">The longest waits between one dated launch and the next. Good windows to catch up on your backlog.</p><div class="out" style="margin-bottom:12px">'
               + "".join(f'<div class="row"><span>{_gname(a)} ({e(short_date(a))}) → {_gname(b2)} ({e(short_date(b2))})</span><b>{d} days</b></div>' for a, b2, d in _gaps_all[:3]) +
               f'</div><p class="muted">Between big games only, the longest wait is ' + (f'{e(str(_gaps_big[0][2]))} days, from {_gname(_gaps_big[0][0])} to {_gname(_gaps_big[0][1])}' if _gaps_big else 'not known yet') + '.</p>'
@@ -2770,6 +2852,11 @@ if _cl_worst_m:
     clash_faq.append(("Which month of 2027 has the most release clashes?", f"{MONTHS[_cl_worst_m - 1]}, with {_cl_month[_cl_worst_m][0]} weeks that have two or more launches and {_cl_month[_cl_worst_m][1]} days when two or more games come out."))
 if _cl_new_crowd:
     clash_faq.append(("Which new 2027 release dates clash with other games?", " ".join(f"{g['title']} ({nice_date(g)}) shares its week with {len(o)} other game" + ("s" if len(o) != 1 else "") + f", including {o[0]['title']}." for d, g, o in _cl_new_crowd[:4]) + f" {len(_cl_new_crowd)} games dated or moved in the last 3 weeks landed in a week with other launches."))
+if _cl_tp_rows:
+    clash_faq.append(("Which big 2027 game should I buy first if two launch the same week?", _cl_tp_q + " For example: " + " ".join(f"{a['title']} and {b2['title']}: {c[0].lower() if c[0].startswith(('Pick', 'Only', 'Both')) else c[0]}." for a, b2, d, sh, h, c in _cl_tp_rows[:3])))
+    _cl_brk = _cl_tp_hold.get("Could break up", [])
+    if _cl_brk:
+        clash_faq.append(("Which 2027 release clashes could still change?", "By our reading, these clashes could break up because one of the two games has moved its date before: " + "; ".join(f"{a['title']} and {b2['title']} (" + " and ".join(g["title"] for g in (a, b2) if _risk_tier(g)[0] == 1) + " moved before)" for a, b2, d, sh, h, c in _cl_brk) + ". We update the page the day a date moves."))
 clash_faq.append(("Does a clash mean a game will be delayed?", "Not always. Publishers do sometimes move a date to avoid a bigger launch, but a clash on its own is not a delay. We only change a date when the publisher or two trusted outlets confirm it."))
 clash_faq.append(("How does the clash checker work?", "Tick the games you want and pick a gap, such as 7 days. The checker lists every pair of your games that launch within that gap and shows the days between each launch. It runs in your browser and nothing is sent anywhere."))
 page("release-clashes-2027.html", "2027 Release Clashes: Games Launching the Same Week | DayOneDrop",
