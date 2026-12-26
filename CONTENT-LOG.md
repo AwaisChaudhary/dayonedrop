@@ -1530,3 +1530,12 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41, unchanged).
 - Checks: node --check OK; preview + live build (sitemap 41); FAQ JSON-LD parses (20 Q); Playwright 1280/390 on games/the-duskbloods, index, platforms/switch-2: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/games/the-duskbloods
+
+## 2026-12-26 DATA CHECK (daily, 17:41 UTC; RECOVERY MODE)
+- Checked: last run's list first (Zeverland second source); Shacknews 2027 list (updated 6 Dec) and Dexerto 2027 calendar (updated 24 Dec): every dated Jan-Apr entry is on the board or already logged (Broken Shell, Fallgrade, Polyaris, Cat Secretary single-source as before); "delayed to 2027" news (Duskbloods, Fable, Lords of the Fallen II, Blighted tracked; Skyblivion is a fan mod); No Rest for the Wicked, Calame, War for Westeros windows unchanged.
+- Added (2, page false, board now 255): Zeverland, Steam Early Access 17 Feb 2027, PC, Quantum Quirks (Gematsu 24 Dec, iXBT.games 24 Dec, VGTimes); Westlanders, Steam Early Access early 2027, PC, The Breach Studios / Team17, status delayed (was 2026) (Gematsu 11 Jun, Wccftech 11 Jun, Team17 press release; PS5/Xbox only at full launch, not listed).
+- No date changes to existing games.
+- Left out: Matcho, N1RV Ann-A (no 2027 date); Emberville Shacknews says 27 Jan vs our 7 Jan (Dexerto 7 Jan) - unchanged, re-check.
+- NEXT RUN, check first: Emberville exact day; Game Informer /2027 page; GameSpot calendar; Gematsu release-dates page 2.
+- Checks: node --check OK; preview + live build (sitemap 41, unchanged); Playwright index, calendar, platforms/ps5: 0 page errors.
+- IndexNow pending https://getdayonedrop.com/ https://getdayonedrop.com/calendar https://getdayonedrop.com/months/february-2027 https://getdayonedrop.com/months/march-2027

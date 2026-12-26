@@ -3561,6 +3561,34 @@
    "sources": "Gematsu (18 Dec 2026), COGconnected, games.gg"
   },
   {
+   "slug": "zeverland",
+   "title": "Zeverland",
+   "date": "2027-02-17",
+   "window": "",
+   "month": 2,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Quantum Quirks",
+   "genre": "Survival sandbox",
+   "status": "dated",
+   "page": false,
+   "about": "A zombie survival sandbox where you scavenge, build a base and tune vehicles in an overrun open world.",
+   "facts": [
+    "Enters Steam Early Access on 17 February 2027.",
+    "Private servers with more than 30 settings you can change.",
+    "More than 7,000 objects you can interact with, and weapons you craft from junk.",
+    "A demo is planned before launch, date not announced."
+   ],
+   "history": [
+    {
+     "when": "24 Dec 2026",
+     "text": "Early Access date set for 17 February 2027."
+    }
+   ],
+   "sources": "Gematsu (24 Dec 2026), iXBT.games (24 Dec 2026), VGTimes"
+  },
+  {
    "slug": "persona-4-revival",
    "title": "Persona 4 Revival",
    "date": "2027-02-18",
@@ -5824,6 +5852,34 @@
     }
    ],
    "sources": "Gematsu (25 Aug 2026), Worthplaying preview (11 Dec 2026), ComicBook (25 Jul 2026)"
+  },
+  {
+   "slug": "westlanders",
+   "title": "Westlanders",
+   "date": null,
+   "window": "Early 2027",
+   "month": 3,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "The Breach Studios (Team17)",
+   "genre": "Survival crafting",
+   "status": "delayed",
+   "page": false,
+   "about": "A Wild West open-world survival game where your customisable wagon is your moving base, with farming, ranching, mining and settlements to build.",
+   "facts": [
+    "Enters Steam Early Access in early 2027.",
+    "Team17 is the publisher.",
+    "PS5 and Xbox Series X|S versions are planned for the full launch, not Early Access.",
+    "The studio expects about a year in Early Access."
+   ],
+   "history": [
+    {
+     "when": "11 Jun 2026",
+     "text": "Team17 signs the game; Early Access moves from 2026 to early 2027."
+    }
+   ],
+   "sources": "Gematsu (11 Jun 2026), Wccftech (11 Jun 2026), Team17 press release"
   },
   {
    "slug": "toxic-crusaders",

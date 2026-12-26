@@ -1098,6 +1098,18 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:zeverland-all@getdayonedrop.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270217
+DTEND;VALUE=DATE:20270218
+SUMMARY:Zeverland launches (PC)
+DESCRIPTION:Zeverland launches on PC. A zombie survival sandbox where you 
+ scavenge\, build a base and tune vehicles in an overrun open world. Latest
+  date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:persona-4-revival-all@getdayonedrop.com
 DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270218
