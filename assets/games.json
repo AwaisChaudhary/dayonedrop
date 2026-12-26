@@ -5093,12 +5093,24 @@
     }
    ],
    "seo_title": "The Duskbloods Release Date (18 Mar 2027), Price & Editions",
-   "qa_note": "It costs $69.99 (Game-Key Card or digital), with a $79.99 Digital Deluxe, a $189.99 Collector's Edition and a $519.99 Limited Edition Switch 2 that does not include the game. US pre-orders are open. The date was announced at The Game Awards 2026 after a delay from 2026; it is an online PvPvE game for up to 8 players.",
-   "sources": "FromSoftware (official X posts, via Shacknews and Siliconera), VGC, Game Informer, Nintendo Everything, Gaming Age, Siliconera, Wccftech (10-12 Dec 2026); earlier: Shacknews, RPG Site, Kotaku, Nintendo Life, GamesRadar, PC Gamer",
+   "qa_note": "It costs $69.99 (Game-Key Card or digital), with a $79.99 Digital Deluxe, a $189.99 Collector's Edition and a $519.99 Limited Edition Switch 2 that does not include the game. US pre-orders are open. The date was announced at The Game Awards 2026 after a delay from 2026; it is an online PvPvE game for up to 8 players. Our read: buy it on day one only if you want launch-week matches; otherwise wait a few days to see how the servers hold up.",
+   "sources": "FromSoftware (official X posts, via Shacknews and Siliconera), VGC, Game Informer, Nintendo Everything, Gaming Age, Siliconera, Wccftech (10-12 Dec 2026); earlier: Shacknews, RPG Site, Kotaku, Nintendo Life, GamesRadar, PC Gamer; Nintendo (official news, 15 Dec 2026: publishers, editions); RPGamer (11 Dec 2026). Checked 26 Dec 2026",
    "faq": [
     [
      "How much does The Duskbloods cost?",
      "$69.99 in the US for the standard game, physical (Game-Key Card) or digital. The Digital Deluxe Edition is $79.99 and the Collector's Edition is $189.99. UK and European prices were not in the reports we checked."
+    ],
+    [
+     "Should I pre-order The Duskbloods?",
+     "Only if you want to play in launch week or want a Collector's Edition or the Limited Edition Switch 2, which are sold while supplies last. The standard game will not sell out, and the network test had connection problems, so waiting a few days to see how the servers hold up costs you little."
+    ],
+    [
+     "What should I play before The Duskbloods?",
+     "Nothing is required: it is a new game, not a sequel. Bloodborne is closest in setting, and Elden Ring Nightreign is FromSoftware's closest match-based online game."
+    ],
+    [
+     "Who publishes The Duskbloods?",
+     "Nintendo publishes it everywhere except Japan, where FromSoftware publishes it. FromSoftware made the game."
     ],
     [
      "Can I pre-order The Duskbloods?",
@@ -5203,6 +5215,36 @@
      ]
     },
     {
+     "h": "Should you buy The Duskbloods on day one?",
+     "p": "Our read, not a review: nobody outside Nintendo and FromSoftware has played the finished game. The August network test is the only hands-on evidence so far, and we will update this when reviews arrive.",
+     "rows": [
+      [
+       "Delay risk",
+       "Low. It already slipped once, from 2026, but the 18 March date came with a Limited Edition Switch 2, a Collector's Edition and an amiibo, all launching the same day. Hardware and merchandise are hard to move."
+      ],
+      [
+       "Price",
+       "$69.99 is full price for a game that is online-only, with no single-player mode announced. You will also need internet and, most likely, Nintendo Switch Online to play it at all."
+      ],
+      [
+       "What to check first",
+       "How the servers and matchmaking hold up in launch week. The network test had disconnections, slow matchmaking and input lag; the delay was for balancing, so look for impressions from the first days of real matches, not only scored reviews."
+      ],
+      [
+       "Who it is for",
+       "FromSoftware fans who enjoy player-versus-player fights and want to learn the game while everyone is new to it. If you mainly want a single-player Bloodborne-style adventure, this is not that game."
+      ],
+      [
+       "Which edition",
+       "Standard ($69.99) is enough: the Deluxe and Collector's extras are art and music, not extra characters or maps. Only the Collector's Edition and Limited Edition Switch 2 are while-supplies-last items worth pre-ordering early."
+      ],
+      [
+       "Our call",
+       "Pre-order the standard game only if you want to play in the first weekend, when matchmaking is busiest. Otherwise wait a few days to see how the online side works: the digital and Game-Key Card versions will not sell out."
+      ]
+     ]
+    },
+    {
      "h": "What was in The Duskbloods network test?",
      "p": "The Closed Network Test on Switch 2 in August 2026 was a small slice of the game. Previews from Game Informer, Nintendo Life, GamesRadar and PC Gamer describe the same build.",
      "rows": [
@@ -5281,6 +5323,28 @@
       [
        "Limited Switch 2",
        "Same day, 18 March 2027"
+      ]
+     ]
+    },
+    {
+     "h": "What should you play before The Duskbloods?",
+     "p": "Nothing is required: The Duskbloods is a new world with its own Bloodsworn characters, not a sequel. These are the FromSoftware games closest to it if you want to warm up.",
+     "rows": [
+      [
+       "Bloodborne (PS4, 2015)",
+       "The closest in mood: Gothic, Victorian-style streets, blood as a theme and a gun in your off hand. Single-player, and it also plays on PS5."
+      ],
+      [
+       "Elden Ring Nightreign (2025, PS5, Xbox, PC)",
+       "FromSoftware's first game built around matches rather than one long adventure: short online runs against a closing circle, ending in a boss fight. The best preview of how FromSoftware designs a match, though it is co-op rather than player-versus-player."
+      ],
+      [
+       "Elden Ring or Dark Souls invasions",
+       "If you have never fought other players in a FromSoftware game, the invasion and duel systems in these games teach the timing and patience that player-versus-player fights reward."
+      ],
+      [
+       "The network test previews",
+       "If you missed the August 2026 test, read the network test table above: it shows how a match runs (timed knockout rounds, then a three-player final)."
       ]
      ]
     }

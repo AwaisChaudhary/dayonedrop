@@ -1522,3 +1522,11 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41, unchanged).
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on platforms/switch-2, platforms/ps5, index: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/platforms/switch-2
+
+## 2026-12-26 (scheduled SEO run, 22:19 PKT, RECOVERY MODE + SAFETY RULES; 1 page per run, no new pages, no new sitemap URLs)
+- Daily count: 6th page changed on 26 Dec (cap 8). Calendar, platform pages, month pages, games-like-gta-6 and biggest-games all had passes 22-26 Dec (3-day rule), so picked /games/the-duskbloods: indexed game page, own pass last 13 Dec, launches 18 Mar 2027, and the only big indexed game page still without the day-one verdict + play-before sections (Metroid Ravenous and Until Dawn 2 have them).
+- ADSENSE PASS 2026-12-26 / QUALITY https://getdayonedrop.com/games/the-duskbloods : new H2 'Should you buy The Duskbloods on day one?' (our read: delay risk low because the Limited Edition Switch 2, Collector's Edition and amiibo share the date; $69.99 for an online-only game; check launch-week servers given the network-test lag; who it is for; which edition; verdict) and new H2 'What should you play before The Duskbloods?' (Bloodborne, Elden Ring Nightreign, FromSoftware invasions, network-test table). 3 new FAQs (pre-order, play before, publisher). Quick answer adds our day-one read. New fact: Nintendo publishes outside Japan, FromSoftware in Japan (Nintendo official news 15 Dec 2026). Sources line 'Checked 26 Dec 2026'. Date unchanged (18 Mar 2027: Nintendo, RPGamer, My Nintendo News). Title/meta unchanged.
+- Left out: UK prices (TechRadar only, struck-through retailer listings); Brazilian age rating (GameRant via OpenCritic, rating not readable); Collector's Edition sell-outs (single source).
+- THIN PAGES: none pruned (sitemap 41, unchanged).
+- Checks: node --check OK; preview + live build (sitemap 41); FAQ JSON-LD parses (20 Q); Playwright 1280/390 on games/the-duskbloods, index, platforms/switch-2: 0 page errors, 0 overflow.
+- IndexNow pending https://getdayonedrop.com/games/the-duskbloods
