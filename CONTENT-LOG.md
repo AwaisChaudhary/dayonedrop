@@ -1486,3 +1486,13 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on months/april-2027, index, calendar: 0 page errors, 0 overflow.
 - NEXT: same verdict table for /months/may-2027.
 - IndexNow pending https://getdayonedrop.com/months/april-2027
+
+## 2026-12-26 DATA CHECK (daily, 05:41 UTC; RECOVERY MODE)
+- Checked: last run's list first: Curse of the Crimson Stag Switch 2 (Gematsu 16 Dec re-read), God Save Birmingham exact day, Game Informer /2027 (search only, page not read), Gematsu release-dates feed (page 1), Dexerto 2027 calendar (updated 24 Dec), "delayed to 2027" news (Serial World, HARUKA, Corpse Party II, Golf With Your Friends 2: all tracked).
+- Changed: Curse of the Crimson Stag adds Switch 2 (Gematsu 16 Dec names "PlayStation 5, Xbox Series, Switch 2, Switch, and PC" for 18 Jan; leinetal24 agrees; Daedalic's free Switch-to-Switch 2 upgrade kept as a fact). Date unchanged.
+- Added (2, page false, board now 253): Monsterest, Steam Early Access 16 Feb 2027, PC, Sile (Gematsu 22 Dec, RPGamer 22 Dec, press release on GamesPress, 4Gamer); Aliens: Fireteam Elite 2 (Switch 2), 9 Mar 2027, Cold Iron Studios / Daybreak, status delayed (was 29 Sep 2026) (Gematsu 15 Dec, KeenGamer, Nintendo Everything, Worthplaying).
+- No date changes to existing games. God Save Birmingham: still March 2027 Early Access, no exact day (Gematsu, Inven Global, COGconnected).
+- Left out: Zeverland (EA 17 Feb 2027, PC: only Gematsu found); Seeker Eye and Rabi x Laby (Japan-only dates); ARIA BLUE (Japan, Switch 1); Sugar Lies (Switch 1); Saturday AM: Battle Manga (2027 PS5 version, no window, single source); Inazuma Eleven RE (delayed to unannounced date, no year).
+- NEXT RUN, check first: Zeverland second source; Game Informer /2027 page; GameSpot calendar; Gematsu release-dates page 2.
+- Checks: node --check OK; preview + live build (sitemap 41, unchanged); Playwright index, calendar, platforms/ps5: 0 page errors.
+- IndexNow pending https://getdayonedrop.com/ https://getdayonedrop.com/calendar https://getdayonedrop.com/months/february-2027 https://getdayonedrop.com/months/march-2027

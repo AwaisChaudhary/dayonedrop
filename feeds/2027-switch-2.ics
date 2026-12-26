@@ -62,6 +62,19 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:curse-of-the-crimson-stag-switch-2@getdayonedrop.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Curse of the Crimson Stag launches (PS5\, Xbox\, PC +more)
+DESCRIPTION:Curse of the Crimson Stag launches on PS5\, Xbox Series X|S\, 
+ PC\, Switch 2. A folk-horror mystery set in the abandoned Whiteroot Hotel\
+ , where you use ghost-hunting gear to look into a local legend. Latest dat
+ e: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:storyteller-special-edition-switch-2@getdayonedrop.com
 DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270120
@@ -578,6 +591,19 @@ DESCRIPTION:Petal Runner launches on PC\, Switch 2. A Game Boy Color-style
   slice-of-life RPG: train as a courier in a sunny coastal city\, make deli
  veries and meet people. Free demo out now on Switch 2 and Steam. Latest da
  te: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aliens-fireteam-elite-2-switch-2-switch-2@getdayonedrop.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+SUMMARY:Aliens: Fireteam Elite 2 (Switch 2) launches (Switch 2)
+DESCRIPTION:Aliens: Fireteam Elite 2 (Switch 2) launches on Switch 2. The 
+ Switch 2 version of Cold Iron Studios' four-player co-op shooter set in th
+ e Alien universe\, with extra cosmetics\, weapons and traits. Delayed befo
+ re: dates can move. Latest date: https://getdayonedrop.com/calendar
 URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT

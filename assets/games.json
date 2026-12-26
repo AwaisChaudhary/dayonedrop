@@ -654,7 +654,8 @@
    "platforms": [
     "PS5",
     "Xbox Series X|S",
-    "PC"
+    "PC",
+    "Switch 2"
    ],
    "dev": "One O One Games (Daedalic Entertainment)",
    "genre": "Horror adventure",
@@ -662,7 +663,7 @@
    "page": false,
    "about": "A folk-horror mystery set in the abandoned Whiteroot Hotel, where you use ghost-hunting gear to look into a local legend.",
    "facts": [
-    "Out on 18 January 2027 on PS5, Xbox Series X|S, Switch and PC.",
+    "Out on 18 January 2027 on PS5, Xbox Series X|S, Switch 2, Switch and PC.",
     "The Switch version has a free upgrade to the Switch 2 edition.",
     "A free demo is on Steam."
    ],
@@ -670,9 +671,13 @@
     {
      "when": "16 Dec 2026",
      "text": "Release date set for 18 January 2027."
+    },
+    {
+     "when": "26 Dec 2026",
+     "text": "Switch 2 added to the platform list (Gematsu 16 Dec names Switch 2 for 18 January; Switch owners get a free upgrade)."
     }
    ],
-   "sources": "Daedalic press release, Gamestic, Gematsu (16 Dec 2026)",
+   "sources": "Daedalic press release, Gamestic, Gematsu (16 Dec 2026), leinetal24",
    "lastgen": [
     "Switch"
    ]
@@ -3465,6 +3470,33 @@
    ]
   },
   {
+   "slug": "monsterest",
+   "title": "Monsterest",
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Sile",
+   "genre": "Management sim",
+   "page": false,
+   "facts": [
+    "Enters Steam Early Access on 16 February 2027.",
+    "The studio expects it to stay in Early Access for about a year.",
+    "A free demo is on Steam."
+   ],
+   "history": [
+    {
+     "when": "22 Dec 2026",
+     "text": "Early Access date set for 16 February 2027."
+    }
+   ],
+   "date": "2027-02-16",
+   "window": "",
+   "month": 2,
+   "status": "dated",
+   "about": "A cosy life sim from South Korean studio Sile where you run an inn for monsters.",
+   "sources": "Gematsu (22 Dec 2026), RPGamer (22 Dec 2026), press release"
+  },
+  {
    "slug": "among-us-story-on-guard",
    "title": "Among Us Story: On Guard",
    "date": "2027-02-17",
@@ -4522,6 +4554,37 @@
    "about": "A farming life sim with a dark mystery underneath.",
    "facts": [],
    "history": []
+  },
+  {
+   "slug": "aliens-fireteam-elite-2-switch-2",
+   "title": "Aliens: Fireteam Elite 2 (Switch 2)",
+   "platforms": [
+    "Switch 2"
+   ],
+   "dev": "Cold Iron Studios (Daybreak Game Company)",
+   "genre": "Co-op shooter",
+   "page": false,
+   "facts": [
+    "The Switch 2 version launches on 9 March 2027.",
+    "Physical editions for PS5, Xbox Series X|S and Switch 2 (Game-Key Card) arrive the same day.",
+    "The game is already out on PS5, Xbox Series X|S and PC."
+   ],
+   "history": [
+    {
+     "when": "Sep 2026",
+     "text": "Switch 2 version delayed from 29 September 2026 to early 2027."
+    },
+    {
+     "when": "15 Dec 2026",
+     "text": "Switch 2 release date set for 9 March 2027."
+    }
+   ],
+   "date": "2027-03-09",
+   "window": "",
+   "month": 3,
+   "status": "delayed",
+   "about": "The Switch 2 version of Cold Iron Studios' four-player co-op shooter set in the Alien universe, with extra cosmetics, weapons and traits.",
+   "sources": "Gematsu (15 Dec 2026), KeenGamer, Nintendo Everything, Worthplaying"
   },
   {
    "slug": "shadow-of-the-road",
@@ -7138,36 +7201,6 @@
    "sources": "Roberts Space Industries Letter From the Chairman via GamingBolt (28 Aug 2026) and TechSpot, Power Up Gaming (11 Oct 2026), PC Games Hardware, Dexerto, 80.lv; PC Gamer, Wccftech, Gamereactor (16 Dec 2026), 80.lv (17 Dec 2026)"
   },
   {
-   "slug": "hunter-the-reckoning-deathwish",
-   "title": "Hunter: The Reckoning – Deathwish",
-   "platforms": [
-    "PS5",
-    "Xbox Series X|S",
-    "PC"
-   ],
-   "dev": "Teyon (published by Nacon)",
-   "genre": "Action RPG",
-   "page": false,
-   "facts": [
-    "Due in summer 2027 on PS5, Xbox Series X|S and PC (Steam, Microsoft Store); no exact day yet (Gematsu, RPG Site, 26-27 Mar 2026).",
-    "Developed by Teyon and published by Nacon. It is an Xbox Play Anywhere game.",
-    "A first-person, single-player action RPG in a semi-open New York, set in the World of Darkness universe, with a cell of companions.",
-    "No price, pre-orders or Game Pass deal announced yet."
-   ],
-   "history": [
-    {
-     "when": "26 Mar 2026",
-     "text": "Announced at the Xbox Partner Preview for summer 2027."
-    }
-   ],
-   "date": null,
-   "window": "Summer 2027",
-   "month": 7,
-   "status": "window",
-   "about": "A first-person, single-player action RPG set in New York in the World of Darkness universe, from Teyon and Nacon, due in summer 2027.",
-   "sources": "Gematsu (26 Mar 2026), RPG Site (27 Mar 2026)"
-  },
-  {
    "slug": "horizon-steel-frontiers",
    "title": "Horizon Steel Frontiers",
    "platforms": [
@@ -7329,6 +7362,36 @@
     }
    ],
    "sources": "Gematsu, RPG Site, Worthplaying, Nintendo Everything (8 Dec 2026)"
+  },
+  {
+   "slug": "hunter-the-reckoning-deathwish",
+   "title": "Hunter: The Reckoning – Deathwish",
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Teyon (published by Nacon)",
+   "genre": "Action RPG",
+   "page": false,
+   "facts": [
+    "Due in summer 2027 on PS5, Xbox Series X|S and PC (Steam, Microsoft Store); no exact day yet (Gematsu, RPG Site, 26-27 Mar 2026).",
+    "Developed by Teyon and published by Nacon. It is an Xbox Play Anywhere game.",
+    "A first-person, single-player action RPG in a semi-open New York, set in the World of Darkness universe, with a cell of companions.",
+    "No price, pre-orders or Game Pass deal announced yet."
+   ],
+   "history": [
+    {
+     "when": "26 Mar 2026",
+     "text": "Announced at the Xbox Partner Preview for summer 2027."
+    }
+   ],
+   "date": null,
+   "window": "Summer 2027",
+   "month": 7,
+   "status": "window",
+   "about": "A first-person, single-player action RPG set in New York in the World of Darkness universe, from Teyon and Nacon, due in summer 2027.",
+   "sources": "Gematsu (26 Mar 2026), RPG Site (27 Mar 2026)"
   },
   {
    "slug": "holstin",

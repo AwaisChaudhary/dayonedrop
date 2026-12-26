@@ -231,11 +231,11 @@ UID:curse-of-the-crimson-stag-pc@getdayonedrop.com
 DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
-SUMMARY:Curse of the Crimson Stag launches (PS5\, Xbox\, PC)
+SUMMARY:Curse of the Crimson Stag launches (PS5\, Xbox\, PC +more)
 DESCRIPTION:Curse of the Crimson Stag launches on PS5\, Xbox Series X|S\, 
- PC. A folk-horror mystery set in the abandoned Whiteroot Hotel\, where you
-  use ghost-hunting gear to look into a local legend. Latest date: https://
- getdayonedrop.com/calendar
+ PC\, Switch 2. A folk-horror mystery set in the abandoned Whiteroot Hotel\
+ , where you use ghost-hunting gear to look into a local legend. Latest dat
+ e: https://getdayonedrop.com/calendar
 URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -940,6 +940,18 @@ SUMMARY:Witchfire (1.0) launches (PC)
 DESCRIPTION:Witchfire (1.0) launches on PC. The Astronauts' dark-fantasy r
  oguelite RPG shooter leaves early access with its full 1.0 release. Latest
   date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:monsterest-pc@getdayonedrop.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Monsterest launches (PC)
+DESCRIPTION:Monsterest launches on PC. A cosy life sim from South Korean s
+ tudio Sile where you run an inn for monsters. Latest date: https://getdayo
+ nedrop.com/calendar
 URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT

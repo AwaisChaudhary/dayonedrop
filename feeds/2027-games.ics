@@ -243,11 +243,11 @@ UID:curse-of-the-crimson-stag-all@getdayonedrop.com
 DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
-SUMMARY:Curse of the Crimson Stag launches (PS5\, Xbox\, PC)
+SUMMARY:Curse of the Crimson Stag launches (PS5\, Xbox\, PC +more)
 DESCRIPTION:Curse of the Crimson Stag launches on PS5\, Xbox Series X|S\, 
- PC. A folk-horror mystery set in the abandoned Whiteroot Hotel\, where you
-  use ghost-hunting gear to look into a local legend. Latest date: https://
- getdayonedrop.com/calendar
+ PC\, Switch 2. A folk-horror mystery set in the abandoned Whiteroot Hotel\
+ , where you use ghost-hunting gear to look into a local legend. Latest dat
+ e: https://getdayonedrop.com/calendar
 URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -1060,6 +1060,18 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:monsterest-all@getdayonedrop.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Monsterest launches (PC)
+DESCRIPTION:Monsterest launches on PC. A cosy life sim from South Korean s
+ tudio Sile where you run an inn for monsters. Latest date: https://getdayo
+ nedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:among-us-story-on-guard-all@getdayonedrop.com
 DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270217
@@ -1402,6 +1414,19 @@ SUMMARY:Grave Seasons launches (PS5\, Xbox\, PC)
 DESCRIPTION:Grave Seasons launches on PS5\, Xbox Series X|S\, PC. A farmin
  g life sim with a dark mystery underneath. Latest date: https://getdayoned
  rop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:aliens-fireteam-elite-2-switch-2-all@getdayonedrop.com
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+SUMMARY:Aliens: Fireteam Elite 2 (Switch 2) launches (Switch 2)
+DESCRIPTION:Aliens: Fireteam Elite 2 (Switch 2) launches on Switch 2. The 
+ Switch 2 version of Cold Iron Studios' four-player co-op shooter set in th
+ e Alien universe\, with extra cosmetics\, weapons and traits. Delayed befo
+ re: dates can move. Latest date: https://getdayonedrop.com/calendar
 URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
