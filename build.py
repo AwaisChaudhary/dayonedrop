@@ -1805,7 +1805,10 @@ def _ps5_extra(games):
 
 # 24 Dec 2026 recovery/AdSense pass (PS5 page): our own delay-risk read, computed only from each game's date/window and delay history in games.json.
 def _risk_moved(g): return g["status"] == "delayed" or any(any(k in h.get("text", "").lower() for k in ("delay", "moved", "pushed")) for h in (g.get("history") or []))
+def _risk_gold(g): return [h for h in (g.get("history") or []) if any(k in h.get("text", "").lower() for k in ("went gold", "gone gold"))]
 def _risk_tier(g):
+    if g["date"] and _risk_gold(g):  # 26 Dec 2026: a finished (gold) game is the safest bet, even if it slipped earlier
+        return (0, "Likely on time", "Gone gold: the game is finished" + (", after an earlier delay" if _risk_moved(g) else ""))
     if g["date"]:
         return (0, "Likely on time", "Exact day, never delayed") if not _risk_moved(g) else (1, "Watch", "Exact day, but it has moved before")
     if _yr_only(g):
@@ -1815,7 +1818,7 @@ def _risk_why(g):
     hs = g.get("history") or []
     mv = [h for h in hs if any(k in h.get("text", "").lower() for k in ("delay", "moved", "pushed"))]
     dt = [h for h in hs if any(k in h.get("text", "").lower() for k in ("dated", "date", "window", "set for", "for 2027", "2027 on"))]
-    h = (mv or dt or hs or [{}])[-1]
+    h = (_risk_gold(g) or mv or dt or hs or [{}])[-1]
     return (f'{h.get("when", "")}: {h.get("text", "")}'.strip(": ")) if h else ""
 def _ps5_risk(games, long="PS5", anchor="ps5-delays"):
     big = [g for g in games if g["slug"] in BIG_WHY_SLUGS]
@@ -1830,7 +1833,7 @@ def _ps5_risk(games, long="PS5", anchor="ps5-delays"):
     loose = [g for g in big if _risk_tier(g)[0] >= 2]
     def _days(g): return f'{(datetime.date.fromisoformat(g["date"]) - t0).days} days' if g["date"] and g["date"] >= UPDATED else ("Out" if g["date"] else "No day yet")
     h = (f'<div class="sec-head" id="{anchor}"><h2>Which big 2027 {e(long)} games could still be delayed?</h2><span class="muted">our read</span></div>'
-         f'<p><strong>Short answer:</strong> of our {len(big)} biggest {e(long)} games of 2027, {len(safe)} have an exact day that has never moved, so they are the safest bets. '
+         f'<p><strong>Short answer:</strong> of our {len(big)} biggest {e(long)} games of 2027, {len(safe)} have an exact day that has never moved' + (' or are already finished (' + e(', '.join(g['title'] for g in safe if _risk_gold(g))) + ' went gold)' if any(_risk_gold(g) for g in safe) else '') + ', so they are the safest bets. '
          + (f'{len(watch)} have a day but slipped before ({e(", ".join(g["title"] for g in watch[:4]))}{" and more" if len(watch) > 4 else ""}). ' if watch else '')
          + (f'{len(loose)} still have only a season or a year ({e(", ".join(g["title"] for g in loose[:4]))}{" and more" if len(loose) > 4 else ""}), and those are the ones most likely to move.' if loose else '')
          + '</p><div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
@@ -1844,6 +1847,27 @@ def _ps5_risk(games, long="PS5", anchor="ps5-delays"):
     faqs = [(f"Which 2027 {long} games could be delayed?", (f"By our reading, the big {long} games without an exact day are the likeliest to move: " + ", ".join(f"{g['title']} ({g['window']})" for g in loose[:6]) + ". " if loose else "")
              + (f"{', '.join(g['title'] for g in watch[:5])} have exact days but have been delayed before. " if watch else "")
              + (f"The safest bets are the ones with a day that has never moved, such as {', '.join(g['title'] for g in safe[:4])}." if safe else ""))]
+    return h, faqs
+
+
+# 26 Dec 2026 recovery/AdSense pass (PC page): the same delay-risk read as PS5/Xbox, plus a PC-only check computed from games.json:
+# does the PC version launch on the same day as the consoles? (plat_dates holds every per-platform date we have confirmed; PC_FIRST and PORTS cover the exceptions.)
+# Dates re-checked 26 Dec 2026 against PC Gamer, Gematsu, Game Informer and Wccftech delay coverage: no new PC delays found.
+def _pc_risk(games):
+    h, faqs = _ps5_risk(games, "PC", "pc-delays")
+    if not h: return h, faqs
+    big = [g for g in games if g["slug"] in BIG_WHY_SLUGS and g["date"]]
+    same = [g for g in big if "PC" not in (g.get("plat_dates") or {}) and g["slug"] not in PC_FIRST and g["slug"] not in PORTS]
+    multi = [g for g in same if len(g["platforms"]) > 1]
+    only = [g for g in big if g["platforms"] == ["PC"]]
+    later_cons = [(g, p2, d) for g in big for p2, d in (g.get("plat_dates") or {}).items() if p2 != "PC"]
+    h += (f'<h3 style="margin:14px 0 8px">Does the PC version come out on the same day as the consoles?</h3>'
+          f'<p><strong>Yes, for every big dated 2027 game we track.</strong> {len(multi)} of the {len(big)} big PC games with an exact day launch on PC the same day as on PS5 and Xbox'
+          + (f', and {e(", ".join(g["title"] for g in only))} is PC only' if only else '') + '. '
+          + "".join(f'The only staggered launch is on the console side: {e(g["title"])} reaches {e(p2)} on {e(nice_date({"date": d, "window": "", "month": int(d[5:7])}))}, months after the PC version. ' for g, p2, d in later_cons[:2])
+          + 'That is a change from a few years ago, when big console games often reached PC a year or more later. The exception to watch is GTA 6, which has no PC version or date at all: see <a href="' + href("gta-6-pc-release-date.html", 1) + '">when GTA 6 could come to PC</a>.</p>'
+          f'<p class="muted" style="margin-bottom:28px">Launch times can still differ: Steam releases often unlock at a set hour worldwide, while console versions can unlock at midnight local time. We add exact unlock times to each game page once the publisher posts them.</p>')
+    faqs.append(("Do 2027 games come out on PC the same day as on consoles?", f"For the big ones, yes. All {len(multi)} big multi-platform 2027 games with an exact day that we track launch on PC the same day as on PS5 and Xbox, including " + ", ".join(g["title"] for g in multi[:5]) + ". GTA 6 is the big exception: it has no PC version announced."))
     return h, faqs
 
 
@@ -1975,7 +1999,7 @@ for plat, slug, long in PLAT_PAGES:
     other_links = " · ".join(f'<a href="{href("platforms/" + s2 + ".html", 1)}">{e(l2)}</a>' for p2, s2, l2 in PLAT_PAGES if p2 != plat)
     _soon_html, _soon = _plat_soon(plat, long, games)
     _more_html, _more_faqs = _plat_more(plat, long, games)
-    _ps5r = _ps5_risk(games) if plat == "PS5" else _ps5_risk(games, "Xbox", "xbox-delays") if plat == "Xbox Series X|S" else ("", [])
+    _ps5r = _ps5_risk(games) if plat == "PS5" else _ps5_risk(games, "Xbox", "xbox-delays") if plat == "Xbox Series X|S" else _pc_risk(games) if plat == "PC" else ("", [])
     _ps5x = _ps5_extra(games) if plat == "PS5" else _xbox_prices(games) if plat == "Xbox Series X|S" else _pc_prices(games) if plat == "PC" else _sw2_prices(games) if plat == "Switch 2" else ("", [])
     _nbig = next((g for g in dated if g["slug"] in BIG_WHY_SLUGS and g["date"] >= UPDATED), None)
     body = (f'<header class="hero"><div class="wrap"><span class="kicker">{e(long)} lineup</span>'
@@ -1990,7 +2014,7 @@ for plat, slug, long in PLAT_PAGES:
                if excl else f'. None of them are {e(long)} exclusives right now.')
             + (f' {len(_soon)} {e(long)} games launch in the next 60 days.' if _soon else '')
             + (f' {sum(1 for g in games if g["slug"] in GP_TRACKED_ALL)} are confirmed for Game Pass, and most games from Xbox\'s own studios also come to PS5.' if plat == "Xbox Series X|S" else '')
-            + (f' An RTX 2070, a Ryzen 5 3600 and 16 GB of RAM meet the <a href="#pc-specs">official minimum specs</a> of {len(PC_SPECS_2) + 1} big 2027 games, including Stranger Than Heaven, Fable and Final Fantasy VII Revelation. Most big games cost <a href="#pc-prices">$59.99 to $69.99</a>, and {sum(1 for g in games if ALREADY_OUT.get(g["slug"], ("",))[0] == "1.0")} are <a href="#already">already playable in Early Access</a>.' if plat == "PC" else '')
+            + (f' An RTX 2070, a Ryzen 5 3600 and 16 GB of RAM meet the <a href="#pc-specs">official minimum specs</a> of {len(PC_SPECS_2) + 1} big 2027 games, including Stranger Than Heaven, Fable and Final Fantasy VII Revelation. Most big games cost <a href="#pc-prices">$59.99 to $69.99</a>, and {sum(1 for g in games if ALREADY_OUT.get(g["slug"], ("",))[0] == "1.0")} are <a href="#already">already playable in Early Access</a>. Every big dated PC game launches the same day as on consoles; see <a href="#pc-delays">which could still be delayed</a>.' if plat == "PC" else '')
             + (f' Boxed copies of ' + (lambda xs: ', '.join(xs[:-1]) + ' and ' + xs[-1])([g["title"] for g in sorted([x for x in GAMES if x["slug"] in {c[0] for c in SW2_CARTS if c[1] == "key"}], key=lambda x: x["date"] or "9999")]) + ' are Game-Key Cards (download needed); <a href="#game-key-cards">see which have the full game on the cartridge</a>. Big Switch 2 releases cost <a href="#switch-2-prices">$59.99 to $69.99</a>, usually the same as on PS5.' if plat == "Switch 2" else '')
             + (f' The next big {e(long)} release is {_glink(_nbig, 1)} on {e(nice_date(_nbig))} ({(datetime.date.fromisoformat(_nbig["date"]) - datetime.date.fromisoformat(UPDATED)).days} days).' if _nbig else '')
             + (f' Big releases cost $59.99 to $69.99: <a href="#xbox-prices">see Xbox prices</a> and <a href="#game-pass-value">whether Game Pass is cheaper</a>, and <a href="#xbox-delays">which big games could still be delayed</a>.' if plat == "Xbox Series X|S" else '')

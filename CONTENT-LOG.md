@@ -1496,3 +1496,12 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - NEXT RUN, check first: Zeverland second source; Game Informer /2027 page; GameSpot calendar; Gematsu release-dates page 2.
 - Checks: node --check OK; preview + live build (sitemap 41, unchanged); Playwright index, calendar, platforms/ps5: 0 page errors.
 - IndexNow pending https://getdayonedrop.com/ https://getdayonedrop.com/calendar https://getdayonedrop.com/months/february-2027 https://getdayonedrop.com/months/march-2027
+
+## 2026-12-26 (scheduled SEO run, 13:19 PKT, RECOVERY MODE + SAFETY RULES; 1 page per run, no new pages, no new sitemap URLs)
+- Daily count: 3rd page changed on 26 Dec (cap 8). Calendar, PS5, Xbox, games-like-gta-6, Jan-Apr + June month pages had passes 23-26 Dec, so picked /platforms/pc (own pass last 21 Dec).
+- ADSENSE PASS 2026-12-26 / QUALITY https://getdayonedrop.com/platforms/pc : new H2 'Which big 2027 PC games could still be delayed?' (our-read table for 20 big PC games, same method as PS5/Xbox) and new H3 'Does the PC version come out on the same day as the consoles?' (computed from games.json plat_dates/PC_FIRST/PORTS: all 12 big multi-platform dated games launch on PC day one, Squadron 42 PC-only, Persona 4 Revival's later date is Switch 2; GTA 6 exception linked). Quick answer links #pc-delays; 2 new FAQs. Title/meta unchanged.
+- Shared fix (data accuracy, not a rework): the delay-risk tier now counts a game that has gone gold as 'Likely on time' (Metro 2039 gold 1 Dec: Insider Gaming, KeenGamer, Notebookcheck; Until Dawn 2 gold 17 Dec: Push Square, Insider Gaming). This also corrects the PS5 and Xbox delay tables, which still listed Metro 2039 as 'Watch'.
+- PC specs re-check: still no official full-game specs for Metro 2039 or Wo Long 2 (only placeholder/demo specs found); PC_SPECS_PENDING unchanged. No new PC delays found in PC Gamer / Gematsu / Game Informer coverage.
+- THIN PAGES: none pruned (sitemap 41, unchanged).
+- Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on platforms/pc, platforms/ps5, platforms/xbox-series: 0 page errors, 0 overflow.
+- IndexNow pending https://getdayonedrop.com/platforms/pc https://getdayonedrop.com/platforms/ps5 https://getdayonedrop.com/platforms/xbox-series
