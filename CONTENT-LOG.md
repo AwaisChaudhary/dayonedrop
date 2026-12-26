@@ -1505,3 +1505,12 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41, unchanged).
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on platforms/pc, platforms/ps5, platforms/xbox-series: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/platforms/pc https://getdayonedrop.com/platforms/ps5 https://getdayonedrop.com/platforms/xbox-series
+
+## 2026-12-26 (scheduled SEO run, 16:19 PKT, RECOVERY MODE + SAFETY RULES; 1 page per run, no new pages, no new sitemap URLs)
+- Daily count: 4th page changed on 26 Dec (cap 8). Picked /months/may-2027 as planned by the 10:19 run (the only Jan-Jun month page still without a 'will they keep their dates' table; own pass last 21 Dec).
+- ADSENSE PASS 2026-12-26 / QUALITY https://getdayonedrop.com/months/may-2027 : new H2 'Will the May 2027 games keep their dates?' (MONTH_RISK[5], our read) with short answer and verdict + reason for all 5 dated May games (God of War Laufey, Eminence in Shadow: Phantom Echoes, Grimm Reapress likely on time; Back 4 Blood 2 and Sword & Fairy: The Twin Blades watch). 3 new FAQs (any May delays, is God of War Laufey still 20 May, any May demos) in FAQ JSON-LD. Title/meta unchanged.
+- Dates re-checked 26 Dec, no new delays: God of War Laufey 20 May (Game Informer, Kotaku, Shacknews); Back 4 Blood 2 27 May (Gematsu, Shacknews, Worthplaying); Eminence in Shadow 13 May (Gematsu, RPGamer, Nintendo Store); Grimm Reapress 13 May (Gematsu, RPG Site, RPGamer); Sword & Fairy 28 May (RPG Site, Inven Global, Insider Gaming).
+- THIN PAGES: none pruned (sitemap 41, unchanged).
+- Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses (20 Q); Playwright 1280/390 on months/may-2027, index: 0 page errors, 0 overflow.
+- NEXT: Jan-Jun month verdict tables all done; next passes go back to /calendar (.ics wishlist idea) and game pages.
+- IndexNow pending https://getdayonedrop.com/months/may-2027

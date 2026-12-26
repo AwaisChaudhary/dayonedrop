@@ -2177,6 +2177,18 @@ _MRISK_APR = [
     ("turok-origins", "Could slip", "Delayed from fall 2026 to spring 2027 in August, and still no exact day. Spring ends in June, so April is far from certain."),
 ]
 MONTH_RISK[4] = _MRISK_APR
+
+# 26 Dec 2026 recovery/AdSense pass (May 2027): our own delay-risk read, from each game's history on the tracker; dates re-checked 26 Dec (God of War Laufey: Game Informer, Kotaku, Shacknews; Back 4 Blood 2: Gematsu, Shacknews, Worthplaying; Eminence in Shadow: Gematsu, RPGamer, Nintendo Store; Grimm Reapress: Gematsu, RPG Site, RPGamer; Sword & Fairy: RPG Site, Inven Global, Insider Gaming). No new delays found.
+MONTH_RISK_LEAD[5] = ("<strong>Short answer:</strong> three of the five dated May games look safe. The Eminence in Shadow: Phantom Echoes and The Grimm Reapress have held their days since autumn 2026 with pre-orders open, and The Grimm Reapress is already out in Japan, so only the English release is left. "
+    "God of War Laufey has slipped once already, from February to 20 May, but a polish delay with pre-orders still open usually holds. Back 4 Blood 2 is the one to watch most: it has no price yet and its closed beta has not run, so problems found there could still move it. Sword &amp; Fairy: The Twin Blades has never slipped, but it has no pre-orders yet either.")
+_MRISK_MAY = [
+    ("god-of-war-laufey", "Likely on time", "Delayed once, from 16 February to 20 May, on 4 November 2026. Santa Monica Studio called it time for \"finishing touches\", and pre-orders and the Collector's Box stayed on sale. A late-stage polish delay rarely repeats, but a second slip is not impossible."),
+    ("the-eminence-in-shadow-phantom-echoes", "Likely on time", "Dated 13 May in November 2026 and unchanged since, with prices, a Digital Deluxe edition and post-launch character packs already scheduled for 20 and 27 May. Planned add-on dates are a sign the launch is locked."),
+    ("the-grimm-reapress-and-the-drearytale-monster", "Likely on time", "The game itself has been out in Japan since 30 April 2026, so this is a translation and port. NIS America set 13 May in October 2026 and sells a boxed limited edition."),
+    ("back-4-blood-2", "Watch", "Revealed with its 27 May day at The Game Awards on 10 December 2026, but there is no price or pre-order yet and the closed beta (early 2027) has not happened. Online co-op games often adjust after a beta, so check the news when it ends."),
+    ("sword-and-fairy-the-twin-blades", "Watch", "Dated 28 May at The Game Awards with no earlier delay, but it is the first Western launch for the series and no pre-orders, price or demo have been announced. A new date set five months out has had little time to prove itself."),
+]
+MONTH_RISK[5] = _MRISK_MAY
 # 21 Dec 2026 recovery pass: hand-checked buying notes per month (slug, pre-orders, early extras, good to know) and extra FAQs.
 MONTH_BUY_LEAD = {5: "<strong>Short answer:</strong> there is no rush. No May game sells early access except The Eminence in Shadow on PS5, and the God of War bonuses are items you unlock as you play. For Back 4 Blood 2, sign up for the free closed beta first and decide after it."}
 MONTH_BUY = {5: [
@@ -2201,6 +2213,9 @@ MONTH_FAQ = {1: [
     ("Is there a demo for any April 2027 game?", "Yes. Exodus has a free demo on PS5, Xbox Series X|S and PC (since 10 December 2026; progress does not carry over), and Toxic Crusaders has a free demo on Steam. Injustice 3 pre-orders include access to a beta in March 2027."),
     ("Can I play Injustice 3 early?", "Yes, with the Premium Edition ($109.99), which starts five days early on 22 April 2027. The Standard Edition ($69.99) launches on 27 April on PS5, Xbox Series X|S, Switch 2 and PC."),
 ], 5: [
+    ("Will any May 2027 games be delayed?", "None has been delayed since its May day was set, as of 26 December 2026. God of War Laufey already moved once, from 16 February to 20 May 2027, for finishing touches. The Eminence in Shadow: Phantom Echoes and The Grimm Reapress (both 13 May) look safest. We would watch Back 4 Blood 2 (27 May), which has no price yet and a closed beta still to come, and Sword & Fairy: The Twin Blades (28 May), which has no pre-orders yet."),
+    ("Is God of War Laufey still coming out on 20 May 2027?", "Yes. Santa Monica Studio moved it from 16 February to 20 May 2027 on 4 November 2026, and that date has not changed since (Game Informer, Kotaku, Shacknews). It is PS5 only, from $69.99, and no edition has early access."),
+    ("Is there a demo for any May 2027 game?", "Not yet. No May 2027 game we track has a demo out. Back 4 Blood 2 has a closed beta planned for early 2027 (sign-ups open, 18+), which is the closest thing to one."),
     ("Is there a Back 4 Blood 2 beta?", "Yes. A closed beta is planned for early 2027 on PS5, Xbox Series X|S and PC, for players aged 18 and over. Sign-ups are open, but signing up does not guarantee a place. The full game is out on 27 May 2027."),
     ("Does the God of War Laufey Collector's Box include the game?", "No. The $149.99 box has a light-up statue, a card deck and a mini artbook. The game is sold separately from $69.99."),
 ], 6: [
