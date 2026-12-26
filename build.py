@@ -5072,6 +5072,42 @@ _bg_early_html = (f'<div class="sec-head" id="play-early"><h2>Can I play any of 
     + "".join(f'<tr><td {_TD}>{_gname(g)}</td><td {_TD}>{e(nice_date(g))}</td><td {_TD}>Free demo out now on {e(x)}</td><td {_TD}>{e(PRICES[g["slug"]][0]) if g["slug"] in PRICES else "Not announced"}</td></tr>' for g, x in _bg_demo)
     + '</tbody></table></div>'
     f'<p class="muted" style="margin-bottom:28px">Early access is confirmed by the publisher or a store listing plus at least one trusted outlet. Times are usually midnight local time or a set global hour, so check the store page. Game Pass members do not get early access unless they also buy the upgrade.</p>')
+# 26 Dec 2026 recovery/AdSense pass: "Should I pre-order?" verdicts for every pick, computed only from already-sourced data
+# (PRICES, GP_DAY_ONE, DEMO_NOW, PORTS, _risk_tier history, pre-order facts). Rule order: port > no exact day > Game Pass day one > demo > slipped before > early-access edition > limited boxed edition > price.
+def _bg_po(g):
+    s = g["slug"]; p = PRICES.get(s, ("", "", ""))
+    pf = _price_first(p[0]) if p[0] else None
+    ea = p[2]
+    if s in PORTS: return 0, "Only if you don't own it", PORTS[s]
+    if not g["date"]:
+        return 5, "Nothing to lock in yet", (f'Only "{g["window"]}" so far, with no exact day' + ("" if pf else " or price") + '. Wishlist it at your store instead; you lose nothing by waiting until it has a date.')
+    if s in GP_DAY_ONE:
+        return 1, "Skip it: Game Pass", "On Game Pass Ultimate and PC Game Pass from launch day, so subscribers can play it with no pre-order." + (f" The only reason to pay ahead is early access ({ea})." if ea else "")
+    if s in DEMO_NOW: return 2, "Try the demo first", f"A free demo is out now on {DEMO_NOW[s]}, so you can judge the game itself before you pay {('$%.2f' % pf) if pf else 'for it'}."
+    if _risk_tier(g)[0] == 1: return 3, "Wait", f"Its date has moved before ({_risk_why(g)}). Keep it on your wishlist until launch is close and reviews are near." + (" The exception is a limited boxed edition you want, which can sell out." if any(k in p[0] for k in ("Collector", "Special Edition", "Limited")) else "")
+    if ea: return 3, "Only for early access", f"{ea}. That is the one thing you get by paying ahead; worth it only if you wanted that edition anyway."
+    if any(k in p[0] for k in ("Collector", "Special Edition", "Limited")): return 3, "Only the boxed special edition", "Limited boxed editions are the one version that can sell out before launch. For the standard edition, wait for reviews."
+    if pf: return 4, "Wait for reviews", f"${pf:,.2f} with no demo, early access or subscription deal announced. Standard copies are not limited, so read the first reviews."
+    return 4, "Wait for a price", "Dated, but no confirmed price yet. We add one when the publisher or two trusted outlets confirm it."
+_bg_po_rows = sorted(_bg, key=lambda g: (_bg_po(g)[0], g["date"] or "9999", g["title"]))
+_bg_po_cnt = {}
+for _g in _bg: _bg_po_cnt.setdefault(_bg_po(_g)[1], []).append(_g)
+_bg_po_wait = len(_bg_po_cnt.get("Wait for reviews", [])) + len(_bg_po_cnt.get("Wait", [])) + len(_bg_po_cnt.get("Wait for a price", []))
+_bg_po_q = (f"for most of them, no. Of our {len(_bg)} picks, {len(_bg_po_cnt.get('Nothing to lock in yet', []))} have no exact day yet, "
+            f"{len(_bg_po_cnt.get('Skip it: Game Pass', []))} are on Game Pass from launch day, {_bg_po_wait} are better bought after the first reviews, "
+            f"and only {len(_bg_po_cnt.get('Only for early access', [])) + len(_bg_po_cnt.get('Only the boxed special edition', []))} give a real reason to pay ahead: early access or a limited boxed edition.")
+_bg_po_html = (f'<div class="sec-head" id="pre-order"><h2>Should I pre-order the biggest 2027 games?</h2><span class="muted">our read</span></div>'
+    f'<p><strong>Short answer:</strong> {e(_bg_po_q[0].upper() + _bg_po_q[1:])} The table gives our call for each one.</p>'
+    f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+    f'<th {_TH}>Game</th><th {_TH}>Out</th><th {_TH}>Date record</th><th {_TH}>Our call</th></tr></thead><tbody>'
+    + "".join(f'<tr><td {_TD}><strong>{_gname(g)}</strong><br><span class="muted">{e(PRICES[g["slug"]][0]) if g["slug"] in PRICES else "No price yet"}</span></td>'
+              f'<td {_TD}>{e(nice_date(g))}</td><td {_TD}>{e(_risk_tier(g)[1])}<br><span class="muted">{e(_risk_tier(g)[2])}</span></td>'
+              f'<td {_TD}><strong class="amber">{e(_bg_po(g)[1])}</strong><br>{e(_bg_po(g)[2])}</td></tr>' for g in _bg_po_rows)
+    + '</tbody></table></div>'
+    f'<p class="muted" style="margin-bottom:28px">How we make the call: ports first, then games with no exact day, Game Pass day-one games, free demos, games whose date has moved before, early-access editions, limited boxed editions and price, in that order. '
+    f'Prices and editions come from the publisher or two trusted outlets; the date record comes from each game\'s history on our <a href="{href("delayed-games-2027.html", 0)}">delay tracker</a>. '
+    f'This is our opinion, not a review: nobody has played the final games yet. Checked {e(UPDATED)} by the DayOneDrop team (<a href="{href("about.html", 0)}#editorial">how we check dates</a>). '
+    f'Week-by-week buy-or-wait calls for every launch are on <a href="{href("new-games-this-week.html", 0)}#day-one">new games this week</a>.</p>')
 _bg_price_html = (f'<div class="sec-head"><h2>How much do the biggest 2027 games cost?</h2><span class="muted">{len(_bg_priced)} priced</span></div>'
     f'<p><strong>Short answer:</strong> standard editions of the big 2027 games priced so far cost ${min(_bg_pv.values()):.2f} to ${max(_bg_pv.values()):.2f}. {sum(1 for v in _bg_pv.values() if v >= 69.99)} of the {len(_bg_priced)} are $69.99, including Fable, Exodus, Final Fantasy VII Revelation and The Duskbloods. The cheaper ones are ' + _and([f"{_gbs[k]['title']} (${v:.2f})" for k, v in sorted(_bg_pv.items(), key=lambda x: x[1]) if v < 69.99]) + '. '
     f'{len(_bg_priced)} of our {len(_bg)} picks have a confirmed price' + (f', {len(_bg_preo)} more {"takes" if len(_bg_preo) == 1 else "take"} pre-orders,' if _bg_preo else '') + f' and {len(_bg_noprice)} have no price yet.</p>'
@@ -5115,7 +5151,7 @@ bg_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Biggest
            f'<p class="lead">The 2027 games from the biggest series and studios, in release order, with the date, the consoles and one line on why each one matters. Filter by your console, see what is coming up next, then make your own top list and share it.</p>'
            f'<p class="muted" style="margin:0">Last checked {e(UPDATED)} · dates confirmed by publishers or two trusted outlets · our picks, not a sales forecast</p></div></header>'
            f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_bg_quick)}</span></div></div>'
-           f'<div class="sec-head"><h2>When do the biggest games of 2027 come out?</h2><span class="muted">{len(_bg_dated)} dated · {len(_bg_open)} season or year only</span></div>{_bg_chips}<div id="bg-list">{_bg_secs}</div>{_bg_ev_html}{_bg_tga_html if _bg_tga_live else _bg_tga_post}{_bg_price_html}{_bg_early_html}{_bg_chg_html}{_bg_plan}</div></section>'
+           f'<div class="sec-head"><h2>When do the biggest games of 2027 come out?</h2><span class="muted">{len(_bg_dated)} dated · {len(_bg_open)} season or year only</span></div>{_bg_chips}<div id="bg-list">{_bg_secs}</div>{_bg_ev_html}{_bg_tga_html if _bg_tga_live else _bg_tga_post}{_bg_price_html}{_bg_early_html}{_bg_po_html}{_bg_chg_html}{_bg_plan}</div></section>'
            + AD.format("big-mid") +
            f'<section><div class="wrap">{_bg_tool}</div></section>'
            f'<section><div class="wrap">'
@@ -5145,6 +5181,8 @@ bg_faq = [
     ("When does Pokémon Winds and Waves come out?", "Sometime in 2027 on Switch 2. No month or exact date has been announced yet."),
     ("Which 2027 games are nominated for Most Anticipated Game at The Game Awards 2026?", "Fable, Final Fantasy VII Revelation, God of War Laufey and Resident Evil Veronica. The fifth nominee, The Witcher 4, is targeting 2028. The winner " + ("is named on 10 December 2026." if _bg_tga_live else "was The Witcher 4, so none of the 2027 nominees won.")),
     ("Can I play the biggest 2027 games early?", "Yes, with the right edition: " + "; ".join(f"{g['title']} ({x})" for g, x in _bg_early) + (". Free demo out now: " + ", ".join(f"{g['title']} ({x})" for g, x in _bg_demo) if _bg_demo else "") + "."),
+    ("Should I pre-order the biggest 2027 games?", _bg_po_q[0].upper() + _bg_po_q[1:] + " Early access: " + (", ".join(g["title"] for g in _bg_po_cnt.get("Only for early access", [])) or "none") + ". Limited boxed editions: " + (", ".join(g["title"] for g in _bg_po_cnt.get("Only the boxed special edition", [])) or "none") + "."),
+    ("Which big 2027 games are not worth pre-ordering yet?", "The ones with no exact day: " + ", ".join(f"{g['title']} ({g['window']})" for g in _bg_po_cnt.get("Nothing to lock in yet", [])) + ". Wishlist them instead and wait for a date and price."),
     ("How much do the biggest 2027 games cost?", f"Standard editions priced so far cost ${min(_bg_pv.values()):.2f} to ${max(_bg_pv.values()):.2f}. Confirmed: " + "; ".join(f"{g['title']}: {t}" for g, t in _bg_priced) + ". The others have no confirmed price yet."),
     ("What is FromSoftware releasing in 2027?", "Two games: The Duskbloods, an 8-player online action game only on Switch 2, out 18 March 2027 at $69.99, and Armored Core: Prisoner's Vigil, made with Bandai Namco for PS5, Xbox Series X|S and PC, due in 2027 with no exact date yet."),
     ("When does Resident Evil Veronica come out?", "Fall 2027 on PS5, Xbox Series X|S, PC and Switch 2, Capcom confirmed at The Game Awards 2026. No exact date yet."),
