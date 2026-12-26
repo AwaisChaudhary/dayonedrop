@@ -1539,3 +1539,11 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - NEXT RUN, check first: Emberville exact day; Game Informer /2027 page; GameSpot calendar; Gematsu release-dates page 2.
 - Checks: node --check OK; preview + live build (sitemap 41, unchanged); Playwright index, calendar, platforms/ps5: 0 page errors.
 - IndexNow pending https://getdayonedrop.com/ https://getdayonedrop.com/calendar https://getdayonedrop.com/months/february-2027 https://getdayonedrop.com/months/march-2027
+
+## 2026-12-26 (scheduled SEO run, 20:19 PKT, RECOVERY MODE + SAFETY RULES; 1 page per run, no new pages, no new sitemap URLs)
+- Daily count: 7th page changed on 26 Dec (cap 8). Calendar, platform pages, month pages, games-like-gta-6 and biggest-games all had passes 22-26 Dec (3-day / 7-day rules); hub pages (games-without-release-date, exclusives) are already 7,000+ words. Picked /games/kingdom-hearts-iv: indexed game page, own pass last 12 Dec, high search demand, and still without a verdict section.
+- ADSENSE PASS 2026-12-26 / QUALITY https://getdayonedrop.com/games/kingdom-hearts-iv : new H2 'When will Kingdom Hearts 4 get an exact release date?' (our estimate from the Kingdom Hearts III pattern: 2018 target from D23 2017, date 29 Jan 2019 announced 10 Jun 2018, about 7.5 months ahead; Game Informer + GameSpot) and new H2 'Should you pre-order Kingdom Hearts 4?' (nothing to pre-order yet: no price/editions, wishlist only per RPG Site 11 Dec; delay risk, what to watch, verdict). 2 new FAQs (release-date timing, pre-order). Quick answer adds our read. Sources line 'Checked 26 Dec 2026'. Window unchanged (late 2027: RPG Site, Vice). Title/meta unchanged.
+- Left out: price guesses and KH3 Deluxe Edition contents (not verified this run); story tie-ins to Melody of Memory (no source read this run). GameSpot says the KH3 date was first posted on Twitter, Game Informer says at the LA orchestra concert; both 10 Jun 2018, so the page gives only the day.
+- THIN PAGES: none pruned (sitemap 41, unchanged; every indexable page above the threshold per the 22 Dec check).
+- Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on games/kingdom-hearts-iv and index: 0 page errors, 0 overflow.
+- IndexNow pending https://getdayonedrop.com/games/kingdom-hearts-iv
