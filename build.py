@@ -951,6 +951,17 @@ _feed_sec = (f'<div class="sec-head" id="subscribe"><h2>Can I subscribe to the 2
 def _yr_only(g): return not g["date"] and str(g.get("window", "")).strip() == "2027"
 _cal_counts = {m: sum(1 for g in GAMES if g["month"] == m and not _yr_only(g)) for m in range(1, 13)}
 _cal_yearonly = sum(1 for g in GAMES if _yr_only(g))
+# 24 Dec 2026 recovery/AdSense pass (PS5 page): our own delay-risk read, computed only from each game's date/window and delay history in games.json.
+def _risk_moved(g): return g["status"] == "delayed" or any(any(k in h.get("text", "").lower() for k in ("delay", "moved", "pushed")) for h in (g.get("history") or []))
+def _risk_gold(g): return [h for h in (g.get("history") or []) if any(k in h.get("text", "").lower() for k in ("went gold", "gone gold"))]
+def _risk_tier(g):
+    if g["date"] and _risk_gold(g):  # 26 Dec 2026: a finished (gold) game is the safest bet, even if it slipped earlier
+        return (0, "Likely on time", "Gone gold: the game is finished" + (", after an earlier delay" if _risk_moved(g) else ""))
+    if g["date"]:
+        return (0, "Likely on time", "Exact day, never delayed") if not _risk_moved(g) else (1, "Watch", "Exact day, but it has moved before")
+    if _yr_only(g):
+        return (3, "Could slip to 2028", "Only \"2027\" so far" + (", and delayed before" if _risk_moved(g) else ""))
+    return (2, "Could still move", "Season or month only, no exact day")
 # --- calendar quality pass 3 Dec 2026 (recovery): recent date changes, console x month table, quarter split, console filter ---
 import re as _cre
 _MON3 = {x[:3].lower(): i + 1 for i, x in enumerate(MONTHS)}
@@ -1074,6 +1085,42 @@ _cal_ver_sec = (f'<div class="sec-head" id="which-version"><h2>Which version of 
     f'<p class="muted" style="margin-bottom:28px">On the month grid above, each game sits in the month its 2027 version arrives, and a console that gets a game later is shown again in its own month. '
     f'Already own a game on another system? Check the store page for a paid or free upgrade before you buy again; most of these publishers have not announced one. '
     f'Games leaving Early Access in 2027 are listed on the <a href="{href("platforms/pc.html", 0)}#already">PC 2027 page</a>.</p>') if _cal_ver else ""
+# 27 Dec 2026 recovery/AdSense pass (calendar): date-confidence table for the whole year, computed from games.json
+# (each game's exact day or window plus its delay / gone-gold history, using _risk_tier, the same read as the platform pages). No new facts.
+_cc_rows = [(MONTHS[m - 1], [g for g in GAMES if not _yr_only(g) and g["month"] == m]) for m in range(1, 7)]
+_cc_rows.append(("July to December", [g for g in GAMES if not _yr_only(g) and g["month"] >= 7]))
+_cc_rows.append(("2027, no month yet", [g for g in GAMES if _yr_only(g)]))
+def _cc_split(gs):
+    t = [_risk_tier(g)[0] for g in gs]
+    return t.count(0), t.count(1), t.count(2) + t.count(3)
+_cc_all = _cc_split(GAMES)
+_cc_gold = [g for g in _cal_dated if _risk_gold(g)]
+_cc_moved = [g for g in GAMES if _risk_moved(g)]
+_cc_h1 = [g for g in GAMES if not _yr_only(g) and g["month"] <= 6]
+_cc_h1s = _cc_split(_cc_h1)
+_cc_h2 = _cc_split([g for g in GAMES if not _yr_only(g) and g["month"] >= 7])
+_cc_watch = sorted([g for g in _cal_dated if _risk_tier(g)[0] == 1 and g["slug"] in BIG_WHY_SLUGS], key=lambda g: g["date"])
+def _cc_pct(a, b): return f"{round(100 * a / b)}%" if b else "–"
+def _cc_ml(lbl, m):
+    return f'<a href="{href("months/" + MONTH_SLUGS[m - 1] + ".html", 0)}#delay-risk">{lbl}</a>' if m and m in month_pages_list() else lbl
+_cc_tbl = ('<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" id="cal-confidence" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+    + "".join(f'<th {_CT}>{x}</th>' for x in ("When", "Games", "Exact day, never moved", "Exact day, moved before", "Season or year only", "Firm-day share")) + '</tr></thead><tbody>'
+    + "".join(f'<tr><td {_CD}>{_cc_ml(lbl, i + 1 if i < 6 else 0)}</td><td {_CD}><strong>{len(gs)}</strong></td>' + "".join(f'<td {_CD}>{x or "–"}</td>' for x in _cc_split(gs)) + f'<td {_CD}><strong>{_cc_pct(_cc_split(gs)[0], len(gs))}</strong></td></tr>' for i, (lbl, gs) in enumerate(_cc_rows))
+    + f'<tr><td {_CD}><strong>All 2027</strong></td><td {_CD}><strong>{len(GAMES)}</strong></td>' + "".join(f'<td {_CD}><strong>{x}</strong></td>' for x in _cc_all) + f'<td {_CD}><strong>{_cc_pct(_cc_all[0], len(GAMES))}</strong></td></tr></tbody></table></div>')
+_cc_short = (f'{_cc_all[0]} of the {len(GAMES)} games on this calendar ({_cc_pct(_cc_all[0], len(GAMES))}) have an exact day that has never moved'
+    + (f' or are already finished ({", ".join(g["title"] for g in _cc_gold)} went gold)' if _cc_gold else '') + '. '
+    f'January to June is the firm part of the year: {_cc_pct(_cc_h1s[0], len(_cc_h1))} of those games have a day that has never moved. '
+    f'From July onwards only {_cc_h2[0] + _cc_h2[1]} games have an exact day, and {_cal_yearonly} games still say just "2027", so most of the second half is still guesswork. '
+    f'{len(_cc_moved)} games on the board have been delayed or moved at least once already.')
+_cc_sec = (f'<div class="sec-head" id="confidence"><h2>How firm are the 2027 release dates?</h2><span class="muted">our read</span></div>'
+    f'<p><strong>Short answer:</strong> {e(_cc_short)}</p>{_cc_tbl}'
+    + (f'<p>Big games that now have an exact day but were delayed or moved earlier, so worth a second look before you book time off: ' + ", ".join(f'{_cal_glink(g)} ({int(g["date"][8:])} {MONTHS[g["month"] - 1][:3]})' for g in _cc_watch) + '. An earlier slip does not mean another one is coming, but it shows the plan has changed before.</p>' if _cc_watch else '')
+    + f'<p class="muted" style="margin-bottom:28px">How we work this out: every game on the calendar is sorted by what its publisher has actually said (an exact day or only a season or year) and by its date history on our tracker (any delay, and any "gone gold" news, which means the launch version is finished). '
+      f'It is our own reading of the record, not a rumour or an insider tip. Month links open each month\'s game-by-game verdicts; the <a href="{href("delayed-games-2027.html", 0)}">delay tracker</a> has every slip with its old and new date.</p>')
+_cc_method = (f'<div class="out" id="method" style="margin:28px 0"><div class="row"><span><strong>Who checks this calendar, and how?</strong> '
+    f'DayOneDrop is edited by Awais Chaudhary and the ZAWN Technologies team. A date goes on this calendar only when the publisher or platform holder announces it, or two trusted outlets (such as IGN, GameSpot, Gematsu or Push Square) report it; leaks and retailer listings never count. '
+    f'We re-check the list every day and after every showcase, compare it with other big 2027 lists each week (the <a href="#different-dates">different-dates table</a> shows what we found), and keep every old date in the game\'s history instead of deleting it. '
+    f'Last checked {e(UPDATED)}. Full <a href="{href("about.html", 0)}#editorial">editorial policy</a>; spotted a mistake? <a href="{href("contact.html", 0)}">Tell us</a>.</span></div></div>')
 cal = f'''<header class="hero"><div class="wrap"><span class="kicker">2027 calendar</span><h1>The 2027 game<br><span class="amber">release calendar.</span></h1>
 <p class="lead">Every confirmed date, month by month. Highlighted days have a launch. Games with only a season or year are listed in their likely month.</p>
 <p class="muted" style="margin:0">Last checked {e(UPDATED)} · {len(_cal_dated)} exact dates{f' · <a href="#changes">{_cal_wk_n} games changed in the last 7 days</a>' if _cal_wk_n else ''}</p></div></header>
@@ -1087,6 +1134,7 @@ cal = f'''<header class="hero"><div class="wrap"><span class="kicker">2027 calen
 <p>Counts below include exact dates and games with only a month or season, placed in their likely month. Games with only a year (2027) get their own row. {e(_cal_pm_top[1])} has the most tracked 2027 launches ({_cal_ptot[_cal_pm_top[0]]}). When a console gets a game later than the others, it is counted in the month that console gets it. Use the console buttons above the calendar to show only your console's days.</p>
 {_cal_pm_tbl}
 <p class="muted" style="margin-bottom:28px">Exact dates by quarter: {_cal_q[0]} in January to March, {_cal_q[1]} in April to June, {_cal_q[2]} in July to September and {_cal_q[3]} in October to December. The back half of 2027 fills up as publishers announce dates, usually at summer showcases.</p>
+{_cc_sec}
 {_cal_recent_sec}
 {_cal_ver_sec}
 {_cal_dis_sec}
@@ -1095,6 +1143,7 @@ cal = f'''<header class="hero"><div class="wrap"><span class="kicker">2027 calen
 <div class="sec-head"><h2>How do I add one 2027 release date to my calendar?</h2><p class="muted">One tap, and your phone reminds you on launch day.</p></div>
 <details style="margin-bottom:8px"><summary style="cursor:pointer;font-weight:600">Show all {len(_cal_dated)} dated games with Google and Apple / Outlook buttons</summary>
 <div class="out" style="margin-top:10px" data-ics-stamp="{UPDATED.replace('-', '')}">{"".join(f'<div class="row"><span>{e(g["title"])} · <span class="muted">{e(nice_date(g))}</span></span><span class="btns"><a class="btn sm" href="https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Fgetdayonedrop.com%2Ffeeds%2F2027-games.ics" data-gcal rel="nofollow noopener" target="_blank">Google Calendar</a><a class="btn line sm" href="/feeds/2027-games.ics" data-ics="{g["slug"]}|{g["date"].replace("-", "")}|{e(g["title"])}" download="{g["slug"]}.ics" rel="nofollow">Apple / Outlook</a></span></div>' for g in _cal_dated)}</div></details>
+{_cc_method}
 <div class="sec-head" style="margin-top:28px"><h2>Related pages and tools</h2></div><ul>
 <li><a href="{href("backlog-planner-2027.html", 0)}">2027 backlog planner</a>: will you finish each game before the next launch?</li>
 <li><a href="{href("release-clashes-2027.html", 0)}">2027 release clashes</a>: which games land the same week</li>
@@ -1109,6 +1158,10 @@ cal_faq = [
     ("What are the biggest game release dates in 2027?", ", ".join(f"{g['title']} ({int(g['date'][8:])} {MONTHS[g['month'] - 1]})" for g in _cal_big if g["slug"] in _CAL_TOP) + "."),
     *([("Why do 2027 release dates differ between sites?", "Often one list still has the old date after a game moved, or copied a typo. In our 17 and 24 December 2026 checks we found " + str(len(_cal_dis)) + " games with a different day on Game Informer, Shacknews, GameRant or Wikipedia, such as " + _cal_dis[min(2, len(_cal_dis) - 1)][0]["title"] + ". The table on this page shows both dates and why we use ours.")] if _cal_dis else []),
     *([("Do all versions of a 2027 game come out on the same day?", f"Most do, but {_cal_ver_n} games on our 2027 calendar do not. " + "; ".join(f"{g['title']} ({a[0].lower() + a[1:]}; then {b})" for g, a, b, _c in _cal_ver[:4]) + ". The full list is in the 'Which version of a 2027 game comes out on which day?' table on this page.")] if _cal_ver else []),
+    ("How likely are 2027 release dates to change?", f"By our count, {_cc_all[0]} of the {len(GAMES)} games we track ({_cc_pct(_cc_all[0], len(GAMES))}) have an exact day that has never moved, {_cc_all[1]} have a day but slipped before, and {_cc_all[2]} have only a season or year. "
+        f"Dates in January to June are the firmest; {_cal_yearonly} games still say only '2027' and are the likeliest to move, possibly into 2028. {len(_cc_moved)} games on the board have already been delayed or moved at least once."),
+    *([("Which 2027 games have gone gold?", "These dated 2027 games have gone gold, which means the launch version is finished and the date is very unlikely to move: " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _cc_gold) + ".")] if _cc_gold else []),
+    ("Who checks the dates on this 2027 calendar?", "DayOneDrop's editors, led by Awais Chaudhary. A date is added only when the publisher or platform holder announces it, or two trusted outlets report it. The list is re-checked daily and after every showcase, and old dates stay in each game's history."),
     ("Which console has the most 2027 games?", f"{_cal_pm_top[1]}, with {_cal_ptot[_cal_pm_top[0]]} of the {len(GAMES)} games we track. " + ", ".join(f"{s}: {_cal_ptot[p]}" for p, s in CAL_PLATS if p != _cal_pm_top[0]) + "."),
     ("Can I see only PS5, Xbox, PC or Switch 2 games on the calendar?", "Yes. Tap a console above the month grid and the calendar shows only that console's launch days and games. Your choice is remembered on this device."),
     *([("What is the latest 2027 release date change?", f"{_cal_recent[0][1]['title']}: {_cal_recent[0][2]['text']} ({_hist_lbl(_cal_recent[0][0])}).")] if _cal_recent else []),
@@ -1804,16 +1857,7 @@ def _ps5_extra(games):
 
 
 # 24 Dec 2026 recovery/AdSense pass (PS5 page): our own delay-risk read, computed only from each game's date/window and delay history in games.json.
-def _risk_moved(g): return g["status"] == "delayed" or any(any(k in h.get("text", "").lower() for k in ("delay", "moved", "pushed")) for h in (g.get("history") or []))
-def _risk_gold(g): return [h for h in (g.get("history") or []) if any(k in h.get("text", "").lower() for k in ("went gold", "gone gold"))]
-def _risk_tier(g):
-    if g["date"] and _risk_gold(g):  # 26 Dec 2026: a finished (gold) game is the safest bet, even if it slipped earlier
-        return (0, "Likely on time", "Gone gold: the game is finished" + (", after an earlier delay" if _risk_moved(g) else ""))
-    if g["date"]:
-        return (0, "Likely on time", "Exact day, never delayed") if not _risk_moved(g) else (1, "Watch", "Exact day, but it has moved before")
-    if _yr_only(g):
-        return (3, "Could slip to 2028", "Only \"2027\" so far" + (", and delayed before" if _risk_moved(g) else ""))
-    return (2, "Could still move", "Season or month only, no exact day")
+# _risk_moved / _risk_gold / _risk_tier moved above the calendar block on 27 Dec 2026 (calendar date-confidence table uses them).
 def _risk_why(g):
     hs = g.get("history") or []
     mv = [h for h in hs if any(k in h.get("text", "").lower() for k in ("delay", "moved", "pushed"))]
