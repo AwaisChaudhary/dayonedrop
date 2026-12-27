@@ -1856,6 +1856,72 @@ def _ps5_extra(games):
     return h, faqs
 
 
+# 27 Dec 2026 recovery/AdSense pass (PS5 page): PS5-specific buy-on-day-one calls + spend-by-month, computed only from already-sourced data
+# (PRICES PS5 column, PORTS, DEMO_NOW, PS5_PERF, _risk_tier history). Differs from the biggest-games pre-order table: no Game Pass on PS5,
+# ports already reviewed elsewhere, and the PS5 frame-rate facts. Rule order: port > no exact day > demo > 30fps-only > slipped before > early access > limited boxed > price.
+def _ps5_buy_call(g):
+    s = g["slug"]; p = PRICES.get(s)
+    pr = None if (p is None or p[1] is None) else (p[1] or p[0])
+    pf = _price_first(pr) if pr else None
+    ea = p[2] if p else ""
+    perf = {x[0]: x[1] for x in PS5_PERF}.get(s, "")
+    if s in PORTS: return 0, "Safe to buy at launch", "It is already out on Xbox and PC, so full reviews exist today. Read them now; the only open question is how the PS5 version runs, so check one PS5 performance test on launch day."
+    if not g["date"]: return 6, "Nothing to buy yet", f'Only "{g["window"]}" so far, with no exact day or PS5 price. Wishlist it instead; you lose nothing by waiting for a date.'
+    if s in DEMO_NOW and "PS5" in DEMO_NOW[s]: return 1, "Try the free demo first", "A free demo is on the PlayStation Store now, so you can judge it on your own PS5 before paying" + (f" ${pf:,.2f}." if pf else ".")
+    if perf.startswith("30fps"): return 2, "Wait for reviews", "It runs at 30fps on every PS5, PS5 Pro included, with no performance mode. If frame rate matters to you, read the first reviews and tests before you pay" + (f" ${pf:,.2f}." if pf else ".")
+    if _risk_tier(g)[0] == 1: return 3, "Wait", f"Its date has moved before ({_risk_why(g).rstrip('.')}). Keep it on your wishlist until launch is close and reviews are near."
+    if ea: return 4, "Only for early access", f"{ea}. That is all you get by paying ahead; standard digital copies never sell out."
+    if pr and any(k in pr for k in ("Collector", "Special Edition", "Limited")): return 4, "Only the boxed special edition", "Limited boxed editions can sell out before launch. For the standard edition" + (f" (${pf:,.2f})" if pf else "") + ", wait for reviews."
+    if pf: return 5, "Wait for reviews", f"${pf:,.2f}, with no demo, early access or PS Plus deal announced for PS5."
+    return 5, "Wait for a price", "Dated, but no confirmed PS5 price yet."
+def _ps5_buy(games):
+    big = [g for g in games if g["slug"] in BIG_WHY_SLUGS]
+    if not big: return "", []
+    rows = sorted(big, key=lambda g: (_ps5_buy_call(g)[0], g["date"] or "9999", g["title"]))
+    cnt = {}
+    for g in big: cnt.setdefault(_ps5_buy_call(g)[1], []).append(g)
+    def _ps5p(g):
+        p = PRICES.get(g["slug"])
+        return None if (p is None or p[1] is None) else (p[1] or p[0])
+    spend = {}
+    for g in big:
+        v = _price_first(_ps5p(g)) if g["date"] and _ps5p(g) else None
+        if v: spend.setdefault(g["month"], []).append((g, v))
+    run = 0.0; srows = ""; tot_n = 0
+    for m in sorted(spend):
+        t = sum(v for _g, v in spend[m]); run += t; tot_n += len(spend[m])
+        srows += f'<tr><td {_TD}>{MONTHS[m - 1]} 2027</td><td {_TD}>' + ", ".join(f'{_glink(g, 1)} (${v:.2f})' for g, v in spend[m]) + f'</td><td {_TD} class="mono">${t:,.2f}</td><td {_TD} class="mono">${run:,.2f}</td></tr>'
+    busiest = max(spend, key=lambda m: sum(v for _g, v in spend[m])) if spend else None
+    nwait = sum(len(cnt.get(k, [])) for k in ("Wait for reviews", "Wait", "Wait for a price"))
+    lead = (f"for most of them, wait. Of our {len(big)} biggest PS5 games of 2027, {len(cnt.get('Nothing to buy yet', []))} have no exact day, "
+            f"{nwait} are better bought after the first reviews, and only {len(cnt.get('Safe to buy at launch', []))} is already reviewed on other systems"
+            + (f" and {len(cnt.get('Try the free demo first', []))} has a free PS5 demo" if cnt.get("Try the free demo first") else "") + ".")
+    h = (f'<div class="sec-head" id="ps5-buy"><h2>Which 2027 PS5 games should I buy on day one?</h2><span class="muted">our read</span></div>'
+         f'<p><strong>Short answer:</strong> {e(lead[0].upper() + lead[1:])} None of them is announced for PS Plus on launch day, and the Game Pass day-one deals for ' + e((lambda xs: xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' and ' + xs[-1])([g['title'] for g in sorted(big, key=lambda x: x['date'] or '9999') if g['slug'] in GP_DAY_ONE])) + ' apply on Xbox and PC only, so on PS5 the choice is buy now or buy later.</p>'
+         f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+         f'<th {_TH}>Game</th><th {_TH}>PS5 date</th><th {_TH}>Our call</th></tr></thead><tbody>'
+         + "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(_ps5p(g) or "No PS5 price yet")}</span></td><td {_TD}>{e(nice_date(g))}</td>'
+                   f'<td {_TD}><strong class="amber">{e(_ps5_buy_call(g)[1])}</strong><br>{e(_ps5_buy_call(g)[2])}</td></tr>' for g in rows)
+         + '</tbody></table></div>'
+         f'<p class="muted" style="margin-bottom:28px">How we make the call: ports already out elsewhere first, then games with no exact day, free PS5 demos, 30fps-only games, games whose date has moved before, early-access editions, limited boxed editions and price. '
+         f'Prices, editions and frame rates come from the publisher, the PlayStation Store or two trusted outlets; the date record is each game\'s history on our <a href="{href("delayed-games-2027.html", 1)}">delay tracker</a>. '
+         f'This is our opinion, not a review: nobody has played the final PS5 versions yet. Checked {e(UPDATED)} by the DayOneDrop team (<a href="{href("about.html", 1)}#editorial">how we check dates</a>).</p>')
+    if spend:
+        h += (f'<div class="sec-head" id="ps5-spend"><h2>How much would every big PS5 game of early 2027 cost?</h2><span class="muted">standard editions</span></div>'
+              f'<p><strong>Short answer:</strong> <strong>${run:,.2f}</strong> for the {tot_n} big PS5 games with a confirmed date and price, bought at launch in their standard editions. '
+              f'{MONTHS[busiest - 1]} is the most expensive month (${sum(v for _g, v in spend[busiest]):,.2f}). Spread across {len(spend)} months, that is about ${run / len(spend):,.2f} a month.</p>'
+              f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+              f'<th {_TH}>Month</th><th {_TH}>Big PS5 games (standard price)</th><th {_TH}>Month total</th><th {_TH}>Running total</th></tr></thead><tbody>{srows}</tbody></table></div>'
+              f'<p class="muted" style="margin-bottom:28px">US prices before tax, from the price table above. Deluxe and premium editions add $10 to $50 each. Games with no exact day or no PS5 price are left out, so the real 2027 bill will be higher. '
+              f'To see whether you can finish one before the next arrives, try the <a href="{href("backlog-planner-2027.html", 1)}">2027 backlog planner</a>.</p>')
+    faqs = [("Which 2027 PS5 games should I buy on day one?", lead[0].upper() + lead[1:] + " "
+             + " ".join(f"{g['title']}: {_ps5_buy_call(g)[1].lower()}." for g in rows if g["date"])),
+            ]
+    if spend:
+        faqs.append(("How much would all the big 2027 PS5 games cost?", f"${run:,.2f} for the {tot_n} big PS5 games with a confirmed date and price between {MONTHS[min(spend) - 1]} and {MONTHS[max(spend) - 1]} 2027, in standard editions at US prices. {MONTHS[busiest - 1]} is the most expensive month."))
+    return h, faqs
+
+
 # 24 Dec 2026 recovery/AdSense pass (PS5 page): our own delay-risk read, computed only from each game's date/window and delay history in games.json.
 # _risk_moved / _risk_gold / _risk_tier moved above the calendar block on 27 Dec 2026 (calendar date-confidence table uses them).
 def _risk_why(g):
@@ -2074,6 +2140,7 @@ for plat, slug, long in PLAT_PAGES:
     _more_html, _more_faqs = _plat_more(plat, long, games)
     _ps5r = _ps5_risk(games) if plat == "PS5" else _ps5_risk(games, "Xbox", "xbox-delays") if plat == "Xbox Series X|S" else _pc_risk(games) if plat == "PC" else _sw2_risk(games) if plat == "Switch 2" else ("", [])
     _ps5x = _ps5_extra(games) if plat == "PS5" else _xbox_prices(games) if plat == "Xbox Series X|S" else _pc_prices(games) if plat == "PC" else _sw2_prices(games) if plat == "Switch 2" else ("", [])
+    _ps5b = _ps5_buy(games) if plat == "PS5" else ("", [])
     _nbig = next((g for g in dated if g["slug"] in BIG_WHY_SLUGS and g["date"] >= UPDATED), None)
     body = (f'<header class="hero"><div class="wrap"><span class="kicker">{e(long)} lineup</span>'
             f'<h1>Upcoming {e(long)} games 2027:<br><span class="amber">every release date.</span></h1>'
@@ -2091,9 +2158,9 @@ for plat, slug, long in PLAT_PAGES:
             + (f' Boxed copies of ' + (lambda xs: ', '.join(xs[:-1]) + ' and ' + xs[-1])([g["title"] for g in sorted([x for x in GAMES if x["slug"] in {c[0] for c in SW2_CARTS if c[1] == "key"}], key=lambda x: x["date"] or "9999")]) + ' are Game-Key Cards (download needed); <a href="#game-key-cards">see which have the full game on the cartridge</a>. Big Switch 2 releases cost <a href="#switch-2-prices">$59.99 to $69.99</a>, usually the same as on PS5. See <a href="#switch-2-delays">which big Switch 2 games could still be delayed</a>.' if plat == "Switch 2" else '')
             + (f' The next big {e(long)} release is {_glink(_nbig, 1)} on {e(nice_date(_nbig))} ({(datetime.date.fromisoformat(_nbig["date"]) - datetime.date.fromisoformat(UPDATED)).days} days).' if _nbig else '')
             + (f' Big releases cost $59.99 to $69.99: <a href="#xbox-prices">see Xbox prices</a> and <a href="#game-pass-value">whether Game Pass is cheaper</a>, and <a href="#xbox-delays">which big games could still be delayed</a>.' if plat == "Xbox Series X|S" else '')
-            + (' Big releases cost $49.99 to $69.99: <a href="#ps5-prices">see PS5 prices</a>, <a href="#ps5-pro">which games run at 60fps</a> and <a href="#ps5-delays">which big games could still be delayed</a>.' if plat == "PS5" else '')
+            + (' Big releases cost $49.99 to $69.99: <a href="#ps5-prices">see PS5 prices</a>, <a href="#ps5-buy">which to buy on day one</a>, <a href="#ps5-pro">which games run at 60fps</a> and <a href="#ps5-delays">which big games could still be delayed</a>.' if plat == "PS5" else '')
             + f'</span></div></div>'
-            + _plat_glance(plat, long, games) + _plat_big(plat, long, games) + _soon_html + _ps5x[0] + _ps5r[0] + _pf_tool(plat, long, games)
+            + _plat_glance(plat, long, games) + _plat_big(plat, long, games) + _soon_html + _ps5x[0] + _ps5b[0] + _ps5r[0] + _pf_tool(plat, long, games)
             + ('<nav class="chips" aria-label="Jump to month" style="margin-bottom:22px">' + "".join(f'<a class="chip" style="text-decoration:none" href="#m{m}">{"No date yet" if m == 13 else MONTHS[m - 1][:3] + " 2027"}</a>' for m in sorted(by_month)) + '</nav>')
             + f'{blocks}'
             + _plat_extra(plat, long, games, excl) + _more_html +
@@ -2125,6 +2192,7 @@ for plat, slug, long in PLAT_PAGES:
         *([(f"What is the next big {long} release?", f"{_nbig['title']} on {nice_date(_nbig)}, from our biggest-games-of-2027 picks.")] if _nbig else []),
         (f"How many {long} games come out in the next 60 days?", f"{len(_soon)} dated {long} games launch in the 60 days from {UPDATED}" + (f", starting with {_soon[0][1]['title']} on {nice_date(_soon[0][1])}." if _soon else ".")),
         *_ps5x[1],
+        *_ps5b[1],
         *_ps5r[1],
         *_more_faqs,
         *((_pc_specs_html()[1] + _pc_already_html()[1]) if plat == "PC" else []),

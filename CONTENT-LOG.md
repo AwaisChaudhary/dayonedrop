@@ -1596,3 +1596,10 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41, unchanged).
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on calendar, index, platforms/ps5: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/calendar
+
+## 2026-12-27 (scheduled SEO run, 14:19 PKT, RECOVERY MODE + SAFETY RULES; 1 page per run, no new pages, no new sitemap URLs)
+- Daily count: 5th page changed on 27 Dec (cap 8). /platforms/ps5's last quality pass was 24 Dec 06:25 (over 3 days ago); it is next in the recovery list after /calendar, so it gets this run's single improvement. State of Play still unannounced (web check 27 Dec: no new show, no new PS5 delays).
+- ADSENSE PASS 2026-12-27 / QUALITY https://getdayonedrop.com/platforms/ps5 : new H2 'Which 2027 PS5 games should I buy on day one?' (#ps5-buy, "our read"): short answer + PS5-specific call for all 22 big PS5 games, computed from already-sourced data only (PRICES PS5 column, PORTS, DEMO_NOW, PS5_PERF, delay history). Differs from the biggest-games pre-order table: no Game Pass on PS5 (names the Game Pass day-one games that are Xbox/PC only), Forza Horizon 6 already reviewed on Xbox/PC, Exodus PS5 demo, Until Dawn 2 30fps-only. New H2 'How much would every big PS5 game of early 2027 cost?' (#ps5-spend): month-by-month standard-edition totals with running total ($969.85 for 15 dated+priced games, April priciest). Quick answer links #ps5-buy; 2 new FAQs in JSON-LD. Title/meta unchanged.
+- THIN PAGES: none pruned (no Search Console click data in this run; sitemap 41, unchanged).
+- Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on platforms/ps5: 0 page errors, 0 overflow.
+- IndexNow pending https://getdayonedrop.com/platforms/ps5
