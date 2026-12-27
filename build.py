@@ -1922,6 +1922,78 @@ def _ps5_buy(games):
     return h, faqs
 
 
+
+# 27 Dec 2026 recovery/AdSense pass (Xbox page): buy, wait or play on Game Pass, per big Xbox game, plus a "which single month of Game Pass" planner.
+# Computed only from already-sourced data: PRICES (Xbox = US column), GP_DAY_ONE, DEMO_NOW, _risk_tier history.
+# Game Pass prices: Ultimate $22.99, PC Game Pass $13.99 a month since 21 Apr 2026 (Xbox Wire 21 Apr 2026 + Mobalytics 22 Apr 2026, re-checked 27 Dec 2026).
+GPU_PRICE, PCGP_PRICE = 22.99, 13.99
+def _xb_price(g):
+    s = g["slug"]
+    if s not in PRICES or s in NO_XBOX_PRICE: return None
+    return "$59.99" if s == "titan-quest-ii" else PRICES[s][0].replace(" (Xbox Store)", "")
+def _xbox_buy_call(g):
+    s = g["slug"]; pr = _xb_price(g); pf = _price_first(pr) if pr else None
+    ea = PRICES[s][2] if s in PRICES else ""
+    if not g["date"]: return 6, "Nothing to buy yet", f'Only "{g["window"]}" so far, with no exact day or Xbox price. Wishlist it; you lose nothing by waiting for a date.'
+    if s in GP_DAY_ONE:
+        return 0, "Play it on Game Pass", (f"It joins Game Pass Ultimate on launch day, so one month (${GPU_PRICE:.2f}) costs less than the game"
+                + (f" (${pf:,.2f})" if pf else "") + ". Buy it later only if you want to keep it after you cancel"
+                + (f". Game Pass does not include the paid early start ({ea.split(':')[0]})" if ea else "") + ".")
+    if s in DEMO_NOW and "Xbox" in DEMO_NOW[s]: return 1, "Try the free demo first", "A free demo is on the Xbox Store now, so you can judge it on your own console before paying" + (f" ${pf:,.2f}." if pf else ".")
+    if _risk_tier(g)[0] == 1: return 3, "Wait", f"Its date has moved before ({_risk_why(g).rstrip('.')}). Keep it on your wishlist until launch is close and reviews are near."
+    if ea: return 4, "Only for early access", f"{ea}. That is all you get by paying ahead; digital copies never sell out."
+    if pr and any(k in pr for k in ("Collector", "Special Edition", "Limited")): return 4, "Only the boxed special edition", "Limited boxed editions can sell out before launch. For the standard edition" + (f" (${pf:,.2f})" if pf else "") + ", wait for reviews."
+    if pf: return 5, "Wait for reviews", f"${pf:,.2f}, not announced for Game Pass, and no Xbox demo or early access."
+    return 5, "Wait for a price", "Dated, but no confirmed Xbox price yet."
+def _xbox_buy(games):
+    big = [g for g in games if g["slug"] in BIG_WHY_SLUGS]
+    if not big: return "", []
+    rows = sorted(big, key=lambda g: (_xbox_buy_call(g)[0], g["date"] or "9999", g["title"]))
+    cnt = {}
+    for g in big: cnt.setdefault(_xbox_buy_call(g)[1], []).append(g)
+    gp = cnt.get("Play it on Game Pass", [])
+    nwait = sum(len(cnt.get(k, [])) for k in ("Wait for reviews", "Wait", "Wait for a price", "Only for early access", "Only the boxed special edition", "Try the free demo first"))
+    _and = lambda xs: xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+    lead = (f"play {len(gp)} of them on Game Pass ({_and([g['title'] for g in gp])}), and for most of the rest wait for reviews. "
+            f"Of our {len(big)} biggest Xbox games of 2027, {len(cnt.get('Nothing to buy yet', []))} have no exact day yet and {nwait} are dated but not on Game Pass.") if gp else ""
+    # Single-month Game Pass planner: every dated Game Pass day-one game on Xbox with a known price, grouped by launch month
+    mon = {}
+    for g in games:
+        if g["slug"] in GP_DAY_ONE and g["date"] and _xb_price(g) and _price_first(_xb_price(g)):
+            mon.setdefault(g["month"], []).append((g, _price_first(_xb_price(g))))
+    best = max(mon, key=lambda m: (sum(v for _g, v in mon[m]), -m)) if mon else None
+    mrows = "".join(f'<tr><td {_TD}>{MONTHS[m - 1]} 2027</td><td {_TD}>' + ", ".join(f'{_glink(g, 1)} ({int(g["date"][8:])} {MONTHS[m - 1][:3]}, ${v:.2f})' for g, v in sorted(mon[m], key=lambda x: x[0]["date"]))
+                    + f'</td><td {_TD} class="mono">${sum(v for _g, v in mon[m]):,.2f}</td><td {_TD} class="mono">${sum(v for _g, v in mon[m]) - GPU_PRICE:,.2f}</td></tr>' for m in sorted(mon))
+    h = (f'<div class="sec-head" id="xbox-buy"><h2>Which 2027 Xbox games should I buy, and which should I play on Game Pass?</h2><span class="muted">our read</span></div>'
+         + (f'<p><strong>Short answer:</strong> {e(lead[0].upper() + lead[1:])} On Xbox, unlike PS5, the cheapest way to play several big launches is a month of Game Pass Ultimate (${GPU_PRICE:.2f}).</p>' if lead else '')
+         + f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+         f'<th {_TH}>Game</th><th {_TH}>Xbox date</th><th {_TH}>Our call</th></tr></thead><tbody>'
+         + "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(_xb_price(g) or "No Xbox price yet")}</span></td><td {_TD}>{e(nice_date(g))}</td>'
+                   f'<td {_TD}><strong class="amber">{e(_xbox_buy_call(g)[1])}</strong><br>{e(_xbox_buy_call(g)[2])}</td></tr>' for g in rows)
+         + '</tbody></table></div>'
+         f'<p class="muted" style="margin-bottom:28px">How we make the call: Game Pass day one first, then free Xbox demos, games whose date has moved before, early-access editions, limited boxed editions and price; games with no exact day come last. '
+         f'Prices and editions come from the publisher, the Xbox Store or two trusted outlets; Game Pass status from Xbox or the publisher; the date record is each game\'s history on our <a href="{href("delayed-games-2027.html", 1)}">delay tracker</a>. '
+         f'This is our opinion, not a review. Checked {e(UPDATED)} by the DayOneDrop team (<a href="{href("about.html", 1)}#editorial">how we check dates</a>). The same calls for PS5 owners are on the <a href="{href("platforms/ps5.html", 1)}#ps5-buy">PS5 2027 page</a>.</p>')
+    if mon:
+        bm = mon[best]
+        h += (f'<div class="sec-head" id="game-pass-month"><h2>If I only pay for one month of Game Pass, which month should it be?</h2><span class="muted">our pick</span></div>'
+              f'<p><strong>Short answer:</strong> {MONTHS[best - 1]} 2027. {len(bm)} priced game{"s" if len(bm) != 1 else ""} join Game Pass on launch day that month ('
+              + e(_and([g["title"] for g, _v in sorted(bm, key=lambda x: x[0]["date"])])) + f'), worth <strong>${sum(v for _g, v in bm):,.2f}</strong> in standard editions, for one month of Ultimate at ${GPU_PRICE:.2f}. '
+              + ((lambda ds: f'The first and last of them are {(ds[-1] - ds[0]).days} days apart, so a 30-day month started on {ds[0].day} {MONTHS[ds[0].month - 1]} covers all of them.' if (ds[-1] - ds[0]).days < 30 else f'They are {(ds[-1] - ds[0]).days} days apart, so one 30-day month cannot cover every launch day; start on the game you want most.')(sorted(datetime.date.fromisoformat(g["date"]) for g, _v in bm))) + '</p>'
+              f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+              f'<th {_TH}>Month</th><th {_TH}>Game Pass day-one games (Xbox standard price)</th><th {_TH}>Worth if bought</th><th {_TH}>Saved with one month of Ultimate</th></tr></thead><tbody>{mrows}</tbody></table></div>'
+              f'<p class="muted" style="margin-bottom:28px">Only games that Xbox or the publisher confirmed for Game Pass on launch day and that have a confirmed Xbox price; US prices before tax. '
+              f'Game Pass Ultimate is ${GPU_PRICE:.2f} a month and PC Game Pass ${PCGP_PRICE:.2f} (Xbox Wire, 21 April 2026). A game stays playable only while you subscribe and it stays in the library, and paid early starts are not included. '
+              f'Full list: <a href="{href("game-pass-2027.html", 1)}">every 2027 game on Game Pass</a>.</p>')
+    faqs = []
+    if lead:
+        faqs.append(("Which 2027 Xbox games should I buy on day one?", lead[0].upper() + lead[1:] + " "
+                     + " ".join(f"{g['title']}: {_xbox_buy_call(g)[1].lower()}." for g in rows if g["date"])))
+    if mon:
+        faqs.append(("Which month of Game Pass is best value in early 2027?", f"{MONTHS[best - 1]} 2027: " + ", ".join(f"{g['title']} (${v:.2f})" for g, v in sorted(bm, key=lambda x: x[0]["date"])) + f" join Game Pass on launch day, ${sum(v for _g, v in bm):,.2f} of games for one ${GPU_PRICE:.2f} month of Game Pass Ultimate."))
+    return h, faqs
+
+
 # 24 Dec 2026 recovery/AdSense pass (PS5 page): our own delay-risk read, computed only from each game's date/window and delay history in games.json.
 # _risk_moved / _risk_gold / _risk_tier moved above the calendar block on 27 Dec 2026 (calendar date-confidence table uses them).
 def _risk_why(g):
@@ -2140,7 +2212,7 @@ for plat, slug, long in PLAT_PAGES:
     _more_html, _more_faqs = _plat_more(plat, long, games)
     _ps5r = _ps5_risk(games) if plat == "PS5" else _ps5_risk(games, "Xbox", "xbox-delays") if plat == "Xbox Series X|S" else _pc_risk(games) if plat == "PC" else _sw2_risk(games) if plat == "Switch 2" else ("", [])
     _ps5x = _ps5_extra(games) if plat == "PS5" else _xbox_prices(games) if plat == "Xbox Series X|S" else _pc_prices(games) if plat == "PC" else _sw2_prices(games) if plat == "Switch 2" else ("", [])
-    _ps5b = _ps5_buy(games) if plat == "PS5" else ("", [])
+    _ps5b = _ps5_buy(games) if plat == "PS5" else _xbox_buy(games) if plat == "Xbox Series X|S" else ("", [])
     _nbig = next((g for g in dated if g["slug"] in BIG_WHY_SLUGS and g["date"] >= UPDATED), None)
     body = (f'<header class="hero"><div class="wrap"><span class="kicker">{e(long)} lineup</span>'
             f'<h1>Upcoming {e(long)} games 2027:<br><span class="amber">every release date.</span></h1>'
@@ -2157,7 +2229,7 @@ for plat, slug, long in PLAT_PAGES:
             + (f' An RTX 2070, a Ryzen 5 3600 and 16 GB of RAM meet the <a href="#pc-specs">official minimum specs</a> of {len(PC_SPECS_2) + 1} big 2027 games, including Stranger Than Heaven, Fable and Final Fantasy VII Revelation. Most big games cost <a href="#pc-prices">$59.99 to $69.99</a>, and {sum(1 for g in games if ALREADY_OUT.get(g["slug"], ("",))[0] == "1.0")} are <a href="#already">already playable in Early Access</a>. Every big dated PC game launches the same day as on consoles; see <a href="#pc-delays">which could still be delayed</a>.' if plat == "PC" else '')
             + (f' Boxed copies of ' + (lambda xs: ', '.join(xs[:-1]) + ' and ' + xs[-1])([g["title"] for g in sorted([x for x in GAMES if x["slug"] in {c[0] for c in SW2_CARTS if c[1] == "key"}], key=lambda x: x["date"] or "9999")]) + ' are Game-Key Cards (download needed); <a href="#game-key-cards">see which have the full game on the cartridge</a>. Big Switch 2 releases cost <a href="#switch-2-prices">$59.99 to $69.99</a>, usually the same as on PS5. See <a href="#switch-2-delays">which big Switch 2 games could still be delayed</a>.' if plat == "Switch 2" else '')
             + (f' The next big {e(long)} release is {_glink(_nbig, 1)} on {e(nice_date(_nbig))} ({(datetime.date.fromisoformat(_nbig["date"]) - datetime.date.fromisoformat(UPDATED)).days} days).' if _nbig else '')
-            + (f' Big releases cost $59.99 to $69.99: <a href="#xbox-prices">see Xbox prices</a> and <a href="#game-pass-value">whether Game Pass is cheaper</a>, and <a href="#xbox-delays">which big games could still be delayed</a>.' if plat == "Xbox Series X|S" else '')
+            + (f' Big releases cost $59.99 to $69.99: <a href="#xbox-prices">see Xbox prices</a> and <a href="#game-pass-value">whether Game Pass is cheaper</a>, <a href="#xbox-buy">which to buy and which to play on Game Pass</a>, <a href="#game-pass-month">the best single month of Game Pass</a> and <a href="#xbox-delays">which big games could still be delayed</a>.' if plat == "Xbox Series X|S" else '')
             + (' Big releases cost $49.99 to $69.99: <a href="#ps5-prices">see PS5 prices</a>, <a href="#ps5-buy">which to buy on day one</a>, <a href="#ps5-pro">which games run at 60fps</a> and <a href="#ps5-delays">which big games could still be delayed</a>.' if plat == "PS5" else '')
             + f'</span></div></div>'
             + _plat_glance(plat, long, games) + _plat_big(plat, long, games) + _soon_html + _ps5x[0] + _ps5b[0] + _ps5r[0] + _pf_tool(plat, long, games)
