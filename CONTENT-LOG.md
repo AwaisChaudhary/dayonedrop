@@ -1574,3 +1574,11 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41, unchanged).
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on after-gta-6, index, games-like-gta-6: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/after-gta-6
+
+## 2026-12-27 DATA CHECK (daily, 05:41 UTC; RECOVERY MODE)
+- Checked: last run's list first: Emberville exact day is 7 Jan 2027, matching the board (PC Gamer, Worthplaying, KeenGamer, Instant Gaming); the Shacknews 27 Jan entry looks like a typo. Gematsu release-dates feed (page 1, to 25 Dec); Dexerto 2027 calendar (updated 24 Dec); Traxion 2027 racing list (24 Dec); "delayed to 2027" news (Serial World, HARUKA, Corpse Party II, Golf With Your Friends 2, IndyCar: all already tracked); Sea of Remnants, God Save Birmingham, Becrowned windows unchanged.
+- Added: none. No date changes to existing games (board stays at 255).
+- Left out: Endurance Motorsport Series (Traxion says spring 2027, but Final Weapon and Playnews say first half of 2027, so the window is not clear); Trails beyond the Horizon II (Japan 2027, no window); Sugar Lies (Switch 1); ARIA BLUE and Rabi x Laby (Japan-only); Inazuma Eleven RE (no new date); Sonic Racing CrossWorlds EVANGELION Pack and Forza Horizon 6 expansion (DLC).
+- NOT read: Game Informer /2027 page and GameSpot calendar (searches did not surface them); Gamingroute 26 Dec news page (fetch error).
+- NEXT RUN, check first: Endurance Motorsport Series window; Game Informer /2027; GameSpot calendar.
+- No games.json change, so no rebuild needed (sitemap 41, unchanged).
