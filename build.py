@@ -3368,6 +3368,99 @@ if _rpg_topm:
 _rpg_big_tbl = ('<div style="overflow-x:auto;margin-bottom:28px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">Release date</th><th style="text-align:left;padding:6px">Made by</th><th style="text-align:left;padding:6px">Consoles</th></tr></thead><tbody>'
                 + "".join(f'<tr><td style="padding:6px;border-top:1px solid #2a2d35">{_gname(g)}</td><td style="padding:6px;border-top:1px solid #2a2d35">{e(nice_date(g))}</td><td style="padding:6px;border-top:1px solid #2a2d35">{e(g.get("dev") or "TBC")}</td><td style="padding:6px;border-top:1px solid #2a2d35">{e(", ".join(g["platforms"]))}</td></tr>' for g in _rpg_big)
                 + '</tbody></table></div>')
+# 28 Dec 2026 recovery/AdSense pass (RPG page): "which 2027 RPGs are worth buying on day one?", our read.
+# Computed only from already-sourced data: games.json (dates, history), PRICES, GP_DAY_ONE, DEMO_NOW, EA_LAUNCH, ALREADY_OUT, RPG_REMAKES, _risk_tier. No new facts.
+_rpg_d1 = [g for g in _rpg if g["page"] or g["slug"] in PRICES]
+def _rpg_std(g):
+    p = PRICES.get(g["slug"])
+    if not p: return None
+    return 0.0 if p[0].lower().startswith("free") else _price_first(p[0])
+def _rpg_slipped(g):
+    """A real slip: delayed status, or a history line about a delay (not a date brought forward or a beta moving on)."""
+    if g["status"] == "delayed": return True
+    return any(any(k in h.get("text", "").lower() for k in ("delay", "moved to", "pushed")) and not any(k in h.get("text", "").lower() for k in ("moved up", "brought forward", "beta"))
+               for h in (g.get("history") or []))
+def _rpg_call(g):
+    s = g["slug"]; pf = _rpg_std(g); t = _risk_tier(g)
+    rm = RPG_REMAKES.get(s); ao = ALREADY_OUT.get(s)
+    ea = PRICES[s][2] if s in PRICES else ""
+    if not g["date"]:
+        return 5, "Too early to pre-order", f'Only "{g["window"]}" so far, with no exact day or price. Wishlist it; nothing is lost by waiting for a date.'
+    if pf == 0.0:
+        return 0, "Just play it", "Free to play, so there is nothing to pre-order. Download it on launch day and decide for yourself."
+    if s in EA_LAUNCH:
+        return 4, "Wait for 1.0", "It starts in PC Early Access, so you pay for an unfinished game. Buy now only if you enjoy following a game while it is built."
+    if s in GP_DAY_ONE:
+        return 1, "Play it on Game Pass first", (f"It joins Game Pass Ultimate on launch day, so on Xbox or PC one month (${GPU_PRICE:.2f}) costs less than the game"
+                + (f" (${pf:,.2f})" if pf else "") + ". On "
+                + _and([p for p in ("PS5", "Switch 2") if p in g["platforms"]] or ["other consoles"]) + ", buying is the only way"
+                + (f"; it is also a {rm[0].lower()} ({rm[1]}), so if you played the original, there is no rush" if rm else "") + ".")
+    if s in DEMO_NOW:
+        return 2, "Try the free demo first", f"A free demo is out now on {DEMO_NOW[s]}, so you can judge it before paying" + (f" ${pf:,.2f}." if pf else ".")
+    if t[0] == 1 and _rpg_slipped(g):
+        return 3, "Wait for reviews", f"Its date has moved before ({_risk_why(g).rstrip('.')}). Keep it on your wishlist until launch is close and reviews are in."
+    if ao and ao[0] == "1.0":
+        return 3, "Only if you skipped Early Access", f"The full 1.0 release of a game in {ao[1]}. If you already own the Early Access version, check the store page for an upgrade before paying again."
+    if ao:
+        return 3, "Only if you skipped the original", f"A new version of a game already out ({ao[1]}). If you have played it, wait for a sale."
+    if s in BIG_WHY_SLUGS:
+        return 0, "Safe day-one pick", ("Exact day, and its record gives no sign of a slip. " if t[0] <= 1 else "") + "One of the year's biggest RPGs" + (f" (${pf:,.2f} standard edition)" if pf else "") + (f"; {rm[1][0].lower() + rm[1][1:]}, so play the earlier parts first if you are new" if rm and "part" in rm[1].lower() else "") + "." + (f" {ea}." if ea else "")
+    if rm:
+        return 2, "Day one if you are new to it", f"{rm[1]}. New players lose little by buying early; if you played the original, wait for reviews to see how much is new."
+    return 3, "Wait for reviews", ("A smaller game" + (f" at ${pf:,.2f}" if pf else " with no price yet") + ". Reviews usually land on or before launch day, and digital copies never sell out.")
+_rpg_d1_rows = sorted(_rpg_d1, key=lambda g: (_rpg_call(g)[0], g["date"] or "9999", g["title"]))
+_rpg_d1_cnt = {}
+for _g in _rpg_d1: _rpg_d1_cnt.setdefault(_rpg_call(_g)[1], []).append(_g)
+def _rpg_cheap(g):
+    s = g["slug"]; pf = _rpg_std(g)
+    if pf == 0.0: return "Free to play"
+    bits = []
+    if s in GP_DAY_ONE: bits.append(f"Game Pass Ultimate, ${GPU_PRICE:.2f} a month")
+    if s in DEMO_NOW: bits.append("Free demo now")
+    if pf: bits.append(f"${pf:,.2f} standard edition")
+    return "; ".join(bits) or "No price yet"
+_rpg_gpp = _rpg_d1_cnt.get("Play it on Game Pass first", [])
+_rpg_safe = _rpg_d1_cnt.get("Safe day-one pick", []); _rpg_free = _rpg_d1_cnt.get("Just play it", [])
+_rpg_new2 = _rpg_d1_cnt.get("Day one if you are new to it", [])
+_rpg_d1_lead = ((f"{_and([g['title'] for g in _rpg_safe])} " + ("is the safest day-one buy" if len(_rpg_safe) == 1 else "are the safest day-one buys") + " by our read. " if _rpg_safe else "No 2027 RPG needs a pre-order: digital copies never sell out. ")
+    + (f"{_and([g['title'] for g in _rpg_free])} " + ("is" if len(_rpg_free) == 1 else "are") + " free to play. " if _rpg_free else "")
+    + (f"{_and([g['title'] for g in _rpg_new2])} " + ("is a good day-one buy" if len(_rpg_new2) == 1 else "are good day-one buys") + " if you never played the original. " if _rpg_new2 else "")
+    + (f"Play {_and([g['title'] for g in _rpg_gpp])} on Game Pass first if you have an Xbox or PC. " if _rpg_gpp else "")
+    + f"Of the {len(_rpg_d1)} big or priced RPGs here, {len(_rpg_d1_cnt.get('Too early to pre-order', []))} have no exact day yet, so there is no reason to pre-order them.")
+# Day-one spend by month: dated RPGs with a known standard price (the cheapest edition, before tax)
+_rpg_spend = {}
+for _g in _rpg_d1:
+    _v = _rpg_std(_g)
+    if _g["date"] and _v: _rpg_spend.setdefault(_g["month"], []).append((_g, _v))
+_rpg_run = 0.0; _rpg_spend_rows = ""
+for _m in sorted(_rpg_spend):
+    _sm = sum(v for _x, v in _rpg_spend[_m]); _rpg_run += _sm
+    _gpm = [x for x, _v in _rpg_spend[_m] if x["slug"] in GP_DAY_ONE]
+    _rpg_spend_rows += (f'<tr><td {_TD}>{MONTHS[_m - 1]} 2027</td><td {_TD}>' + ", ".join(f'{_gname(x)} (${v:.2f})' for x, v in sorted(_rpg_spend[_m], key=lambda y: y[0]["date"]))
+        + f'</td><td {_TD} class="mono">${_sm:,.2f}</td><td {_TD} class="mono">${_rpg_run:,.2f}</td><td {_TD}>' + (_and([x["title"] for x in _gpm]) if _gpm else "–") + '</td></tr>')
+_rpg_spend_n = sum(len(v) for v in _rpg_spend.values())
+_rpg_gp_save = sum(v for vs in _rpg_spend.values() for x, v in vs if x["slug"] in GP_DAY_ONE)
+_rpg_gp_months = sorted({x["month"] for vs in _rpg_spend.values() for x, v in vs if x["slug"] in GP_DAY_ONE})
+_rpg_d1_sec = (f'<div class="sec-head" id="day-one"><h2>Which 2027 RPGs are worth buying on day one?</h2><span class="muted">our read</span></div>'
+    f'<p><strong>Short answer:</strong> {e(_rpg_d1_lead)}</p>'
+    f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+    f'<th {_TH}>Game</th><th {_TH}>Release date</th><th {_TH}>Cheapest way in</th><th {_TH}>Our call</th></tr></thead><tbody>'
+    + "".join(f'<tr><td {_TD}><strong>{_gname(g)}</strong></td><td {_TD}>{e(nice_date(g))}</td><td {_TD}>{e(_rpg_cheap(g))}</td>'
+              f'<td {_TD}><strong class="amber">{e(_rpg_call(g)[1])}</strong><br>{e(_rpg_call(g)[2])}</td></tr>' for g in _rpg_d1_rows)
+    + '</tbody></table></div>'
+    f'<p class="muted" style="margin-bottom:28px">How we make the call, in this order: no exact day yet, free to play, PC Early Access, Game Pass on launch day, a free demo out now, a date that has moved before, a new version of a game already out, a remake, then the size of the game. '
+    f'Prices are US standard editions from the publisher, the store or two trusted outlets; the date record is each game\'s history on our <a href="{href("delayed-games-2027.html", 0)}">delay tracker</a>. This is our opinion, not a review: nobody has played the finished games yet.</p>'
+    + (f'<div class="sec-head" id="rpg-cost"><h2>How much do the 2027 RPGs cost on day one?</h2><span class="mono amber">${_rpg_run:,.2f}</span></div>'
+       f'<p>Buying all {_rpg_spend_n} dated RPGs with a known price at launch, standard edition only, costs <strong>${_rpg_run:,.2f}</strong> before tax. '
+       + (f'${_rpg_gp_save:,.2f} of that is for games that join Game Pass Ultimate on day one; Ultimate for the {len(_rpg_gp_months)} month' + ("s" if len(_rpg_gp_months) != 1 else "") + f' they launch in costs ${GPU_PRICE * len(_rpg_gp_months):,.2f} on Xbox or PC. ' if _rpg_gp_save else "")
+       + f'Use the running total to set a budget, or open the <a href="{href("backlog-planner-2027.html", 0)}">backlog planner</a> to see if you have time to finish them.</p>'
+       f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+       f'<th {_TH}>Month</th><th {_TH}>RPGs (standard price)</th><th {_TH}>Month total</th><th {_TH}>Running total</th><th {_TH}>On Game Pass day one</th></tr></thead><tbody>{_rpg_spend_rows}</tbody></table></div>'
+       f'<p class="muted" style="margin-bottom:28px">Where consoles differ, the lowest listed price is used. Final Fantasy XIV: Evercold is an expansion and also needs an FFXIV subscription. Deluxe and collector\'s editions, DLC and subscriptions are left out; RPGs with no confirmed price are not counted, so the real total for the year is higher.</p>' if _rpg_spend else "")
+    + f'<div class="sec-head" id="method"><h2>Who checks this page, and how?</h2></div>'
+    f'<div class="out" style="margin-bottom:28px"><div class="row"><span>DayOneDrop is edited by Awais Chaudhary and the ZAWN Technologies team. A game is listed as an RPG when its publisher announces it as one; a date or price goes on the page only when the publisher, or two trusted outlets (IGN, GameSpot, Eurogamer, VGC, RPG Site, Gematsu, Push Square and the like), confirm it. '
+    f'We re-check dates every day and change this page the day something moves. Last checked {e(UPDATED)}. Read our <a href="{href("about.html", 0)}#editorial">editorial policy</a> or <a href="{href("contact.html", 0)}">tell us about a mistake</a>.</span></div></div>')
+_rpg_quick += " Our day-one picks and the total cost are below."
 rpg_body = (f'<header class="hero"><div class="wrap"><span class="kicker">RPGs</span>'
             f'<h1>Every RPG coming in 2027:<br><span class="amber">{len(_rpg)} games, dates and consoles.</span></h1>'
             f'<p class="lead">2027 is packed with role-playing games: Persona 4 Revival, Fable, Final Fantasy VII Revelation, Exodus, Kingdom Hearts IV and more. Here is every one we track, in release order, with a filter for your console.</p>'
@@ -3379,7 +3472,7 @@ rpg_body = (f'<header class="hero"><div class="wrap"><span class="kicker">RPGs</
             + AD.format("rpg-mid") +
             f'<section><div class="wrap" id="rpg-list"><div class="sec-head"><h2>When do the 2027 RPGs come out?</h2><span class="muted">{len(_rpg)}</span></div>{_rpg_secs}'
             f'<p class="empty" id="rpg-none" hidden>No tracked 2027 RPGs match that filter yet.</p></div></section>'
-            f'<section><div class="wrap">'
+            f'<section><div class="wrap">{_rpg_d1_sec}'
             f'<div class="sec-head"><h2>When is the big RPG crunch of 2027?</h2><span class="mono amber">{_rb_n} in 30 days</span></div>'
             f'<p>From {e(_dm(_rb_start))} to {e(_dm(_rb_end))} 2027, {_rb_n} RPGs launch. If you want to finish one before the next arrives, plan this stretch first.</p>'
             f'<div class="out" style="margin-bottom:28px">' + "".join(f'<div class="row"><span>{_gname(g)}</span><b>{e(nice_date(g))}</b></div>' for g in _rb_games) + '</div>'
@@ -3448,6 +3541,11 @@ rpg_faq += [
     ("Which 2027 RPGs are remakes?", "; ".join(f"{g['title']} ({nice_date(g)}): {RPG_REMAKES[g['slug']][1]}" for g in _rpg_rm) + f". The other {_rpg_new} are brand-new games."),
     ("What turn-based RPGs come out in 2027?", (", ".join(f"{g['title']} ({nice_date(g)})" for g in _rpg_tb) + ".") if _rpg_tb else "None confirmed yet."),
 ]
+rpg_faq += [
+    ("Which 2027 RPGs should I buy on day one?", _rpg_d1_lead + " Each game's call and the reason for it are in our day-one table."),
+]
+if _rpg_spend:
+    rpg_faq.append(("How much would every 2027 RPG cost?", f"Buying all {_rpg_spend_n} dated RPGs with a known price at launch, standard edition, costs ${_rpg_run:,.2f} before tax. RPGs without a confirmed price, special editions and DLC are not counted."))
 _p4r = next((g for g in _rpg if g["slug"] == "persona-4-revival"), None)
 if _p4r and (_p4r.get("plat_dates") or {}).get("Switch 2"):
     _d2 = _p4r["plat_dates"]["Switch 2"]
