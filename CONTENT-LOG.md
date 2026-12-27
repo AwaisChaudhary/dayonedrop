@@ -1582,3 +1582,10 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - NOT read: Game Informer /2027 page and GameSpot calendar (searches did not surface them); Gamingroute 26 Dec news page (fetch error).
 - NEXT RUN, check first: Endurance Motorsport Series window; Game Informer /2027; GameSpot calendar.
 - No games.json change, so no rebuild needed (sitemap 41, unchanged).
+
+## 2026-12-27 (scheduled SEO run, 13:19 PKT, RECOVERY MODE + SAFETY RULES; 1 page per run, no new pages, no new sitemap URLs)
+- Daily count: 3rd page changed on 27 Dec (cap 8). Core pages (calendar, platform, month, biggest-games, games-like-gta-6) all had passes 24-26 Dec (3-day rule); picked /countdown (indexed tool page, last quality pass 6 Dec, oldest in the sitemap).
+- ADSENSE PASS 2026-12-27 / QUALITY https://getdayonedrop.com/countdown : new H2 'When can I start playing early?' with a short answer and a computed live table of the 11 dated games that sell early access (edition, early start day counted from PRICES early lines, live days-to-early-start, standard launch), method note and our read on paying for early access; new H2 'Which countdowns end in Early Access, not a finished game?' listing the 10 EA_LAUNCH games with live timers (State of Decay 3 note: PS5/Xbox come with 1.0). Quick answer now names the first early start; 3 new FAQs (FAQ JSON-LD). Forza Horizon 6 PS5 Premium 5-days-early and Injustice 3 dates re-checked by search this run (TechEnclave, God is a Geek, Twisted Voxel; Injustice 3 store/news pages). Title/meta unchanged.
+- THIN PAGES: none pruned (sitemap 41, unchanged).
+- Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on countdown and index: 0 page errors, 0 overflow; live early-access timers render.
+- IndexNow pending https://getdayonedrop.com/countdown

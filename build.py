@@ -6128,6 +6128,47 @@ _cd_ptbl = ('<div style="overflow-x:auto"><table class="gen-table" style="width:
 _cd_chips = ('<div class="chips" id="cd-plat" role="group" aria-label="Console"><button class="chip" type="button" data-p="all" aria-pressed="true">All consoles</button>'
              + "".join(f'<button class="chip" type="button" data-p="{e(p)}" aria-pressed="false">{e(p)}</button>' for p in PLATS) + '</div>')
 _cd_quick += f" {len(_cd_30)} dated games launch in the next 60 days and {len(_cd_90)} in the next 90."
+# Recovery quality pass 27 Dec 2026: early-access countdowns computed from PRICES early lines (each already checked against the publisher or 2 outlets) + Steam Early Access starts (EA_LAUNCH).
+def _cd_early(g):
+    ln = (PRICES.get(g["slug"]) or ("", "", ""))[2]
+    if not ln or "early" not in ln.lower(): return None
+    rel = datetime.date.fromisoformat(g["date"])
+    ed = ln.split(":")[0].strip()
+    m = _cre.search(r"from (\d{1,2}) (" + "|".join(MONTHS) + r")", ln)
+    if m:
+        d = datetime.date(rel.year, MONTHS.index(m.group(2)) + 1, int(m.group(1)))
+        if d > rel: d = d.replace(year=rel.year - 1)
+        lead = (rel - d).days
+        how = f"{lead} days early"
+    else:
+        m = _cre.search(r"(\d+) (hours|days) early", ln)
+        if not m: return None
+        n = int(m.group(1)); lead = n // 24 if m.group(2) == "hours" else n
+        how = f"{n} {m.group(2)} early"
+        d = rel - datetime.timedelta(days=lead)
+    return {"g": g, "d": d.isoformat(), "lead": lead, "how": how, "ed": ed, "note": ln}
+_cd_ea = sorted([x for x in (_cd_early(g) for g in _cd_up) if x and x["d"] >= UPDATED], key=lambda x: (x["d"], x["g"]["title"]))
+_cd_eal = [g for g in _cd_up if g["slug"] in EA_LAUNCH]
+def _cd_dd(iso): return (datetime.date.fromisoformat(iso) - _TD).days
+if _cd_ea:
+    _cd_quick += f" {len(_cd_ea)} of them let you start early with a pricier edition; the first is {_cd_ea[0]['g']['title']} from {nice_date({'date': _cd_ea[0]['d'], 'window': ''})}."
+_cd_ea_html = ''
+if _cd_ea:
+    _cd_ea_html = (f'<div class="sec-head" style="margin-top:28px"><h2>When can I start playing early?</h2><span class="muted">{len(_cd_ea)} games</span></div>'
+        f'<p><strong>Short answer:</strong> {len(_cd_ea)} dated games on our board sell early access with a deluxe or premium edition, from 1 to {max(x["lead"] for x in _cd_ea)} days before launch. '
+        f'The first is {e(_cd_ea[0]["g"]["title"])}, playable from {e(nice_date({"date": _cd_ea[0]["d"], "window": ""}))} if you {"pre-order it" if _cd_ea[0]["ed"].lower().startswith("pre-order") else "buy the " + e(_cd_ea[0]["ed"])}. '
+        f'The main countdown above counts to the standard launch day; this table counts to the early start instead.</p>'
+        '<div style="overflow-x:auto"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Game</th>'
+        '<th style="text-align:left;padding:6px">Who plays early</th><th style="text-align:left;padding:6px">Early start</th><th style="padding:6px">Days to early start</th><th style="text-align:left;padding:6px">Standard launch</th></tr></thead><tbody>'
+        + "".join(f'<tr><td {_tc}>{_gname(x["g"])}</td><td {_tc}>{e(x["ed"])} ({e(x["how"])})</td><td class="mono" {_tc}>{e(nice_date({"date": x["d"], "window": ""}))}</td>'
+                  f'<td class="mono" data-cd-date="{x["d"]}" {_tc[:-1]};text-align:center"><b class="cd-days">{_cd_dd(x["d"])} days</b></td><td class="mono" {_tc}>{e(nice_date(x["g"]))}</td></tr>' for x in _cd_ea)
+        + '</tbody></table></div>'
+        f'<p class="muted" style="margin-bottom:10px">How we work this out: the early days come from the publisher or a store listing plus at least one trusted outlet, and we count back from the release date when only "48 hours" is given, so the exact unlock hour can differ by region. '
+        f'Our read: paying extra only to play a day or two sooner is rarely worth it on its own; it makes sense when you wanted the bigger edition anyway. Price and edition details per game are on the <a href="{href("biggest-games-2027.html", 0)}#pre-order">should I pre-order?</a> table and the month pages.</p>')
+if _cd_eal:
+    _cd_ea_html += (f'<div class="sec-head" style="margin-top:28px"><h2>Which countdowns end in Early Access, not a finished game?</h2><span class="muted">{len(_cd_eal)}</span></div>'
+        f'<p>These {len(_cd_eal)} dated games open in PC Early Access on the day shown (Steam, and for some also the Microsoft Store), so the timer ends with an unfinished version that is still being built. The finished 1.0 release comes later, and our timer only covers the Early Access day; for State of Decay 3 that later launch is also when the PS5 and Xbox versions arrive. Worth knowing before you count down to {e(_cd_eal[0]["title"])} or {e(_cd_eal[-1]["title"])}.</p>'
+        f'<div class="out" style="margin-bottom:10px">{"".join(_cdrow(g) for g in _cd_eal)}</div>')
 cd_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Tool · live countdown</span>'
            f'<h1>Game release countdown:<br><span class="amber">how long until launch day?</span></h1>'
            f'<p class="lead">A live split-flap timer for any dated game of 2027, down to the second, in your own time zone. Pick a game, then copy the link to share that countdown.</p>'
@@ -6153,7 +6194,7 @@ cd_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Tool ·
            f'<div class="sec-head" style="margin-top:28px"><h2>How many days until the big games of 2027?</h2><span class="muted">{len(_cd_big)}</span></div>'
            f'<div class="out" style="margin-bottom:10px">{"".join(_cdrow(g) for g in _cd_big)}</div>'
            f'<p class="muted">Day counts update live on this page. Games with only a season or “2027” have no timer yet: see <a href="{href("games-without-release-date-2027.html", 0)}">2027 games with no release date</a>.</p>'
-           f'<div class="sec-head" style="margin-top:28px"><h2>How far away is each month of releases?</h2></div>{_cd_mtbl}'
+           + _cd_ea_html + f'<div class="sec-head" style="margin-top:28px"><h2>How far away is each month of releases?</h2></div>{_cd_mtbl}'
            f'<div class="sec-head" style="margin-top:28px"><h2>What time does the countdown end?</h2></div>'
            f'<p>At midnight on release day in your own time zone, which is when most digital games unlock on console stores. Some PC games and global launches unlock at a fixed time instead (for example 6pm in the UK), so check the game guide for the exact unlock time when the publisher gives one.</p>'
            f'<div class="sec-head" style="margin-top:28px"><h2>Can I share a countdown?</h2></div>'
@@ -6171,6 +6212,9 @@ cd_faq = [
     ("How many games come out in the next 90 days?", f"{len(_cd_90)} dated games on our board launch within 90 days of {nice_date({'date': UPDATED, 'window': ''})}, {len(_cd_30)} of them within 60 days."),
     ("When does the countdown end?", "At midnight on release day in your own time zone. Some games unlock at a fixed global time instead; the game guide says when the publisher confirms one."),
     ("Can I share a game countdown?", "Yes. Pick the game and tap 'Copy link to this countdown'. The link opens with that game selected."),
+    *([("Which 2027 games can I play early?", "With a deluxe or premium edition: " + "; ".join(f"{x['g']['title']} from {nice_date({'date': x['d'], 'window': ''})} ({x['ed']})" for x in _cd_ea) + ".")] if _cd_ea else []),
+    *([("When does Forza Horizon 6 early access start on PS5?", "On " + nice_date({'date': x['d'], 'window': ''}) + " for Premium Edition owners, five days before the standard PS5 launch on " + nice_date(x['g']) + ".") for x in _cd_ea if x['g']['slug'] == 'forza-horizon-6']),
+    *([("Does the countdown include early access?", "No. The main timer counts to the standard launch day. The 'When can I start playing early?' table counts to the early start for each deluxe or premium edition.")] if _cd_ea else []),
     ("Is there a countdown for games without a date?", "No. A timer starts only when the publisher confirms an exact day. Undated 2027 games are listed on our 'no release date yet' page."),
 ]
 page("countdown.html", "Game Release Countdown 2027: Live Timers for Every Game",
