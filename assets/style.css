@@ -398,3 +398,6 @@ nav.chips[aria-label^="Jump"] .chip { flex: none; }
 .dep td.p { min-width: 230px; }
 .out .row.hot.has-d > b { color: var(--late); }
 .sec-head[id],.tool[id]{scroll-margin-top:84px}
+
+/* Data-table cell (was an inline style on every <td>; moved here 28 Dec 2026 for page weight) */
+td.tc { padding: 6px; border-top: 1px solid var(--line, rgba(127,127,127,.25)); vertical-align: top; }

@@ -592,6 +592,8 @@ def page(file, title, desc, body, depth=0, faqs=None, crumbs=None, extra_ld=None
 </body>
 </html>
 '''
+    doc = _uire.sub(r'class="tc" class="([^"]*)"', r'class="tc \1"', doc)  # merge _TD/_CD with a cell's own class
+    doc = _uire.sub(r'class="([^"]*)" class="tc"', r'class="\1 tc"', doc)
     out = ROOT / file
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(doc, encoding="utf-8")
@@ -1032,7 +1034,7 @@ _mycal_tool = (f'<div class="tool" id="mycal" style="margin-bottom:28px"><h2 sty
     f'<div class="btns" style="margin-top:10px"><button class="btn sm" type="button" id="mycal-dl" disabled>Download my calendar (.ics)</button></div>'
     f'<p class="muted" style="margin:10px 0 0;font-size:.88rem">A downloaded file is a snapshot: if a game is delayed, its old date stays in your calendar. To get date changes automatically, use a subscription above instead (all games or one console). Only games with an exact day can go in a calendar; the {len(_cal_window)} games with a season or year only are on the <a href="{href("games-without-release-date-2027.html", 0)}">no-date list</a>.</p></div>')
 # --- calendar quality pass 17 Dec 2026 (evening): biggest dates table, 7-day change count, why other lists disagree; month list merged into the console table ---
-_CT = 'style="text-align:left;padding:6px"'; _CD = 'style="padding:6px;border-top:1px solid var(--line, rgba(127,127,127,.25));vertical-align:top"'
+_CT = 'style="text-align:left;padding:6px"'; _CD = 'class="tc"'  # shared .tc rule in assets/style.css (CWV trim 28 Dec 2026; was a 100-byte inline style on every cell)
 _cal_big = [g for g in _cal_dated if g["slug"] in BIG_WHY_SLUGS]
 def _cal_wd(d): return datetime.date.fromisoformat(d).strftime("%a")
 _cal_big_tbl = ('<div style="overflow-x:auto;margin-bottom:10px"><table class="gen-table" id="cal-big" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
@@ -1468,7 +1470,7 @@ plat_urls = []
 
 
 _TH = 'style="text-align:left;padding:6px"'
-_TD = 'style="padding:6px;border-top:1px solid var(--line, rgba(127,127,127,.25));vertical-align:top"'
+_TD = 'class="tc"'  # shared .tc rule in assets/style.css (CWV trim 28 Dec 2026)
 def _plat_glance(plat, long, games):
     """Month-by-month count table for a platform page (quality pass 1 Dec 2026)."""
     by = {}
