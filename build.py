@@ -3048,6 +3048,19 @@ page("release-clashes-2027.html", "2027 Release Clashes: Games Launching the Sam
      clash_body, 0, clash_faq, crumbs=[("Home", DOMAIN + "/"), ("Tools", canon("tools.html")), ("Release clashes 2027", canon("release-clashes-2027.html"))])
 
 
+# Console prices, US list (sources in the which-console log: TheStreet/Yahoo Finance, Vice, Pure Xbox, GamesRadar+, PC Gamer, VGC, Nintendo Life, Tom's Guide).
+WC_PRICES = [  # (platform, model, US price, disc drive?, last change)
+    ("Switch 2", "Nintendo Switch 2", 499.99, "Cartridges", "+$50 on 1 Sep 2026"),
+    ("Xbox Series X|S", "Xbox Series S 512GB", 499.99, "No", "+$100 in Aug 2026"),
+    ("PS5", "PS5 Digital Edition", 599.99, "Add-on", "+$100 on 2 Apr 2026"),
+    ("Xbox Series X|S", "Xbox Series S 1TB", 599.99, "No", "+$150 in Aug 2026"),
+    ("PS5", "PS5 (with disc drive)", 649.99, "Yes", "+$100 on 2 Apr 2026"),
+    ("Xbox Series X|S", "Xbox Series X Digital", 749.99, "No", "+$150 in Aug 2026"),
+    ("Xbox Series X|S", "Xbox Series X", 799.99, "Yes", "+$150 in Aug 2026"),
+    ("PS5", "PS5 Pro", 899.99, "Add-on", "+$150 on 2 Apr 2026"),
+    ("PC", "Steam Machine 512GB", 1049.00, "No", "-"),
+]
+
 # ---------------- CONSOLE EXCLUSIVES 2027 (22 Nov 2026) ----------------
 # Built from games.json platforms (2-source checked). Ports in PORTS are listed separately so they are never called exclusives.
 _ex = {p: [g for g in GAMES if is_excl(g, p)] for p in PLATS}
@@ -3169,13 +3182,66 @@ _ex_chg = sorted([(d, g, h) for g in _ex_con_all + [g for g in GAMES if g["slug"
 _ex_next_html += ('<div class="sec-head" style="margin-top:28px"><h2>What changed for 2027 exclusives recently?</h2><span class="muted">last 45 days</span></div>'
     + ('<div class="out" style="margin-bottom:28px">' + "".join(f'<div class="row"><span><strong>{_gname(g)}</strong> <span class="muted">({e(_lab[g["platforms"][0]])})</span><br><span class="muted">{e(h["text"])}</span></span><b class="mono" style="white-space:nowrap">{d.day} {MONTHS[d.month - 1][:3]}</b></div>' for d, g, h in _ex_chg[:8]) + '</div>'
        if _ex_chg else '<p style="margin-bottom:28px">No new dates, delays or reveals for exclusives in the last 45 days.</p>'))
+# 27 Dec 2026 recovery/AdSense pass (exclusives page): "is any 2027 exclusive worth buying a console for?", our read.
+# Computed only from already-sourced data: games.json (dates, history), PRICES (standard edition = first $ amount), WC_PRICES (cheapest model), _risk_tier.
+_wc_min = {p: min([x for x in WC_PRICES if x[0] == p], key=lambda x: x[2]) for p in PLATS}
+def _ex_std(g):
+    p = PRICES.get(g["slug"])
+    return _price_first(p[0]) if p else None
+def _ex_worth_call(g):
+    t = _risk_tier(g); pf = _ex_std(g)
+    if not g["date"]:
+        return 3, "Too early to buy a console for", f'Only "{g["window"]}" so far, with no exact day or price. If this is the game you want, buy the console once it has a firm date: nothing is lost by waiting.'
+    if t[0] == 1:
+        return 2, "Wait until the date holds", f"It has moved before ({_risk_why(g).rstrip('.')}). Buying hardware months ahead for it is a gamble; decide once launch is a few weeks away and reviews are near."
+    if g["slug"] in BIG_WHY_SLUGS:
+        return 0, "A real reason", (f"{t[2]}. " if t[2] else "") + "One of the year's biggest games, and you cannot play it anywhere else" + (f" (${pf:,.2f} standard edition)." if pf else ".")
+    if g["slug"] in ALREADY_OUT:
+        return 1, "A bonus, not a reason", f"A new version of a game already out ({ALREADY_OUT[g['slug']][1]}). If you played the original, there is little reason to buy new hardware for it."
+    return 1, "A bonus, not a reason", "A smaller game: nice to have if you already own the console, but not worth the hardware on its own."
+_ex_wc = [p for p in PLATS if p != "PC" and _ex_con.get(p)]
+_ex_worth_rows = sorted(_ex_con_all, key=lambda g: (_ex_worth_call(g)[0], g["date"] or "9999", g["title"]))
+_ex_bundle = {}
+for p in _ex_wc:
+    gs = [g for g in _ex_con[p] if g["date"] and _ex_std(g)]
+    _ex_bundle[p] = (gs, sum(_ex_std(g) for g in gs), _wc_min[p])
+_ex_real = [g for g in _ex_worth_rows if _ex_worth_call(g)[0] == 0]
+_ex_worth_lead = ("only if one of these games is the one you want most. "
+    + " ".join(f"{_lab[p]} has {len(_ex_con[p])} console exclusive" + ("s" if len(_ex_con[p]) != 1 else "") + f" in 2027 ({_and([g['title'] for g in _ex_con[p]])})." for p in _ex_wc)
+    + (f" By our read, {_and([g['title'] for g in _ex_real])} " + ("is a" if len(_ex_real) == 1 else "are") + " real reason" + ("" if len(_ex_real) == 1 else "s") + " to buy the hardware today; the rest are either smaller games, have moved before, or have no exact day yet." if _ex_real else "")
+    + " Every other big 2027 game also comes to at least one other system.")
+_ex_worth = (f'<div class="sec-head" id="worth-a-console"><h2>Is any 2027 exclusive worth buying a console for?</h2><span class="muted">our read</span></div>'
+    f'<p><strong>Short answer:</strong> {e(_ex_worth_lead[0].upper() + _ex_worth_lead[1:])}</p>'
+    f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+    f'<th {_TH}>Exclusive</th><th {_TH}>Only on</th><th {_TH}>Date</th><th {_TH}>Worth a console?</th></tr></thead><tbody>'
+    + "".join(f'<tr><td {_TD}><strong>{_gname(g)}</strong><br><span class="muted">{e((PRICES.get(g["slug"]) or ("No price yet",))[0])}</span></td><td {_TD}>{e(_lab[g["platforms"][0]])}</td>'
+              f'<td {_TD}>{e(nice_date(g))}<br><span class="muted">{e(_risk_tier(g)[1])}</span></td><td {_TD}><strong class="amber">{e(_ex_worth_call(g)[1])}</strong><br>{e(_ex_worth_call(g)[2])}</td></tr>' for g in _ex_worth_rows)
+    + '</tbody></table></div>'
+    f'<p class="muted" style="margin-bottom:28px">How we make the call: no exact day first, then games whose date has moved before, then the size of the game (our <a href="{href("biggest-games-2027.html", 0)}">biggest games of 2027</a> list). '
+    f'The date record ("Likely on time", "Watch") is the same read we use on the platform pages, built from each game\'s history on our <a href="{href("delayed-games-2027.html", 0)}">delay tracker</a>. This is our opinion, not a review: nobody has played these games in full yet.</p>')
+if _ex_bundle:
+    _ex_worth += (f'<div class="sec-head" id="exclusive-cost"><h2>How much does it cost to play every dated exclusive?</h2><span class="muted">cheapest console + standard editions</span></div>'
+        f'<p><strong>Short answer:</strong> ' + " ".join(f"{e(_lab[p])}: <strong>${c[2] + t:,.2f}</strong> ({e(c[1])} ${c[2]:,.2f} + {len(gs)} game" + ("s" if len(gs) != 1 else "") + f" ${t:,.2f})." for p, (gs, t, c) in _ex_bundle.items()) + '</p>'
+        f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+        f'<th {_TH}>Console</th><th {_TH}>Cheapest model</th><th {_TH}>Dated exclusives (standard price)</th><th {_TH}>Total</th><th {_TH}>Tracked 2027 games it plays</th></tr></thead><tbody>'
+        + "".join(f'<tr><td {_TD}><a href="{href("platforms/" + _pslug[p] + ".html", 0)}">{e(_lab[p])}</a></td><td {_TD}>{e(c[1])}<br><span class="mono">${c[2]:,.2f}</span></td>'
+                  f'<td {_TD}>' + (", ".join(f"{_gname(g)} (${_ex_std(g):,.2f})" for g in gs) or "None dated yet") + f'</td><td {_TD} class="mono">${c[2] + t:,.2f}</td>'
+                  f'<td {_TD} class="mono">{sum(1 for g in GAMES if p in g["platforms"])}</td></tr>' for p, (gs, t, c) in _ex_bundle.items())
+        + '</tbody></table></div>'
+        f'<p class="muted" style="margin-bottom:28px">US list prices before tax. Console prices are the cheapest current model after the 2026 price rises (sources and every model on the <a href="{href("which-console-2027.html", 0)}#wc-prices">console picker</a>); game prices are the standard edition from the publisher or store. '
+        f'Exclusives with no exact day ({e(_and([g["title"] for g in _ex_undated if g in _ex_con_all]) if any(g in _ex_con_all for g in _ex_undated) else "none")}) are not in the totals, so a full year costs more. The last column matters too: a console you buy for one exclusive also plays every multi-platform game on it.</p>')
+_ex_worth += (f'<div class="sec-head" id="method"><h2>Who checks this page, and how?</h2></div>'
+    f'<div class="out" style="margin-bottom:28px"><div class="row"><span>DayOneDrop is edited by Awais Chaudhary and the ZAWN Technologies team. A game counts as an exclusive only when the publisher, or two trusted outlets (IGN, GameSpot, Eurogamer, VGC, Push Square, Nintendo Life and the like), list just one platform for its 2027 launch. '
+    f'Games already out elsewhere (late ports) and PC-first Early Access games are kept apart, so they are never called exclusives. We re-check platforms and dates every day and change this page the day something moves. '
+    f'Last checked {e(UPDATED)}. Read our <a href="{href("about.html", 0)}#editorial">editorial policy</a> or <a href="{href("contact.html", 0)}">tell us about a mistake</a>.</span></div></div>')
+_ex_quick += f" Our read on whether any of them is worth buying a console for is below."
 excl_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Exclusives</span>'
              f'<h1>2027 console exclusives:<br><span class="amber">which games are only on one console?</span></h1>'
              f'<p class="lead">Every confirmed 2027 game that is only coming to PS5, Xbox, PC or Switch 2, the ports that are not really exclusives, and a checker for the games your consoles will miss.</p>'
              f'<p class="muted" style="margin:0">Last checked {e(UPDATED)} · based on announced platforms, which can still change</p></div></header>'
              f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_ex_quick)}</span></div></div>'
              f'{_miss_tool}</div></section>' + AD.format("excl-mid") +
-             f'<section><div class="wrap">{_ex_next_html}{_xsec}'
+             f'<section><div class="wrap">{_ex_worth}{_ex_next_html}{_xsec}'
              f'<div class="sec-head"><h2>Which "exclusives" are really late ports?</h2><span class="muted">{len(_ports)}</span></div>'
              f'<p class="muted">These show up on only one console in 2027, but they are already out elsewhere.</p>'
              f'<div class="out" style="margin-bottom:28px">{"".join(_xrow(g, PORTS[g["slug"]]) for g in _ports)}</div>'
@@ -3208,6 +3274,8 @@ excl_faq = [
 ] + ([("Which console exclusives come out in the next 3 months?", "; ".join(f"{g['title']} ({nice_date(g)}, {_lab[g['platforms'][0]]})" for g in _ex_90) + ".")] if _ex_90 else []) + [
     ("Who makes the 2027 console exclusives?", "Sony and Nintendo. The PS5 exclusives come from PlayStation Studios teams and every Switch 2 exclusive has Nintendo as maker or partner. Big third-party games come to several consoles."),
 ] + ([("Is Metroid Ravenous a Switch 2 exclusive?", f"Yes. It launches on {nice_date(_gby_x['metroid-ravenous'])} on Switch 2 only." + (" That is the same day as the PS5 exclusive Until Dawn 2." if _gby_x.get('until-dawn-2', {}).get('date') == _gby_x['metroid-ravenous']['date'] else ""))] if is_excl(_gby_x.get("metroid-ravenous", {"platforms": [], "slug": ""}), "Switch 2") else []) + [
+    ("Is any 2027 exclusive worth buying a console for?", _ex_worth_lead[0].upper() + _ex_worth_lead[1:] + " " + " ".join(f"{g['title']}: {_ex_worth_call(g)[1].lower()}." for g in _ex_worth_rows)),
+] + ([("How much does it cost to play every 2027 console exclusive?", " ".join(f"{_lab[p]}: ${c[2] + t:,.2f} for the cheapest model ({c[1]}, ${c[2]:,.2f}) plus {len(gs)} dated exclusive" + ("s" if len(gs) != 1 else "") + f" in standard editions (${t:,.2f})." for p, (gs, t, c) in _ex_bundle.items()) + " US prices before tax; undated exclusives are not included.")] if _ex_bundle else []) + [
     ("Why are so many 2027 exclusives PC only?", f"Most of the {len(_ex_pc)} PC-only games on our board are smaller indie, strategy and early-access games that start on Steam and often add consoles later. Only {_ex_con_n} 2027 games are true console exclusives."),
 ] + ([("Which 2027 games come to Switch 2 later?", "; ".join(f"{g['title']}: {nice_date(g)} on other systems, {int(d2[8:])} {MONTHS[int(d2[5:7]) - 1]} {d2[:4]} on {_lab[p2]}" for g, p2, d2 in _ex_first) + ".")] if any(p2 == "Switch 2" for _g, p2, _d in _ex_first) else [])
 page("exclusives-2027.html", "2027 Console Exclusives: PS5, Xbox, Switch 2, PC | DayOneDrop",
@@ -10535,17 +10603,7 @@ _wc_extra = (f'<div class="sec-head"><h2>When is the first big 2027 game on each
 # Xbox Series X|S: rise effective Aug 2026 (Pure Xbox 26 Jun 2026, GamesRadar+ 3 Aug 2026; Series X $799 also Tom's Guide 8 Nov 2026).
 # Switch 2: $449.99 -> $499.99 from 1 Sep 2026 (PC Gamer, Game Informer 8 May 2026, VGC, Nintendo Life Aug 2026, Tom's Guide 8 Nov 2026).
 # Steam Machine 512GB $1,049 (Pure Xbox, Tom's Guide). Disc drive facts: PS5 Digital and PS5 Pro ship without one (add-on drive sold separately); Series S and Series X Digital have none.
-WC_PRICES = [  # (platform, model, US price, disc drive?, last change)
-    ("Switch 2", "Nintendo Switch 2", 499.99, "Cartridges", "+$50 on 1 Sep 2026"),
-    ("Xbox Series X|S", "Xbox Series S 512GB", 499.99, "No", "+$100 in Aug 2026"),
-    ("PS5", "PS5 Digital Edition", 599.99, "Add-on", "+$100 on 2 Apr 2026"),
-    ("Xbox Series X|S", "Xbox Series S 1TB", 599.99, "No", "+$150 in Aug 2026"),
-    ("PS5", "PS5 (with disc drive)", 649.99, "Yes", "+$100 on 2 Apr 2026"),
-    ("Xbox Series X|S", "Xbox Series X Digital", 749.99, "No", "+$150 in Aug 2026"),
-    ("Xbox Series X|S", "Xbox Series X", 799.99, "Yes", "+$150 in Aug 2026"),
-    ("PS5", "PS5 Pro", 899.99, "Add-on", "+$150 on 2 Apr 2026"),
-    ("PC", "Steam Machine 512GB", 1049.00, "No", "-"),
-]
+# WC_PRICES moved up to the exclusives section (27 Dec 2026) so that page can reuse it.
 _wc_cheap = {p: min([x for x in WC_PRICES if x[0] == p], key=lambda x: x[2]) for p in PLATS}
 _wc_ppb = {p: _wc_cheap[p][2] / max(1, len(_wc_big[p])) for p in PLATS}
 _wc_ppg = {p: _wc_cheap[p][2] / max(1, len(_wc_on[p])) for p in PLATS}
