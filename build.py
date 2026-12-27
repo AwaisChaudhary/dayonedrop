@@ -4832,11 +4832,73 @@ _dl_len_html = ((f'<div class="sec-head"><h2>How long were 2027 games delayed?</
                  + "".join(f'<tr><td style="padding:6px;border-top:1px solid var(--rule)">{_gname(g)}</td><td style="padding:6px;border-top:1px solid var(--rule);white-space:nowrap">{e(_dnice(o.isoformat()))}</td>'
                            f'<td style="padding:6px;border-top:1px solid var(--rule);white-space:nowrap">{e(_dnice(n.isoformat()))}</td><td class="mono" style="padding:6px;text-align:right;border-top:1px solid var(--rule);white-space:nowrap">{e(_dl_span(dd))}</td></tr>' for g, o, n, dd in _dl_lens)
                  + '</tbody></table></div>') if _dl_lens else "")
+# 27 Dec 2026 recovery/AdSense pass (delayed games): our own "will it slip again?" read for every delayed game, computed only from games.json
+# (exact day or window, delay count, gold, days to launch), plus what the official store pages say about cancelling a digital pre-order.
+# Store rules read 27 Dec 2026 on: playstation.com support "Cancel a PlayStation Store pre-order" + PlayStation Store cancellation policy;
+# Nintendo support "Nintendo eShop Pre-Order and Pre-Load FAQ"; Microsoft support "Pre-orders for Microsoft Store" + "Cancel an order or pre-order from Microsoft Store".
+def _dl_again(g):
+    n = max(_ndel(g), 1)
+    if g["date"] and _risk_gold(g):
+        return (0, "Very likely on time", "Gone gold: the game is finished")
+    if g["date"]:
+        days = (datetime.date.fromisoformat(g["date"]) - _dl_today).days
+        if days < 0: return None
+        if n >= 2: return (2, "Watch closely", f"Delayed {n} times, now has an exact day {days} days away")
+        if days <= 45: return (1, "Likely to hold", f"Delayed once; the new exact day is only {days} days away, so check launch-week news")
+        return (1, "Likely to hold", f"Delayed once, then given an exact day ({days} days away)")
+    if _yr_only(g):
+        return (4, "Could slip to 2028", "Only \"2027\" after its delay" + (f", delayed {n} times" if n >= 2 else ""))
+    return (3, "Could slip again", f"Moved to a window ({g.get('window') or 'no day'}), not a day" + (f", delayed {n} times" if n >= 2 else ""))
+_dl_ag = [(g, _dl_again(g)) for g in _delayed]
+_dl_ag = [(g, r) for g, r in _dl_ag if r]
+_dl_ag_tiers = {}
+for _g, _r in _dl_ag: _dl_ag_tiers.setdefault((_r[0], _r[1]), []).append(_g)
+_dl_ag_keys = sorted(_dl_ag_tiers)
+_dl_ag_big = sorted([(g, r) for g, r in _dl_ag if g["page"]], key=lambda x: (x[1][0], x[0]["date"] or "9999", x[0]["title"]))
+def _dl_ag_names(k, n=4):
+    L = [g["title"] for g in _dl_ag_tiers.get(k, [])]
+    return ", ".join(L[:n]) + (f" and {len(L) - n} more" if len(L) > n else "")
+_dl_ag_k = {k[1]: k for k in _dl_ag_keys}
+_dl_ag_lead = (f"<strong>Short answer:</strong> {sum(1 for _g, _r in _dl_ag if _r[0] <= 1)} of the {len(_dl_ag)} delayed games still to come now have a firm new day and should keep it" + (f", the closest being {e(', '.join(g['title'] for g in _dl_ag_tiers[_dl_ag_k['Likely to hold']][:3]))}" if "Likely to hold" in _dl_ag_k else "") + ". "
+               + (f"{len(_dl_ag_tiers[_dl_ag_k['Very likely on time']])} are already finished ({e(_dl_ag_names(_dl_ag_k['Very likely on time']))}). " if "Very likely on time" in _dl_ag_k else "")
+               + (f"{len(_dl_ag_tiers[_dl_ag_k['Watch closely']])} have slipped more than once and still deserve caution ({e(_dl_ag_names(_dl_ag_k['Watch closely']))}). " if "Watch closely" in _dl_ag_k else "")
+               + (f"The biggest risk is the {len(_dl_ag_tiers.get(_dl_ag_k.get('Could slip again'), [])) + len(_dl_ag_tiers.get(_dl_ag_k.get('Could slip to 2028'), []))} games that were moved to a season or just \"2027\" with no day: a delay to a window is often followed by another one.")
+               ) if _dl_ag else ""
+_dl_ag_html = ((f'<div class="sec-head" id="slip-again"><h2>Which delayed games could slip again?</h2><span class="muted">our read</span></div>'
+                f'<p>{_dl_ag_lead}</p>'
+                '<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+                f'<th {_TH}>Our read</th><th {_TH}>Games</th><th {_TH}>Examples</th></tr></thead><tbody>'
+                + "".join(f'<tr><td {_TD}><strong>{e(k[1])}</strong></td><td class="mono" {_TD}>{len(_dl_ag_tiers[k])}</td><td {_TD}>{e(_dl_ag_names(k, 5))}</td></tr>' for k in _dl_ag_keys)
+                + '</tbody></table></div>'
+                f'<p>The delayed games with their own guide page on DayOneDrop, one by one:</p>'
+                '<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+                f'<th {_TH}>Game</th><th {_TH}>Date now</th><th {_TH}>Our read</th><th {_TH}>Delay history</th></tr></thead><tbody>'
+                + "".join(f'<tr><td {_TD}><strong>{_gname(g)}</strong></td><td {_TD}>{e(nice_date(g))}</td><td {_TD}><strong>{e(r[1])}</strong><br><span class="muted">{e(r[2])}</span></td>'
+                          f'<td {_TD}>{e(" → ".join(h["when"] + ": " + h["text"].rstrip(".") for h in g.get("history", []) if any(w in h.get("text", "").lower() for w in ("delay", "moved", "gold"))) or "Moved before it was dated on our board")}</td></tr>' for g, r in _dl_ag_big)
+                + '</tbody></table></div>'
+                f'<p class="muted" style="margin-bottom:28px">How we judge it: this is DayOneDrop\'s own reading, built only from what is logged on our tracker for each game: whether it has an exact day, how many times it has been delayed, whether it has gone gold and how close launch is. '
+                f'It is not based on rumours. A delay that ends in a firm day close to launch usually sticks; a delay to "spring" or "2027" has not been tested yet. '
+                f'The read changes the day a game gets a date or slips again, and the same rules feed the <a href="{href("calendar.html", 0)}#confidence">how firm are 2027 dates</a> table on the calendar.</p>') if _dl_ag else "")
+_dl_po_html = (f'<div class="sec-head" id="pre-order"><h2>What can I do if a game I pre-ordered is delayed?</h2></div>'
+               f'<p><strong>Short answer:</strong> on the console stores you can usually cancel a digital pre-order without a reason until close to launch, so a delay is a free chance to rethink it. '
+               f'None of the official store pages we read promises anything special when a date moves: the normal cancel rules below still apply.</p>'
+               '<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+               f'<th {_TH}>Store</th><th {_TH}>When you pay</th><th {_TH}>Until when you can cancel</th><th {_TH}>Watch out for</th></tr></thead><tbody>'
+               + "".join(f'<tr><td {_TD}><strong>{e(a)}</strong></td><td {_TD}>{e(b)}</td><td {_TD}>{e(c)}</td><td {_TD}>{e(d)}</td></tr>' for a, b, c, d in [
+                   ("PlayStation Store", "Not stated on Sony's pages", "If you paid more than 14 days before release: any time up to the release date. If you paid within 14 days of release: within 14 days of paying.", "Starting the download, including a pre-load, ends the right to a refund. Turn off automatic downloads if you are unsure. Pre-order extras you already got are removed."),
+                   ("Xbox / Microsoft Store", "Card payments can be charged up to 10 days before release; Microsoft account balance is charged at once", "Self-serve \"Cancel item\" in your order history until you are charged. After that, a cancel before release is handled as a refund through Microsoft Store Support.", "The Microsoft Store price guarantee does not cover digital items."),
+                   ("Nintendo eShop", "The full price is charged no sooner than 7 days before release", "Any time before the payment is taken and the game pre-loads, so up to 7 days before release.", "If the payment fails, Nintendo cancels the pre-order for you."),
+               ])
+               + '</tbody></table></div>'
+               f'<p>Our advice: if a game you pre-ordered slips by months, there is little reason to keep your money tied up. Cancel, star it on the <a href="{href("index.html", 0)}#board">departures board</a> or add it to your <a href="{href("calendar.html", 0)}">2027 calendar</a>, and pre-order again closer to the new date. '
+               f'Keep the pre-order only if it holds something you cannot get later, such as early access or a limited boxed edition. For PC, check the store\'s own refund page before you buy.</p>'
+               f'<p class="muted" style="margin-bottom:28px">Sources: PlayStation support "Cancel a PlayStation Store pre-order" and the PlayStation Store cancellation policy; Microsoft support "Pre-orders for Microsoft Store" and "Cancel an order or pre-order from Microsoft Store"; Nintendo support "Nintendo eShop Pre-Order and Pre-Load FAQ". Read {e(_dnice(UPDATED))}. Rules can differ by country; boxed pre-orders follow the shop\'s own policy.</p>')
 _dl_win = len([g for g in _delayed if not g["date"]])
 _dl_quick = (f"{len(_delayed)} games on our 2027 board have been delayed: {len(_delayed) - _dl_win} now have an exact new date and {_dl_win} only a window. "
              + (f"The next delayed game to launch is {_dl_next['title']} on {nice_date(_dl_next)}. " if _dl_next else "")
              + (f"The most recent delay is {_dl_recent[0][1]['title']} ({_hist_lbl(_dl_recent[0][0])}: {_dl_recent[0][2]['text'].rstrip('.')}). " if _dl_recent else "")
              + (f"The typical delay with exact dates is {_dl_span(_dl_med)}. " if _dl_lens else "")
+             + (f"By our read, {sum(1 for _g, _r in _dl_ag if _r[0] <= 1)} of the {len(_dl_ag)} delayed games still to come should keep their new dates; the ones that only moved to a window are likelier to slip again. " if _dl_ag else "")
              + (f"{len(_dl_multi)} have slipped more than once ({', '.join(g['title'] for g in _dl_multi)}). " if _dl_multi else "")
              + (f"{_dl_gta6[0][0]['title']} is the clearest GTA 6 delay: its developer named GTA 6 as the reason." if _dl_gta6 else ""))
 _dl_chips = ('<div class="chips" id="dl-plat" role="group" aria-label="Show one console" style="margin-bottom:12px"><button class="chip" type="button" data-p="all" aria-pressed="true">All consoles</button>'
@@ -4848,7 +4910,7 @@ delays_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Del
                f'<p class="muted" style="margin:0">Last checked {e(UPDATED)}</p></div></header>'
                f'<section><div class="wrap"><div class="out" style="margin-bottom:12px"><div class="row"><span><strong>Quick answer:</strong> {e(_dl_quick.strip())}</span></div></div><div class="sec-head"><h2>Which games have been delayed to 2027?</h2><span class="muted">{len(_delayed)}</span></div>'
                + _dl_chips + f'<div class="out" id="dl-list" style="margin-bottom:28px">{"".join(_drow(g) for g in _delayed)}</div>'
-               + _dl_recent_html + _dl_60_html + _dl_len_html + _dl_dec_html + _dc_html +
+               + _dl_recent_html + _dl_60_html + _dl_ag_html + _dl_len_html + _dl_po_html + _dl_dec_html + _dc_html +
                f'<div class="sec-head"><h2>Which delayed games are on my console?</h2></div><div class="out" style="margin-bottom:28px">'
                + "".join(f'<div class="row"><span><a href="{href("platforms/" + s2 + ".html", 0)}">{e(l2)}</a> <span class="muted">· use the console buttons above the main list to see them</span></span>'
                          f'<b>{sum(1 for g in _delayed if p2 in g["platforms"])} delayed</b></div>' for p2, s2, l2 in PLAT_PAGES_FOOT) +
@@ -4872,6 +4934,8 @@ delays_faq = [
     ("Which games were delayed to 2027?", ("On our board: " + ", ".join(g["title"] for g in _delayed) + ".") if _delayed else "None of the games we track right now."),
     ("Is God of War Laufey delayed?", "Yes. It was planned for February 2027 and is now dated 20 May 2027 on PS5.") if any(g["slug"] == "god-of-war-laufey" for g in _delayed) else ("How do you track delays?", "We only mark a delay when the publisher or two trusted outlets confirm the new date."),
     ("What is the most recent game delay of 2027?", (f"{_dl_recent[0][1]['title']}: {_dl_recent[0][2]['text'].rstrip('.')} (announced {_hist_lbl(_dl_recent[0][0])})." if _dl_recent else "No recent delays on our board.")),
+    ("Which delayed games could be delayed again?", (f"By our read, the games that were moved to a season or just 2027 with no day are the likeliest to slip again ({len(_dl_ag_tiers.get(_dl_ag_k.get('Could slip again'), [])) + len(_dl_ag_tiers.get(_dl_ag_k.get('Could slip to 2028'), []))} on our board). " + (f"Games delayed more than once with an exact day, such as {_dl_ag_names(_dl_ag_k['Watch closely'], 3)}, are worth watching. " if "Watch closely" in _dl_ag_k else "") + (f"Games delayed once and then given an exact day, such as {_dl_ag_names(_dl_ag_k['Likely to hold'], 3)}, should hold.") if "Likely to hold" in _dl_ag_k else "") if _dl_ag else "None of the delayed games we track is still to come."),
+    ("Can I cancel a pre-order if a game is delayed?", "Usually yes, under the normal store rules. PlayStation Store: any time before release if you paid more than 14 days ahead (within 14 days of paying otherwise), as long as you have not started the download or pre-load. Nintendo eShop: up to 7 days before release, before the payment is taken. Microsoft Store: self-serve until you are charged (cards can be charged up to 10 days before release), then through Microsoft Store Support. None of these pages promises extra rights when a date changes."),
     ("How long are 2027 games being delayed?", _dl_len_txt or "None of the delayed games we track has an exact old and new day yet."),
     ("How do you check delays?", "We only mark a game as delayed when the publisher or at least two trusted gaming news sites confirm the new date or window."),
     ("Which month has the most delayed games?", _dl_month_txt),
