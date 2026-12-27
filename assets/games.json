@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "games": [
   {
    "slug": "armatus",
@@ -1262,6 +1262,34 @@
     }
    ],
    "sources": "RPG Site (10 Dec 2026), RPGWatch"
+  },
+  {
+   "slug": "oh-apollo",
+   "title": "Oh Apollo!",
+   "date": "2027-01-25",
+   "window": "",
+   "month": 1,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Blue Backpack",
+   "genre": "Narrative sim",
+   "status": "dated",
+   "page": false,
+   "about": "A choice-driven oracle sim: you play Pythia, the new priestess at Delphi, turning Apollo's sarcastic prophecies into advice for the town.",
+   "facts": [
+    "Launches on PC via Steam on 25 January 2027.",
+    "Every prophecy you hand out changes the town and your standing with it.",
+    "Written by Cyrus Nemati, writer of Vampire Therapist.",
+    "The full story takes about 7 to 9 hours, says the studio."
+   ],
+   "history": [
+    {
+     "when": "10 Dec 2026",
+     "text": "Release date set for 25 January 2027."
+    }
+   ],
+   "sources": "Blue Backpack press release (GamesPress, 10 Dec 2026), CogConnected (10 Dec 2026), GamesRadar+ release calendar"
   },
   {
    "slug": "forza-horizon-6",
@@ -2583,6 +2611,34 @@
     }
    ],
    "sources": "RPGamer, Insider Gaming (16 Dec 2026); Gematsu (17 Dec 2026), Nintendo Everything (18 Dec 2026)"
+  },
+  {
+   "slug": "the-9th-dragon",
+   "title": "The 9th Dragon",
+   "date": "2027-01-28",
+   "window": "",
+   "month": 1,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "FrameOver / Headup",
+   "genre": "Action beat 'em up",
+   "status": "dated",
+   "page": false,
+   "about": "A close-quarters action game set in 1980s Kowloon Walled City, where a rookie in an elite police commando unit fights with fists, guns and anything nearby.",
+   "facts": [
+    "Launches on PC (Steam, Epic Games Store, GOG) on 28 January 2027.",
+    "PS5, Xbox Series and Switch versions are planned but have no date yet.",
+    "Your choices push the hero toward a Hero or Anti-Hero path.",
+    "Eight bosses and about 10 hours of play."
+   ],
+   "history": [
+    {
+     "when": "Dec 2026",
+     "text": "PC release date set for 28 January 2027."
+    }
+   ],
+   "sources": "Gematsu (Dec 2026), games.gg, GamesRadar+ release calendar"
   },
   {
    "page": false,

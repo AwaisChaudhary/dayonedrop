@@ -1610,3 +1610,13 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (no zero-click page under ~400 words in the sitemap; all indexed pages 4,000+ words).
 - Checks: node --check OK; preview + live build (sitemap 41, unchanged); JSON-LD parses; Playwright 1280/390 on platforms/xbox-series, platforms/ps5, index: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/platforms/xbox-series
+
+## 2026-12-27 DATA CHECK (daily, 17:41 UTC; RECOVERY MODE)
+- Checked: last run's list first: Endurance Motorsport Series (Traxion still says spring 2027; Final Weapon's "first half of 2027" page would not load, Playnews same); GamesRadar UK calendar (updated 23 Dec) and Gaming Route 2027 list (updated 23 Dec) Jan-Apr entries against the board; GameSpot delays gallery (Aug edition, nothing new); Geek Vibes Nation January 2027; "delayed to 2027" news (Serial World, Duskbloods, HARUKA, Bloodstained, Corpse Party II, Golf With Your Friends 2, Crossfire: all tracked).
+- Added (2, page false, board now 257): Oh Apollo!, 25 Jan 2027, PC, Blue Backpack (studio press release on GamesPress 10 Dec, CogConnected 10 Dec, GamesRadar); The 9th Dragon, 28 Jan 2027, PC, FrameOver / Headup (Gematsu Dec, games.gg, GamesRadar; consoles planned, undated, not listed).
+- No date changes to existing games.
+- Left out: Endurance Motorsport Series (spring vs first half 2027 still unclear); Resident Evil Requiem: Echoes of Spencer 19 Mar (DLC); GamesRadar Switch 2 / Mega Man / Talos TBC entries (stale vs publisher dates already on the board).
+- NOT read: Game Informer /2027 and GameSpot 2027 calendar (searches still do not surface them); finalweapon.net (fetch error).
+- NEXT RUN, check first: Endurance Motorsport Series window; The 9th Dragon console dates; Game Informer /2027.
+- Checks: node --check OK; preview + live build (sitemap 41, unchanged); Playwright index, calendar, platforms/ps5: 0 page errors.
+- IndexNow pending https://getdayonedrop.com/ https://getdayonedrop.com/calendar https://getdayonedrop.com/months/january-2027
