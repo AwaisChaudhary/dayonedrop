@@ -4107,6 +4107,7 @@ page("games-december-2026.html", f"Games Coming Out in December 2026: All {len(D
 # and points GTA players at the 2027 board. Built only from games.json facts (dates/platforms already 2-source checked). Sister site: neoncoast.org.
 AFTER_PICKS = [
     ("stranger-than-heaven", "If you love GTA's crime stories", "story"),
+    ("ananta", "If you want another modern open city to run around, for free", "world|action"),
     ("forza-horizon-6", "If you love driving around an open world", "world"),
     ("until-dawn-2", "If you want a cinematic story where your choices decide who lives", "story"),
     ("metro-2039", "If you want a tense shooter", "action"),
@@ -4119,6 +4120,33 @@ AFTER_PICKS = [
     ("god-of-war-laufey", "If you want a blockbuster PlayStation exclusive", "action"),
     ("kingdom-hearts-iv", "If you want the long-awaited sequel", "rpg"),
 ]
+# 27 Dec 2026 recovery/AdSense pass: our own "how close is it to GTA 6?" read for every pick. Each line is our opinion, built only from the
+# 2-source facts already in games.json for that game (setting, genre, modes); the "cheapest way in" column is computed from PRICES / GP_DAY_ONE / DEMO_NOW / PORTS.
+GTA_FIT = {
+    "ananta": (3, "A modern open city to roam, street fights with anything you pick up, a social-media angle", "You play a content creator who helps keep the city safe, not a criminal. Not on Xbox"),
+    "stranger-than-heaven": (3, "A crime drama from the Like a Dragon team, told across several cities and decades", "Set in Japan from 1915 to 1965, with brawling and music instead of gunfights and car chases"),
+    "forza-horizon-6": (2, "Cruising a big open world (Japan) in 550+ cars, which is half the fun of GTA for many players", "A racing game: no crime story and no on-foot missions"),
+    "fable": (2, "A huge world where your choices change how people treat you, with plenty of humour", "A fairy-tale fantasy land (Albion) instead of a modern city"),
+    "007-first-light": (2, "A cinematic James Bond action story from IO Interactive, the Hitman studio", "A spy story, not an open-world crime sandbox. Only the Switch 2 version is still to come"),
+    "until-dawn-2": (1, "A cinematic, film-like story with a big cast and choices that matter", "A horror game on one island: no open world, and choices decide who survives"),
+    "metro-2039": (1, "Tense gunfights", "A post-apocalyptic survival shooter, not a modern city sandbox"),
+    "tomb-raider-legacy-of-atlantis": (1, "A big-budget action adventure", "A remake of Lara Croft's first tomb-exploring adventure"),
+    "persona-4-revival": (1, "A long, story-heavy game set in one town", "A murder mystery with school life and turn-based battles"),
+    "exodus": (1, "A story where your choices matter", "A sci-fi RPG about travelling between stars"),
+    "final-fantasy-vii-revelation": (1, "A huge, cinematic blockbuster", "The last part of a fantasy RPG trilogy: play Remake and Rebirth first"),
+    "god-of-war-laufey": (1, "A big-budget cinematic action game", "Mythology action with Faye as the hero, PS5 only"),
+    "kingdom-hearts-iv": (1, "A long-awaited sequel, like GTA 6 was", "An action RPG through Disney worlds"),
+}
+def _and_ag(xs): return "" if not xs else (xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1])
+_FIT_LBL = {3: "Close", 2: "Partly", 1: "Different"}
+def _ag_way_in(g):
+    s = g["slug"]; p = PRICES.get(s, ("", "", ""))[0]
+    if s in PORTS: return "Already out elsewhere; " + (p.split(",")[0] + " for this version" if p else "this version's price at the store")
+    if p.lower().startswith("free"): return "Free to play"
+    if s in GP_DAY_ONE: return "Game Pass Ultimate or PC Game Pass from day one" + (f"; {p.split(',')[0]} to buy" if p else "")
+    if s in DEMO_NOW: return f"Free demo now on {DEMO_NOW[s]}" + (f"; {p.split(',')[0]} to buy" if p else "")
+    if not g["date"]: return "Wishlist it: no exact date or price yet"
+    return (p.split(",")[0] + " standard") if p else "No price yet"
 # Recovery quality pass 6 Dec 2026: console + taste filter, countdown to the next pick, wait table, date-aware December block.
 _AG_MOODS = [("", "Anything"), ("story", "Crime and story"), ("world", "Open world and driving"), ("action", "Action and shooting"), ("rpg", "Long RPGs")]
 _GTA6 = datetime.date(2026, 11, 19)
@@ -4147,10 +4175,28 @@ _ag_ps = [g for g, _ in _picks if g["platforms"] == ["PS5"]]
 _dleft = [x for x in DEC26 if x[0] >= UPDATED]
 _dbig_left = [x for x in _dbig if x[0] >= UPDATED]
 _dbig_out = [x for x in _dbig if x[0] < UPDATED]
+_ag_fit = sorted([(g, GTA_FIT[g["slug"]]) for g, _w in _picks if g["slug"] in GTA_FIT], key=lambda x: (-x[1][0], x[0]["date"] or "9999", x[0]["title"]))
+_ag_close = [g for g, f in _ag_fit if f[0] == 3]
+_ag_part = [g for g, f in _ag_fit if f[0] == 2]
 _ag_quick = ((f"The next big game after GTA 6 is {_first['title']} on {nice_date(_first)}, {(_agd(_first) - _AG_TODAY).days} days away, then "
               + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _ag_dated[1:4]) + ". " if _first else "")
              + (f"February 2027 is the busiest stretch, with {len(_ag_feb)} of our picks in one month. " if len(_ag_feb) > 1 else "")
+             + (f"Closest to GTA itself, in our read: {_and_ag([g['title'] for g in _ag_close])}. " if _ag_close else "")
              + (f"Before then, {len(_dleft)} more games still launch in December 2026" + (", led by " + " and ".join(x[1] for x in _dbig_left[:2]) if _dbig_left else "") + "." if _dleft else ""))
+_ag_fit_html = ((f'<div class="sec-head" id="closest" style="margin-top:28px"><h2>Which game after GTA 6 is most like GTA 6?</h2><span class="muted">our read</span></div>'
+    f'<p><strong>Short answer:</strong> no big game we track for 2027 is a modern crime sandbox in the GTA mould. The closest are '
+    + _and_ag([f"{g['title']} ({nice_date(g)})" for g in _ag_close]) + ', and '
+    + _and_ag([g["title"] for g in _ag_part]) + f' each match one part of it. The other {len(_ag_fit) - len(_ag_close) - len(_ag_part)} picks are big games in their own right, but a different kind of game: pick them for themselves, not as a GTA fix.</p>'
+    f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+    f'<th {_TH}>Game</th><th {_TH}>How close to GTA</th><th {_TH}>What feels like GTA</th><th {_TH}>What is different</th><th {_TH}>Cheapest way in (US)</th></tr></thead><tbody>'
+    + "".join(f'<tr><td {_TD}><strong>{_gname(g)}</strong><br><span class="muted">{e(nice_date(g))}</span></td><td {_TD}><strong class="amber">{_FIT_LBL[f[0]]}</strong></td>'
+              f'<td {_TD}>{e(f[1])}</td><td {_TD}>{e(f[2])}</td><td {_TD}>{e(_ag_way_in(g))}</td></tr>' for g, f in _ag_fit)
+    + '</tbody></table></div>'
+    f'<p class="muted" style="margin-bottom:28px">How we judge it: we compare what each game is (setting, genre, modes, story) with what GTA 6 offers, using only facts the publisher or two trusted outlets have confirmed. '
+    f'It is our opinion, not a review: none of these games is out yet. Prices and Game Pass status come from the stores and the same outlets. '
+    f'Should you pay ahead for any of them? See our <a href="{href("biggest-games-2027.html", 0)}#pre-order">pre-order calls</a>, and for games you can play right now, <a href="{href("games-like-gta-6.html", 0)}">games like GTA 6</a>. Checked {e(UPDATED)} by the DayOneDrop team (<a href="{href("about.html", 0)}#editorial">how we check</a>).</p>')
+    if _ag_close else "")
+_ag_jan = [g for g in _jan if g["date"] >= UPDATED and (g["slug"] in BIG_WHY_SLUGS or g["slug"] in GTA_FIT)][:8]
 _ag_chips = ('<div class="chips" id="ag-plat" role="group" aria-label="Console"><button class="chip" type="button" data-p="" aria-pressed="true">All consoles</button>'
              + "".join(f'<button class="chip" type="button" data-p="{e(p)}" aria-pressed="false">{e(p)}</button>' for p in PLATS) + '</div>'
              '<div class="chips" id="ag-mood" role="group" aria-label="What you liked" style="margin-top:10px">'
@@ -4170,6 +4216,7 @@ after_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Afte
               f'<div class="out" id="ag-list" style="margin-bottom:10px">{"".join(_arow(g, w, m) for g, w, m in _picks_all if g in [x for x, _ in _picks])}</div>'
               f'<p class="empty" id="ag-none" hidden>None of our picks match that mix yet. Try another console or "Anything".</p>'
               + (f'<p class="muted">Already out from this list: {", ".join(e(g["title"]) for g in _ag_out)}.</p>' if _ag_out else "")
+              + _ag_fit_html
               + f'<div class="sec-head" style="margin-top:28px"><h2>How long is the wait after GTA 6 for each big game?</h2></div>'
               f'<p>GTA 6 launched on 19 November 2026. The table counts the weeks from that day to each pick, and the days left from our last check. Games with only a window, like {e(", ".join(g["title"] for g, _ in _picks if not g["date"]) or "none")}, have no count yet.</p>{_ag_gap}'
               f'<div class="sec-head" style="margin-top:28px"><h2>Which of these can I play on my console?</h2></div><div class="out" style="margin-bottom:12px">'
@@ -4181,10 +4228,15 @@ after_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Afte
               f'<div class="sec-head" style="margin-top:28px"><h2>What should I play after GTA 6 on Switch 2?</h2></div>'
               f'<p>GTA 6 is not on Switch 2, but {len(_ag_sw)} of these picks are: {", ".join(_gname(g) + " (" + e(nice_date(g)) + ")" for g in _ag_sw)}. '
               f'For the full Switch 2 lineup, see the <a href="{href("platforms/switch-2.html", 0)}">Switch 2 games of 2027</a>.</p>'
-              f'<div class="sec-head" style="margin-top:28px"><h2>What comes out before 2027, in December 2026?</h2><span class="muted">{len(_dbig_left)} big ones left</span></div>'
-              + (f'<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row" data-plat="{e("|".join(x[2]))}"><span><strong>{e(x[1])}</strong><br><span class="muted">{e(", ".join(x[2]))}</span></span><b>{e(_dnice(x[0]))}</b></div>' for x in _dbig_left) + '</div>' if _dbig_left else '<p>The big December 2026 launches are all out now.</p>')
+              + ((f'<div class="sec-head" style="margin-top:28px"><h2>What comes out before 2027, in December 2026?</h2><span class="muted">{len(_dbig_left)} big ones left</span></div>'
+              f'<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row" data-plat="{e("|".join(x[2]))}"><span><strong>{e(x[1])}</strong><br><span class="muted">{e(", ".join(x[2]))}</span></span><b>{e(_dnice(x[0]))}</b></div>' for x in _dbig_left) + '</div>'
               + (f'<p class="muted">Already out this month: {", ".join(e(x[1]) + " (" + e(_dnice(x[0])) + ")" for x in _dbig_out)}.</p>' if _dbig_out else "")
-              + f'<p class="muted" style="margin-bottom:28px">All {len(DEC26)} December launches, with a console filter: <a href="{href("games-december-2026.html", 0)}">games coming out in December 2026</a>.</p>'
+              + f'<p class="muted" style="margin-bottom:28px">All {len(DEC26)} December launches, with a console filter: <a href="{href("games-december-2026.html", 0)}">games coming out in December 2026</a>.</p>') if _dbig_left else
+              (f'<div class="sec-head" style="margin-top:28px"><h2>What big games come out in January 2027?</h2><span class="muted">{len(_ag_jan)}</span></div>'
+              f'<p>The big December 2026 launches are all out ({", ".join(e(x[1]) for x in _dbig_out)}), and publishers rarely launch anything big in the last days of December, so the next wave after GTA 6 starts in January:</p>'
+              f'<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row" data-plat="{e("|".join(g["platforms"]))}"><span>{_gname(g)}<br><span class="muted">{e(", ".join(g["platforms"]))}</span></span><b>{e(nice_date(g))}</b></div>' for g in _ag_jan) + '</div>'
+              f'<p class="muted" style="margin-bottom:28px">Every January launch, with prices and delay risk: <a href="{href("months/january-2027.html", 0)}">January 2027 game releases</a>.</p>'))
+              + f''
               f'<div class="sec-head" style="margin-top:28px"><h2>Will there be a GTA 7?</h2></div>'
               f'<p>Not announced. Rockstar and Take-Two have not named a GTA 7, a date or a setting. GTA 6 itself took over ten years after GTA 5 (2013), so any sequel is many years away. '
               f'Asked about GTA 7 on GTA 6\'s launch day (19 November 2026), Take-Two boss Strauss Zelnick said: "Once you get through several hundred hours of the most incredible fun you\'ve ever heard, ask the question again." '
@@ -4220,6 +4272,8 @@ after_faq = [
     ("How long do I have to wait after GTA 6 for the next big game?", (f"GTA 6 launched on 19 November 2026 and {_first['title']} follows on {nice_date(_first)}, {(_agd(_first) - _GTA6).days // 7} weeks later. " if _first else "") + (f"February 2027 then brings {len(_ag_feb)} big launches: " + ", ".join(g['title'] for g in _ag_feb) + "." if _ag_feb else "")),
     ("What should I play after GTA 6 on Switch 2?", "GTA 6 is not on Switch 2. From our list, these are: " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _ag_sw) + "."),
     ("Which games after GTA 6 are coming to PS5?", ", ".join(f"{g['title']} ({nice_date(g)})" for g, _ in _picks if "PS5" in g["platforms"]) + "."),
+    ("Which upcoming game is most like GTA 6?", "No big 2027 game is a modern crime sandbox in the GTA mould. In our read the closest are " + _and_ag([f"{g['title']} ({nice_date(g)})" for g in _ag_close]) + ("; " + _and_ag([g["title"] for g in _ag_part]) + " each match one part of GTA, such as open-world driving or a world full of choices." if _ag_part else ".")),
+    ("Is there a free game like GTA 6 coming out?", "Yes: Ananta, a free-to-play open-world city game from NetEase, launches on 15 January 2027 on PS5 and PC (plus iOS and Android). You play a content creator rather than a criminal, and it is not on Xbox."),
     ("Is there a crime game like GTA coming in 2027?", "Stranger Than Heaven, from the Like a Dragon studio, is a crime drama dated " + (nice_date(_gby["stranger-than-heaven"]) if "stranger-than-heaven" in _gby else "for 2027") + ". It is the closest story match to GTA on our 2027 list."),
     ("Will there be a GTA 7?", "Rockstar has not announced GTA 7. There is no date, setting or official confirmation, so any GTA 7 news right now is a rumour."),
     ("What is Rockstar's next game after GTA 6?", "Rockstar has not announced one. Red Dead Redemption 3 and other sequels are unconfirmed. GTA 6's online mode is not announced either; Kotaku reported on 9 December 2026 that it is not expected before summer 2027."),

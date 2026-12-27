@@ -1567,3 +1567,10 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - Remaining / acceptable: calendar.html webcal:// subscribe links point to feeds/*.ics files that exist (audit flags the webcal scheme only); noindexed pages are the recovery prune; home page has no BreadcrumbList by design.
 - Checks: Playwright 390px /biggest-games-2027 (local HTTP): 0 page errors, no overflow.
 - IndexNow pending: none (no page changed).
+
+## 2026-12-27 (scheduled SEO run, 10:19 PKT, RECOVERY MODE + SAFETY RULES; 1 page per run, no new pages, no new sitemap URLs)
+- Daily count: 2nd page changed on 27 Dec (cap 8). Pages with passes 24-27 Dec skipped (3-day rule); picked /after-gta-6 (own pass last 6 Dec, high GTA 6 demand, 2.4k words, and its December block had gone stale).
+- ADSENSE PASS 2026-12-27 / QUALITY https://getdayonedrop.com/after-gta-6 : new H2 'Which game after GTA 6 is most like GTA 6?' (#closest, "our read"): short answer + table for all 13 picks (Close / Partly / Different, what feels like GTA, what is different, cheapest way in computed from PRICES / GP_DAY_ONE / DEMO_NOW / PORTS), method + author note linking biggest-games #pre-order, games-like-gta-6 and the editorial policy. Ananta (free, 15 Jan 2027, PS5/PC; facts already 2-source in games.json) added as a pick: the closest modern open-city match. Stale 'What comes out before 2027, in December 2026?' block now switches to 'What big games come out in January 2027?' once the December big launches are out. Quick answer names the closest matches. +2 FAQs (most like GTA 6; free game like GTA 6). No new facts beyond games.json; GTA 6 Online status re-checked (still only the Kotaku 9 Dec report: not before summer 2027; Dexerto, Digital Trends, Wccftech). Title/meta unchanged.
+- THIN PAGES: none pruned (sitemap 41, unchanged).
+- Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on after-gta-6, index, games-like-gta-6: 0 page errors, 0 overflow.
+- IndexNow pending https://getdayonedrop.com/after-gta-6
