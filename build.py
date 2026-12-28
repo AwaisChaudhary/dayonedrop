@@ -4818,7 +4818,7 @@ LIKE_COMPARE = [
 # 18 Dec 2026 recovery pass: GTA 6 Online timing. Kotaku report 9 Dec 2026 (via Dexerto, Digital Trends, TechPowerUp): not before summer 2027, maybe as a beta,
 # could slip; Rockstar did not comment. Earlier Bloomberg report: multiplayer expected in 2027. Nothing official from Rockstar or Take-Two.
 # 25 Dec 2026 re-check: still nothing official (Xboxygen 19 Dec and PlayDay 21 Dec both list the date as unconfirmed; an alleged 20 Dec datamine was disputed).
-GTA6_ONLINE = ("Rockstar has not announced GTA 6 Online or a date (re-checked 25 December 2026). Kotaku reported on 9 December 2026 that the online mode is not expected before summer 2027, "
+GTA6_ONLINE = ("Rockstar has not announced GTA 6 Online or a date (re-checked 28 December 2026). Kotaku reported on 9 December 2026 that the online mode is not expected before summer 2027, "
                "possibly starting as a beta, and that it could slip later; Rockstar did not comment. Until then, GTA Online on GTA V is still running.")
 # 25 Dec 2026 quality pass: how long each pick takes. Hours rounded from 2+ sources each: HowLongToBeat averages as reported by GTA BOOM (Sep 2026) and
 # Pro Game Guides; Prima Games and Gamepressure (GTA V); GameSpot and Push Square (RDR2); PC Gamer and GamesRadar+ (Cyberpunk); GamesRadar+ (RDR, Dec 2025);
@@ -4852,16 +4852,39 @@ LIKE_BETTER = [
     ("Bigger explosions", "Just Cause 3", "Grappling hook, wingsuit and destruction everywhere."),
     ("Playing on PC today", "Grand Theft Auto V", "GTA 6 has no PC version yet. GTA V is on PC now, with GTA Online."),
 ]
+# 28 Dec 2026 quality pass (WEEKLY FOCUS 3/3): dated GTA 6 post-launch tracker, confirmed vs reported. Sources read 28 Dec:
+# patches: Shacknews 30 Nov (title update notes); Game Informer, Insider Gaming, Screen Rant 8 Dec (PS5 612 MB per Insider, ~643 MB per Screen Rant; Xbox 1.77 GB both).
+# No patch after 8 Dec found by search 28 Dec. Online: Kotaku 9 Dec via Dexerto, TechPowerUp, TweakTown. Sales: Take-Two 8-K (SEC) + Game Developer + TweakTown
+# ($3.79B day one, 32.5M units before launch, 20 Nov). Alinea Analytics 60M estimate 10 Dec (GTA BOOM, TechJuice): labelled an estimate. PC facts: see GTA 6 PC block below.
+GTA6_TRACK = [  # (what, status, latest date iso, what we know, sources)
+    ("Patches", "Confirmed", "2026-12-08", "Two title updates so far: 30 November (story-mission blockers, crashes) and 8 December (three broken missions, autosaves, Wanted levels, vanishing player models, pop-in). The 8 December download is about 0.6 GB on PS5 and 1.77 GB on Xbox Series X|S. No newer patch found on 28 December.", "Rockstar patch notes via Shacknews, Game Informer, Insider Gaming, Screen Rant"),
+    ("Launch sales", "Confirmed", "2026-11-20", "Take-Two: $3.79 billion of sales on day one and 32.5 million units sold before launch day. No newer official figure.", "Take-Two filing (SEC 8-K), Game Developer, TweakTown"),
+    ("Sales after three weeks", "Estimate only", "2026-12-10", "Analytics firm Alinea Analytics estimates about 60 million copies sold in three weeks. This is not a Take-Two number.", "GTA BOOM, TechJuice"),
+    ("GTA 6 Online", "Reported, not confirmed", "2026-12-09", "Not announced. Kotaku (several sources) says summer 2027 at the earliest, possibly as a beta, and it could slip. Rockstar did not comment.", "Kotaku via Dexerto, TechPowerUp, TweakTown"),
+    ("PC version", "Reported, not confirmed", "2026-12-20", "Not announced and no store page. Take-Two's 1 and 3 December takedown notices mention its own future \"commercial release\"; on 19-20 December outlets reported cease-and-desist letters to two fan-port developers. GamesBeat reports an early-2027 target.", "GamesRadar, XDA Developers, Game Rant, GamesBeat via Vice"),
+    ("Holiday event or story DLC", "Not announced", "2026-12-28", "Rockstar has announced no Christmas event, snow update or story expansion; none is mentioned in any patch notes so far.", "No announcement found in our news search, 28 December"),
+    ("GTA 7", "Not announced", "2026-11-19", "No name, date or setting. Strauss Zelnick on launch day: ask again after \"several hundred hours\" of GTA 6.", "Dexerto (Zelnick on TBPN)"),
+]
 _like_soon = [g for g in GAMES if g["slug"] in ("stranger-than-heaven", "forza-horizon-6", "fable", "ananta")]
 _like_soon.sort(key=lambda g: (g["date"] or "9999"))
 _like_ananta = next((g for g in _like_soon if g["slug"] == "ananta"), None)
+_g6t_d = lambda d: nice_date({"date": d, "window": ""})
+_g6t_new = [x for x in GTA6_TRACK if x[1] != "Not announced" and (datetime.date.fromisoformat(UPDATED) - datetime.date.fromisoformat(x[2])).days <= 7]
+_g6t_html = (f'<div class="sec-head" id="tracker"><h2>What has changed with GTA 6 since launch, and what is only rumoured?</h2><span class="muted">checked 28 December 2026</span></div>'
+    f'<p><strong>Short answer:</strong> confirmed so far are two patches (latest {e(_g6t_d("2026-12-08"))}) and Take-Two\'s launch sales. GTA 6 Online and a PC version are only reported, not announced, and there is no holiday event or story DLC. '
+    + (f'Changed in the last 7 days: {e("; ".join(x[0] + " (" + _g6t_d(x[2]) + ")" for x in _g6t_new))}.' if _g6t_new else 'Nothing confirmed changed in the last 7 days.') + '</p>'
+    f'<p>We track what GTA 6 players ask about next, so you know whether to wait for something or play one of the games below now. "Confirmed" means Rockstar or Take-Two said it; "reported" means trusted outlets say it and Rockstar has not; an estimate is a third-party number.</p>'
+    f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">What</th><th style="text-align:left;padding:6px">Status</th><th style="text-align:left;padding:6px">Latest news</th><th style="text-align:left;padding:6px">What we know</th><th style="text-align:left;padding:6px">Sources</th></tr></thead><tbody>'
+    + "".join(f'<tr><td {_TD}><strong>{e(a)}</strong></td><td {_TD}>{e(b)}</td><td {_TD} class="mono">{e(_g6t_d(c))}</td><td {_TD}>{e(w)}</td><td {_TD}><span class="muted">{e(src)}</span></td></tr>' for a, b, c, w, src in GTA6_TRACK)
+    + f'</tbody></table></div>'
+    f'<p class="muted" style="margin-bottom:28px">Our read: nothing here is a reason to wait. If you want online play, GTA Online on GTA V is the stand-in until at least mid-2027; on PC, play GTA V or a pick below rather than an unofficial port. Full PC detail: <a href="{href("gta-6-pc-release-date.html", 0)}">GTA 6 PC release date</a>. Rockstar\'s next moves: <a href="{href("after-gta-6.html", 0)}">what comes after GTA 6</a>.</p>')
 like_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Games like GTA 6</span>'
              f'<h1>Games like GTA 6:<br><span class="amber">what to play next.</span></h1>'
              f'<p class="lead">Open-world crime games you can play right now on PS5, Xbox, PC, phones and Roblox, plus the 2027 games coming next.</p>'
              f'<p class="muted" style="margin:0">Last checked {e(UPDATED)}</p></div></header>'
              f'<section><div class="wrap"><div class="out" style="margin-bottom:12px"><div class="row"><span><strong>Quick answer:</strong> the best games like GTA 6 are '
              f'GTA V and Red Dead Redemption 2 (same studio), Cyberpunk 2077, Mafia: The Old Country and Sleeping Dogs. For the classic Vice City, play the GTA Trilogy Definitive Edition. On Switch 2, try Cyberpunk 2077 or Red Dead Redemption. On phones, buy GTA: San Andreas or Red Dead Redemption (both left Netflix Games); '
-             f'on Roblox, try Jailbreak. For online play while GTA 6 Online is still unannounced, GTA Online and Red Dead Online are the closest. GTA 6 itself is not on PC yet. The next GTA-style game is Stranger Than Heaven, a crime drama due in 2027. Short on time? Mafia: The Old Country is the shortest pick (about 10-12 hours); see <a href="#how-long">how long each game takes</a>.</span></div></div>'
+             f'on Roblox, try Jailbreak. For online play while GTA 6 Online is still unannounced, GTA Online and Red Dead Online are the closest. GTA 6 itself is not on PC yet. The next GTA-style game is Stranger Than Heaven, a crime drama due in 2027. Short on time? Mafia: The Old Country is the shortest pick (about 10-12 hours); see <a href="#how-long">how long each game takes</a>. Waiting on GTA 6 Online, a PC version or new patches? See <a href="#tracker">what is confirmed and what is only rumoured</a>.</span></div></div>'
              f'<div class="tool" id="like-tool" style="margin-bottom:24px"><h2 style="font-size:1.5rem;margin-top:0">Which game like GTA 6 should I play?</h2>'
              f'<p class="muted">Pick your platform and the part of GTA 6 you liked most. The list below narrows to matching games, and your choice is remembered on this device.</p>{_like_chips}'
              f'<p class="mono amber" id="like-count" aria-live="polite" style="margin:12px 0 0">{len(LIKE_GTA)} games</p></div>'
@@ -4894,6 +4917,7 @@ like_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Games
              + f'<tr><td style="padding:6px;border-top:1px solid var(--rule)"><strong>Jailbreak and other Roblox city games</strong></td><td style="padding:6px;border-top:1px solid var(--rule)">Free online servers, cops and robbers roleplay</td><td style="padding:6px;border-top:1px solid var(--rule)">Roblox on PC, phones, Xbox and PlayStation</td></tr>'
              f'</tbody></table></div>'
              f'<p class="muted" style="margin-bottom:28px">GTA Online on GTA V is the closest match: the same studio, cars, heists and businesses. We update this answer the day Rockstar announces GTA 6 Online. Rockstar news after GTA 6: <a href="{href("after-gta-6.html", 0)}">what to play after GTA 6</a>.</p>'
+             + _g6t_html +
              f'<div class="sec-head" id="how-long"><h2>How long does each game like GTA 6 take to beat?</h2><span class="muted">shortest first</span></div>'
              f'<p>If GTA 6 took you weeks, the next game should fit the time you have left. Story-only hours and story-plus-side-content hours for the six picks with figures from at least two sources, with our read on who each suits:</p>'
              f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">Story only</th><th style="text-align:left;padding:6px">Story + side content</th><th style="text-align:left;padding:6px">Our read</th></tr></thead><tbody>'
@@ -4938,6 +4962,8 @@ like_faq = [
     ("Is there a GTA-style game coming in 2027?", "Stranger Than Heaven is the closest: a 20th-century Japanese crime drama from Ryu Ga Gotoku Studio. No other open-world crime game has a 2027 date yet."),
     ("What game like GTA 6 can I play on Switch 2?", _plat_list("switch") + ". GTA 6 is not on Switch 2."),
     ("When does GTA 6 Online come out?", GTA6_ONLINE),
+    ("Has GTA 6 had any patches?", "Yes. Rockstar released title updates on 30 November and 8 December 2026, fixing story-mission blockers, crashes, autosaves, Wanted levels and vanishing player models. No newer patch had been found as of 28 December 2026."),
+    ("How many copies has GTA 6 sold?", "Take-Two's last official figures (20 November 2026) were $3.79 billion of day-one sales and 32.5 million units sold before launch. Alinea Analytics estimated about 60 million copies after three weeks, but that is an estimate, not a Take-Two figure."),
     ("Which game like GTA 6 is the shortest?", "Mafia: The Old Country: about 10-12 hours for the story. Cyberpunk 2077's main plot takes 15-20 hours, but 40-50 with side jobs. Red Dead Redemption 2 is the longest single story here at roughly 45-51 hours."),
     ("How long is GTA V's story mode?", "About 30-32 hours for the story alone and 47-55 hours with side missions, by HowLongToBeat averages and Prima Games. Seeing everything takes close to 80 hours."),
     ("What games like GTA 6 can I play online with friends?", "; ".join(f"{a} ({d.replace('Yes: ', '')})" for a, _b, _c, d in _like_online) + ". On Roblox, Jailbreak is free and online."),
