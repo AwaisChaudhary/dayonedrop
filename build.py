@@ -2473,6 +2473,15 @@ MONTH_BUY = {5: [
     ("back-4-blood-2", "Not open, no price yet", "Closed beta in early 2027 for players aged 18+; sign-ups are open", "Four-player co-op. Solo works, but with no AI teammates and no offline mode"),
     ("sword-and-fairy-the-twin-blades", "Not found", "Nothing announced", "Turn-based remake of 2007's Sword & Fairy 4, which never came West. No Xbox or Switch version announced"),
 ]}
+# 28 Dec 2026: January 2027 shows, confirmed vs expected (re-check each run; a row with a date drops off the day after).
+JAN_SHOWS_CHECKED = "2026-12-28"
+JAN_SHOWS = [
+    ("2027-01-07", "Thu 7 Jan", "Metroid Ravenous Direct", "Confirmed", "Nintendo, announced 15 Dec 2026 (Shacknews, Game Informer, Nintendo Everything)", "About 15 minutes on Metroid Ravenous only, three weeks before its 28 January launch. Expect a closer look, not a new date."),
+    ("2027-01-20", "Wed 20 Jan", "Marvel's Iron Man Direct", "Confirmed", "EA and Marvel Games, announced 3 Dec 2026 (Wccftech, God is a Geek)", "On YouTube and Disney+. The game is set for 2027 on PS5, Xbox Series X|S and PC with no exact day; this is the likeliest moment for one, but EA has not promised it."),
+    ("2027-01-31", "Mid to late Jan", "Xbox Developer Direct", "Expected, not announced", "Pure Xbox (13 Dec 2026) expects 14 or 21 January; past shows aired 23 Jan 2025 and 22 Jan 2026", "Fable (23 February) is the likely headliner, and new Game Pass dates could follow. Microsoft could also skip the show this year."),
+    ("", "Not set", "Full Nintendo Direct", "Not announced", "The last full Direct aired 9 Sep 2026", "Would be the main chance for dates on undated Switch 2 games such as Pokemon Winds and Waves."),
+    ("", "Not set", "PlayStation State of Play", "Not announced", "The last full show aired 3 Sep 2026", "Sony held a February State of Play in 2026; nothing is announced for January."),
+]
 MONTH_FAQ = {1: [
     ("Will any January 2027 games be delayed?", "Most should launch on time: the big ones are only weeks away and take pre-orders. The ones we would watch are those that already slipped once: Witchbrook (28 Jan), Usual June (20 Jan), Caladrius 2 (27 Jan) and Emberville (7 Jan, Early Access). Wandering Sword already moved out of January, from 21 January to 18 March 2027."),
     ("Is the Xbox Developer Direct in January 2027?", "Not announced yet. The show aired in late January in 2023, 2024, 2025 and 2026, and Pure Xbox expects Thursday 14 or 21 January 2027. Fable, out 23 February, is the likely headliner."),
@@ -2658,6 +2667,61 @@ for m in month_pages_list():
         + (f'<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row"><span><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(h["text"])}</span></span><b class="mono" style="white-space:nowrap">{d.day} {MONTHS[d.month - 1][:3]}</b></div>' for d, g, h in _mchg[:10]) + '</div>'
            + (f'<p class="muted" style="margin-bottom:28px">Showing the newest 10 of {len(_mchg)} updates.</p>' if len(_mchg) > 10 else '<p style="margin-bottom:28px"></p>')
            if _mchg else f'<p style="margin-bottom:28px">No new dates, delays or reveals for {mname} 2027 games in the last 45 days.</p>'))
+    # 28 Dec 2026 WEEKLY FOCUS pass (January 2027): week-by-week comparison (our own table, replaces the one-line busiest-week paragraph)
+    # and a confirmed-vs-expected table of January shows that can change the list. Built from games.json / PRICES / GP_DAY_ONE / EA_LAUNCH / PORTS;
+    # show facts checked 28 Dec 2026 (sources named in JAN_SHOWS).
+    _mjan_faq = []
+    if m == 1 and dated:
+        _jw = {}
+        for g in dated:
+            d_ = datetime.date.fromisoformat(g["date"]); _jw.setdefault(d_ - datetime.timedelta(days=d_.weekday()), []).append(g)
+        def _jw_pick(gs):
+            for f_, why in ((lambda g: g["slug"] in BIG_WHY_SLUGS and g["slug"] not in PORTS, "the big new release"),
+                            (lambda g: g["slug"] in GP_DAY_ONE, "on Game Pass day one"),
+                            (lambda g: g.get("free"), "free to play"),
+                            (lambda g: g["slug"] in BIG_WHY_SLUGS, "a big game reaching a new console"),
+                            (lambda g: g["page"] and g["slug"] not in EA_LAUNCH, "our pick of the smaller launches")):
+                xs = [g for g in gs if f_(g)]
+                if xs: return xs[0], why
+            return None, ""
+        _jusd = lambda x: f"${x:,.2f}"
+        _jrows = []
+        for wk in sorted(_jw):
+            gs = sorted(_jw[wk], key=lambda g: g["date"])
+            pr = [(g, _price_first(PRICES[g["slug"]][0])) for g in gs if g["slug"] in PRICES]
+            pr = [(g, p) for g, p in pr if p]
+            _jrows.append((wk, gs, [g for g in gs if g["slug"] in BIG_WHY_SLUGS], sum(p for _g, p in pr), len(pr),
+                           [g for g in gs if g["slug"] in GP_DAY_ONE], [g for g in gs if g["slug"] in EA_LAUNCH], _jw_pick(gs)))
+        def _jlab(wk):
+            end_ = min(wk + datetime.timedelta(days=6), datetime.date(2027, 1, 31))
+            return f"{max(wk, datetime.date(2027, 1, 1)).day}-{end_.day} Jan"
+        _jbusy = max(_jrows, key=lambda r: len(r[1])); _jcost = max(_jrows, key=lambda r: r[3]); _jquiet = min(_jrows, key=lambda r: len(r[1]))
+        _jshort = (f"{_jlab(_jbusy[0])} is the busiest week ({len(_jbusy[1])} launches)"
+                   + ((", and it also costs the most" if _jcost is _jbusy else f", and {_jlab(_jcost[0])} costs the most") + f" if you buy every priced game on day one ({_jusd(_jcost[3])} for {_jcost[4]} standard editions)" if _jcost[3] else "")
+                   + f". {_jlab(_jquiet[0])} is the quietest ({len(_jquiet[1])} launch{'es' if len(_jquiet[1]) != 1 else ''}).")
+        _mwk = (f'<div class="sec-head" id="weeks"><h2>Which week of January 2027 is best for new games?</h2><span class="muted">our table</span></div>'
+                f'<p><strong>Short answer:</strong> {e(_jshort)} The table compares every week of the month, Monday to Sunday, so you can see where your money and time go.</p>'
+                f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Week</th><th {_TH}>Launches</th><th {_TH}>Big games</th><th {_TH}>Day-one cost</th><th {_TH}>Game Pass day one</th><th {_TH}>Early Access starts</th><th {_TH}>Our pick</th></tr></thead><tbody>'
+                + "".join(f'<tr><td {_TD} class="mono" style="white-space:nowrap">{_jlab(wk)}</td><td {_TD}>{len(gs)}</td><td {_TD}>{", ".join(_glink(g, 1) for g in bg) or "None"}</td>'
+                          f'<td {_TD}>{(_jusd(c) + f"<br><span class=\"muted\">{n} priced game{"s" if n != 1 else ""}</span>") if c else "No prices yet"}</td>'
+                          f'<td {_TD}>{", ".join(_glink(g, 1) for g in gp) or "None"}</td><td {_TD}>{len(ea) or "None"}</td>'
+                          f'<td {_TD}>{(f"<strong>{_glink(pk[0], 1)}</strong><br><span class=\"muted\">{e(pk[1])}</span>") if pk[0] else "-"}</td></tr>'
+                          for wk, gs, bg, c, n, gp, ea, pk in _jrows)
+                + f'</tbody></table></div><p class="muted" style="margin-bottom:28px">Day-one cost adds up the US standard-edition price of every game in that week with a confirmed price (free games count as $0; games with no price yet are left out). '
+                  f'Our pick is the week\'s big new release first, then a day-one Game Pass game, then a free game. Clashing big launches are compared in the <a href="{href("release-clashes-2027.html", 1)}">2027 release clash finder</a>.</p>')
+        _jt = datetime.date.fromisoformat(UPDATED)
+        _jshow = [r_ for r_ in JAN_SHOWS if not r_[0] or r_[0] >= UPDATED]
+        _jwk = sorted([(d, g, h) for d, g, h in _mchg if _jt - d <= datetime.timedelta(days=7)], key=lambda x: x[0], reverse=True)
+        _mrisk_html += (f'<div class="sec-head" id="shows"><h2>Which January 2027 shows could change this list, and which are confirmed?</h2><span class="muted">checked {e(JAN_SHOWS_CHECKED)}</span></div>'
+            f'<p><strong>Short answer:</strong> two January shows are confirmed: the Metroid Ravenous Direct on 7 January and the Marvel\'s Iron Man Direct on 20 January. '
+            f'An Xbox Developer Direct is expected but not announced, and no full Nintendo Direct or State of Play is on the schedule yet. '
+            + (f'In the last 7 days, {len(_jwk)} January game{"s" if len(_jwk) != 1 else ""} had news on our tracker: ' + "; ".join(f'{e(g["title"])} ({d.day} {MONTHS[d.month - 1][:3]})' for d, g, h in _jwk[:5]) + '.' if _jwk else 'In the last 7 days, no January game changed its date on our tracker.')
+            + f'</p><div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>When</th><th {_TH}>Show</th><th {_TH}>Status</th><th {_TH}>What it could change</th></tr></thead><tbody>'
+            + "".join(f'<tr><td {_TD} class="mono" style="white-space:nowrap">{e(wl)}</td><td {_TD}><strong>{e(nm)}</strong></td><td {_TD}><strong>{e(st)}</strong><br><span class="muted">{e(src)}</span></td><td {_TD}>{e(eff)}</td></tr>' for _d, wl, nm, st, src, eff in _jshow)
+            + f'</tbody></table></div><p class="muted" style="margin-bottom:28px">"Confirmed" means the publisher or platform holder announced the show; "expected" means trusted outlets predict it from past years, but nothing is official. We update this table the day a show is announced, and add any new date it brings to the <a href="{href("calendar.html", 1)}">2027 calendar</a> and the <a href="{href("platforms/xbox-series.html", 1)}">Xbox page</a>.</p>'
+            f'<div class="out" id="method" style="margin:0 0 28px"><div class="row"><span><strong>Who checks this page, and how?</strong> DayOneDrop is edited by Awais Chaudhary and the ZAWN Technologies team. A January date goes on this page only when the publisher or platform holder announces it, or two trusted outlets report it; leaks and retailer listings never count. '
+            f'The week table, picks and delay read are our own, computed from those checked dates and prices. Last checked {e(UPDATED)}. Full <a href="{href("about.html", 1)}#editorial">editorial policy</a>; spotted a mistake? <a href="{href("contact.html", 1)}">Tell us</a>.</span></div></div>')
+        _mjan_faq.append(("Are there any game showcases in January 2027?", "Two are confirmed: a Metroid Ravenous Direct on 7 January 2027 (6am PT / 9am ET / 2pm GMT, about 15 minutes) and a Marvel's Iron Man Direct on 20 January 2027 on YouTube and Disney+. An Xbox Developer Direct is expected in mid to late January but Microsoft has not announced it; Pure Xbox expects 14 or 21 January."))
     _mdays = {}
     for g in dated: _mdays.setdefault(g["date"], []).append(g)
     _WD = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
@@ -2707,7 +2771,7 @@ for m in month_pages_list():
         (f"Which {mname} 2027 games are on PS4 or Switch 1?", (", ".join(f"{g['title']} ({_lgn(g)})" for g in _mlgs) + ".") if _mlgs else f"None of the {mname} 2027 games we track are confirmed for PS4, Xbox One or the original Switch."),
     ] + ([(f"How much do {mname} 2027 games cost?", "US prices confirmed so far: " + "; ".join(f"{g['title']}: {p}" for g, p, _x in _mpr) + ".")] if len(_mpr) >= 2 else []) \
       + ([(f"Which {mname} 2027 Switch 2 games are Game-Key Cards?", ((_mand(_msw_key) + (" is a Game-Key Card" if len(_msw_key) == 1 else " are Game-Key Cards") + ", so the box holds a key and the game downloads. ") if _msw_key else "") + " ".join(f"{g['title']}: {_SW2_LAB[fm].lower()}, {pr}." for g, fm, n, pr in _msw if fm != "key"))] if len(_msw) >= 2 else []) \
-      + ([(f"Can I play any {mname} 2027 games early?", "Yes, with the right pre-order or edition: " + "; ".join(f"{g['title']} ({x})" for g, x in _mearly) + ".")] if _mearly else []) + ([(f"Which games come to another console in {mname} 2027?", "; ".join(f"{g['title']} on {p}, {_mlate_nice(pd)} 2027 (out on other systems on {nice_date(g)})" for pd, p, g in _mlate) + ".")] if _mlate else []) + [(f, a) for f, a in MONTH_FAQ.get(m, [])] + [(f"Which {mname} 2027 games are on {l2}?", (f"{pc[p2]}, including {_mpl_n(p2)}. Use the console filter on this page for the full list.") if pc[p2] else f"None of the {mname} 2027 games we track are confirmed for {l2} yet.") for p2, s2, l2 in PLAT_PAGES if p2 in ("PS5", "Switch 2")]
+      + ([(f"Can I play any {mname} 2027 games early?", "Yes, with the right pre-order or edition: " + "; ".join(f"{g['title']} ({x})" for g, x in _mearly) + ".")] if _mearly else []) + ([(f"Which games come to another console in {mname} 2027?", "; ".join(f"{g['title']} on {p}, {_mlate_nice(pd)} 2027 (out on other systems on {nice_date(g)})" for pd, p, g in _mlate) + ".")] if _mlate else []) + [(f, a) for f, a in MONTH_FAQ.get(m, [])] + _mjan_faq + [(f"Which {mname} 2027 games are on {l2}?", (f"{pc[p2]}, including {_mpl_n(p2)}. Use the console filter on this page for the full list.") if pc[p2] else f"None of the {mname} 2027 games we track are confirmed for {l2} yet.") for p2, s2, l2 in PLAT_PAGES if p2 in ("PS5", "Switch 2")]
     page(f, f"Games Coming Out in {mname} 2027: All {len(games)} Release Dates | DayOneDrop",
          (f"All {len(games)} video games releasing in {mname} 2027 on PS5, Xbox, PC and Switch 2, with dates, prices, Game Pass and early access. Checked {UPDATED}." if len(_mpr) >= 2 else
           f"All {len(games)} video games releasing in {mname} 2027 on PS5, Xbox, PC and Switch 2, in date order with platforms and delays. Checked {UPDATED}.")[:160],
