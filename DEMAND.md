@@ -27,6 +27,9 @@ We have 216 games on the board (143 dated, 141 of them January to June 2027), 14
 4. CHECK: Tales of Tuscany: we say 2 Feb (Gematsu, RPGamer), Wikipedia says 22 Feb. Re-check with the publisher; if it stands, add it to the 'different dates' table on /calendar. GameRant still shows Romancing SaGa 3 on the old 16 Feb date.
 5. BETTER-THAN-THEM (new): 'Which version, which day?' table on /calendar: games whose consoles launch on different dates (Persona 4 Revival 18 Feb, but Switch 2 on 20 May). GameRant and Wikipedia just list the game twice; one table answers it. plat_dates in games.json already holds the data.
 
+## WEEKLY FOCUS 2026-12-28 (Monday scorecard) - READ FIRST
+Week 21-27 Dec: 85 sessions (14-20 Dec: 32). AdSense 'Low-value content'; 11 of 95 pages indexed (24 Dec). Last week's focus (deepen the 5 most-visited pages) was barely done: only /calendar and /platforms/ps5 got commits. ONE change this week: finish it - /games-like-gta-6, /new-games-this-week, /months/january-2027 each get original, dated tracking detail (what changed this week, confirmed vs rumoured with sources, our own comparison table). AdSense re-review only when 25+ pages are indexed (check 31 Dec). No new pages.
+
 ## WEEKLY FOCUS 2026-12-21 (Monday scorecard) - READ FIRST
 Week 14-20 Dec: 32 sessions (7-13 Dec: 33). AdSense still says 'Low-value content' (re-check 24 Dec). ONE change this week: deepen the 5 most-visited existing pages (/calendar, /games-like-gta-6, /new-games-this-week, /months/january-2027, /platforms/ps5) with original, dated release-tracking detail (what changed this week, confirmed vs rumoured dates with sources) so each page is clearly more than a list. No new pages.
 
