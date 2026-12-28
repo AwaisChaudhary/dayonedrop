@@ -3743,11 +3743,63 @@ _gm_tbl = ('<div style="overflow-x:auto"><table class="gen-table" style="width:1
 _gm_best = {m: max(_gen, key=lambda k: _gm_cnt[k][m]) for m in _gm_months}
 _gm_line = "; ".join(f'{MONTHS[m-1]}: {_gen_meta[_gm_best[m]][1]} ({_gm_cnt[_gm_best[m]][m]})' for m in _gm_months if _gm_cnt[_gm_best[m]][m])
 _gm_ex = {k: max(((p, sum(1 for g in _gen[k] if g["platforms"] == [p])) for p in PLATS), key=lambda t: t[1]) for k in _gen}
+# 28 Dec 2026 recovery/AdSense pass (genre page): our pick per genre + how settled each genre's dates are, computed only from already-sourced data.
+def _gp_pick(k):
+    gs = [g for g in _gen[k] if not g["date"] or g["date"] >= UPDATED]
+    big = [g for g in gs if g["slug"] in BIG_WHY_SLUGS]
+    big = [g for g in big if g["date"]] + [g for g in big if not g["date"]]
+    paged = [g for g in gs if g["page"] and g["date"]]
+    dated = [g for g in gs if g["date"]]
+    order = big + [g for g in paged if g not in big] + [g for g in dated if g not in big and g not in paged] + [g for g in gs if g not in big + paged + dated]
+    return order[:2]
+def _gp_why(g):
+    if g["slug"] in BIG_WHY: return BIG_WHY[g["slug"]]
+    a = (g.get("about") or "").strip()
+    a = a.split(". ")[0].rstrip(".") + "." if a else f'A {g["genre"].lower()} from {g["dev"]}.'
+    return a if len(a) <= 170 else a[:a.rfind(" ", 0, 165)] + "..."
+_gp = {k: _gp_pick(k) for k in _gen}
+_gp_rows = ""
+for _k in _gen_rank:
+    if not _gp[_k]: continue
+    _g = _gp[_k][0]; _r2 = _gp[_k][1] if len(_gp[_k]) > 1 else None
+    _gp_rows += (f'<tr><td {_CD}><a href="#{_k}">{e(_gen_meta[_k][0])}</a></td><td {_CD}><strong>{_gname(_g)}</strong><br><span class="muted">{e(", ".join(_g["platforms"]) or "Platforms TBC")}</span></td>'
+                 f'<td {_CD}>{e(nice_date(_g))}</td><td {_CD}>{e(_gp_why(_g))}' + (f'<br><span class="muted">Also watch: {_gname(_r2)} ({e(nice_date(_r2))})</span>' if _r2 else "") + '</td>'
+                 f'<td {_CD}>{e(_rpg_cheap(_g))}' + ('<br><span class="muted">PC Early Access start, not the finished game</span>' if _g['slug'] in EA_LAUNCH else '') + f'</td><td {_CD}>{e(_risk_tier(_g)[1])}<br><span class="muted">{e(_risk_tier(_g)[2])}</span></td></tr>')
+_gp_free = [k for k in _gen_rank if _gp[k] and (_rpg_std(_gp[k][0]) == 0.0 or _gp[k][0]["slug"] in GP_DAY_ONE or _gp[k][0]["slug"] in DEMO_NOW)]
+_gp_short = ("Our pick in each genre: " + "; ".join(f'{_gen_meta[k][0]}: {_gp[k][0]["title"]} ({nice_date(_gp[k][0])})' for k in _gen_rank if _gp[k]) + "."
+             + (f" {_and([_gp[k][0]['title'] for k in _gp_free])} can be played for less than full price on launch day (free, a demo or Game Pass Ultimate)." if _gp_free else "")
+             + (f" {_and([_gp[k][0]['title'] for k in _gen_rank if _gp[k] and _gp[k][0]['slug'] in EA_LAUNCH])} start in PC Early Access, so buy only if you are happy to play an unfinished game." if any(_gp[k] and _gp[k][0]['slug'] in EA_LAUNCH for k in _gen_rank) else ""))
+_gp_sec = (f'<div class="sec-head" id="genre-picks"><h2>Which 2027 game should I look forward to in each genre?</h2><span class="muted">our read</span></div>'
+    f'<p><strong>Short answer:</strong> {e(_gp_short)}</p>'
+    '<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+    + "".join(f'<th {_CT}>{x}</th>' for x in ("Genre", "Our pick", "Release date", "Why this one", "Cheapest way in", "Will the date hold?")) + f'</tr></thead><tbody>{_gp_rows}</tbody></table></div>'
+    f'<p class="muted" style="margin-bottom:28px">How we pick: in each genre, the first upcoming game from our <a href="{href("biggest-games-2027.html", 0)}">biggest games of 2027</a> list, then a game with its own guide page, then the next game with an exact day. This is about what is worth waiting for, not a review: none of these games is out yet. "Will the date hold?" is our own reading of each game\'s date history on the tracker (see <a href="{href("delayed-games-2027.html", 0)}">delayed games of 2027</a>). Prices are US standard editions from official stores; Game Pass Ultimate is ${GPU_PRICE:.2f} a month.</p>')
+_gs_stat = {}
+for _k in _gen:
+    _gs = _gen[_k]; _nd = sum(1 for g in _gs if g["date"]); _ny = sum(1 for g in _gs if not g["date"] and _yr_only(g))
+    _gs_stat[_k] = (len(_gs), _nd, len(_gs) - _nd - _ny, _ny, sum(1 for g in _gs if _rpg_slipped(g)), round(100 * _nd / len(_gs)))
+_gs_order = sorted(_gen, key=lambda k: (-_gs_stat[k][5], -_gs_stat[k][0]))
+_gs_big = [k for k in _gs_order if _gs_stat[k][0] >= 8] or _gs_order
+_gs_short = (f"{_gen_meta[_gs_big[0]][0]} are the most settled: {_gs_stat[_gs_big[0]][5]}% have an exact day. "
+             f"{_gen_meta[_gs_big[-1]][0]} are the least settled, with {_gs_stat[_gs_big[-1]][5]}% dated and {_gs_stat[_gs_big[-1]][3]} still saying only \"2027\". "
+             f"Across all {len(GAMES)} games, {sum(v[1] for v in _gs_stat.values())} have an exact day and {sum(v[4] for v in _gs_stat.values())} have been delayed at least once.")
+_gs_sec = (f'<div class="sec-head" id="settled" style="margin-top:28px"><h2>How settled are the 2027 release dates in each genre?</h2><span class="muted">our table</span></div>'
+    f'<p><strong>Short answer:</strong> {e(_gs_short)}</p>'
+    '<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+    + "".join(f'<th {_CT}>{x}</th>' for x in ("Genre", "Games", "Exact day", "Season or month only", "Only \"2027\"", "Delayed before", "Share dated")) + '</tr></thead><tbody>'
+    + "".join(f'<tr><td {_CD}><a href="#{k}">{e(_gen_meta[k][0])}</a></td>' + "".join(f'<td {_CD} class="mono">{v}</td>' for v in _gs_stat[k][:5]) + f'<td {_CD} class="mono">{_gs_stat[k][5]}%</td></tr>' for k in _gs_order)
+    + '</tbody></table></div>'
+    f'<p class="muted" style="margin-bottom:0">Sorted from most to least settled. "Delayed before" counts games whose date has moved back at least once on our tracker (a date brought forward does not count). Every undated game, with our read on whether it will really make 2027, is on <a href="{href("games-without-release-date-2027.html", 0)}">2027 games without a release date</a>.</p>')
+_gen_method = (f'<div class="out" id="method" style="margin:28px 0 0"><div class="row"><span><strong>Who checks this list, and how?</strong> '
+    f'DayOneDrop is edited by Awais Chaudhary and the ZAWN Technologies team. A game is listed only when its publisher or platform holder confirms it for 2027, or two trusted outlets (such as IGN, GameSpot, Gematsu or Push Square) report it; leaks and retailer listings never count. '
+    f'Each game sits in one genre group, based on the genre its publisher announced. Dates are re-checked every day and after every showcase. '
+    f'Last checked {e(UPDATED)}. Full <a href="{href("about.html", 0)}#editorial">editorial policy</a>; spotted a mistake? <a href="{href("contact.html", 0)}">Tell us</a>.</span></div></div>')
 gen_body = (f'<header class="hero"><div class="wrap"><span class="kicker">By genre</span>'
             f'<h1>2027 games by genre:<br><span class="amber">horror, shooters, RPGs and more.</span></h1>'
             f'<p class="lead">Looking for a scary game, a new shooter or a platformer to play in 2027? Every game we track, sorted by genre, in release order, with a filter for your console.</p>'
             f'<p class="muted" style="margin:0">Last checked {e(UPDATED)} · {len(GAMES)} games · dates confirmed by publishers or two trusted outlets</p></div></header>'
             f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_gen_quick)}</span></div></div>'
+            + _gp_sec +
             f'<div class="tool" id="gen-tool"><h2 style="font-size:1.5rem;margin-top:0">Which 2027 games match what I like?</h2>'
             f'<p class="muted">Tap a genre and your console. The lists below update as you tap, and your choice is remembered on this device.</p>{_gchips}'
             f'<p class="mono amber" id="gen-count" aria-live="polite" style="margin:12px 0 0">{len(GAMES)} games</p></div></div></section>'
@@ -3761,8 +3813,7 @@ gen_body = (f'<header class="hero"><div class="wrap"><span class="kicker">By gen
             f'<div style="overflow-x:auto"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Genre</th><th style="text-align:left;padding:6px">Next game</th><th style="text-align:left;padding:6px">Date</th></tr></thead><tbody>'
             + "".join(f'<tr><td style="padding:6px;border-top:1px solid var(--rule)"><a href="#{k}">{e(_gen_meta[k][0])}</a></td><td style="padding:6px;border-top:1px solid var(--rule)">{_gname(_gen_next[k]) if _gen_next[k] else "No exact date yet"}</td><td style="padding:6px;border-top:1px solid var(--rule)" class="mono">{e(short_date(_gen_next[k])) if _gen_next[k] else "-"}</td></tr>' for k in _gen)
             + '</tbody></table></div>'
-            f'<div class="sec-head" style="margin-top:28px"><h2>Which 2027 games have no exact date yet, by genre?</h2></div><ul>'
-            + "".join(f'<li>{e(_gen_meta[k][0])}: {", ".join(_gname(g) for g in _gen_und[k])}</li>' for k in _gen if _gen_und[k]) + '</ul>'
+            + _gs_sec +
             f'<div class="sec-head" style="margin-top:28px"><h2>Are there any sports games coming out in 2027?</h2></div>'
             f'<p>Only party sports games so far: {_sports_txt}. No yearly sports series (football, soccer, basketball) has a 2027 edition dated yet. Football Manager 27 already came out on 10 November 2026. EA\'s current editions came out in 2026: College Football 27 on 9 July 2026 (PS5, Xbox Series X|S, PC) and EA Sports FC 27 on 25 September 2026 (also on Switch 2). The yearly 2027 editions are normally revealed a few months before launch, so expect news in spring and summer 2027.</p>'
             f'<p>For racing and driving games, {_sport_race} See <a href="{href("racing-games-2027.html", 0)}">every racing game of 2027</a>, or <a href="{href("games-like-forza-horizon.html", 0)}">games like Forza Horizon</a> to play now.</p>'
@@ -3814,7 +3865,7 @@ gen_body = (f'<header class="hero"><div class="wrap"><span class="kicker">By gen
             f'<li><a href="{href("games-like-pokemon.html", 0)}">Games like Pokémon</a>: monster tamers now and in 2027, and <a href="{href("games-like-minecraft.html", 0)}">games like Minecraft</a></li>'
             f'<li><a href="{href("biggest-games-2027.html", 0)}">The biggest games of 2027</a> and a shareable top list maker</li>'
             f'<li><a href="{href("release-clashes-2027.html", 0)}">2027 release clashes</a>: do your picks land the same week?</li>'
-            f'<li><a href="{href("backlog-planner-2027.html", 0)}">2027 backlog planner</a>: finish one before the next arrives</li></ul></div></section>')
+            f'<li><a href="{href("backlog-planner-2027.html", 0)}">2027 backlog planner</a>: finish one before the next arrives</li></ul>' + _gen_method + '</div></section>')
 gen_faq = [("What genre has the most games in 2027?", _gen_quick)]
 for _k in _gen:
     _n, _low = _gen_meta[_k]
@@ -3823,6 +3874,8 @@ gen_faq.append(("Are there any sports games coming out in 2027?", f"Only party s
 gen_faq.append(("What cozy games come out in 2027?", f"{_cozy_plain}."))
 if _gm_line: gen_faq.append(("Which genre has the most games in each month of 2027?", _gm_line + "."))
 gen_faq.append(("What is the next 2027 game in each genre?", "; ".join(f"{_gen_meta[k][0]}: {_gen_next[k]['title']} ({nice_date(_gen_next[k])})" for k in _gen if _gen_next[k]) + "."))
+gen_faq.append(("Which 2027 game should I look forward to in each genre?", _gp_short))
+gen_faq.append(("Which genre has the most settled 2027 release dates?", _gs_short))
 gen_faq.append(("Which genre has the most 2027 games on Switch 2?", f"{_gen_meta[_gen_top['Switch 2']][0]}, with {sum(1 for g in _gen[_gen_top['Switch 2']] if 'Switch 2' in g['platforms'])} games."))
 page("games-by-genre-2027.html", "Upcoming Games 2027 by Genre: Horror, Shooters, RPGs, Sports | DayOneDrop",
      f"Every 2027 game by genre: horror, shooters, RPGs, roguelites, survival, fighting, platformers and sims, plus the next game in each genre. Checked {UPDATED}."[:160],
