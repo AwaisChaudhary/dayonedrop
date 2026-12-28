@@ -1722,3 +1722,10 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on months/february-2027, months/january-2027, index, calendar, platforms/switch-2: 0 page errors, 0 overflow.
 - NEXT: Resident Evil Requiem 'Echoes of Spencer' DLC (19 Mar) and Villion:Code (26 Jan) still missing (DEMAND 28 Dec items 1-2).
 - IndexNow pending https://getdayonedrop.com/months/february-2027 https://getdayonedrop.com/platforms/switch-2
+
+## 2026-12-29 AUDIT (daily technical SEO pass, 09:11 PKT)
+- Found (149 files incl. games/ and months/ / 41 indexable, sitemap 41 URLs): 0 real issues. Checked: seo_audit.py (https:// domain) plus duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in from indexable pages, img alt/width/height, FAQ JSON-LD vs visible FAQs, BreadcrumbList, robots.txt, sitemap.xml (parses; every URL indexable; every indexable page listed; loc = canonical), noindex on ranking pages, canonical = clean URL.
+- Fixed: nothing needed; no build change.
+- Remaining / acceptable: seo_audit.py flags /calendar webcal:// feed links as broken; they are subscribe links to the existing feeds/*.ics files (false positive).
+- Checks: Playwright 390px / and /calendar (local HTTP): 0 page errors, no overflow.
+- IndexNow pending: none (no page changed).
