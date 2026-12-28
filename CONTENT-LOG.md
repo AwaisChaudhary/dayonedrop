@@ -1693,3 +1693,9 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on games-like-gta-6, index, calendar: 0 page errors, 0 overflow.
 - NEXT: re-check GTA6_TRACK when Rockstar posts a patch, Online news or a PC announcement; update /gta-6-pc-release-date the same day.
 - IndexNow pending https://getdayonedrop.com/games-like-gta-6
+
+## 2026-12-28 DATA CHECK (daily, 17:41 UTC; RECOVERY MODE)
+- Checked: last run's list first: Endurance Motorsport Series (Final Weapon "first half of 2027" vs Traxion/Playnews; still split, no exact day); The 9th Dragon console dates (none found); Game Informer /2027 (still not surfaced by search). GameSpot 2027 schedule (updated 18 Dec) read in full, all 69 dated Jan-Apr entries compared: every one is on the board with matching dates, or already logged as single-source (Shutter Story, Isekizima, Cat Secretary, Stip, Heroes Frontiers, Remote Control). "Delayed to 2027" news: Serial World (Gematsu, Dec; already tracked as delayed), Duskbloods, Blighted, Bloodstained: all tracked.
+- Added: none. No date changes today (board stays 257; games.json and pages unchanged, so no build).
+- Left out: GameSpot lists Resident Evil Veronica on 19 Mar 2027 and Romancing SaGa 3 on 16 Feb; Capcom's fall 2027 window from The Game Awards (Wccftech) and the move up to 4 Feb stand, so the board is unchanged. Endurance Motorsport Series window still unclear.
+- NEXT RUN, check first: Endurance Motorsport Series window; The 9th Dragon console dates; any 7 Jan Nintendo Direct dates; Game Informer /2027.
