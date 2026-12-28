@@ -6408,11 +6408,64 @@ _tb_tga_dated = sorted([(g, h) for g, h in _tb_tga_all if g["date"] and _cre.sea
 _tb_tga_new = sorted([(g, h) for g, h in _tb_tga_all if _cre.search(r"^(Revealed|Announced)", h["text"])], key=lambda x: (x[0]["date"] or "9", x[0]["month"], x[0]["title"]))
 _tb_tga_still = sorted([(g, h) for g, h in _tb_tga_all if not g["date"] and (g, h) not in _tb_tga_new], key=lambda x: (x[0]["month"], x[0]["title"]))
 _tb_tga_newnd = [(g, h) for g, h in _tb_tga_new if not g["date"]]
+# 28 Dec 2026 recovery/AdSense pass: our own "will it really come out in 2027?" read for every undated game,
+# computed only from games.json (window wording, delay history, date of the latest news, on-record promises). No new facts.
+_TB_PROMISE = ("final stages", "will not slip", "not be delayed", "not happening", "gone gold", "went gold", "pre-orders open", "pre-order")
+def _tb_last(g):
+    ds = [d for d in (_hist_date(h.get("when", "")) for h in g.get("history") or []) if d]
+    return max(ds) if ds else None
+def _tb_promise(g):
+    return next((h for h in (g.get("history") or []) if any(k in h.get("text", "").lower() for k in _TB_PROMISE)), None)
+def _tb_read(g):
+    w = g.get("window") or "2027"; moved = _rpg_slipped(g); last = _tb_last(g)
+    quiet = last is not None and _tb_months(last) >= 6
+    lastt = f"latest news {_hist_lbl(last)}" if last else "no dated news yet"
+    if not _yr_only(g):
+        pr = _tb_promise(g)
+        if pr: return (0, "Strong 2027 signal", f"{w}, and the team has gone on record ({pr.get('when')}): {pr.get('text', '').rstrip('.')}")
+        if moved: return (3, "Watch", f"Narrowed to {w}, but it has been delayed before; {lastt}")
+        if g["month"] <= 4: return (1, "Day likely soon", f"{w} and never delayed: a day usually follows 1 to 3 months before launch; {lastt}")
+        return (2, "On track so far", f"{w}, never delayed; {lastt}")
+    if moved: return (6, "Real 2028 risk", f"Already delayed into 2027 and still no season; {lastt}")
+    if quiet: return (5, "Gone quiet", f"Only \u201c2027\u201d and no news we track since {_hist_lbl(last)}: not a delay, but watch the next showcase")
+    return (4, "Too early to tell", f"Only \u201c2027\u201d, never delayed; {lastt}")
+_tb_rd = [(g, _tb_read(g)) for g in _nd_g]
+_tb_rd_t = {}
+for _g, _r in _tb_rd: _tb_rd_t.setdefault((_r[0], _r[1]), []).append(_g)
+_tb_rd_keys = sorted(_tb_rd_t)
+def _tb_rd_names(k, n=4):
+    L = sorted(_tb_rd_t.get(k, []), key=lambda g: (not g["page"], g["title"]))
+    return ", ".join(x["title"] for x in L[:n]) + (f" and {len(L) - n} more" if len(L) > n else "")
+_tb_rd_big = sorted([(g, r) for g, r in _tb_rd if g["page"]], key=lambda x: (x[1][0], x[0]["month"], x[0]["title"]))
+_tb_risk = [g for g, r in _tb_rd if r[0] == 6]
+_tb_quiet = [g for g, r in _tb_rd if r[0] == 5]
+_tb_soon = [g for g, r in _tb_rd if r[0] in (0, 1)]
+_tb_rd_html = (
+    f'<div class="sec-head" id="really-2027" style="margin-top:28px"><h2>Which undated games will really come out in 2027?</h2><span class="muted">our read</span></div>'
+    f'<p><strong>Short answer:</strong> {len(_tb_soon)} of the {len(_nd_g)} undated games look solid for 2027 (a promise on record, or a spring window with no delay), '
+    f'while {len(_tb_risk)} carry a real risk of slipping to 2028 because they were already delayed into 2027 and still give no season. Another {len(_tb_quiet)} say only “2027” and have had no news for six months or more. '
+    'This is our own read from each game\u2019s track record, not a leak or an insider report.</p>'
+    '<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+    f'<th {_TH}>Our read</th><th style="padding:6px">Games</th><th {_TH}>Examples</th></tr></thead><tbody>'
+    + "".join(f'<tr><td class="tc"><strong>{e(k[1])}</strong></td><td class="tc mono" style="text-align:center">{len(_tb_rd_t[k])}</td><td class="tc">{e(_tb_rd_names(k))}</td></tr>' for k in _tb_rd_keys)
+    + '</tbody></table></div>'
+    '<p>The big ones, game by game:</p>'
+    '<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+    f'<th {_TH}>Game</th><th {_TH}>Window now</th><th {_TH}>Our read</th><th {_TH}>Why</th></tr></thead><tbody>'
+    + "".join(f'<tr><td class="tc">{_gname(g)}</td><td class="tc mono">{e(g.get("window") or "2027")}</td><td class="tc"><strong>{e(r[1])}</strong></td><td class="tc">{e(r[2])}</td></tr>' for g, r in _tb_rd_big)
+    + '</tbody></table></div>'
+    '<p class="muted" style="margin-bottom:10px">How we sort them: a promise on record (for example “will not slip” or “final stages”) beats everything; then a season or month that never moved; then a narrowed window after a delay; '
+    'a plain “2027” is “too early to tell”, “gone quiet” after six months with no news, and a “real 2028 risk” if the game was already delayed into 2027. Spring games without a day are normal at this point: most publishers announce the day one to three months ahead. '
+    f'If a game you want is in the last group, wishlist it instead of pre-ordering. Delay histories are on the <a href="{href("delayed-games-2027.html", 0)}#slip-again">delayed games page</a>.</p>')
+_tb_method = (f'<div class="sec-head" id="method" style="margin-top:28px"><h2>Who checks this page, and how?</h2></div>'
+    f'<div class="out" style="margin-bottom:10px"><div class="row"><span>DayOneDrop is edited by Awais Chaudhary and the ZAWN Technologies team. A game is listed here when its publisher confirms it for 2027 without an exact day; a window, platform or date change goes on the page only when the publisher, or two trusted outlets (IGN, GameSpot, Eurogamer, VGC, Gematsu, Push Square, Pure Xbox, Nintendo Life and the like), confirm it. '
+    f'We re-check every day and move a game to the <a href="{href("calendar.html", 0)}">calendar</a> the day it gets a date. “Our read” above is our own opinion, computed the same way for every game. Last checked {e(UPDATED)}. Read our <a href="{href("about.html", 0)}#editorial">editorial policy</a> or <a href="{href("contact.html", 0)}">tell us about a mistake</a>.</span></div></div>')
 _tb_quick = (f"{len(_nd_g)} of the {len(GAMES)} games we track for 2027 have no exact release date yet. "
              f"{len(_nd_by['spring'])} are due in spring (January to April), {len(_nd_by['mid'])} around mid-2027, {len(_nd_by['late'])} late in 2027 and {len(_nd_by['any'])} just say “2027”. "
              "The biggest without a day include " + _and_list([f"{g['title']} ({g.get('window') or '2027'})" for g in _tb_bigs]) + "."
              + (f" The latest game to get an exact date was {_tb_dated[0][1]['title']} ({nice_date(_tb_dated[0][1])}), announced on {_hist_lbl(_tb_dated[0][0])}." if _tb_dated else "")
              + (f" The Game Awards 2026 gave {len(_tb_tga_dated)} waiting games an exact day and added {len(_tb_tga_newnd)} new 2027 games without one." if _tb_tga_all else ""))
+_tb_quick += f" In our read, {len(_tb_soon)} look solid for 2027 and {len(_tb_risk)} could slip to 2028."
 _tb_chips = ('<div class="chips" role="group" aria-label="Console" style="margin-bottom:8px"><button class="chip" type="button" data-tb-p="" aria-pressed="true">All consoles</button>'
              + "".join(f'<button class="chip" type="button" data-tb-p="{e(p)}" aria-pressed="false">{e(p)}</button>' for p in PLATS) + '</div>'
              '<div class="chips" role="group" aria-label="Timing"><button class="chip" type="button" data-tb-b="" aria-pressed="true">Any time</button>'
@@ -6477,6 +6530,7 @@ tb_body = (f'<header class="hero"><div class="wrap"><span class="kicker">No date
                          for lbl, grp in (("Got an exact day", _tb_tga_dated), ("New game, dated", [x for x in _tb_tga_new if x[0]["date"]]), ("New game, no day yet", _tb_tga_newnd), ("Shown again, still no day", _tb_tga_still)) for g, h in grp)
                + '</tbody></table></div>'
                f'<p class="muted">Dated games are on the <a href="{href("calendar.html", 0)}">2027 calendar</a>; the full show recap is on our <a href="{href("game-awards-2026.html", 0)}">Game Awards 2026 page</a>.</p>') if _tb_tga_all else "") +
+           _tb_rd_html +
            f'<div class="sec-head" style="margin-top:28px"><h2>How many undated 2027 games are on each console?</h2></div>{_tb_tbl}'
            f'<div class="sec-head" style="margin-top:28px"><h2>When does MLB The Show 27 come out?</h2></div>'
            f'<p>Not announced yet. Sony and San Diego Studio confirmed MLB The Show 27 on the PlayStation Blog on 17 November 2026, but gave no release date and no console list. They did confirm that the Tech Test returns for the first time since MLB The Show 23, with details "in the new year", and that Now and Later Packs earned in MLB The Show 26 Diamond Dynasty turn into The Show Packs when you sign in to MLB The Show 27 on the same console account. Recent games in the series launched in March, so some outlets expect March 2027, but that is a guess, not a date. We add it to the board as soon as Sony confirms a date and consoles.</p>'
@@ -6484,7 +6538,8 @@ tb_body = (f'<header class="hero"><div class="wrap"><span class="kicker">No date
            f'<p>In 2027, with no exact day yet. Telltale re-revealed it at Summer Game Fest on 5 June 2026 for PS5, Xbox Series X|S, Switch 2 and PC (Steam and Epic Games Store), plus Xbox One and the original Switch. It had already missed earlier 2023 and 2025 targets, so treat 2027 as the plan, not a promise. Bigby Wolf returns as sheriff of Fabletown in modern New York, and a remaster of the first game was announced for holiday 2026. Sources: Gematsu, VGC and PC Gamer.</p>'
            f'<div class="sec-head" style="margin-top:28px"><h2>When could these games get a release date?</h2></div>'
            f'<p>Most 2027 dates are announced at a showcase or in a publisher earnings report. These are the next chances:</p>{_tb_stbl}'
-           f'<p class="muted" style="margin-top:10px">A season like “spring 2027” is the publisher’s own wording. We never guess a day: a game only gets one here when the publisher, or two trusted outlets, confirm it.</p>'
+           f'<p class="muted" style="margin-top:10px">A season like “spring 2027” is the publisher’s own wording. We never guess a day: a game only gets one here when the publisher, or two trusted outlets, confirm it.</p>' +
+           _tb_method +
            f'<div class="sec-head" style="margin-top:28px"><h2>Related pages and tools</h2></div><ul>'
            f'<li><a href="{href("calendar.html", 0)}">2027 release calendar</a>: every game that already has a date</li>'
            f'<li><a href="{href("later-2027.html", 0)}">Games later in 2027 (July to December)</a></li>'
@@ -6506,6 +6561,8 @@ tb_faq = [
     ("When will undated 2027 games get release dates?", "The Game Awards on 10 December 2026 has passed. The next chances are an Xbox Developer Direct (usually late January, not announced yet), any Nintendo Direct or State of Play, and the summer showcases in June 2027."),
     ("Which 2027 games got a release date at The Game Awards 2026?", (_and_list([f"{g['title']} ({nice_date(g)})" for g, h in _tb_tga_dated + [x for x in _tb_tga_new if x[0]['date']]]) + ".") if _tb_tga_all else "None that we track."),
     ("Which games announced at The Game Awards 2026 have no release date?", (_and_list([f"{g['title']} ({nice_date(g)})" for g, h in _tb_tga_newnd]) + ".") if _tb_tga_newnd else "None: every new game came with a date."),
+    ("Which undated 2027 games could slip to 2028?", (f"In our read, {len(_tb_risk)} of them: " + _tb_rd_names((6, "Real 2028 risk"), 6) + ". They were already delayed into 2027 and still give no season. This is our opinion from each game's track record, not a confirmed delay.") if _tb_risk else "None stand out right now."),
+    ("Which undated 2027 games are safest bets?", f"{len(_tb_soon)} look solid: " + "; ".join(f"{g['title']} ({g.get('window') or '2027'})" for g in sorted(_tb_soon, key=lambda g: (not g['page'], g['month'], g['title']))[:6]) + ". They have a promise on record or a spring window that has never moved."),
     ("What does 'spring 2027' mean for a release date?", "It is the publisher's own window, usually March to May. The exact day is still to come, so it can still move."),
 ]
 page("games-without-release-date-2027.html", f"2027 Games With No Release Date Yet: All {len(_nd_g)} by Console",
