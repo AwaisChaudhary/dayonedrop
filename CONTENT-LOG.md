@@ -1656,3 +1656,9 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (no zero-click page under ~400 words in the sitemap; sitemap 41, unchanged).
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on games-without-release-date-2027, index, calendar: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/games-without-release-date-2027
+
+## 2026-12-28 DATA CHECK (daily, 05:41 UTC; RECOVERY MODE)
+- Checked: last run's list first: Endurance Motorsport Series (Traxion, Final Weapon and Playnews headlines still split between spring and first half of 2027); The 9th Dragon console dates (search finds none yet); Game Informer /2027 (search still surfaces only /calendar and /2026). Dexerto 2027 calendar (updated 24 Dec) Jan-Apr rows, Game Rant Switch 2 January 2027 list (23 Dec), Geek Vibes Nation January 2027 (23 Dec): every entry already on the board with matching dates and platforms. "Delayed to 2027" news: Duskbloods, Lords of the Fallen II (29 Apr), Blighted, Fable, Bloodstained, Exodus, Resident Evil Veronica, Kingdom Hearts IV, Dragon Ball Xenoverse 3: all tracked, nothing new.
+- Added: none. No date changes today (board stays 257; games.json and pages unchanged, so no build).
+- Left out: Endurance Motorsport Series (window still unclear); Nintendo Direct 7 Jan 2027 mentioned by Geek Vibes Nation (a show, not a release; not confirmed by Nintendo in this run).
+- NEXT RUN, check first: Endurance Motorsport Series window; The 9th Dragon console dates; any 7 Jan Nintendo Direct dates; Game Informer /2027.
