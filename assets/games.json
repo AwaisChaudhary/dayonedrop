@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-29",
  "games": [
   {
    "slug": "armatus",
@@ -10198,6 +10198,35 @@
     }
    ],
    "sources": "Gematsu (23 Dec 2026), atelier mimina Steam post, Niche Gamer, DualShockers"
+  },
+  {
+   "slug": "ys-viii-lacrimosa-of-dana-switch-2",
+   "title": "Ys VIII: Lacrimosa of Dana (Switch 2)",
+   "date": "2027-02-25",
+   "window": "",
+   "month": 2,
+   "platforms": [
+    "Switch 2"
+   ],
+   "dev": "Nihon Falcom (NIS America, publisher)",
+   "genre": "Action RPG",
+   "status": "dated",
+   "page": false,
+   "about": "A Switch 2 version of Falcom's 2016 island-survival action RPG, already out on PS4, PS5, PC and the original Switch. NIS America brings it to Switch 2 on 25 February 2027 with up to 120 fps and GameShare co-op.",
+   "facts": [
+    "Switch 2 version launches 25 February 2027; announced by NIS America on 20 October 2026 (Gematsu, RPG Site).",
+    "Runs at up to 120 frames per second and supports GameShare, so a friend can join in co-op (Gematsu, RPG Site).",
+    "Adds Spanish-language support for the first time (Gematsu, RPG Site).",
+    "The boxed special edition is a Game-Key Card at $49.99 on NIS America's store (RPG Site, citing the store listing).",
+    "The original game is already out: PS Vita 2016, PS4 2017, PC 2018, Switch 2018, PS5 2022 (Gematsu)."
+   ],
+   "history": [
+    {
+     "when": "Oct 2026",
+     "text": "Switch 2 version announced for 25 February 2027."
+    }
+   ],
+   "sources": "Gematsu, RPG Site (20 Oct 2026); Siliconera"
   }
  ]
 }

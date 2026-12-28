@@ -1713,3 +1713,12 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41, unchanged).
 - Checks: node --check OK; preview + live build (sitemap 41); FAQ JSON-LD parses; Playwright 1280/390 on game-awards-2026 (search 'big walk' -> 4 categories), index, calendar, games-december-2026: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/game-awards-2026 https://getdayonedrop.com/games-december-2026
+
+## 2026-12-29 (scheduled SEO run, 07:19 PKT, RECOVERY MODE + SAFETY RULES; 1 page per run, no new pages, no new sitemap URLs)
+- Daily count: 1st page changed on 29 Dec (cap 8). Calendar, platform pages, biggest-games, games-like-gta-6 and January had passes in the last 3 days; picked /months/february-2027 (indexed, last own pass 25 Dec, next month to peak in search).
+- ADSENSE PASS 2026-12-29 / QUALITY https://getdayonedrop.com/months/february-2027 : the January week-by-week table now also runs for February (build.py: `m in (1, 2)`, month-aware week labels): new H2 'Which week of February 2027 is best for new games?' (#weeks, "our table") replaces the one-line busiest-week paragraph (filler cut). Today: 1-7 Feb busiest (14 launches, pick Metro 2039), 22-28 Feb quietest but priciest ($244.96 for 4 priced standard editions, pick Fable, Game Pass day one), Persona 4 Revival week 15-21 Feb. New 'Who checks this page, and how?' author/method box (shared _mmethod with January; January shows table unchanged). +1 FAQ (JSON-LD): 'Which week of February 2027 has the most game releases?'. Title/meta unchanged.
+- DATA (DEMAND competitor-watch gap open since 21 Dec): added Ys VIII: Lacrimosa of Dana (Switch 2), 25 Feb 2027, NIS America / Falcom, up to 120 fps, GameShare co-op, first Spanish support (Gematsu + RPG Site, 20 Oct 2026; Siliconera). Listed in PORTS (not counted as a Switch 2 exclusive). Game-Key Card + $49.99 special edition noted as RPG Site citing the NIS America store; not added to SW2_CARTS until a second source. Board 258.
+- THIN PAGES: none pruned (sitemap 41, unchanged).
+- Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on months/february-2027, months/january-2027, index, calendar, platforms/switch-2: 0 page errors, 0 overflow.
+- NEXT: Resident Evil Requiem 'Echoes of Spencer' DLC (19 Mar) and Villion:Code (26 Jan) still missing (DEMAND 28 Dec items 1-2).
+- IndexNow pending https://getdayonedrop.com/months/february-2027 https://getdayonedrop.com/platforms/switch-2
