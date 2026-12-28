@@ -4605,7 +4605,7 @@ dec_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Decemb
             f'<div class="sec-head" style="margin-top:28px"><h2>Related pages and tools</h2></div><ul>'
             f'<li><a href="{href("new-games-this-week.html", 0)}">New games this week</a>: the same launches grouped Monday to Sunday</li>'
             f'<li><a href="{href("new-tv-shows-december-2026.html", 0)}">New TV shows in December 2026</a>: every premiere by streaming service</li>'
-            f'<li><a href="{href("game-awards-2026.html", 0)}">The Game Awards 2026</a> on 10 December: how to watch, the 2027 nominees and a winner predictor</li>'
+            f'<li><a href="{href("game-awards-2026.html", 0)}">The Game Awards 2026 winners</a>: every award and the 2027 dates from the show</li>'
             f'<li><a href="{href("after-gta-6.html", 0)}">What to play after GTA 6</a>: the next big games of 2027</li>'
             f'<li><a href="{href("months/january-2027.html", 0)}">January 2027 game releases</a> and the full <a href="{href("calendar.html", 0)}">2027 calendar</a></li>'
             f'<li><a href="{href("backlog-planner-2027.html", 0)}">2027 backlog planner</a>: finish your December games before 2027 starts</li>'
@@ -6095,95 +6095,124 @@ def _tga_conf_when(x):
 _tga_conf_rows = "".join(
     f'<div class="row"><span><strong>{_gname(_gbs[x[3]]) if x[3] and x[3] in _gbs else e(x[0])}</strong><br><span class="muted">{e(x[1])}. Confirmed by: {e(x[2])}</span></span><b>{e(_tga_conf_when(x))}</b></div>'
     for x in sorted(TGA_CONFIRMED, key=lambda x: (0 if x[3] and x[3] in _gbs else 1)))
-tga_body = (f'<header class="hero"><div class="wrap"><span class="kicker">The Game Awards 2026</span>'
-    f'<h1>The Game Awards 2026:<br><span class="amber">the 2027 games up for Most Anticipated.</span></h1>'
-    f'<p class="lead">When the show is, how to watch it, and when every Most Anticipated Game nominee actually comes out. Then pick your winners and share them.</p>'
-    f'<p class="muted" style="margin:0">Last checked {e(UPDATED)} · nominees from the official list announced 17 November 2026</p>'
-    f'<div class="cdw" style="margin-top:18px;max-width:520px"><span class="lbl">Countdown to the show (7:30pm ET, 10 Dec 2026)</span><div class="cd" data-countdown-at="{TGA_START_UTC}">'
-    f'<div class="cd-unit"><span class="flaps" data-u="0"></span><span>Days</span></div><div class="cd-unit"><span class="flaps" data-u="1"></span><span>Hrs</span></div>'
-    f'<div class="cd-unit"><span class="flaps" data-u="2"></span><span>Min</span></div><div class="cd-unit"><span class="flaps" data-u="3"></span><span>Sec</span></div></div></div></div></header>'
+# --- 28 Dec 2026 recovery/AdSense pass: the page was still written before the show. Rebuilt as a post-show page.
+# Winners: Gematsu "The Game Awards 2026 winners announced" (10 Dec) + VGC complete list (11 Dec); both agree on all 30 shared categories.
+# Player's Voice (fan vote) is on Gematsu's list only; VGC's "8 awards" for GTA 6 only adds up with it, so both support it.
+# 2027 announcements: VGC "Here's everything announced", PC Guide and Dexerto recaps; each date is also in games.json with its own sources.
+TGA_WIN = {
+    "Game of the Year": "Grand Theft Auto 6", "Best Game Direction": "Grand Theft Auto 6", "Best Narrative": "Grand Theft Auto 6",
+    "Best Art Direction": "The Legend of Zelda: Ocarina of Time", "Best Score and Music": "Grand Theft Auto 6", "Best Audio Design": "Grand Theft Auto 6",
+    "Best Performance": "Manni L. Perez (Grand Theft Auto 6)", "Innovation in Accessibility": "Marvel's Wolverine", "Games for Impact": "Big Walk",
+    "Best Ongoing Game": "The Witcher 3: Wild Hunt", "Best Community Support": "Crimson Desert", "Best Independent Game": "Big Walk",
+    "Best Debut Indie Game": "Orbitals", "Best Mobile Game": "Where Winds Meet", "Best VR / AR Game": "Little Nightmares VR: Altered Echoes",
+    "Best Action Game": "Phantom Blade Zero", "Best Action / Adventure Game": "Grand Theft Auto 6", "Best Role-Playing Game": "The Blood of Dawnwalker",
+    "Best Fighting Game": "Marvel Tokon: Fighting Souls", "Best Family Game": "Pokémon Pokopia", "Best Sim / Strategy Game": "Pokémon Pokopia",
+    "Best Sports / Racing Game": "Star Wars: Galactic Racer", "Best Multiplayer Game": "Big Walk", "Best Adaptation": "Resident Evil",
+    "Most Anticipated Game": "The Witcher 4",
+}
+TGA_WIN_OTHER = [("Player's Voice (fan vote)", "Grand Theft Auto 6"), ("Best User Creation", "A Dream of Silence: Revamped (a Baldur's Gate 3 mod)"),
+                 ("Content Creator of the Year", "iShowSpeed"), ("Best Esports Game", "League of Legends"), ("Best Esports Athlete", "Yatoro (Team Spirit)"),
+                 ("Best Esports Team", "Team Vitality")]
+assert all(c in TGA_WIN for c, _ in TGA_CATS) and all(TGA_WIN[c] in ns for c, ns in TGA_CATS), "TGA_WIN must name a listed nominee in every category"
+_tga_wins = collections.Counter(_tga_key(w) for w in TGA_WIN.values())
+_tga_wins["Grand Theft Auto 6"] += 1  # Player's Voice
+_tga_nw = sorted(set(list(_tga_count) + list(_tga_wins)), key=lambda n: (-_tga_wins.get(n, 0), -_tga_count.get(n, 0), n))
+_tga_nw = [n for n in _tga_nw if _tga_count.get(n, 0) >= 4 or _tga_wins.get(n, 0) >= 2]
+_tga_shut = [n for n in _tga_nw if _tga_wins.get(n, 0) == 0]
+def _tga_rate(n):
+    w, c = _tga_wins.get(n, 0), _tga_count.get(n, 0)
+    return f"{w} of {c}" if c else str(w)
+_tga_nw_rows = "".join(f'<tr><td {_TD}>{e(n)}</td><td {_TD} class="mono">{_tga_count.get(n, 0)}</td><td {_TD} class="mono">{_tga_wins.get(n, 0)}</td>'
+                       f'<td {_TD}>{e(", ".join(c for c, w in TGA_WIN.items() if _tga_key(w) == n) + ("; Player\'s Voice" if n == "Grand Theft Auto 6" else "")) or "None"}</td></tr>' for n in _tga_nw)
+# 2027 games that got news on the night, read from each game's own dated history in games.json (10 Dec 2026 lines).
+_tga_night = []
+for _g in GAMES:
+    for _h in _g.get("history") or []:
+        if _h.get("when") == "10 Dec 2026" and "Game Awards" in _h.get("text", ""):
+            _tga_night.append((_g, _h["text"])); break
+_tga_night.sort(key=lambda x: (x[0]["date"] or "9999", x[0]["title"]))
+_tga_new_day = [g for g, t in _tga_night if g["date"]]
+_tga_kept = [_gbs[s] for s in ("tomb-raider-legacy-of-atlantis", "exodus", "final-fantasy-vii-revelation", "metro-2039", "god-of-war-laufey") if s in _gbs and _gbs[s]["date"]]
+_tga_ma = [g for g in _tga_g]
+_tga_today = datetime.date.fromisoformat(UPDATED)
+def _tga_left(g):
+    n = (datetime.date.fromisoformat(g["date"]) - _tga_today).days
+    return f"{n} days left" if n > 0 else "Out now"
+_tga_night_rows = "".join(
+    f'<tr><td {_TD}><strong>{_gname(g)}</strong><br><span class="muted">{e(", ".join(g["platforms"]) or "Platforms not announced")}</span></td>'
+    f'<td {_TD}>{e(t)}</td><td {_TD} style="white-space:nowrap">{e(nice_date(g) if g["date"] else (g["window"] or "2027"))}</td>'
+    f'<td {_TD}>{e(_risk_tier(g)[1])}</td></tr>' for g, t in _tga_night)
+_tga_quick = (f"Grand Theft Auto 6 won Game of the Year at The Game Awards 2026 (10 December, Los Angeles) and took 8 awards in all, including the fan-voted Player's Voice. "
+              f"Big Walk won 3 and Pokémon Pokopia 2. Most Anticipated Game went to The Witcher 4, which is aimed at 2028, so none of the four 2027 nominees won. "
+              f"For 2027, the show set exact days for {len(_tga_new_day)} games on our board, including "
+              + _and([f"{g['title']} ({nice_date(g)})" for g in _tga_new_day if g["page"] or g["slug"] in ("injustice-3", "back-4-blood-2")][:4])
+              + ", and Resident Evil Requiem's Echoes of Spencer story DLC was dated March 2027.")
+_tga_method = (f'<div class="out" id="method" style="margin:28px 0 0"><div class="row"><span><strong>Who checks this page, and how?</strong> '
+    f'DayOneDrop is edited by Awais Chaudhary and the ZAWN Technologies team. The winners are taken from two independent full lists, Gematsu and VGC, which agree on every category; '
+    f'Player\'s Voice is on Gematsu\'s list and matches VGC\'s count of 8 awards for GTA 6. A 2027 date from the show goes on our board only when the publisher or two trusted outlets report it. '
+    f'The nominations-versus-wins table and the "will the date hold?" column are our own analysis. Last checked {e(UPDATED)}. Full <a href="{href("about.html", 0)}#editorial">editorial policy</a>; spotted a mistake? <a href="{href("contact.html", 0)}">Tell us</a>.</span></div></div>')
+_tga_all = "".join(
+    f'<div class="tga-cat" data-names="{e(" | ".join(ns).lower())}"><h3 style="font-size:1.05rem;margin:18px 0 6px">{e(c)}</h3><div class="out">'
+    + "".join(f'<div class="row{" hot" if n == TGA_WIN[c] else ""}" data-n="{e(n.lower())}"><span>{"<strong>" + e(n) + "</strong>" if n == TGA_WIN[c] else e(n)}</span><b>{"Winner" if n == TGA_WIN[c] else "Nominee"}</b></div>' for n in sorted(ns, key=lambda n: n != TGA_WIN[c]))
+    + '</div></div>' for c, ns in TGA_CATS)
+_tga_find = (f'<div class="tool" id="tga-find"><h2 style="font-size:1.5rem;margin-top:0">Did my favourite game win anything?</h2>'
+    f'<p class="muted">Type a game, actor or show. We show every category it was nominated in, with the winner first, and hide the rest.</p>'
+    f'<label for="tga-q">Search the nominees and winners</label><input id="tga-q" type="search" placeholder="e.g. Forza, Big Walk, Wolverine" autocomplete="off" style="width:100%;max-width:420px">'
+    f'<p class="muted" id="tga-find-out" aria-live="polite" style="margin:10px 0 0">{len(TGA_CATS)} categories · {sum(len(ns) for _, ns in TGA_CATS)} nominations</p>'
+    f'<div id="tga-cats">{_tga_all}</div></div>')
+tga_body = (f'<header class="hero"><div class="wrap"><span class="kicker">The Game Awards 2026 · results</span>'
+    f'<h1>The Game Awards 2026 winners,<br><span class="amber">and every 2027 date from the show.</span></h1>'
+    f'<p class="lead">Who won every award on 10 December, how the big nominees really did, and which 2027 games got a release date on the night.</p>'
+    f'<p class="muted" style="margin:0">Last checked {e(UPDATED)} · winners from Gematsu and VGC · 2027 dates checked against publishers or two outlets</p></div></header>'
     f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_tga_quick)}</span></div></div>'
-    f'<div class="sec-head"><h2>When is The Game Awards 2026 and how can I watch it?</h2></div><div class="out" style="margin-bottom:28px">'
-    f'<div class="row"><span>Date</span><b>Thu 10 Dec 2026</b></div>'
-    f'<div class="row"><span>Venue</span><b>Peacock Theater, Los Angeles</b></div>'
-    f'<div class="row"><span>Opening Act (pre-show) starts</span><b>7:30pm ET / 4:30pm PT</b></div>'
-    f'<div class="row"><span>Main show starts<br><span class="muted">About 30 minutes after the Opening Act</span></span><b>8pm ET / 5pm PT</b></div>'
-    f'<div class="row"><span>UK start time</span><b>12:30am Fri 11 Dec (main show 1am)</b></div>'
-    f'<div class="row"><span>Expected length<br><span class="muted">No official runtime. Past shows ran about three and a half hours.</span></span><b>3 to 3.5 hours</b></div>'
-    f'<div class="row"><span>Free streams<br><span class="muted">Also TikTok, Steam, X and the PS5 live TV hub</span></span><b>YouTube, Twitch</b></div>'
-    f'<div class="row"><span>Disney+<br><span class="muted">New this year. For Disney+ subscribers, in North America and some other countries.</span></span><b>Live</b></div>'
-    f'<div class="row"><span>Roblox<br><span class="muted">Reported by Shacknews from the show\'s own post. 18 and over only.</span></span><b>Live</b></div>'
-    f'<div class="row"><span>Nominees announced</span><b>17 Nov 2026</b></div>'
-    f'<div class="row"><span>Fan voting closes<br><span class="muted">Vote in every category at thegameawards.com</span></span><b>9 Dec, 6pm PT</b></div></div>'
-    f'<div class="tool" id="tga-tz" style="margin-bottom:28px"><h2 style="font-size:1.5rem;margin-top:0">What time is The Game Awards 2026 in my time zone?</h2>'
-    f'<p class="muted">The show starts at 7:30pm ET on Thursday 10 December. Your device\'s clock converts it for you below, and the table covers the main time zones.</p>'
-    f'<div class="out" id="tga-tz-out" aria-live="polite" style="margin-bottom:14px"><div class="row hot" style="flex-wrap:wrap;gap:6px"><span>Start time where you are</span><b style="white-space:normal;min-width:0" data-tga-local="{TGA_START_UTC}">7:30pm ET</b></div></div>'
-    f'<div class="out">' + "".join(f'<div class="row"><span>{e(z)}</span><b>{e(t)}</b></div>' for z, t in TGA_ZONES) + '</div>'
-    f'<div class="btns" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" rel="noopener" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The%20Game%20Awards%202026&amp;dates=20261211T003000Z/20261211T040000Z&amp;details=Live%20on%20YouTube%2C%20Twitch%20and%20Disney%2B.%20Nominees%3A%20https%3A%2F%2Fgetdayonedrop.com%2Fgame-awards-2026&amp;location=Peacock%20Theater%2C%20Los%20Angeles">Add to Google Calendar</a></div>'
-    f'<p class="muted" style="margin:10px 0 0">The calendar entry starts with the Opening Act and lasts 3.5 hours. The show has not given an official runtime; Push Square and Nintendo Life expect about 3 to 4 hours.</p></div>'
-    f'<div class="sec-head"><h2>Which games are confirmed to appear at The Game Awards 2026?</h2><span class="muted">as of {e(UPDATED)}</span></div>'
-    f'<p>These are the games and companies the show or their makers have confirmed, as listed by Gematsu (which links each official post) and cross-checked with GamesRadar, Push Square, Nintendo Life and Pure Xbox. <strong>{len(_tga_conf_on)} of them are 2027 games on our board.</strong> Anything not in this list, such as Persona 6, Judas or a new FromSoftware game, is a rumour until the show confirms it.</p>'
-    f'<div class="out" style="margin-bottom:12px">{_tga_conf_rows}</div>'
-    f'<p class="muted" style="margin-bottom:22px">Also confirmed: a live performance of music from Grand Theft Auto 6, a Persona 30th anniversary performance, and presenters Donnie Yen, Hunter Schafer and Guillaume Broche (director of Clair Obscur: Expedition 33). Disney has promised news from its own games without naming them. Any new 2027 date announced on the night goes on the <a href="{href("calendar.html", 0)}">2027 calendar</a>.</p>'
-    f'<div class="sec-head" style="margin-top:22px"><h2>How long is The Game Awards 2026?</h2></div>'
-    f'<p style="margin-bottom:28px">There is no official runtime. The 30-minute Opening Act starts at 7:30pm ET and the main show at about 8pm ET; recent shows have run about three and a half hours in total, so expect it to end around 11pm ET / 8pm PT (about 4am UK time). Push Square expects "roughly three and a half hours" and Nintendo Life "about 3-4 hours".</p>'
-    f'<div class="sec-head"><h2>Do I need Disney+ to watch The Game Awards 2026?</h2></div>'
-    f'<p style="margin-bottom:28px">No. Disney+ is an extra way to watch this year, not the only one. The show still streams free on YouTube and Twitch. Watching on Disney+ needs a Disney+ subscription, and Disney says it is available in North America and selected other markets. Disney also says to expect "major announcements and surprises" from its own upcoming games, but it has not named them.</p>'
-    f'<div class="sec-head"><h2>Which game has the most nominations at The Game Awards 2026?</h2><span class="muted">4 or more</span></div>'
-    f'<div class="out" style="margin-bottom:12px">{_tga_top_rows}</div>'
-    f'<p class="muted" style="margin-bottom:28px">Grand Theft Auto 6 leads with 8. Control Resonant and Resident Evil Requiem have 6 each, and Phantom Blade Zero has 5. Acting nominations count for the actor\'s game. Esports and creator awards are not counted.</p>'
-    f'<div class="sec-head"><h2>Which games are nominated for Most Anticipated Game?</h2><span class="muted">5 nominees · 4 in 2027</span></div>'
-    f'<div class="out" style="margin-bottom:28px">{_tga_rows}</div>'
-    f'<div class="sec-head"><h2>Which Most Anticipated nominee comes out first?</h2></div>'
-    + (f'<p>{_gname(_tga_first)} on {e(nice_date(_tga_first))}, just {_tga_after(_tga_first)} days after the show. ' if _tga_first else '<p>')
-    + f'Resident Evil Veronica has only a fall 2027 window, given at the show. Add the dated ones to your calendar from each game\'s page.</p>'
-    f'<div class="sec-head" style="margin-top:22px"><h2>Is The Witcher 4 coming out in 2027?</h2></div>'
-    f'<p>No. CD Projekt said in August 2026 that it is targeting 2028 for The Witcher 4, so it is the only Most Anticipated nominee that is not a 2027 game. It is not on our 2027 board. Geoff Keighley has teased a Witcher 4 appearance at this show, so a trailer is likely, but nobody has said it will bring a date. If it does, we will add it. The next new Witcher story is <a href="{href("games/the-witcher-3-songs-of-the-past.html", 0)}">Songs of the Past</a>, a Witcher 3 expansion due in 2027; see <a href="{href("games-like-the-witcher-3.html", 0)}">games like The Witcher 3</a> for what to play until then.</p>'
-    f'<div class="sec-head" style="margin-top:22px"><h2>Who will win Game of the Year at The Game Awards 2026?</h2><span class="muted">our opinion</span></div>'
-    f'<p>Our prediction (an opinion, not news): Grand Theft Auto 6. It leads the nominations with 8, it launched on 19 November 2026, and betting and prediction markets such as OLBG, Covers and Polymarket all list it as the clear favourite. The likeliest upset is Resident Evil Requiem, which has 6 nominations including Game of the Year. The jury decides 90% of the result, so fan buzz alone will not settle it. Make your own picks in the predictor below.</p></div></section>'
+    f'<div class="sec-head"><h2>Who won Game of the Year at The Game Awards 2026?</h2></div>'
+    f'<p style="margin-bottom:28px"><strong>Grand Theft Auto 6.</strong> Rockstar\'s game, released on 19 November 2026, beat 007 First Light, Control Resonant, Phantom Blade Zero, Resident Evil Requiem and The Legend of Zelda: Ocarina of Time. '
+    f'It also won Best Game Direction, Best Narrative, Best Score and Music, Best Audio Design, Best Action / Adventure Game and Best Performance (Manni L. Perez), plus the fan-voted Player\'s Voice. '
+    f'The only category it lost was Best Art Direction, to Ocarina of Time. Before the show we called GTA 6 the favourite and Resident Evil Requiem the likeliest upset; GTA 6 won, and Requiem left with nothing from 6 nominations. '
+    f'Still waiting for GTA 6 on PC? See <a href="{href("gta-6-pc-release-date.html", 0)}">GTA 6 PC release date</a>, and for what to play next, <a href="{href("games-like-gta-6.html", 0)}">games like GTA 6</a>.</p>'
+    f'<div class="sec-head"><h2>Who won every award at The Game Awards 2026?</h2><span class="muted">{len(TGA_WIN) + len(TGA_WIN_OTHER)} awards</span></div>'
+    f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.95rem"><thead><tr><th style="text-align:left;padding:6px">Award</th><th style="text-align:left;padding:6px">Winner</th></tr></thead><tbody>'
+    + "".join(f'<tr><td {_TD}>{e(c)}</td><td {_TD}><strong>{e(TGA_WIN[c])}</strong></td></tr>' for c, _ in TGA_CATS)
+    + "".join(f'<tr><td {_TD}>{e(c)}</td><td {_TD}>{e(w)}</td></tr>' for c, w in TGA_WIN_OTHER)
+    + f'</tbody></table></div><p class="muted" style="margin-bottom:28px">Best Adaptation went to the Resident Evil film. Sources: Gematsu and VGC winner lists (10 and 11 December 2026).</p>'
+    f'<div class="sec-head"><h2>How did the most-nominated games do?</h2><span class="muted">our table</span></div>'
+    f'<p>Nominations are not wins. This table puts the two side by side for every game with 4 or more nominations or 2 or more wins (acting nominations count for the actor\'s game).</p>'
+    f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.95rem"><thead><tr><th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">Nominations</th><th style="text-align:left;padding:6px">Wins</th><th style="text-align:left;padding:6px">Won</th></tr></thead><tbody>{_tga_nw_rows}</tbody></table></div>'
+    f'<p class="muted" style="margin-bottom:28px">GTA 6 won 7 of its 8 nominated categories, plus Player\'s Voice. Big Walk won 3 of 4. {_and(_tga_shut) if _tga_shut else "No game"} went home with nothing despite {"their" if len(_tga_shut) > 1 else "its"} nominations.</p>'
+    f'<div class="sec-head"><h2>Which 2027 games got a release date at The Game Awards 2026?</h2><span class="muted">{len(_tga_night)} games on our board</span></div>'
+    f'<p>Every 2027 game on our board that had news on the night, in release order. The last column is our read on whether the date will hold, from each game\'s date history.</p>'
+    f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.95rem"><thead><tr><th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">What the show announced</th><th style="text-align:left;padding:6px">Date now</th><th style="text-align:left;padding:6px">Will it hold?</th></tr></thead><tbody>{_tga_night_rows}</tbody></table></div>'
+    f'<p class="muted">Also shown, with dates that were already set: ' + _and([f"{_gname(g)} ({nice_date(g)})" for g in _tga_kept]) + '. '
+    f'Resident Evil Requiem\'s story DLC, Echoes of Spencer, was dated March 2027 (VGC, PC Guide, Dexerto); it is DLC, so it is not a separate row on our main board. '
+    f'Not 2027: The Witcher 4, the BioShock remake, Dead Rising: Wreckoning and Hazelight\'s next game all point to 2028.</p>'
+    f'<p style="margin-bottom:28px">Every date above is on the <a href="{href("calendar.html", 0)}">2027 release calendar</a>, which you can subscribe to.</p>'
+    f'<div class="sec-head"><h2>Did a 2027 game win Most Anticipated Game?</h2></div>'
+    f'<p>No. The Witcher 4 won, and CD Projekt is aiming for 2028. The four 2027 nominees all lost, but each still has a date or window: '
+    + "; ".join(f"{_gname(g)}, {e(nice_date(g) if g['date'] else (g['window'] or '2027'))}" + (f" ({_tga_left(g)})" if g["date"] else "") for g in sorted(_tga_ma, key=lambda g: g["date"] or "9999"))
+    + f'. Fable is the first of them.</p></div></section>'
     + AD.format("tga-mid") +
-    f'<section><div class="wrap">{_tga_tool}</div></section>'
-    f'<section><div class="wrap">'
-    f'<div class="sec-head"><h2>Which games are nominated for Game of the Year?</h2><span class="muted">{len(TGA_GOTY)}</span></div><div class="out" style="margin-bottom:12px">'
-    + "".join(f'<div class="row"><span>{e(n)}</span><b>Nominee</b></div>' for n in TGA_GOTY) +
-    f'</div><p class="muted" style="margin-bottom:28px">Game of the Year is for games released in 2026. Only 007 First Light has a 2027 date on our board: its delayed <a href="{href("games/007-first-light.html", 0)}">Switch 2 version</a>.</p>'
-    f'{_tga_find}'
-    f'<div class="sec-head" style="margin-top:28px"><h2>How do I vote at The Game Awards 2026?</h2></div>'
-    f'<p style="margin-bottom:28px">Fans can vote in every category on the official site, thegameawards.com, until {e(TGA_VOTE_END)}. The fan vote counts for 10% of the result. The other 90% comes from a jury of more than 160 media and creator outlets.</p>'
-    f'<div class="sec-head"><h2>Which Most Anticipated nominees can I play on my console?</h2></div><div class="out" style="margin-bottom:28px">'
-    + "".join(f'<div class="row"><span><a href="{href("platforms/" + _bg_pslug[p] + ".html", 0)}">{e(_bg_plab[p])}</a><br><span class="muted">{e(", ".join(_tga_plat[p]) or "None of them")}</span></span><b>{len(_tga_plat[p])} of {len(_tga_g)}</b></div>' for p in sorted(PLATS, key=lambda q: -len(_tga_plat[q]))) +
-    f'</div><div class="sec-head"><h2>Will 2027 games get new release dates at the show?</h2></div>'
-    f'<p>The Game Awards is known for world premieres and release date news. The 2027 game most likely to get a date is <a href="{href("games/resident-evil-veronica.html", 0)}">Resident Evil Veronica</a>: it is confirmed for the show and still has only "2027". Tomb Raider: Legacy of Atlantis (12 February) and EXODUS already have dates, so their trailers should confirm them rather than set new ones. <a href="{href("games/kingdom-hearts-iv.html", 0)}">Kingdom Hearts 4</a> did appear on the night (10 December): its trailer revealed the Haunted Mansion and Zootopia worlds but kept "late 2027" with no exact day. Many 2027 games still have only a season or a year, including '
-    + ", ".join(_gname(g) for g in [x for x in GAMES if not x["date"] and x["slug"] in BIG_WHY_SLUGS][:5]) +
-    f'. If any of them get a date on the night, we update the <a href="{href("index.html", 0)}">departures board</a> and the <a href="{href("calendar.html", 0)}">2027 calendar</a>.</p>'
+    f'<section><div class="wrap">{_tga_find}'
+    f'<div class="sec-head" style="margin-top:28px"><h2>When was The Game Awards 2026?</h2></div>'
+    f'<p>Thursday 10 December 2026, live from the Peacock Theater in Los Angeles, hosted by Geoff Keighley. It streamed free on YouTube and Twitch and, for the first time, on Disney+. A jury of more than 160 outlets decided 90% of each result and the fan vote 10%; Player\'s Voice is all fan vote. The next show is expected in December 2027; it has not been dated yet.</p>'
+    f'{_tga_method}'
     f'<div class="sec-head" style="margin-top:28px"><h2>Related pages and tools</h2></div><ul>'
     f'<li><a href="{href("biggest-games-2027.html", 0)}">The biggest games of 2027</a>, with a shareable top list maker</li>'
-    f'<li><a href="{href("games/resident-evil-veronica.html", 0)}">Resident Evil Veronica</a> release date and remake details</li>'
-    f'<li><a href="{href("release-clashes-2027.html", 0)}">2027 release clashes</a>: which nominees share a launch week with other games</li>'
-    f'<li><a href="{href("games/forza-horizon-6.html", 0)}">Forza Horizon 6 on PS5</a>: a nominee with a 2027 release</li>'
-    f'<li><a href="{href("games-like-expedition-33.html", 0)}">Games like Clair Obscur: Expedition 33</a>, last year\'s Game of the Year</li>'
-    f'<li><a href="{href("fighting-games-2027.html", 0)}">Fighting games of 2027</a>: what comes after this year\'s Best Fighting Game nominees</li></ul></div></section>')
+    f'<li><a href="{href("games/the-duskbloods.html", 0)}">The Duskbloods</a>: the FromSoftware Switch 2 game dated on the night</li>'
+    f'<li><a href="{href("games/resident-evil-veronica.html", 0)}">Resident Evil Veronica</a>: still fall 2027 after the show</li>'
+    f'<li><a href="{href("release-clashes-2027.html", 0)}">2027 release clashes</a>: which of the new dates land in the same week</li>'
+    f'<li><a href="{href("fighting-games-2027.html", 0)}">Fighting games of 2027</a>, including Injustice 3</li></ul></div></section>')
 tga_faq = [
-    ("When is The Game Awards 2026?", "Thursday 10 December 2026, live from the Peacock Theater in Los Angeles."),
-    ("Is there a pre-show at The Game Awards 2026?", "Yes. A 30-minute Opening Act starts at 7:30pm ET / 4:30pm PT (12:30am UK), and the main show follows at about 8pm ET / 5pm PT (1am UK)."),
-    ("How long is The Game Awards 2026?", "There is no official runtime. Outlets expect about 3 to 3.5 hours including the 30-minute Opening Act, so it should end around 11pm ET / 8pm PT."),
-    ("Which games will be at The Game Awards 2026?", "Confirmed so far: Resident Evil Veronica, Tomb Raider: Legacy of Atlantis, EXODUS, Spyro: A Realm Beyond, a Witcher 4 tease, Guilty Gear Strive's next guest character, Fortnite, Marvel Rivals, Atomic Heart: The CUBE, Vindictus: Defying Fate, NAKWON: Last Paradise and Crossfire, plus GTA 6 and Persona music performances. Persona 6 and other reveals are rumours only."),
-    ("Will Resident Evil Veronica be at The Game Awards 2026?", "Yes. The Game Awards' official account invited fans to 'Rockfort Island' on 10 December, the setting of the Code Veronica remake. The game is due in 2027 on PS5, Xbox Series X|S, PC and Switch 2 but has no exact date yet, so the show is a likely place for one."),
-    ("Who is presenting at The Game Awards 2026?", "Geoff Keighley hosts. Confirmed presenters include Donnie Yen, Hunter Schafer and Guillaume Broche, director of Clair Obscur: Expedition 33."),
-    ("How can I watch The Game Awards 2026?", "It streams free on YouTube, Twitch, TikTok, Steam and X, and for the first time on Disney+ (for subscribers, in North America and selected other markets). Shacknews also reports a Roblox stream for players 18 and over."),
-    ("What time does The Game Awards 2026 start?", "7:30pm ET / 4:30pm PT on Thursday 10 December 2026. That is 12:30am UK time, 5:30am in Pakistan, 6am in India and 11:30am in Sydney on Friday 11 December."),
-    ("What time is The Game Awards 2026 in the UK?", "12:30am GMT on Friday 11 December 2026 (7:30pm ET on 10 December)."),
-    ("Is The Game Awards 2026 on Disney+?", "Yes, live, for the first time. You need a Disney+ subscription to watch there. It is still free on YouTube and Twitch."),
-    ("What are the Most Anticipated Game nominees at The Game Awards 2026?", "Fable, Final Fantasy VII Revelation, God of War Laufey, Resident Evil Veronica and The Witcher 4."),
-    ("When do the Most Anticipated nominees come out?", "; ".join(f"{g['title']}: {nice_date(g)}" for g in sorted(_tga_g, key=lambda g: g["date"] or "9999")) + "; The Witcher 4: targeting 2028."),
-    ("What are the Game of the Year nominees for 2026?", ", ".join(TGA_GOTY[:-1]) + " and " + TGA_GOTY[-1] + "."),
-    ("Which game has the most nominations at The Game Awards 2026?", "Grand Theft Auto 6, with 8. Control Resonant and Resident Evil Requiem have 6 each, and Phantom Blade Zero has 5."),
-    ("How do I vote for The Game Awards 2026?", "Vote in every category on thegameawards.com until " + TGA_VOTE_END + ". Fans decide 10% of the result and a jury of more than 160 outlets decides 90%."),
-    ("Who will win Game of the Year at The Game Awards 2026?", "Nobody knows until 10 December. Our opinion: Grand Theft Auto 6, which leads with 8 nominations and is the favourite in betting and prediction markets. Resident Evil Requiem is the likeliest upset."),
-    ("Is Forza Horizon 6 nominated at The Game Awards 2026?", "Yes, twice: Best Sports / Racing Game and Innovation in Accessibility. Its PS5 version comes out on " + nice_date(_gbs["forza-horizon-6"]) + "."),
+    ("Who won Game of the Year at The Game Awards 2026?", "Grand Theft Auto 6. It beat 007 First Light, Control Resonant, Phantom Blade Zero, Resident Evil Requiem and The Legend of Zelda: Ocarina of Time."),
+    ("How many awards did GTA 6 win at The Game Awards 2026?", "8: Game of the Year, Best Game Direction, Best Narrative, Best Score and Music, Best Audio Design, Best Action / Adventure Game, Best Performance (Manni L. Perez) and the fan-voted Player's Voice. It lost Best Art Direction to Ocarina of Time."),
+    ("What won Most Anticipated Game at The Game Awards 2026?", "The Witcher 4, which CD Projekt is aiming at 2028. The 2027 nominees Fable, Final Fantasy VII Revelation, God of War Laufey and Resident Evil Veronica did not win."),
+    ("Which 2027 release dates were announced at The Game Awards 2026?", "; ".join(f"{g['title']}: {nice_date(g)}" for g in _tga_new_day) + ". Resident Evil Requiem's Echoes of Spencer DLC was dated March 2027."),
+    ("Which games were announced for 2027 at The Game Awards 2026?", "Games revealed at the show, or given a 2027 date or window there, include " + _and([g["title"] for g, t in _tga_night if any(k in t for k in ("Announced", "Revealed", "announced for"))][:8]) + "."),
+    ("Who won Best RPG at The Game Awards 2026?", "The Blood of Dawnwalker."),
+    ("Who won Best Independent Game at The Game Awards 2026?", "Big Walk, which also won Games for Impact and Best Multiplayer Game. Orbitals won Best Debut Indie Game."),
+    ("When is The Game Awards 2027?", "Not announced yet. The show is usually held in early to mid December; we will add the date when it is confirmed."),
 ]
-page("game-awards-2026.html", "The Game Awards 2026 Start Time, Disney+ Stream and Nominees",
-     "The Game Awards 2026 starts 7:30pm ET / 4:30pm PT on 10 Dec (12:30am UK). Your local time, pre-show, runtime, Disney+ and YouTube, and every nominee.",
+page("game-awards-2026.html", "The Game Awards 2026 Winners and Every 2027 Date Announced",
+     "The Game Awards 2026 winners: GTA 6 took Game of the Year and 8 awards, The Witcher 4 Most Anticipated. Every award, and each 2027 game dated on the night.",
      tga_body, 0, tga_faq, crumbs=[("Home", DOMAIN + "/"), ("Biggest games of 2027", canon("biggest-games-2027.html")), ("The Game Awards 2026", canon("game-awards-2026.html"))])
 
 # ---------------- ABOUT / PRIVACY / 404 ----------------
