@@ -1,3 +1,12 @@
+## COMPETITOR WATCH 28 Dec 2026 (daily; The Review Geek January 2027 list (21 Dec), Dexerto 2027 calendar (upd. 24 Dec, only 5 rows a month load), Shacknews 2027 list (upd. 6 Dec), RPG Site 2027 RPGs (upd. 12 Dec))
+SAFETY RULES and ADSENSE FOCUS below still come first: no new pages until 31 Dec.
+We have 257 games on the board (156 dated in 2027), 149 html files (41 in the sitemap). Of 74 notable Jan-Apr titles across the four lists, we carry 70. None of the four has filters, a calendar subscription or countdowns; we have all three.
+1. GAP (open since 21 Dec, still missing): Resident Evil Requiem 'Echoes of Spencer' DLC, 19 Mar 2027 (Gematsu, Wccftech, GameRant). Highest-interest missing item. Plan: next data run adds it to /dlc-2027 and /months/march-2027.
+2. GAP (open since 21 Dec): Ys VIII: Lacrimosa of Dana for Switch 2, 25 Feb 2027 (RPG Site 12 Dec + Gematsu + GameRant) and Villion:Code, 26 Jan 2027 (RPG Site + GameRant + Wikipedia). Both now have 2+ sources: add both.
+3. GAP (smaller): Calx, 21 Jan, PC/PS5/Xbox/Switch (Review Geek only) and Meg's Monster PS5, 1 Mar (RPG Site only): add each once a second source or the publisher confirms.
+4. CHECK: sources disagree on Emberville (7 Jan in three lists, 27 Jan in Shacknews: we say 7 Jan, fine), Wandering Sword (we say 18 Mar like RPG Site; Shacknews 20 Jan) and Romancing SaGa 3 (we say 4 Feb; Shacknews still shows the old 16 Feb). Add the last two to the 'different dates' table on /calendar.
+5. BETTER-THAN-THEM (new): 'Release week at a glance' on /new-games-this-week: for each week of January, a one-line verdict (biggest game, cheapest way to play: Game Pass / PS Plus / demo / Early Access) from games.json. Review Geek lists 90 January games with no way to tell which matter; we can answer 'what is worth it this week?' in one table.
+
 ## SAFETY RULES 24 Dec - 31 Dec 2026 (Christmas boost; Awais: "bring me traffic but I dont want adsense delay or another demotion")
 More runs this week does NOT mean more pages. Every run, whatever its brief says:
 1. NO new pages of any kind, no new sitemap URLs, no doorway or near-duplicate pages. This OVERRIDES any scheduled-task prompt that says to build, add or create pages (bot cluster pages, "at most one new page per run", gap pages etc.): turn such ideas into an H2 + FAQ on an existing page instead (Awais 25 Dec 03:03: "no more adding pages no more demotion just improvements to bring traffic"). ZAWN blog task: max 1 post per day, only if it is genuinely the best answer.
