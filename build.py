@@ -1252,6 +1252,7 @@ gi = f'''<header class="hero"><div class="wrap"><span class="kicker">All games</
 {_gi_mtbl}<p class="muted" style="margin-bottom:28px">{MONTHS[_gi_busy - 1]} is the busiest month so far with {sum(1 for g in _gi_bym[_gi_busy] if g["date"])} exact dates. {_gi_h1} of the {len(_gi_dated)} exact dates fall in the first half of the year: most publishers only date games a few months ahead, so the second half fills up later. {len(_gi_yr)} games only say "2027".</p>
 <div class="sec-head"><h2>What are the next 2027 games to come out?</h2><a class="btn line sm" href="{href("new-games-this-week.html", 0)}">New this week</a></div>
 <div class="out" style="margin-bottom:28px">{"".join(f'<div class="row"><span>{_gi_link(g)}<br><span class="muted">{e(plat_text(g))}</span></span><b>{e(nice_date(g))}</b></div>' for g in _gi_next)}</div>
+<!--GI_LESS-->
 <div class="sec-head"><h2>Which 2027 games are coming to every console?</h2><p class="muted">Confirmed for PS5, Xbox Series X|S, PC and Switch 2, so it does not matter which one you own.</p></div>
 <div class="out" style="margin-bottom:28px">{"".join(f'<div class="row"><span>{_gi_link(g)}</span><b>{e(nice_date(g))}</b></div>' for g in sorted(_gi_all4, key=lambda x: (x["date"] or "9999", x["month"], x["title"])))}</div></div></section>
 <section><div class="wrap"><div class="sec-head"><h2>How many 2027 games are on each console?</h2></div>
@@ -1260,8 +1261,10 @@ gi = f'''<header class="hero"><div class="wrap"><span class="kicker">All games</
 <div class="out" style="margin-bottom:28px">{_gi_week_html or '<div class="empty">No changes in the last 7 days.</div>'}</div>
 <div class="sec-head"><h2>Which 2027 games are only on one console?</h2><p class="muted">{_gi_multi} of the {len(GAMES)} games are on two or more of PS5, Xbox Series X|S, PC and Switch 2. These are the rest. New versions of games already out elsewhere, such as Forza Horizon 6 on PS5 and 007 First Light on Switch 2, are not counted as one-console games.</p></div>
 {_gi_one_tbl}<p class="muted" style="margin-bottom:28px">PC-only games are mostly indie and strategy games. Some may still come to other consoles later. The <a href="{href("exclusives-2027.html", 0)}">2027 console exclusives page</a> separates true exclusives from timed ones.</p>
-<div class="sec-head"><h2>Which 2027 games still have no exact date?</h2></div>
-<div class="out" style="margin-bottom:28px">{"".join(f'<div class="row"><span>{_gi_link(g)}</span><b>{e(nice_date(g))}</b></div>' for g in _gi_undated)}</div>
+<div class="sec-head"><h2>Which 2027 games still have no exact date?</h2><a class="btn line sm" href="{href("games-without-release-date-2027.html", 0)}">All {len(_gi_undated)}</a></div>
+<p>{len(_gi_undated)} of the {len(GAMES)} games only have a season or a year. The biggest of them are below; the <a href="{href("games-without-release-date-2027.html", 0)}">games without a release date page</a> has all {len(_gi_undated)}, with our read on which will really make 2027. Tap "No exact date" in the filter above to see them in this list.</p>
+<div class="out" style="margin-bottom:28px">{"".join(f'<div class="row"><span>{_gi_link(g)}</span><b>{e(nice_date(g))}</b></div>' for g in sorted(_gi_undated, key=lambda x: (0 if x["slug"] in BIG_WHY_SLUGS else 1, 0 if x["page"] else 1, x["month"] or 13, x["title"]))[:12])}</div>
+<!--GI_METHOD-->
 <div class="sec-head"><h2>Related pages and tools</h2></div><ul>
 <li><a href="{href("biggest-games-2027.html", 0)}">The biggest games of 2027</a>, and make your own top list</li>
 <li><a href="{href("calendar.html", 0)}">The 2027 release calendar</a> with one-tap reminders</li>
@@ -1279,9 +1282,7 @@ gi_faq = [
     ("Which 2027 games are only on one console?", ", ".join(f"{lb}: {len(_gi_one[p])}" for p, _sl, lb in PLAT_PAGES_FOOT) + f". The other {_gi_multi} games are on at least two of PS5, Xbox Series X|S, PC and Switch 2 (new versions of games already out elsewhere, such as Forza Horizon 6 on PS5, count as multi-platform)."),
     ("Where do your release dates come from?", "From publishers' own announcements, or from at least two trusted gaming news sites when there is no publisher post."),
 ]
-page("games.html", f"Upcoming Games 2027: All {len(GAMES)} Release Dates, Month by Month | DayOneDrop",
-     f"Every game coming out in 2027 ({len(GAMES)}) with its release date, consoles and delays, month by month. Filter by PS5, Xbox, PC or Switch 2. Checked {UPDATED}."[:160],
-     gi, 0, gi_faq, crumbs=[("Home", DOMAIN + "/"), ("All games", canon("games.html"))])
+# games.html is written further down, after GP_DAY_ONE / DEMO_NOW / EA_LAUNCH / GPU_PRICE exist (28 Dec 2026 play-for-less pass).
 
 # ---------------- GAME PAGES ----------------
 GP_TRACKED_ALL = {"armatus", "stranger-than-heaven", "persona-4-revival", "fable", "wo-long-2", "spyro-a-realm-beyond", "the-expanse-osiris-reborn", "state-of-decay-3", "at-fates-end", "clockwork-revolution", "grave-seasons", "erosion", "holstin", "tropico-7", "witchbrook", "frostrail", "mariachi-legends"}
@@ -1929,6 +1930,65 @@ def _ps5_buy(games):
 # Computed only from already-sourced data: PRICES (Xbox = US column), GP_DAY_ONE, DEMO_NOW, _risk_tier history.
 # Game Pass prices: Ultimate $22.99, PC Game Pass $13.99 a month since 21 Apr 2026 (Xbox Wire 21 Apr 2026 + Mobalytics 22 Apr 2026, re-checked 27 Dec 2026).
 GPU_PRICE, PCGP_PRICE = 22.99, 13.99
+
+# ---------------- GAMES INDEX, part 2 (28 Dec 2026 recovery/AdSense pass on /games) ----------------
+# "Which 2027 games can I play without paying full price?": computed only from already-sourced data
+# (PRICES, GP_DAY_ONE, DEMO_NOW, EA_LAUNCH, games.json 'free' flag and dates). Ananta free-to-play on 15 Jan 2027 re-checked 28 Dec (Gematsu + RPG Site).
+def _gi_and(xs): return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+def _gi_less_route(g):
+    s = g["slug"]
+    if g.get("free") or (s in PRICES and PRICES[s][0].lower().startswith("free")): return 0, "Free to play"
+    if s in GP_DAY_ONE: return 1, "Game Pass on day one"
+    if s in DEMO_NOW: return 2, "Free demo out now"
+    if s in EA_LAUNCH: return 3, "Early Access start"
+    return None
+def _gi_less_read(g, r):
+    s = g["slug"]; pf = _price_first(PRICES[s][0]) if s in PRICES else None
+    if r == 0:
+        return f'Nothing to buy to start on {_gi_and(g["platforms"])}. Download it on launch day and see if it clicks.'
+    if r == 1:
+        gpp = [p for p in ("Xbox Series X|S", "PC") if p in g["platforms"]]; oth = [p for p in ("PS5", "Switch 2") if p in g["platforms"]]
+        return (f'Included with Game Pass Ultimate (${GPU_PRICE:.2f} a month) on {_gi_and([p.replace("Xbox Series X|S", "Xbox") for p in gpp])} from launch day'
+                + (f', so one month costs ${pf - GPU_PRICE:,.2f} less than the ${pf:,.2f} standard edition' if pf and pf > GPU_PRICE else '')
+                + '.' + (f' On {_gi_and(oth)} buying is the only way.' if oth else '')
+                + (' It also starts in Early Access, so it is not finished yet.' if s in EA_LAUNCH else ''))
+    if r == 2:
+        return f'Play the free demo on {DEMO_NOW[s]} before you pay' + (f' ${pf:,.2f}' if pf else '') + '.'
+    return ('It launches unfinished in PC Early Access' + (f' at ${pf:,.2f}' if pf else '') + '. Buy now only if you enjoy playing a game while it is built; otherwise wait for the 1.0 release and its reviews.')
+_gi_less = sorted([(r[0], r[1], g) for g in GAMES for r in [_gi_less_route(g)] if r], key=lambda x: (x[0], x[2]["date"] or "9999", x[2]["title"]))
+_gi_less_n = {}
+for _r, _lb, _g in _gi_less: _gi_less_n[_lb] = _gi_less_n.get(_lb, 0) + 1
+_gi_gp_priced = [(g, _price_first(PRICES[g["slug"]][0])) for r, _lb, g in _gi_less if r == 1 and g["date"] and g["slug"] in PRICES and _price_first(PRICES[g["slug"]][0])]
+_gi_gp_tot = sum(v for _g, v in _gi_gp_priced)
+_gi_gp_months = sorted({g["month"] for g, _v in _gi_gp_priced})
+_gi_gp_sub = len(range(_gi_gp_months[0], _gi_gp_months[-1] + 1)) * GPU_PRICE if _gi_gp_months else 0
+_GI_LESS_TXT = {"Free to play": "free to play", "Game Pass on day one": "on Game Pass from launch day", "Free demo out now": "with a free demo out now", "Early Access start": "starting in PC Early Access"}
+_gi_less_short = (f'{len(_gi_less)} of the {len(GAMES)} games we track can be played or tried without buying the finished game: '
+    + _gi_and([f'{n} {_GI_LESS_TXT[lb]}' for lb, n in _gi_less_n.items()]) + '. '
+    + (f'The {len(_gi_gp_priced)} priced Game Pass day-one games would cost ${_gi_gp_tot:,.2f} to buy at standard price; Game Pass Ultimate from {MONTHS[_gi_gp_months[0] - 1]} to {MONTHS[_gi_gp_months[-1] - 1]} costs ${_gi_gp_sub:,.2f}, on Xbox and PC only. ' if _gi_gp_priced else '')
+    + 'On PS5 and Switch 2, demos and free-to-play games are the only ways in without buying.')
+_gi_less_sec = (f'<div class="sec-head" id="play-for-less"><h2>Which 2027 games can I try or play without buying the full game?</h2><span class="muted">our read</span></div>'
+    f'<p><strong>Short answer:</strong> {e(_gi_less_short)}</p>'
+    '<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+    + "".join(f'<th {_CT}>{x}</th>' for x in ("Game", "Release date", "Way in", "Our read")) + '</tr></thead><tbody>'
+    + "".join(f'<tr><td {_CD}><strong>{_gi_link(g)}</strong></td><td {_CD}>{e(nice_date(g))}</td><td {_CD}>{e(lb)}</td><td {_CD}>{e(_gi_less_read(g, r))}</td></tr>' for r, lb, g in _gi_less)
+    + '</tbody></table></div>'
+    f'<p class="muted" style="margin-bottom:28px">How we work this out: a game is listed only when its publisher or two trusted outlets have confirmed the free-to-play launch, the Game Pass launch-day deal, the demo or the Early Access start; prices are US standard editions from official stores. Game Pass prices are Xbox\'s own (Ultimate ${GPU_PRICE:.2f}, PC Game Pass ${PCGP_PRICE:.2f} a month). The <a href="{href("game-pass-2027.html", 0)}">Game Pass 2027 page</a> lists every announced game, and the <a href="{href("biggest-games-2027.html", 0)}">biggest games of 2027</a> page says which ones are worth pre-ordering.</p>')
+_gi_method = (f'<div class="out" id="method" style="margin:0 0 28px"><div class="row"><span><strong>Who checks this list, and how?</strong> '
+    f'DayOneDrop is edited by Awais Chaudhary and the ZAWN Technologies team. A game goes on this list only when its publisher or platform holder confirms it for 2027, or two trusted outlets (such as IGN, GameSpot, Gematsu or Push Square) report it; leaks and retailer listings never count. '
+    f'We re-check dates every day and after every showcase, and keep each old date in the game\'s history, which is where the "latest news first" sort and the last-7-days list come from. '
+    f'Last checked {e(UPDATED)}. Full <a href="{href("about.html", 0)}#editorial">editorial policy</a>; spotted a mistake? <a href="{href("contact.html", 0)}">Tell us</a>.</span></div></div>')
+gi = gi.replace("<!--GI_LESS-->", _gi_less_sec).replace("<!--GI_METHOD-->", _gi_method)
+gi = gi.replace(f'<strong>Quick answer:</strong> {e(_gi_quick)}', f'<strong>Quick answer:</strong> {e(_gi_quick)} {len(_gi_less)} can be played or tried without buying the finished game, through a free-to-play launch, Game Pass, a demo or Early Access (<a href="#play-for-less">see which</a>).', 1)
+_gi_free = [g for r, _lb, g in _gi_less if r == 0]
+_gi_gp = [g for r, _lb, g in _gi_less if r == 1]
+gi_faq[-1:-1] = [
+    ("Which 2027 games are free to play?", (f"{_gi_and([g['title'] + ' (' + nice_date(g) + ', ' + _gi_and(g['platforms']) + ')' for g in _gi_free])} is free to play, so there is nothing to buy to start." if len(_gi_free) == 1 else f"{_gi_and([g['title'] for g in _gi_free])} are free to play.") if _gi_free else "None of the 2027 games we track is free to play yet."),
+    ("Which 2027 games are on Game Pass on day one?", (f"{len(_gi_gp)} so far: " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _gi_gp) + f". They are included with Game Pass Ultimate (${GPU_PRICE:.2f} a month) on Xbox and PC from launch day; on PS5 and Switch 2 you have to buy them.") if _gi_gp else "None confirmed yet."),
+]
+page("games.html", f"Upcoming Games 2027: All {len(GAMES)} Release Dates, Month by Month | DayOneDrop",
+     f"Every game coming out in 2027 ({len(GAMES)}) with its release date, consoles and delays, month by month. Filter by PS5, Xbox, PC or Switch 2. Checked {UPDATED}."[:160],
+     gi, 0, gi_faq, crumbs=[("Home", DOMAIN + "/"), ("All games", canon("games.html"))])
 def _xb_price(g):
     s = g["slug"]
     if s not in PRICES or s in NO_XBOX_PRICE: return None
