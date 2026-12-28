@@ -1677,3 +1677,11 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on months/january-2027, index, calendar: 0 page errors, 0 overflow.
 - NEXT (weekly focus): /games-like-gta-6 and /new-games-this-week still need their dated "what changed this week / confirmed vs rumoured" pass (both last passed 25 Dec).
 - IndexNow pending https://getdayonedrop.com/months/january-2027
+
+## 2026-12-28 (scheduled SEO run, 19:20 PKT, RECOVERY MODE + SAFETY RULES; 1 page per run, no new pages, no new sitemap URLs)
+- Daily count: 5th page changed on 28 Dec (cap 8). WEEKLY FOCUS 2026-12-28 page 2 of 3: /new-games-this-week (last quality pass 25 Dec; later commits data/template only).
+- ADSENSE PASS 2026-12-28 / QUALITY https://getdayonedrop.com/new-games-this-week : new H2 'Are the next two weeks of release dates confirmed?' (#date-check, "our check"): short answer + H3 'What changed in the last 7 days?' (dated list of history changes to upcoming games) + table for every launch in the next two launch weeks (today 18 games, 7-15 Jan): when the current date was set (history), who confirmed it (games.json 'sources', else outlets the facts cite), and our read (Settled 60+ days / Holding / New date <21 days / Moved before via _rpg_slipped). Computed only from already-sourced games.json; no new facts. Method note: rumoured dates are never listed; links to no-date-yet list, delay tracker and editorial method. 2 new FAQs (JSON-LD): "Are next week's game release dates confirmed?", "What changed on the release schedule this week?". Title/meta unchanged.
+- THIN PAGES: none pruned (sitemap 41, unchanged).
+- Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on new-games-this-week, index, calendar: 0 page errors, 0 overflow.
+- NEXT (weekly focus): /games-like-gta-6 still needs its dated "what changed this week / confirmed vs rumoured" pass.
+- IndexNow pending https://getdayonedrop.com/new-games-this-week

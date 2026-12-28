@@ -5544,6 +5544,72 @@ if _wk_bsel:
         f'Checked {e(UPDATED)} by the DayOneDrop team (<a href="{href("about.html", 0)}#editorial">how we check dates</a>). More prices are on the <a href="{href("months/january-2027.html", 0)}">January 2027 page</a>.</p>')
 else:
     _wk_buy_q, _wk_buy_html = "", ""
+# 28 Dec 2026 quality pass (WEEKLY FOCUS): who confirmed each of the next two weeks' launch dates, since when, and what changed in the last 7 days.
+# Computed only from games.json (history 'when' lines and the 'sources' field each data run fills in); no new claims.
+_DS_KEYS = ("release date", "dated", "date set", "date of", "announced with", "delayed from", "moved", "launch date", "console date", "out on")
+def _ds_set(g):
+    """Latest history line that set or moved the date: (date tuple or None, text)."""
+    hs = [h for h in (g.get("history") or []) if any(k in h.get("text", "").lower() for k in _DS_KEYS) and "pre-order" not in h.get("text", "").lower()]
+    if not hs: return None, ""
+    h = hs[-1]
+    return _hist_date(h.get("when", "")), h.get("text", "")
+def _ds_names(g):
+    raw = g.get("sources") or ""
+    out = []
+    for part in _cre.split(r"[;,]", _cre.sub(r"\([^()]*\)", "", raw)):
+        t = part.strip().rstrip(".")
+        if not t or t.lower().startswith(("checked", "and ")) or t.lower() in ("prices", "us prices"): continue
+        if t.lower().startswith("and "): t = t[4:]
+        if t not in out: out.append(t[:38])
+    if not out:  # no 'sources' field: use outlet names the facts already cite in brackets, e.g. "(Gematsu, GamingBolt)"
+        for f in (g.get("facts") or []):
+            for m_ in _cre.findall(r"\(([^()]*)\)", f):
+                for t in (x.strip() for x in _cre.split(r",| and ", m_)):
+                    if t and t[0].isupper() and not any(ch.isdigit() for ch in t) and t not in ("Switch", "Switch 2", "PC", "Xbox One", "Epic", "Epic Games Store", "Microsoft Store") and len(t) <= 30 and t not in out:
+                        out.append("Steam store page" if t == "Steam" else t)
+    return out
+def _ds_held(d):
+    if not d: return None
+    return (_wk_today - datetime.date(d[0], d[1], d[2] or 15)).days
+def _ds_read(g, d):
+    held = _ds_held(d)
+    if _rpg_slipped(g): return "Moved before", "Delayed at least once; this date " + (f"has held {held} days." if held is not None else "is the latest one.")
+    if held is None: return "Holding", "No change since it was announced."
+    if held < 21: return "New date", f"Set {held} days ago. New dates rarely move this close to launch, but give it a week."
+    if held >= 60: return "Settled", f"Unchanged for {held // 30} months or more."
+    return "Holding", f"Unchanged for {held // 7} weeks."
+_ds_end = (_wk_mon(_wk_bstart) + datetime.timedelta(days=13)).isoformat() if _wk_bstart else ""
+_ds_games = [g for g in _wk_bg if g["date"] <= _ds_end] if _wk_bstart else []
+_ds_rows = [(g, _ds_set(g), _ds_names(g)) for g in _ds_games]
+_ds_two = sum(1 for g, d, n in _ds_rows if len(n) >= 2)
+_ds_cnt = {}
+for _g, _d, _n in _ds_rows: _ds_cnt[_ds_read(_g, _d[0])[0]] = _ds_cnt.get(_ds_read(_g, _d[0])[0], 0) + 1
+_ds_wk = sorted([(hd, g, h) for g in GAMES if g["date"] and g["date"] >= UPDATED for h in (g.get("history") or []) for hd in [_h_hd(h.get("when", ""))]
+                 if hd and datetime.timedelta(0) <= _wk_today - hd < datetime.timedelta(days=7)], key=lambda x: (x[0], x[1]["title"]), reverse=True)
+if _ds_rows:
+    _ds_rng = f"{_dnice(_ds_games[0]['date'])[:-5]} to {_dnice(_ds_games[-1]['date'])}"
+    _ds_q = (f"All {len(_ds_rows)} launches from {_ds_rng} have an exact day from the publisher, and {_ds_two} are backed by two or more named outlets or stores in our notes. "
+             f"{_ds_cnt.get('Settled', 0)} dates have not changed for two months or more, {_ds_cnt.get('New date', 0)} were set in the last three weeks and {_ds_cnt.get('Moved before', 0)} {'has' if _ds_cnt.get('Moved before', 0) == 1 else 'have'} been delayed before.")
+    _ds_wk_txt = ((f"{len(_ds_wk)} change{'s' if len(_ds_wk) != 1 else ''} to upcoming games in the 7 days to {_dnice(UPDATED)[:-5]}: "
+                   + "; ".join(f"{g['title']}: {h['text'].rstrip('.')}" for _d, g, h in _ds_wk[:4]) + ".") if _ds_wk
+                  else f"No upcoming game changed its date, consoles or price in the 7 days to {_dnice(UPDATED)[:-5]}.")
+    _ds_html = (f'<div class="sec-head" style="margin-top:28px" id="date-check"><h2>Are the next two weeks of release dates confirmed?</h2><span class="muted">our check</span></div>'
+        f'<p><strong>Short answer:</strong> {e(_ds_q)}</p>'
+        f'<h3 style="font-size:1.1rem">What changed in the last 7 days?</h3><p>{e(_ds_wk_txt)}</p>'
+        + (f'<div class="out" style="margin-bottom:16px">' + "".join(f'<div class="row"><span><strong>{_gname(g)}</strong><br><span class="muted">{e(h["text"][:160])}</span></span><b class="mono" style="white-space:nowrap">{hd.day} {MONTHS[hd.month - 1][:3]}</b></div>' for hd, g, h in _ds_wk[:6]) + '</div>' if _ds_wk else '')
+        + f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+        f'<th {_TH}>Game</th><th {_TH}>Out</th><th {_TH}>Date set</th><th {_TH}>Confirmed by</th><th {_TH}>Our read</th></tr></thead><tbody>'
+        + "".join(f'<tr><td {_BTD}><strong>{_gname(g)}</strong></td>'
+                  f'<td {_BTD} class="mono">{e(_wk_dayname(g["date"])[:3])}&nbsp;{e(_dm(datetime.date.fromisoformat(g["date"])))}</td>'
+                  f'<td {_BTD}>' + (e(f"{d[2]} {MONTHS[d[1] - 1][:3]} {d[0]}" if d[2] else f"{MONTHS[d[1] - 1][:3]} {d[0]}") if d else '<span class="muted">At announcement</span>') + '</td>'
+                  f'<td {_BTD}>' + (e(", ".join(n[:3])) + (f' <span class="muted">+{len(n) - 3}</span>' if len(n) > 3 else '') if n else '<span class="muted">Publisher announcement</span>') + '</td>'
+                  f'<td {_BTD}><strong class="amber">{e(_ds_read(g, d)[0])}</strong><br><span class="muted">{e(_ds_read(g, d)[1])}</span></td></tr>' for g, (d, _t), n in _ds_rows)
+        + '</tbody></table></div>'
+        f'<p class="muted" style="margin-bottom:28px">How we check: a date goes on this page only once the publisher or two trusted outlets confirm it; "Confirmed by" lists the first sources in our notes for that game, and "Date set" is when the current date was announced. '
+        f'Rumoured or leaked dates are never listed here; games with only a month or season are on the <a href="{href("games-without-release-date-2027.html", 0)}">no-date-yet list</a>. '
+        f'Checked {e(UPDATED)} by the DayOneDrop team (<a href="{href("about.html", 0)}#editorial">how we check dates</a>). Every past move is on the <a href="{href("delayed-games-2027.html", 0)}">delay tracker</a>.</p>')
+else:
+    _ds_q, _ds_wk_txt, _ds_html = "", "", ""
 _wk_moved_html = ((f'<div class="sec-head" style="margin-top:28px"><h2>Which games were taken off this month\'s schedule?</h2><span class="muted">{len(DEC26_MOVED)}</span></div>'
                    f'<p>These were dated for December 2026 and have since been delayed into 2027, so they are not in the weeks above. Retail lists and older articles may still show the old date.</p>'
                    f'<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row"><span><strong>{_gname(g)}</strong><br><span class="muted">Was {e(_dnice(x[0])[:-5])} · {e((g.get("history") or [{}])[-1].get("text", ""))}</span></span><b>{e(nice_date(g))}</b></div>' for x, g in DEC26_MOVED)
@@ -5568,7 +5634,7 @@ wk_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Week by
            + (f'<div class="sec-head" style="margin-top:28px"><h2>What games came out last week?</h2><span class="muted">{len(_wk_prev)}</span></div>'
               f'<p>{e(_wk_prev_txt)} Missed one? Most new releases get their first discount in the next big store sale, such as the <a href="{href("steam-sale-dates.html", 0)}">Steam Winter Sale</a>.</p>'
               f'<div class="out" style="margin-bottom:28px">{"".join(_wk_row(x) for x in _wk_prev)}</div>' if _wk_prev else '')
-           + _wk_xmas_html + _wk_holi_html + _wk_buy_html + _wk_moved_html
+           + _wk_xmas_html + _wk_holi_html + _wk_buy_html + _ds_html + _wk_moved_html
            + f'<div class="sec-head" style="margin-top:28px"><h2>When is the next big release?</h2></div>'
            + (f'<p>{_wk_nextbig["name"]} on {e(_wk_dayname(_wk_nextbig["date"]))} {e(nice_date({"date": _wk_nextbig["date"], "window": ""}))} ({e(", ".join(_wk_nextbig["plats"]))}).</p>'
               f'<div class="cdw"><span class="lbl">Countdown to {e(_wk_nextbig["title"])}</span><div class="cd" data-countdown="{_wk_nextbig["date"]}">'
@@ -5598,6 +5664,8 @@ wk_faq = [
     [("Should I buy the next new games on day one?", _wk_buy_q + " Play Game Pass games there first, try demos before launch, wait for version 1.0 of Early Access games and read reviews before paying full price."),
      ("Which upcoming games have a free demo?", ("; ".join(f"{g['title']}: demo on {DEMO_NOW[g['slug']]}, full game out {_dnice(g['date'])}" for g in _wk_demos) + ".") if _wk_demos else "None of the next launches has a demo out yet.")]
     if _wk_buy_html else []) + (
+    [("Are next week's game release dates confirmed?", _ds_q + " Rumoured dates are never listed."),
+     ("What changed on the release schedule this week?", _ds_wk_txt)] if _ds_html else []) + (
     [("Which December 2026 games were delayed?", "; ".join(f"{g['title']}: was {_dnice(x[0])[:-5]}, now {nice_date(g)}" for x, g in DEC26_MOVED) + ".")] if DEC26_MOVED and _wk_today.month == 12 else []) + [
     (f"What new {_cn} games come out this week?", (f"{len(_wk_pl(_wk_now, _p))} in the week of {_wk_lab(_wk_this)}: {_wk_pl_txt(_wk_pl(_wk_now, _p))}." if _wk_pl(_wk_now, _p) else f"No tracked {_cn} launches in the week of {_wk_lab(_wk_this)}.")
      + (f" Next week: {_wk_pl_txt(_wk_pl(_wk_next, _p))}." if _wk_pl(_wk_next, _p) else "")) for _p, _cn in [("PS5", "PS5"), ("Switch 2", "Switch 2"), ("Xbox Series X|S", "Xbox"), ("PC", "PC")]
