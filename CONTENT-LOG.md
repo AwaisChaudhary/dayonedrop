@@ -1783,3 +1783,11 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - No date changes for tracked games.
 - Checks: node --check OK; preview + live build (147 pages, sitemap 41 unchanged); Playwright file:// index, calendar, platforms/ps5: 0 page errors, 13Z shown.
 - NEXT RUN, check first: 13Z PC date; Endurance Motorsport Series window; The 9th Dragon console dates; Calx; Rugby League 27 platforms.
+
+## 2026-12-30 01:20 PKT (scheduled SEO run, RECOVERY MODE + SAFETY RULES; 1 page per run, no new pages, no new sitemap URLs) - ADSENSE PASS 2026-12-30
+- Daily count: 1st page changed on 30 Dec PKT (cap 8). Every recovery-priority page (calendar, platform pages, biggest-games, games-like-gta-6, month pages, later-2027, new-games-this-week) had an own pass in the last 7 days, most in the last 3; picked /tools (indexed hub, last own pass 7 Dec).
+- QUALITY https://getdayonedrop.com/tools : new H2 'How many 2027 games are coming to each console?' (#by-console), computed from games.json at build time: per console the games tracked, exact days set, January-March count, 2027 launches only on it, busiest month, next launch, next launch only on it, and its .ics feed (uses plat_dates for later ports). Short answer (PC most with 237, Switch 2 fewest with 112, 66 of 262 on all four on 29 Dec data) also added to the Quick answer. Footnote explains ports counted per console (Forza Horizon 6 PS5) and links the exclusives checker. New method box 'Who checks the data behind these tools, and how?'. +2 FAQs (count per console, how tools stay up to date; FAQ JSON-LD). Title/meta unchanged.
+- No external facts added (all figures computed from already-verified board data).
+- THIN PAGES: none pruned (sitemap 41, unchanged; no new candidates).
+- Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright file:// 1280/390 on tools, index, calendar: 0 page errors, 0 overflow.
+- IndexNow pending https://getdayonedrop.com/tools

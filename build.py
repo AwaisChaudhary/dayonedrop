@@ -4531,10 +4531,47 @@ page("last-gen-games-2027.html", f"2027 Games on PS4, Xbox One and Switch 1: Ful
 plat_links0 = " · ".join(f'<a href="{href("platforms/" + s2 + ".html", 0)}">{e(l2)} games</a>' for p2, s2, l2 in PLAT_PAGES)
 _busy_m = max(range(1, 13), key=lambda m: sum(1 for g in GAMES if g["month"] == m))
 _busy_n = sum(1 for g in GAMES if g["month"] == _busy_m)
+# 30 Dec 2026 (recovery quality pass): per-console 2027 lineup, computed from games.json only (each date already verified: publisher or 2+ outlets)
+_tl_today = datetime.date.fromisoformat(UPDATED)
+_tl_feed = {"PS5": "2027-ps5.ics", "Xbox Series X|S": "2027-xbox.ics", "PC": "2027-pc.ics", "Switch 2": "2027-switch-2.ics"}
+_tl_rows = []
+for _p, _s, _l in PLAT_PAGES:
+    _gs = [for_plat(g, _p) for g in GAMES if _p in g["platforms"]]
+    _dt = [g for g in _gs if g["date"]]
+    _q1 = [g for g in _dt if g["date"] < "2027-04-01"]
+    _only = [g for g in _gs if len(set(g["platforms"]) & set(PLATS)) == 1]
+    _bm = max(range(1, 13), key=lambda m: (sum(1 for g in _dt if int(g["date"][5:7]) == m), -m))
+    _bn = sum(1 for g in _dt if int(g["date"][5:7]) == _bm)
+    _nx = sorted([g for g in _dt if datetime.date.fromisoformat(g["date"]) >= _tl_today], key=lambda g: (g["date"], g["title"]))
+    _nb = [g for g in _nx if len(set(g["platforms"]) & set(PLATS)) == 1]
+    _tl_rows.append(dict(p=_p, s=_s, l=_l, n=len(_gs), dt=len(_dt), q1=len(_q1), only=_only, bm=_bm, bn=_bn, nx=_nx[0] if _nx else None, nb=_nb[0] if _nb else None))
+_tl_most = max(_tl_rows, key=lambda r: r["n"])
+_tl_least = min(_tl_rows, key=lambda r: r["n"])
+_tl_all4 = sum(1 for g in GAMES if set(PLATS) <= set(g["platforms"]))
+_tl_qa = (f'{e(_tl_most["l"])} gets the most tracked 2027 games ({_tl_most["n"]}), {e(_tl_least["l"])} the fewest ({_tl_least["n"]}); '
+          f'{_tl_all4} of the {len(GAMES)} games are confirmed on all four.')
+_tl_table = ('<section><div class="wrap" id="by-console"><div class="sec-head"><h2>How many 2027 games are coming to each console?</h2>'
+    f'<p class="muted">Counted from our own release board on {e(UPDATED)}. Rebuilt every time a date changes.</p></div>'
+    f'<p><strong>Short answer:</strong> {_tl_qa} The table shows how many have an exact day, how many land in January to March, the busiest month and the next launch for each.</p>'
+    '<div style="overflow-x:auto;margin-bottom:14px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.95rem"><thead><tr>'
+    + "".join(f'<th style="text-align:left;padding:6px">{h}</th>' for h in ("Console", "2027 games tracked", "Exact day set", "Jan to Mar", "2027 launches only on it*", "Busiest month", "Next launch", "Next launch only on it*", "Calendar feed"))
+    + '</tr></thead><tbody>'
+    + "".join(f'<tr><td style="padding:6px"><a href="{href("platforms/" + r["s"] + ".html", 0)}">{e(r["l"])}</a></td><td style="padding:6px">{r["n"]}</td><td style="padding:6px">{r["dt"]}</td><td style="padding:6px">{r["q1"]}</td>'
+              f'<td style="padding:6px">{len(r["only"])}</td><td style="padding:6px">{MONTHS[r["bm"] - 1]} ({r["bn"]})</td>'
+              f'<td style="padding:6px">{(e(r["nx"]["title"]) + " · " + e(_dm(datetime.date.fromisoformat(r["nx"]["date"])))) if r["nx"] else "None dated"}</td>'
+              f'<td style="padding:6px">{(e(r["nb"]["title"]) + " · " + e(_dm(datetime.date.fromisoformat(r["nb"]["date"])))) if r["nb"] else "None dated"}</td>'
+              f'<td style="padding:6px"><a href="/feeds/{_tl_feed[r["p"]]}" rel="nofollow">.ics</a></td></tr>' for r in _tl_rows)
+    + '</tbody></table></div>'
+    '<p class="muted" style="font-size:.9rem">*Counts only what launches in 2027 on PS5, Xbox Series X|S, PC and Switch 2. A game also on PS4 or Switch 1 still counts, and so does a 2027 port of a game that is already out elsewhere (Forza Horizon 6 is on Xbox and PC since 2026, so its 26 January PS5 launch counts for PS5). For true console exclusives see the <a href="'+href("exclusives-2027.html", 0)+'">exclusives checker</a>. Busiest month and next launch use the date on that console, so a later port (for example a Switch 2 version months after PS5) is counted in its own month. Windows such as "Spring 2027" count as tracked but not as an exact day.</p>'
+    f'<div class="out" id="method" style="margin:20px 0 28px"><div class="row"><span><strong>Who checks the data behind these tools, and how?</strong> '
+    f'DayOneDrop is edited by Awais Chaudhary and the ZAWN Technologies team. Every tool on this page reads the same release board: a game or date goes on it only when the publisher or platform holder announces it, or two trusted outlets (such as IGN, GameSpot, Gematsu or Push Square) report it; leaks and retailer listings never count. '
+    f'When a date moves, the board, the console lists, the countdown, the clash finder, the backlog planner and the calendar feeds all change in the same update, and the old date stays in the game\'s history. '
+    f'Last checked {e(UPDATED)}. Full <a href="{href("about.html", 0)}#editorial">editorial policy</a>; spotted a mistake? <a href="{href("contact.html", 0)}">Tell us</a>.</span></div></div>'
+    '</div></section>')
 tools = f'''<header class="hero"><div class="wrap"><span class="kicker">Tools</span><h1>Plan your<br><span class="amber">2027 gaming year.</span></h1>
 <p class="lead">Free tools to see what's coming to your console, keep track of the games you want, spot release clashes and find the busiest months.</p>
 <p class="muted" style="margin:0">Last checked {e(UPDATED)} · Full lists: {plat_links0}</p></div></header>
-<section><div class="wrap"><div class="out" style="margin-bottom:20px"><div class="row"><span><strong>Quick answer:</strong> DayOneDrop's free tools cover the {len(GAMES)} games we track for 2027: pick your console below to see only your games, star games for a launch list with countdowns, check which of them land the same week in the <a href="{href("release-clashes-2027.html", 0)}">clash finder</a>, or add every date to your phone with the <a href="{href("calendar.html", 0)}#subscribe">calendar feeds</a>. {MONTHS[_busy_m - 1]} is the busiest month with {_busy_n} launches.</span></div></div></div></section>
+<section><div class="wrap"><div class="out" style="margin-bottom:20px"><div class="row"><span><strong>Quick answer:</strong> DayOneDrop's free tools cover the {len(GAMES)} games we track for 2027: pick your console below to see only your games, star games for a launch list with countdowns, check which of them land the same week in the <a href="{href("release-clashes-2027.html", 0)}">clash finder</a>, or add every date to your phone with the <a href="{href("calendar.html", 0)}#subscribe">calendar feeds</a>. {MONTHS[_busy_m - 1]} is the busiest month with {_busy_n} launches. {_tl_qa} (<a href="#by-console">Per-console table</a>.)</span></div></div></div></section>
 <section><div class="wrap grid" style="grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))">
 <div class="tool"><h2 style="font-size:1.5rem">What's coming to my console?</h2><label for="console-pick">Your console</label>
 <select id="console-pick">{"".join(f'<option>{e(p)}</option>' for p in PLATS)}</select><div class="out" id="console-out"></div></div>
@@ -4555,6 +4592,7 @@ tools = f'''<header class="hero"><div class="wrap"><span class="kicker">Tools</s
 <div class="out">{"".join(f'<div class="row"><span>{e(_gen_meta[k][0])}</span><b>{len(_gen[k])} games</b></div>' for k in _gen_rank[:3])}</div>
 <div class="btns" style="margin-top:12px"><a class="btn sm" href="{href("games-by-genre-2027.html", 0)}">Open the genre finder</a></div></div>
 </div></section>
+{_tl_table}
 <section><div class="wrap"><div class="sec-head"><h2>Which tool answers my question?</h2><p class="muted">Pick the question, open the tool. All free, no sign-up.</p></div>
 <div style="overflow-x:auto;margin-bottom:28px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.95rem"><thead><tr><th style="text-align:left;padding:6px">Your question</th><th style="text-align:left;padding:6px">Use this</th></tr></thead><tbody>
 <tr><td style="padding:6px">What is coming to my console in 2027?</td><td style="padding:6px"><a href="{href("platforms/ps5.html", 0)}">PS5</a>, <a href="{href("platforms/xbox-series.html", 0)}">Xbox</a>, <a href="{href("platforms/pc.html", 0)}">PC</a> and <a href="{href("platforms/switch-2.html", 0)}">Switch 2</a> lists</td></tr>
@@ -4590,6 +4628,8 @@ tools_faq = [
     ("Which tool shows the next game on my console?", "The release countdown. Pick your console and it shows the next dated launches on it, with a live timer you can share."),
     ("Are DayOneDrop tools free?", "Yes. Every tool is free with no sign-up. Your starred games and settings stay in your browser on this device."),
     ("Which week of 2027 has the most game releases?", _quick or "See the clash finder for every crowded week."),
+    ("How many 2027 games are coming to each console?", "On our board on " + UPDATED + ": " + "; ".join(f'{r["l"]} {r["n"]} ({r["dt"]} with an exact day)' for r in _tl_rows) + f". {_tl_all4} games are confirmed on all four."),
+    ("How do DayOneDrop tools stay up to date?", "Every tool reads the same release board. A date is added only when the publisher announces it or two trusted outlets report it, and a change updates the console lists, countdown, clash finder, backlog planner and calendar feeds at the same time."),
 ]
 page("tools.html", "2027 Game Release Tools: Console Lineup and Launch List | DayOneDrop",
      "Free 2027 game tools: console lineups, launch list countdowns, release clash finder, backlog planner and calendar feeds for PS5, Xbox, PC and Switch 2.",
