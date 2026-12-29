@@ -1808,3 +1808,10 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41, unchanged; no new candidates).
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright file:// 1280/390 on biggest-games-2027, index, calendar, games/stranger-than-heaven: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/biggest-games-2027
+
+## 2026-12-30 AUDIT (daily technical SEO pass)
+- Found (149 files incl. games/, months/, platforms/ / 41 indexable, sitemap 41 URLs): 0 real issues. Checked: seo_audit.py (https:// domain) plus duplicate titles/descriptions, title <=60 (max 60) / description 120-160 (125-160), 3+ internal links in from indexable pages (lowest: /gta-6-pc-release-date with 5), img alt/width/height (no <img> on indexable pages), FAQ JSON-LD questions vs visible FAQs, BreadcrumbList, robots.txt, sitemap.xml (parses; every URL indexable and existing; every indexable page listed; loc = canonical clean URL), noindex on ranking pages, canonical = clean URL (no .html), no hreflang in use, root-relative links all resolve (or are /go/ redirects in _redirects).
+- Fixed: nothing needed; rebuild produced no diff.
+- Remaining / acceptable: seo_audit.py flags /calendar webcal:// feed links as broken; they are subscribe links to the existing feeds/*.ics files (false positive).
+- Checks: Playwright 390px /biggest-games-2027 and /months/june-2027 (local HTTP): 0 page errors, no overflow (scrollWidth 390); only console errors are blocked third-party requests (sandbox proxy).
+- IndexNow pending: none (no page changed).
