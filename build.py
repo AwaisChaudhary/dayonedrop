@@ -2466,6 +2466,23 @@ _MRISK_MAY = [
     ("sword-and-fairy-the-twin-blades", "Watch", "Dated 28 May at The Game Awards with no earlier delay, but it is the first Western launch for the series and no pre-orders, price or demo have been announced. A new date set five months out has had little time to prove itself."),
 ]
 MONTH_RISK[5] = _MRISK_MAY
+# 29 Dec 2026 quality pass (May 2027): God of War: Laufey confirmed-vs-unconfirmed tracker. The game page is noindexed (pruned),
+# so its checked facts live here on the indexed May page. Each row: (what, status, what we know, sources). Checked 29 Dec 2026.
+GOW_TRACK_CHECKED = "29 Dec 2026"
+GOW_TRACK = [
+    ("Release date", "Confirmed", "20 May 2027. Moved once, on 4 November 2026, from 16 February 2027 for \"finishing touches\". The new story trailer at The Game Awards on 10 December 2026 ended on the same 20 May date.", "Santa Monica Studio via Game Informer and Kotaku (delay); Game Informer, Wccftech, Insider Gaming (10-11 Dec 2026)"),
+    ("Consoles", "Confirmed", "PS5 only. No PS4 version.", "PlayStation Store; Game Informer, Wccftech"),
+    ("PC version", "Not announced", "Sony has said nothing about PC. When the game was revealed in June 2026, PC Gamer reported it was unlikely to reach PC any time soon. God of War (2018) and Ragnarök each reached PC two to four years after their console launch, so do not wait for one.", "PC Gamer (2 Jun 2026), GamesRadar+"),
+    ("Price and editions", "Confirmed", "$69.99 Standard, $79.99 Digital Deluxe. The $149.99 Collector's Box (light-up statue, 51-card Oracle Deck, mini artbook) has no game in it.", "PlayStation Store, DLCompare"),
+    ("Early access", "Confirmed: none", "No edition plays early. Every edition, Standard included, unlocks on 20 May.", "PlayStation Store, DLCompare"),
+    ("Pre-order bonus", "Confirmed", "Any edition adds the Last Wish armor set, a golden look for Phranque (Faye's cube companion) and a resource pack.", "PlayStation Store"),
+    ("Latest trailer", "Confirmed", "The Game Awards, 10 Dec 2026: mostly gameplay. Faye's Flora Magic (attack, defence and a \"Flora form\" dodge-counter), a Jötnar Strike, special magic moves, the Serpent Bow, and a short scene with Kratos. Bear McCreary played the music live before it.", "Game Informer, Wccftech (quoting the PlayStation Blog), Insider Gaming"),
+    ("Story", "Confirmed", "You play as Faye (Laufey), Kratos' wife and Atreus' mother, after her death: she ends up in the Everywhen, an afterlife where gods of several mythologies live. It runs alongside God of War (2018) and Ragnarök.", "Game Informer, Kotaku (June 2026 reveal); Game Informer, Insider Gaming (Dec 2026)"),
+    ("Demo", "Not announced", "No demo, beta or hands-on date.", "No announcement found (checked 29 Dec 2026)"),
+    ("Length and modes", "Not announced", "Santa Monica Studio has not said how long it is, whether it has New Game Plus at launch, or any PS5 Pro details.", "No announcement found (checked 29 Dec 2026)"),
+]
+GOW_TRACK_READ = ("Our read: the 20 May date looks firm. Sony showed fresh gameplay with that date at The Game Awards on 10 December 2026, pre-orders never closed after the delay, and nothing in the tracker has gone backwards since November. "
+                  "If you have a PS5, the Standard Edition is enough: there is no early access to pay for. If you only play on PC, plan on a long wait.")
 # 21 Dec 2026 recovery pass: hand-checked buying notes per month (slug, pre-orders, early extras, good to know) and extra FAQs.
 MONTH_BUY_LEAD = {4: "<strong>Short answer:</strong> only two April games give a real reason to commit early. Lufia I &amp; II's physical editions are pre-order-only at Limited Run Games and close on 10 January 2027; Injustice 3's Premium Edition plays five days early and pre-orders get the March beta. Spyro is on Game Pass day one, and Exodus has a free demo, so try before you buy.",
                   5: "<strong>Short answer:</strong> there is no rush. No May game sells early access except The Eminence in Shadow on PS5, and the God of War bonuses are items you unlock as you play. For Back 4 Blood 2, sign up for the free closed beta first and decide after it."}
@@ -2653,6 +2670,14 @@ for m in month_pages_list():
     _mspring_html = ((f'<div class="sec-head" id="spring"><h2>Which other games could still land in {mname} 2027?</h2><span class="muted">{len(_mspring)}</span></div>'
         f'<p>These {len(_mspring)} games are promised for spring 2027 with no day yet. {mname} is one of the months that fits, but no publisher has said so; they could also come in March, April or early June.</p>'
         f'<div class="out" style="margin-bottom:28px">' + "".join(f'<div class="row"><span><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(g["genre"])} · {e(", ".join(g["platforms"]))}</span></span><b>{e(g["window"])}</b></div>' for g in _mspring) + '</div>') if _mspring else "")
+    _mgow = next((g for g in games if g["slug"] == "god-of-war-laufey"), None) if m == 5 else None
+    _mgow_html = ((f'<div class="sec-head" id="god-of-war-laufey"><h2>What do we know about God of War: Laufey, and what is still unconfirmed?</h2><span class="muted">checked {e(GOW_TRACK_CHECKED)}</span></div>'
+        f'<p><strong>Short answer:</strong> God of War: Laufey is confirmed for {e(nice_date(_mgow))} on PS5 only, at $69.99, with no early access. '
+        f'A PC version, a demo and the game\'s length are not announced. {sum(1 for r in GOW_TRACK if r[1].startswith("Confirmed"))} of the {len(GOW_TRACK)} things people ask about are confirmed.</p>'
+        f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>What</th><th {_TH}>Status</th><th {_TH}>What we know</th><th {_TH}>Sources</th></tr></thead><tbody>'
+        + "".join(f'<tr><td {_TD}><strong>{e(w)}</strong></td><td {_TD}><strong>{e(st)}</strong></td><td {_TD}>{e(k)}</td><td {_TD}><span class="muted">{e(src)}</span></td></tr>' for w, st, k, src in GOW_TRACK)
+        + f'</tbody></table></div><p>{e(GOW_TRACK_READ)}</p>'
+        f'<p class="muted" style="margin-bottom:28px">Before it comes out, God of War (2018) and God of War Ragnarök give the most context, because Faye\'s story runs alongside both. More like it: <a href="{href("games-like-god-of-war.html", 1)}">games like God of War</a>. Every PS5 date of 2027 is on the <a href="{href("platforms/ps5.html", 1)}">PS5 page</a>.</p>') if _mgow else "")
     _mwant = [(next((g for g in games if g["slug"] == s), None), a, b_, c) for s, a, b_, c in MONTH_BUY.get(m, [])]
     _mwant = [r for r in _mwant if r[0]]
     _mwant_html = ((f'<div class="sec-head" id="pre-order"><h2>Should I pre-order any {mname} 2027 game, or wait?</h2></div>'
@@ -2686,7 +2711,8 @@ for m in month_pages_list():
     # 29 Dec 2026 quality pass (February 2027): the same week-by-week table and method box now also run for February.
     # 29 Dec 2026 quality pass #2 (March 2027): and for March, with the March DLC row (DLC_X, Gematsu + Siliconera 10 Dec 2026).
     # 29 Dec 2026 quality pass #3 (April 2027): week table, method box and week FAQ now also run for April.
-    if m in (1, 2, 3, 4) and dated:
+    # 29 Dec 2026 quality pass #5 (May 2027): week table, method box and week FAQ also run for May.
+    if m in (1, 2, 3, 4, 5) and dated:
         _jw = {}
         for g in dated:
             d_ = datetime.date.fromisoformat(g["date"]); _jw.setdefault(d_ - datetime.timedelta(days=d_.weekday()), []).append(g)
@@ -2695,7 +2721,8 @@ for m in month_pages_list():
                             (lambda g: g["slug"] in GP_DAY_ONE, "on Game Pass day one"),
                             (lambda g: g.get("free"), "free to play"),
                             (lambda g: g["slug"] in BIG_WHY_SLUGS, "a big game reaching a new console"),
-                            (lambda g: g["page"] and g["slug"] not in EA_LAUNCH, "our pick of the smaller launches")):
+                            (lambda g: g["page"] and g["slug"] not in EA_LAUNCH, "our pick of the smaller launches"),
+                            (lambda g: g["slug"] not in EA_LAUNCH and g["slug"] not in PORTS, "our pick of the smaller launches")):  # 29 Dec 2026: no more empty picks
                 xs = [g for g in gs if f_(g)]
                 if xs: return xs[0], why
             return None, ""
@@ -2713,7 +2740,7 @@ for m in month_pages_list():
             return f"{max(wk, datetime.date(2027, m, 1)).day}-{end_.day} {mname[:3]}"
         _jbusy = max(_jrows, key=lambda r: len(r[1])); _jcost = max(_jrows, key=lambda r: r[3]); _jquiet = min(_jrows, key=lambda r: len(r[1]))
         _jshort = (f"{_jlab(_jbusy[0])} is the busiest week ({len(_jbusy[1])} launches)"
-                   + ((", and it also costs the most" if _jcost is _jbusy else f", and {_jlab(_jcost[0])} costs the most") + f" if you buy every priced game on day one ({_jusd(_jcost[3])} for {_jcost[4]} standard editions)" if _jcost[3] else "")
+                   + ((", and it also costs the most" if _jcost is _jbusy else f", and {_jlab(_jcost[0])} costs the most") + f" if you buy every priced game on day one ({_jusd(_jcost[3])} for {_jcost[4]} standard edition{'s' if _jcost[4] != 1 else ''})" if _jcost[3] else "")
                    + (f". {_jlab(_jquiet[0])} is also the quietest week ({len(_jquiet[1])} launch{'es' if len(_jquiet[1]) != 1 else ''}): fewer games, but bigger ones." if _jquiet is _jcost and _jcost is not _jbusy and _jcost[3] else f". {_jlab(_jquiet[0])} is the quietest ({len(_jquiet[1])} launch{'es' if len(_jquiet[1]) != 1 else ''})."))
         _mwk = (f'<div class="sec-head" id="weeks"><h2>Which week of {mname} 2027 is best for new games?</h2><span class="muted">our table</span></div>'
                 f'<p><strong>Short answer:</strong> {e(_jshort)} The table compares every week of the month, Monday to Sunday, so you can see where your money and time go.</p>'
@@ -2738,7 +2765,7 @@ for m in month_pages_list():
             + f'</p><div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>When</th><th {_TH}>Show</th><th {_TH}>Status</th><th {_TH}>What it could change</th></tr></thead><tbody>'
             + "".join(f'<tr><td {_TD} class="mono" style="white-space:nowrap">{e(wl)}</td><td {_TD}><strong>{e(nm)}</strong></td><td {_TD}><strong>{e(st)}</strong><br><span class="muted">{e(src)}</span></td><td {_TD}>{e(eff)}</td></tr>' for _d, wl, nm, st, src, eff in _jshow)
             + f'</tbody></table></div><p class="muted" style="margin-bottom:28px">"Confirmed" means the publisher or platform holder announced the show; "expected" means trusted outlets predict it from past years, but nothing is official. We update this table the day a show is announced, and add any new date it brings to the <a href="{href("calendar.html", 1)}">2027 calendar</a> and the <a href="{href("platforms/xbox-series.html", 1)}">Xbox page</a>.</p>' + _mmethod)
-        if m in (2, 3, 4): _mjan_faq.append((f"Which week of {mname} 2027 has the most game releases?", _jshort + " Week by week, Monday to Sunday, using confirmed dates and US standard-edition prices."))
+        if m in (2, 3, 4, 5): _mjan_faq.append((f"Which week of {mname} 2027 has the most game releases?", _jshort + " Week by week, Monday to Sunday, using confirmed dates and US standard-edition prices."))
         if m == 1: _mjan_faq.append(("Are there any game showcases in January 2027?", "Two are confirmed: a Metroid Ravenous Direct on 7 January 2027 (6am PT / 9am ET / 2pm GMT, about 15 minutes) and a Marvel's Iron Man Direct on 20 January 2027 on YouTube and Disney+. An Xbox Developer Direct is expected in mid to late January but Microsoft has not announced it; Pure Xbox expects 14 or 21 January."))
     _mdays = {}
     for g in dated: _mdays.setdefault(g["date"], []).append(g)
@@ -2764,7 +2791,7 @@ for m in month_pages_list():
             f'<p class="lead">Every video game launching in {mname} 2027 on PS5, Xbox Series X|S, PC and Switch 2, in date order. '
             f'Each date is checked against the publisher or two trusted outlets, and we mark delays as they happen.</p>'
             f'<p class="muted" style="margin:0">Last checked {e(UPDATED)} · Games per console: {platline}</p></div></header>'
-            f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_mq)}</span></div></div>{_motool}{blocks}{_mlate_html}{_mbig_html}{_mprice}{_mwant_html}{_mrisk_html}{_mspring_html}{_msw_html}{_mwk}{_mcmp_html}{_mgen_html}{_mday_html}{_mchg_html}{_mextra}'
+            f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_mq)}</span></div></div>{_motool}{blocks}{_mlate_html}{_mbig_html}{_mgow_html}{_mprice}{_mwant_html}{_mrisk_html}{_mspring_html}{_msw_html}{_mwk}{_mcmp_html}{_mgen_html}{_mday_html}{_mchg_html}{_mextra}'
             f'<div class="sec-head"><h2>How many {mname} 2027 games are on each console?</h2></div><div class="out" style="margin-bottom:28px">{_mpl}</div>'
             f'{_mexcl}{_mlg}'
             f'<p class="muted">See which weeks clash in the <a href="{href("release-clashes-2027.html", 1)}">2027 release clash finder</a>. Add any date to your calendar from the <a href="{href("calendar.html", 1)}">2027 calendar</a>, or star games on the <a href="{href("index.html", 1)}#board">departures board</a>.</p>'
@@ -2789,6 +2816,9 @@ for m in month_pages_list():
         (f"Which {mname} 2027 games are on PS4 or Switch 1?", (", ".join(f"{g['title']} ({_lgn(g)})" for g in _mlgs) + ".") if _mlgs else f"None of the {mname} 2027 games we track are confirmed for PS4, Xbox One or the original Switch."),
     ] + ([(f"How much do {mname} 2027 games cost?", "US prices confirmed so far: " + "; ".join(f"{g['title']}: {p}" for g, p, _x in _mpr) + ".")] if len(_mpr) >= 2 else []) \
       + ([(f"Which {mname} 2027 Switch 2 games are Game-Key Cards?", ((_mand(_msw_key) + (" is a Game-Key Card" if len(_msw_key) == 1 else " are Game-Key Cards") + ", so the box holds a key and the game downloads. ") if _msw_key else "") + " ".join(f"{g['title']}: {_SW2_LAB[fm].lower()}, {pr}." for g, fm, n, pr in _msw if fm != "key"))] if len(_msw) >= 2 else []) \
+      + ([("Is God of War Laufey coming to PC?", "Not announced. It is confirmed for PS5 only on 20 May 2027, and Sony has said nothing about PC. God of War (2018) and Ragnarök each reached PC two to four years after their console launch."),
+          ("Is there a God of War Laufey demo or early access?", "No. No demo has been announced, and no edition plays early: the $79.99 Digital Deluxe adds extras but unlocks on 20 May like the $69.99 Standard Edition."),
+          ("What did the God of War Laufey Game Awards trailer show?", "Mostly gameplay: Faye's Flora Magic, a Jötnar Strike, special magic moves, the Serpent Bow and a short scene with Kratos, ending on the 20 May 2027 date.")] if _mgow else []) \
       + ([(f"Can I play any {mname} 2027 games early?", "Yes, with the right pre-order or edition: " + "; ".join(f"{g['title']} ({x})" for g, x in _mearly) + ".")] if _mearly else []) + ([(f"Which games come to another console in {mname} 2027?", "; ".join(f"{g['title']} on {p}, {_mlate_nice(pd)} 2027 (out on other systems on {nice_date(g)})" for pd, p, g in _mlate) + ".")] if _mlate else []) + [(f, a) for f, a in MONTH_FAQ.get(m, [])] + _mjan_faq + [(f"Which {mname} 2027 games are on {l2}?", (f"{pc[p2]}, including {_mpl_n(p2)}. Use the console filter on this page for the full list.") if pc[p2] else f"None of the {mname} 2027 games we track are confirmed for {l2} yet.") for p2, s2, l2 in PLAT_PAGES if p2 in ("PS5", "Switch 2")]
     page(f, f"Games Coming Out in {mname} 2027: All {len(games)} Release Dates | DayOneDrop",
          (f"All {len(games)} video games releasing in {mname} 2027 on PS5, Xbox, PC and Switch 2, with dates, prices, Game Pass and early access. Checked {UPDATED}." if len(_mpr) >= 2 else
