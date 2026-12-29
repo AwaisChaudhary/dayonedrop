@@ -2467,14 +2467,23 @@ _MRISK_MAY = [
 ]
 MONTH_RISK[5] = _MRISK_MAY
 # 21 Dec 2026 recovery pass: hand-checked buying notes per month (slug, pre-orders, early extras, good to know) and extra FAQs.
-MONTH_BUY_LEAD = {5: "<strong>Short answer:</strong> there is no rush. No May game sells early access except The Eminence in Shadow on PS5, and the God of War bonuses are items you unlock as you play. For Back 4 Blood 2, sign up for the free closed beta first and decide after it."}
-MONTH_BUY = {5: [
+MONTH_BUY_LEAD = {4: "<strong>Short answer:</strong> only two April games give a real reason to commit early. Lufia I &amp; II's physical editions are pre-order-only at Limited Run Games and close on 10 January 2027; Injustice 3's Premium Edition plays five days early and pre-orders get the March beta. Spyro is on Game Pass day one, and Exodus has a free demo, so try before you buy.",
+                  5: "<strong>Short answer:</strong> there is no rush. No May game sells early access except The Eminence in Shadow on PS5, and the God of War bonuses are items you unlock as you play. For Back 4 Blood 2, sign up for the free closed beta first and decide after it."}
+MONTH_BUY = {4: [
+    # 29 Dec 2026 quality pass (April 2027): editions and early access from PRICES (already 2-source checked); Lufia physical editions from RPGamer + TurnBasedLovers (Dec 2026).
+    ("spyro-a-realm-beyond", "Open: $59.99, Digital Deluxe $69.99", "Digital Deluxe plays 3 days early", "On Game Pass day one, so Xbox and PC players with Game Pass do not need to buy it"),
+    ("exodus", "Open: $69.99, Digital Deluxe $79.99", "No early access announced", "Free demo on PS5, Xbox Series X|S and PC since 10 December 2026; progress does not carry over"),
+    ("final-fantasy-vii-revelation", "Open: $69.99, up to a $349.99 Collector's Edition", "Digital Premium and Premium Plus play 24 hours early", "The first part of the trilogy to launch on Xbox and Switch 2 on the same day as PS5"),
+    ("lufia-i-ii-the-sinistrals-saga", "Physical pre-orders at Limited Run Games close 10 January 2027 (11:59pm ET)", "Nothing in game listed", "Physical editions for PS5 and the original Switch: Origin $39.99, Origin SteelBook $59.99, Symphony of Estpolis $99.99. Digital copies come on launch day"),
+    ("injustice-3", "Open: $69.99, Premium $109.99", "Premium plays 5 days early, from 22 April; every pre-order gets Harley Quinn and a beta in March 2027", "The Collector's Edition costs $299.99"),
+], 5: [
     ("the-eminence-in-shadow-phantom-echoes", "Open", "48 hours of early access with the PS5 Digital Deluxe pre-order, plus in-game points", "Single player. Two extra character packs follow on 20 and 27 May, $6.99 each (Gematsu)"),
     ("the-grimm-reapress-and-the-drearytale-monster", "Open for the boxed limited edition, $89.99 at NIS America", "Nothing in game listed", "Also on the original Switch. It came out in Japan on 30 April 2026"),
     ("god-of-war-laufey", "Open", "Armor set, a cosmetic and a resource pack; no early access", "The $149.99 Collector's Box does not include the game"),
     ("back-4-blood-2", "Not open, no price yet", "Closed beta in early 2027 for players aged 18+; sign-ups are open", "Four-player co-op. Solo works, but with no AI teammates and no offline mode"),
     ("sword-and-fairy-the-twin-blades", "Not found", "Nothing announced", "Turn-based remake of 2007's Sword & Fairy 4, which never came West. No Xbox or Switch version announced"),
 ]}
+MONTH_BUY_SRC = {4: "our checked price list (publisher listings or two trusted outlets), plus RPGamer and TurnBasedLovers for Lufia (29 December 2026)"}
 # 28 Dec 2026: January 2027 shows, confirmed vs expected (re-check each run; a row with a date drops off the day after).
 JAN_SHOWS_CHECKED = "2026-12-28"
 JAN_SHOWS = [
@@ -2649,7 +2658,7 @@ for m in month_pages_list():
     _mwant_html = ((f'<div class="sec-head" id="pre-order"><h2>Should I pre-order any {mname} 2027 game, or wait?</h2></div>'
         f'<p>{MONTH_BUY_LEAD[m]}</p><div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Game</th><th {_TH}>Pre-orders</th><th {_TH}>What you get early</th><th {_TH}>Good to know</th></tr></thead><tbody>'
         + "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(nice_date(g))}</span></td><td {_TD}>{e(a)}</td><td {_TD}>{e(b_)}</td><td {_TD}>{e(c)}</td></tr>' for g, a, b_, c in _mwant)
-        + '</tbody></table></div><p class="muted" style="margin-bottom:28px">Checked against the PlayStation Store, Nintendo Store, Gematsu, RPG Site, Shacknews, GamesHub, Kotaku and Push Square. "Not found" means we found no pre-order page, not that none exists.</p>') if _mwant else "")
+        + f'</tbody></table></div><p class="muted" style="margin-bottom:28px">Checked against {MONTH_BUY_SRC.get(m, "the PlayStation Store, Nintendo Store, Gematsu, RPG Site, Shacknews, GamesHub, Kotaku and Push Square")}. "Not found" means we found no pre-order page, not that none exists.</p>') if _mwant else "")
     _mrisk = [(next((g for g in games if g["slug"] == s_), None), v, w) for s_, v, w in MONTH_RISK.get(m, [])]
     _mrisk = [r_ for r_ in _mrisk if r_[0]]
     _mrisk_html = ((f'<div class="sec-head" id="delay-risk"><h2>Will the {mname} 2027 games keep their dates?</h2><span class="muted">our read</span></div>'
@@ -2676,7 +2685,8 @@ for m in month_pages_list():
     _mjan_faq = []
     # 29 Dec 2026 quality pass (February 2027): the same week-by-week table and method box now also run for February.
     # 29 Dec 2026 quality pass #2 (March 2027): and for March, with the March DLC row (DLC_X, Gematsu + Siliconera 10 Dec 2026).
-    if m in (1, 2, 3) and dated:
+    # 29 Dec 2026 quality pass #3 (April 2027): week table, method box and week FAQ now also run for April.
+    if m in (1, 2, 3, 4) and dated:
         _jw = {}
         for g in dated:
             d_ = datetime.date.fromisoformat(g["date"]); _jw.setdefault(d_ - datetime.timedelta(days=d_.weekday()), []).append(g)
@@ -2728,7 +2738,7 @@ for m in month_pages_list():
             + f'</p><div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>When</th><th {_TH}>Show</th><th {_TH}>Status</th><th {_TH}>What it could change</th></tr></thead><tbody>'
             + "".join(f'<tr><td {_TD} class="mono" style="white-space:nowrap">{e(wl)}</td><td {_TD}><strong>{e(nm)}</strong></td><td {_TD}><strong>{e(st)}</strong><br><span class="muted">{e(src)}</span></td><td {_TD}>{e(eff)}</td></tr>' for _d, wl, nm, st, src, eff in _jshow)
             + f'</tbody></table></div><p class="muted" style="margin-bottom:28px">"Confirmed" means the publisher or platform holder announced the show; "expected" means trusted outlets predict it from past years, but nothing is official. We update this table the day a show is announced, and add any new date it brings to the <a href="{href("calendar.html", 1)}">2027 calendar</a> and the <a href="{href("platforms/xbox-series.html", 1)}">Xbox page</a>.</p>' + _mmethod)
-        if m in (2, 3): _mjan_faq.append((f"Which week of {mname} 2027 has the most game releases?", _jshort + " Week by week, Monday to Sunday, using confirmed dates and US standard-edition prices."))
+        if m in (2, 3, 4): _mjan_faq.append((f"Which week of {mname} 2027 has the most game releases?", _jshort + " Week by week, Monday to Sunday, using confirmed dates and US standard-edition prices."))
         if m == 1: _mjan_faq.append(("Are there any game showcases in January 2027?", "Two are confirmed: a Metroid Ravenous Direct on 7 January 2027 (6am PT / 9am ET / 2pm GMT, about 15 minutes) and a Marvel's Iron Man Direct on 20 January 2027 on YouTube and Disney+. An Xbox Developer Direct is expected in mid to late January but Microsoft has not announced it; Pure Xbox expects 14 or 21 January."))
     _mdays = {}
     for g in dated: _mdays.setdefault(g["date"], []).append(g)

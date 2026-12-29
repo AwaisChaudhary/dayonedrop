@@ -1745,3 +1745,11 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - Left out: Rugby League 27 / AFL 27 (only Nacon's results release: fiscal Q4 = Jan-Mar 2027, no platforms); Broken Shell 14 Jan, Fallgrade 27 Jan (Shacknews only); the long Review Geek-only January indie list (Calx, 13Z: The Zodiac Trials, Hellcard II, Janet DeMornay Is A Slumlord, Cook Serve Delicious: Remustard!, Seasons of Books and Keys and ~40 PC titles: single source); Guild Wars Afterlife (DLC, PC/mobile). BrokenLore: Ascend kept on 7 Jan (Gematsu, GamingBolt, Final Weapon; Review Geek's 14 Jan is wrong).
 - Checks: node --check OK; preview + live build (147 pages, sitemap 41 unchanged); Playwright file:// index, calendar, platforms/ps5: 0 page errors.
 - NEXT RUN, check first: Endurance Motorsport Series window; The 9th Dragon console dates; Calx and 13Z second source; Rugby League 27 platforms; Game Informer /2027.
+
+## 2026-12-29 13:40 PKT - ADSENSE PASS 2026-12-29 (recovery quality pass, /months/april-2027)
+- Picked /months/april-2027: every recovery-priority page had a pass in the last 7 days, so took the next month page in the week-table series (Jan/Feb/Mar done; April last reworked 26 Dec, outside the 3-day rule). One page only (SAFETY RULES: 1 page per run; today's page changes before this run: 2 of 8).
+- Added: 'Which week of April 2027 is best for new games?' week-by-week table (launches, big games, day-one cost, Game Pass, Early Access, our pick), method/who-checks box, week FAQ (FAQ JSON-LD).
+- Added: 'Should I pre-order any April 2027 game, or wait?' table for Spyro, Exodus, FF7 Revelation, Lufia I & II, Injustice 3 (editions, early access, demo/beta/Game Pass notes) with a short answer.
+- Data: Lufia I & II physical editions via Limited Run Games close 10 Jan 2027 (Origin $39.99, Origin SteelBook $59.99, Symphony of Estpolis $99.99; RPGamer + TurnBasedLovers). Melty Blood: Twi-Lumina also on Xbox One (Aniplex press release + Gematsu).
+- Thin-page check: no new candidates (indexable set unchanged at 41 sitemap URLs, all previously checked over ~400 words except required About/Privacy/Terms). Nothing PRUNED.
+- IndexNow pending https://getdayonedrop.com/months/april-2027

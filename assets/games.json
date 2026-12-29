@@ -6336,7 +6336,7 @@
    "facts": [
     "New entry in the Melty Blood 2D fighting series.",
     "Published by Aniplex.",
-    "Out on 22 April 2027 on PS5, Switch 2 and PC (also PS4 and Switch)."
+    "Out on 22 April 2027 on PS5, Switch 2 and PC (Steam), plus PS4, Xbox One and the original Switch (Aniplex press release, Gematsu). No Xbox Series X|S version is listed."
    ],
    "history": [
     {
@@ -6350,8 +6350,10 @@
    ],
    "lastgen": [
     "PS4",
+    "Xbox One",
     "Switch"
-   ]
+   ],
+   "sources": "Aniplex of America press release, Gematsu, COGconnected"
   },
   {
    "slug": "kitaria-fables-2",
@@ -6412,7 +6414,8 @@
     "Coming to PS5, Switch 2 and PC (Steam), plus the original Switch. No Xbox version has been announced.",
     "Bundles Lufia & the Fortress of Doom (1993) and Lufia II: Rise of the Sinistrals (1995).",
     "Adds options such as an adjustable encounter rate, an EXP boost, quick save and rewind.",
-    "Made by TAITO and published by Clear River Games; physical editions for PS5 and Switch go through Limited Run Games."
+    "Made by TAITO and published by Clear River Games; physical editions for PS5 and Switch go through Limited Run Games.",
+    "Physical pre-orders at Limited Run Games (PS5 and Switch) close on 10 January 2027: Origin Edition $39.99, Origin SteelBook $59.99, Symphony of Estpolis Edition $99.99 (RPGamer, TurnBasedLovers)."
    ],
    "history": [
     {
