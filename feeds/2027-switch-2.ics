@@ -197,6 +197,19 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:villion-code-switch-2@getdayonedrop.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Villion:Code launches (PS5\, PC\, Switch 2)
+DESCRIPTION:Villion:Code launches on PS5\, PC\, Switch 2. A school-set act
+ ion RPG produced by Megami Tensei co-creator Kouji 'Cozy' Okada. Students 
+ at a resilience academy fight monsters called GEMs in a city sealed under 
+ a strange bubble. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:metroid-ravenous-switch-2@getdayonedrop.com
 DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270128

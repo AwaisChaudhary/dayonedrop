@@ -267,6 +267,19 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:polyaris-pc@getdayonedrop.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Polyaris launches (PC)
+DESCRIPTION:Polyaris launches on PC. A first-person Arctic survival game: 
+ after a plane crash that follows a nuclear blast\, a polar explorer has to
+  stay warm\, fed and alive in the wild land between Norway and Russia. Lat
+ est date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:usual-june-pc@getdayonedrop.com
 DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270120
@@ -277,6 +290,20 @@ DESCRIPTION:Usual June launches on Xbox Series X|S\, PC. A supernatural th
  alk to ghosts\, fights monsters and digs into the secrets of the city of F
  en Harbor. Delayed before: dates can move. Latest date: https://getdayoned
  rop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cat-secretary-pc@getdayonedrop.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Cat Secretary launches (PC)
+DESCRIPTION:Cat Secretary launches on PC. A cosy story game where you play
+  a cat working as a secretary at a big company that is swapping its staff 
+ for AI. Do office jobs by day\, sneak around headquarters by night to stop
+  the takeover. Delayed before: dates can move. Latest date: https://getday
+ onedrop.com/calendar
 URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
@@ -473,6 +500,19 @@ SUMMARY:Bless You Again launches (PC)
 DESCRIPTION:Bless You Again launches on PC. An anime-style 3D action rogue
  lite in which a magical girl called Lily fights through a labyrinth of fiv
  e dungeons. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:villion-code-pc@getdayonedrop.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Villion:Code launches (PS5\, PC\, Switch 2)
+DESCRIPTION:Villion:Code launches on PS5\, PC\, Switch 2. A school-set act
+ ion RPG produced by Megami Tensei co-creator Kouji 'Cozy' Okada. Students 
+ at a resilience academy fight monsters called GEMs in a city sealed under 
+ a strange bubble. Latest date: https://getdayonedrop.com/calendar
 URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT

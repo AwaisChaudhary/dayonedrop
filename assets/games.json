@@ -804,6 +804,33 @@
    ]
   },
   {
+   "slug": "polyaris",
+   "title": "Polyaris",
+   "date": "2027-01-19",
+   "window": "",
+   "month": 1,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Magic Pie Team",
+   "genre": "Survival",
+   "status": "dated",
+   "page": false,
+   "about": "A first-person Arctic survival game: after a plane crash that follows a nuclear blast, a polar explorer has to stay warm, fed and alive in the wild land between Norway and Russia.",
+   "facts": [
+    "Full 1.0 release on PC (Steam) on 19 January 2027 (KeenGamer, Nov 2026; Shacknews and The Review Geek release lists).",
+    "You manage body heat, hunger and thirst while finding out what happened to the people who lived in the region.",
+    "Two modes: a Story Mode and an Endless Survival mode (KeenGamer)."
+   ],
+   "history": [
+    {
+     "when": "Nov 2026",
+     "text": "1.0 release date set for 19 January 2027."
+    }
+   ],
+   "sources": "KeenGamer (21 Nov 2026), Shacknews 2027 list, The Review Geek January 2027 list"
+  },
+  {
    "slug": "usual-june",
    "title": "Usual June",
    "platforms": [
@@ -862,6 +889,33 @@
    "status": "dated",
    "about": "A puzzle game about building stories: drag settings and characters into panels until they match the title you are given. The new edition adds about 45 levels.",
    "sources": "Gematsu (8 Dec 2026), Game Informer"
+  },
+  {
+   "slug": "cat-secretary",
+   "title": "Cat Secretary",
+   "date": "2027-01-20",
+   "window": "",
+   "month": 1,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Good Story Guild",
+   "genre": "Narrative adventure",
+   "status": "delayed",
+   "page": false,
+   "about": "A cosy story game where you play a cat working as a secretary at a big company that is swapping its staff for AI. Do office jobs by day, sneak around headquarters by night to stop the takeover.",
+   "facts": [
+    "Launches on PC (Steam) on 20 January 2027, moved from 4 November 2026 (developer press release, 15 Oct 2026).",
+    "The team used the extra time to tune the game for Steam Deck (developer press release).",
+    "About 15 to 20 hours long, with a free Steam demo whose saves carry over (developer press release, Simulation Daily)."
+   ],
+   "history": [
+    {
+     "when": "Oct 2026",
+     "text": "Delayed from 4 November 2026 to 20 January 2027."
+    }
+   ],
+   "sources": "Good Story Guild press release (Games Press, 15 Oct 2026), Simulation Daily, Shacknews 2027 list, The Review Geek"
   },
   {
    "slug": "arizona-sunshine",
@@ -1683,6 +1737,37 @@
     }
    ],
    "sources": "Gematsu (16 Dec 2026), Noisy Pixel, Automaton"
+  },
+  {
+   "slug": "villion-code",
+   "title": "Villion:Code",
+   "date": "2027-01-26",
+   "window": "",
+   "month": 1,
+   "platforms": [
+    "PS5",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Compile Heart (Idea Factory International, publisher)",
+   "genre": "Action RPG",
+   "status": "dated",
+   "page": false,
+   "about": "A school-set action RPG produced by Megami Tensei co-creator Kouji 'Cozy' Okada. Students at a resilience academy fight monsters called GEMs in a city sealed under a strange bubble.",
+   "facts": [
+    "Launches in the West on 26 January 2027 on PS5, Switch 2, PC (Steam), plus PS4 and the original Switch (Gematsu, RPG Site, Siliconera, Oct 2026).",
+    "Already out in Japan since 25 June 2026 (Gematsu, RPG Site).",
+    "Boxed copies for PS5, PS4 and Switch in North America and PS5 in Europe; there is no boxed Switch 2 version (Gematsu, Siliconera).",
+    "A Digital Deluxe Edition adds a digital art book and a 27-track soundtrack (RPG Site, Siliconera).",
+    "Art by Ilya Kuvshinov, story by Tadashi Satomi, music by Tsukasa Masuko (Gematsu, RPG Site)."
+   ],
+   "history": [
+    {
+     "when": "Oct 2026",
+     "text": "Western release date set for 26 January 2027."
+    }
+   ],
+   "sources": "Gematsu (20 Oct 2026), RPG Site (21 Oct 2026), Siliconera"
   },
   {
    "slug": "caladrius-2-dark-element",
@@ -4062,6 +4147,35 @@
     }
    ],
    "sources": "Gematsu (Dec 2026), RPGamer, Insider Gaming, Critical Hits"
+  },
+  {
+   "slug": "ys-viii-lacrimosa-of-dana-switch-2",
+   "title": "Ys VIII: Lacrimosa of Dana (Switch 2)",
+   "date": "2027-02-25",
+   "window": "",
+   "month": 2,
+   "platforms": [
+    "Switch 2"
+   ],
+   "dev": "Nihon Falcom (NIS America, publisher)",
+   "genre": "Action RPG",
+   "status": "dated",
+   "page": false,
+   "about": "A Switch 2 version of Falcom's 2016 island-survival action RPG, already out on PS4, PS5, PC and the original Switch. NIS America brings it to Switch 2 on 25 February 2027 with up to 120 fps and GameShare co-op.",
+   "facts": [
+    "Switch 2 version launches 25 February 2027; announced by NIS America on 20 October 2026 (Gematsu, RPG Site).",
+    "Runs at up to 120 frames per second and supports GameShare, so a friend can join in co-op (Gematsu, RPG Site).",
+    "Adds Spanish-language support for the first time (Gematsu, RPG Site).",
+    "The boxed special edition is a Game-Key Card at $49.99 on NIS America's store (RPG Site, citing the store listing).",
+    "The original game is already out: PS Vita 2016, PS4 2017, PC 2018, Switch 2018, PS5 2022 (Gematsu)."
+   ],
+   "history": [
+    {
+     "when": "Oct 2026",
+     "text": "Switch 2 version announced for 25 February 2027."
+    }
+   ],
+   "sources": "Gematsu, RPG Site (20 Oct 2026); Siliconera"
   },
   {
    "slug": "calame",
@@ -10198,35 +10312,6 @@
     }
    ],
    "sources": "Gematsu (23 Dec 2026), atelier mimina Steam post, Niche Gamer, DualShockers"
-  },
-  {
-   "slug": "ys-viii-lacrimosa-of-dana-switch-2",
-   "title": "Ys VIII: Lacrimosa of Dana (Switch 2)",
-   "date": "2027-02-25",
-   "window": "",
-   "month": 2,
-   "platforms": [
-    "Switch 2"
-   ],
-   "dev": "Nihon Falcom (NIS America, publisher)",
-   "genre": "Action RPG",
-   "status": "dated",
-   "page": false,
-   "about": "A Switch 2 version of Falcom's 2016 island-survival action RPG, already out on PS4, PS5, PC and the original Switch. NIS America brings it to Switch 2 on 25 February 2027 with up to 120 fps and GameShare co-op.",
-   "facts": [
-    "Switch 2 version launches 25 February 2027; announced by NIS America on 20 October 2026 (Gematsu, RPG Site).",
-    "Runs at up to 120 frames per second and supports GameShare, so a friend can join in co-op (Gematsu, RPG Site).",
-    "Adds Spanish-language support for the first time (Gematsu, RPG Site).",
-    "The boxed special edition is a Game-Key Card at $49.99 on NIS America's store (RPG Site, citing the store listing).",
-    "The original game is already out: PS Vita 2016, PS4 2017, PC 2018, Switch 2018, PS5 2022 (Gematsu)."
-   ],
-   "history": [
-    {
-     "when": "Oct 2026",
-     "text": "Switch 2 version announced for 25 February 2027."
-    }
-   ],
-   "sources": "Gematsu, RPG Site (20 Oct 2026); Siliconera"
   }
  ]
 }
