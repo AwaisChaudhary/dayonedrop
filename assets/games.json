@@ -475,6 +475,34 @@
    "sources": "Half Games press release (Games Press), Automaton (15 Dec 2026)"
   },
   {
+   "slug": "13z-the-zodiac-trials",
+   "title": "13Z: The Zodiac Trials",
+   "date": "2027-01-14",
+   "window": "",
+   "month": 1,
+   "platforms": [
+    "PS5",
+    "Switch 2"
+   ],
+   "dev": "Mixed Realms (Clouded Leopard Entertainment, console publisher)",
+   "genre": "Roguelike action",
+   "status": "dated",
+   "page": false,
+   "about": "A fast 3D action roguelike built around the Chinese zodiac. You play alone or with friends, taking on trials themed on the twelve animal signs.",
+   "facts": [
+    "Launches worldwide on 14 January 2027 on PS5 and Switch 2 (Gematsu, Inven Global, Aug 2026; RPGamer release trailer, 23 Dec 2026).",
+    "Solo play or co-op for two to four players online; two-player split-screen too (Gematsu, Inven Global).",
+    "A PC version on Steam, self-published by Mixed Realms, is announced for Q1 2027; whether it lands on the same day is not confirmed (Gematsu)."
+   ],
+   "history": [
+    {
+     "when": "Aug 2026",
+     "text": "Release date set for 14 January 2027 on PS5 and Switch 2."
+    }
+   ],
+   "sources": "Gematsu (27 Aug 2026), Inven Global (27 Aug 2026), RPGamer (23 Dec 2026)"
+  },
+  {
    "slug": "ananta",
    "title": "Ananta",
    "platforms": [

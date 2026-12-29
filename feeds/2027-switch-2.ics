@@ -62,6 +62,19 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:13z-the-zodiac-trials-switch-2@getdayonedrop.com
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:13Z: The Zodiac Trials launches (PS5\, Switch 2)
+DESCRIPTION:13Z: The Zodiac Trials launches on PS5\, Switch 2. A fast 3D a
+ ction roguelike built around the Chinese zodiac. You play alone or with fr
+ iends\, taking on trials themed on the twelve animal signs. Latest date: h
+ ttps://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:curse-of-the-crimson-stag-switch-2@getdayonedrop.com
 DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270118
