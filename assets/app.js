@@ -233,7 +233,7 @@
     var BK = "dod-bl", saved = store.get(BK, {});
     if (saved.week) bweek.value = saved.week;
     bopts.forEach(function (o) { var cb = $("input[type=checkbox]", o), h = $(".bl-h", o); if (saved.h && saved.h[cb.value]) h.value = saved.h[cb.value]; });
-    var save = function () { var h = {}; bopts.forEach(function (o) { var cb = $("input[type=checkbox]", o), hi = $(".bl-h", o); if (+hi.value && +hi.value !== 30) h[cb.value] = +hi.value; }); store.set(BK, { week: +bweek.value || 10, h: h }); };
+    var save = function () { var h = {}; bopts.forEach(function (o) { var cb = $("input[type=checkbox]", o), hi = $(".bl-h", o); if (+hi.value && +hi.value !== (+hi.defaultValue || 30)) h[cb.value] = +hi.value; }); store.set(BK, { week: +bweek.value || 10, h: h }); };
     var drawBl = function () {
       var per = Math.max(1, Math.min(100, +bweek.value || 10)), day = 864e5;
       var pick = bopts.map(function (o) { var cb = $("input[type=checkbox]", o); return cb.checked ? { g: bBy[cb.value], h: Math.max(1, Math.min(500, +$(".bl-h", o).value || 30)) } : null; })

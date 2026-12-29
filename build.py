@@ -4314,9 +4314,20 @@ _gap_rows = "".join(
     f'<div class="row"><span>{_gname(a)} <span class="muted mono">{e(short_date(a))}</span> → {_gname(b)} <span class="muted mono">{e(short_date(b))}</span>'
     f'<br><span class="muted">At 5 h/week: {_hrs(dd, 5)} h · 10 h/week: {_hrs(dd, 10)} h · 20 h/week: {_hrs(dd, 20)} h</span></span><b>{dd} day{"s" if dd != 1 else ""}</b></div>'
     for a, b, dd in _gaps)
+# 29 Dec 2026 recovery pass: lengths the studio or publisher has stated, checked against 2+ outlets where possible.
+# slug: (hours the planner starts at, stated length, who said it, sources)
+BL_HOURS = {
+    "fable": (20, "15 to 20 hours of main quests, plus about 15 to 20 hours of side and open-world content", "Will Kennedy, associate game director, Playground Games (Gamescom, Aug 2026)", "VGC, PC Gamer"),
+    "007-first-light": (20, "About 20 hours on a first playthrough (the 18 March date is the Switch 2 release)", "Andreas Krogh, gameplay director, IO Interactive (May 2026)", "Push Square, Wccftech"),
+    "tomb-raider-legacy-of-atlantis": (16, "14 to 16 hours, depending on play style", "Jeff Adams, experience director, Crystal Dynamics (Oct 2026)", "Push Square, GamingBolt"),
+    "cat-secretary": (20, "15 to 20 hours", "Developer press release", "Simulation Daily"),
+    "oh-apollo": (9, "7 to 9 hours for the full story", "The studio", ""),
+    "the-9th-dragon": (10, "About 10 hours, eight bosses", "The developer", ""),
+    "starfinder-afterlight": (10, "About 10 hours or more for Act 1 in Early Access; Acts 2 and 3 come later", "The developer", ""),
+}
 _bl_pick = "".join(
     f'<label class="clash-opt"{" data-big" if g["page"] else ""} data-bl-p="{e("|".join(g["platforms"]))}" data-bl-t="{e(g["title"].lower())}"><input type="checkbox" value="{e(g["slug"])}"> <span>{e(g["title"])}</span> <span class="muted mono">{e(short_date(g))}</span>'
-    f'<input class="bl-h" type="number" min="1" max="500" step="1" value="30" inputmode="numeric" aria-label="Hours you expect to spend on {e(g["title"])}" style="width:72px !important;padding:6px 8px"></label>'
+    f'<input class="bl-h" type="number" min="1" max="500" step="1" value="{BL_HOURS.get(g["slug"], (30,))[0]}"{" data-stated" if g["slug"] in BL_HOURS else ""} inputmode="numeric" aria-label="Hours you expect to spend on {e(g["title"])}" style="width:72px !important;padding:6px 8px"></label>'
     for g in sorted([g for g in GAMES if g["date"]], key=lambda x: x["date"]))
 # Refresh 25 Nov 2026: time before the first big launch, big games per month, undated guides, presets.
 _bl_today = datetime.date.fromisoformat(UPDATED)
@@ -4345,7 +4356,7 @@ bl_tool = f'''<div class="tool" id="bl-tool"><h2 style="font-size:1.5rem;margin-
 <div class="chips" role="group" aria-label="Show games on">{"".join(f'<button class="chip" type="button" data-blp="{e(p)}" aria-pressed="{"true" if not p else "false"}">{e(p or "All consoles")}</button>' for p in [""] + list(PLATS))}</div>
 <p class="muted" id="bl-shown" aria-live="polite" style="font-size:.85rem;margin:6px 0 0"></p></div>
 <div class="clash-list" role="group" aria-label="Pick games and hours">{_bl_pick}</div>
-<p class="muted" style="font-size:.85rem;margin:8px 0 0">Hours start at 30 as a placeholder. Change them to your own guess; we do not publish playtimes.</p>
+<p class="muted" style="font-size:.85rem;margin:8px 0 0">Hours start at 30 as a placeholder, except for the {len(BL_HOURS)} games whose makers have said how long they are (see the table below), which start at the top of that stated range. Change any of them to your own guess.</p>
 <div class="btns" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" type="button" id="bl-star">Use my ★ list</button><button class="btn line sm" type="button" id="bl-big">Tick the {len(_big)} big games</button><button class="btn line sm" type="button" id="bl-clear">Clear</button></div>
 <div class="out" id="bl-out" aria-live="polite"></div></div>'''
 if _bl_first_up and _bl_quick:
@@ -4357,6 +4368,32 @@ def _bl_pn(g):
     v = _cre.search(r"This is the (?:delayed )?(\S+(?: \d)?) version", PORTS.get(g["slug"], ""))
     return _gname(g) + (f' <span class="muted">({e(v.group(1))} version)</span>' if v else "")
 _bl_short = sum(1 for x in _gaps if x[2] <= 7)
+_bl_by = {g["slug"]: g for g in GAMES}
+_bl_len = []
+for _s, (_h, _txt, _who, _src) in BL_HOURS.items():
+    _g = _bl_by.get(_s)
+    if not _g or not _g["date"]:
+        continue
+    _nx = next((b for b in _big if b["date"] > _g["date"] and b["slug"] != _s), None)
+    _days = (datetime.date.fromisoformat(_nx["date"]) - datetime.date.fromisoformat(_g["date"])).days if _nx else None
+    _wk = -(-_h // 10)  # weeks at 10 h/week, rounded up
+    _bl_len.append((_g, _h, _txt, _who, _src, _nx, _days, _wk))
+_bl_len.sort(key=lambda x: x[0]["date"])
+def _bl_fit(x):
+    g, h, _t, _w, _s, nx, days, wk = x
+    if not nx:
+        return "No big launch after it yet"
+    if days >= wk * 7:
+        return f"Yes: {wk} week{'s' if wk != 1 else ''} needed, {days} day{'s' if days != 1 else ''} until {e(nx['title'])}"
+    return f"No: {wk} week{'s' if wk != 1 else ''} needed, only {days} day{'s' if days != 1 else ''} until {e(nx['title'])}"
+_td = 'style="padding:6px;border-top:1px solid var(--rule);vertical-align:top"'
+_bl_len_html = ('<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+    '<th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">Out</th><th style="text-align:left;padding:6px">Stated length</th>'
+    '<th style="text-align:left;padding:6px">Who said it</th><th style="text-align:left;padding:6px">Finished before the next big game at 10 h/week?</th></tr></thead><tbody>'
+    + "".join(f'<tr><td {_td}>{_gname(x[0])}</td><td {_td} class="mono">{e(short_date(x[0]))}</td><td {_td}>{e(x[2])}</td>'
+              f'<td {_td}>{e(x[3])}{f'<br><span class="muted">Reported by {e(x[4])}</span>' if x[4] else ''}</td><td {_td}>{_bl_fit(x)}</td></tr>' for x in _bl_len)
+    + '</tbody></table></div>')
+_bl_fits = sum(1 for x in _bl_len if x[6] is not None and x[6] >= x[7] * 7)
 if _bl_busy and _bl_quick:
     _bl_quick += f" {MONTHS[_bl_busy[0] - 1]} is the busiest month, with {len(_bl_busy[1])} big games."
 bl_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Backlog planner</span>'
@@ -4374,6 +4411,13 @@ bl_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Backlog
               f'<div class="cdw"><span class="lbl">Countdown to launch</span><div class="cd" data-countdown="{_bl_first_up["date"]}">'
               '<div class="cd-unit"><span class="flaps" data-u="0"></span><span>Days</span></div><div class="cd-unit"><span class="flaps" data-u="1"></span><span>Hrs</span></div>'
               '<div class="cd-unit"><span class="flaps" data-u="2"></span><span>Min</span></div><div class="cd-unit"><span class="flaps" data-u="3"></span><span>Sec</span></div></div></div></div>' if _bl_first_up else '')
+           + (f'<div class="sec-head"><h2>How long are the 2027 games? Lengths the makers have stated</h2><span class="muted">{len(_bl_len)} games</span></div>'
+              f'<p class="muted">Only lengths the studio or publisher has said out loud, with who said it. The planner starts these games at the top of the stated range. '
+              f'The last column is our own check: the weeks a 10-hour-a-week player needs, against the days until the next big dated launch. {_bl_fits} of {len(_bl_len)} fit.</p>'
+              + _bl_len_html +
+              f'<p class="muted" style="margin-bottom:28px">Not in the table yet: Metro 2039, Final Fantasy VII Revelation and most other big 2027 games have no hour figure from their makers. '
+              f'They stay at the 30-hour placeholder, so set your own number (long RPGs usually need far more). '
+              f'We add a game when its studio or publisher gives a figure; for big games we also want two outlets reporting it. Fan averages such as HowLongToBeat are left out because nobody has played these games yet.</p>' if _bl_len else '')
            + (f'<div class="sec-head"><h2>When are the best weeks in 2027 to catch up on my backlog?</h2><span class="muted">{len(_bl_win)} windows</span></div>'
               f'<p class="muted">The longest stretches between one big dated launch and the next. {_bl_short} of the {len(_gaps)} gaps between big games are a week or less, so these are the windows to finish a long game. Dates are the main launch day; late console versions are marked.</p>'
               '<div class="out" style="margin-bottom:28px">' + "".join(
@@ -4403,13 +4447,16 @@ if _bl_busy:
     bl_faq.append(("Which month of 2027 has the most big game releases?", f"{MONTHS[_bl_busy[0] - 1]} 2027, with {len(_bl_busy[1])}: " + ", ".join(g["title"] for g in _bl_busy[1]) + "."))
 if _tight:
     bl_faq.append(("Which big 2027 games launch closest together?", f"{_tight[0]['title']} ({nice_date(_tight[0])}) and {_tight[1]['title']} ({nice_date(_tight[1])}), {_tight[2]} day{'s' if _tight[2] != 1 else ''} apart."))
+for _x in _bl_len:
+    if _x[0]["slug"] in ("fable", "tomb-raider-legacy-of-atlantis"):
+        bl_faq.append((f"How long is {_x[0]['title']}?", f"{_x[2]}, according to {_x[3]} (reported by {_x[4]}). At 10 hours a week that is about {_x[7]} week{'s' if _x[7] != 1 else ''} of play."))
 if _first_big:
     bl_faq.append(("What is the first big game of 2027?", f"{_first_big['title']}, on {nice_date(_first_big)}."))
 if _bl_win:
     bl_faq.append(("When is the best time in 2027 to catch up on my backlog?", f"The longest quiet stretch between big launches is {_bl_win[0][2]} days, from {_bl_win[0][0]['title']} ({nice_date(_bl_win[0][0])}) to {_bl_win[0][1]['title']} ({nice_date(_bl_win[0][1])}). That is about {_hrs(_bl_win[0][2], 10)} hours of play at 10 hours a week. Most other gaps between big games are a week or less."))
 bl_faq += [
     ("How does the backlog planner work?", "It puts your games in launch order and assumes you play one at a time. Each game starts when it launches or when you finish the one before, whichever is later. Your weekly hours decide how long each takes. It runs in your browser and saves your hours on this device only."),
-    ("Where do the hours per game come from?", "From you. Every game starts at 30 hours as a placeholder. We only list release dates we can confirm, so we do not publish playtime estimates."),
+    ("Where do the hours per game come from?", "From you, unless the game's makers have stated a length. Those games (" + ", ".join(x[0]["title"] for x in _bl_len) + ") start at the top of the stated range; every other game starts at 30 hours as a placeholder. We do not guess playtimes for games nobody has played yet."),
     ("How many hours a week does the average gamer play?", "It varies a lot, so the planner lets you set your own. Try 10 hours a week as a starting point and adjust."),
 ]
 page("backlog-planner-2027.html", "2027 Backlog Planner: Finish Before the Next Big Game?",
