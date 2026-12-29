@@ -1791,3 +1791,10 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41, unchanged; no new candidates).
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright file:// 1280/390 on tools, index, calendar: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/tools
+
+## 2026-12-30 04:20 PKT (scheduled SEO run, RECOVERY MODE + SAFETY RULES; 1 page per run, no new pages, no new sitemap URLs) - ADSENSE PASS 2026-12-30
+- Daily count: 2nd page changed on 30 Dec PKT (cap 8). Every other priority page had an own pass in the last 3-6 days; picked /months/june-2027 (indexed, last own pass 23 Dec). Considered /gta-6-pc-release-date: news since 20 Dec is only unofficial-port and mod items, mostly from one outlet (VGTimes), so nothing added.
+- QUALITY https://getdayonedrop.com/months/june-2027 : new H2 'Which other games could still come out in June 2027?' (#could-be-june, "our window check"), computed from games.json: the 19 undated spring (14) and summer (5) 2027 games, when June fits each window (spring to 20 June, summer from 21 June) and the newest logged news per game. New H2 'Why do some release calendars show games on 30 June 2027?' (#june-30): one calendar checked 29 Dec (outof.games) puts Kirby (4 Mar), Spyro (2 Apr), FF VII Revelation (8 Apr) and the spring-window Turok Origins, Alien Deathstorm, The Expanse: Osiris Reborn on 30 June; only Rustown and Squadron 42 really are 30 June (Dexerto 2027 calendar, upd. 24 Dec, agrees). New June method box. Quick answer +1 sentence; +2 FAQs (FAQ JSON-LD). Title/meta unchanged.
+- THIN PAGES: none pruned (sitemap 41, unchanged; no new candidates).
+- Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright file:// 1280/390 on months/june-2027, may-2027, index, calendar: 0 page errors, 0 overflow.
+- IndexNow pending https://getdayonedrop.com/months/june-2027

@@ -2670,6 +2670,41 @@ for m in month_pages_list():
     _mspring_html = ((f'<div class="sec-head" id="spring"><h2>Which other games could still land in {mname} 2027?</h2><span class="muted">{len(_mspring)}</span></div>'
         f'<p>These {len(_mspring)} games are promised for spring 2027 with no day yet. {mname} is one of the months that fits, but no publisher has said so; they could also come in March, April or early June.</p>'
         f'<div class="out" style="margin-bottom:28px">' + "".join(f'<div class="row"><span><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(g["genre"])} · {e(", ".join(g["platforms"]))}</span></span><b>{e(g["window"])}</b></div>' for g in _mspring) + '</div>') if _mspring else "")
+    # 30 Dec 2026 quality pass (June 2027): June is the only month inside both the spring and the summer window, so list every
+    # undated spring/summer 2027 game with its last logged news (games.json history), explain the 30 June placeholder dates some
+    # calendars show (one calendar checked 29 Dec 2026 put March/April games and spring-window games on 30 June), add a method box.
+    _mjun_faq = []
+    if m == 6:
+        _jcand = sorted([g for g in GAMES if not g["date"] and g["window"] in ("Spring 2027", "Summer 2027")], key=lambda g: (g["window"] != "Summer 2027", not g["page"], g["title"]))
+        _jsp = [g for g in _jcand if g["window"] == "Spring 2027"]; _jsu = [g for g in _jcand if g["window"] == "Summer 2027"]
+        _jfits = {"Spring 2027": "1-20 June only (end of spring)", "Summer 2027": "From 21 June (start of summer)"}
+        def _jlast(g):
+            hs = g.get("history") or []
+            return (hs[-1].get("when", ""), hs[-1].get("text", "")) if hs else ("", "")
+        _jgby = {g["slug"]: g for g in GAMES}
+        _jph_dated = [_jgby[s_] for s_ in ("kirby-and-the-world-beyond", "spyro-a-realm-beyond", "final-fantasy-vii-revelation") if s_ in _jgby and _jgby[s_]["date"]]
+        _jph_win = [_jgby[s_] for s_ in ("turok-origins", "alien-deathstorm", "the-expanse-osiris-reborn") if s_ in _jgby and not _jgby[s_]["date"]]
+        _jreal = [g for g in games if g["date"] == "2027-06-30"]
+        _jshort2 = (f"{len(_jcand)} more games could still land in June 2027: {len(_jsp)} promised for spring 2027 and {len(_jsu)} for summer 2027, none with a day yet. "
+                    "June is the only month that sits inside both windows (spring runs to 20 June, summer starts on 21 June), but no publisher has named June for any of them.")
+        _mspring_html += (f'<div class="sec-head" id="could-be-june"><h2>Which other games could still come out in June 2027?</h2><span class="muted">our window check</span></div>'
+            f'<p><strong>Short answer:</strong> {e(_jshort2)} A spring game can only use June up to the 20th; a summer game could just as easily pick July or August. We move a game into the June list above the day its maker gives a June date.</p>'
+            f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Game</th><th {_TH}>Promised</th><th {_TH}>When June would fit</th><th {_TH}>Latest news we logged</th></tr></thead><tbody>'
+            + "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(", ".join(g["platforms"]))}</span></td><td {_TD}>{e(g["window"])}</td><td {_TD}>{e(_jfits[g["window"]])}</td>'
+                      f'<td {_TD}>{(f"<span class=\"mono\">{e(_jlast(g)[0])}</span><br><span class=\"muted\">{e(_jlast(g)[1])}</span>") if _jlast(g)[1] else "None yet"}</td></tr>' for g in _jcand)
+            + f'</tbody></table></div><p class="muted" style="margin-bottom:28px">"Latest news" is the newest entry in our change log for each game. Games promised for the second quarter, the first half of 2027 or early summer are already counted in the June list above, because June is the last month they can keep that promise. More undated games: <a href="{href("later-2027.html", 1)}">later in 2027</a> and <a href="{href("games-without-release-date-2027.html", 1)}">2027 games with no date</a>.</p>')
+        _mspring_html += (f'<div class="sec-head" id="june-30"><h2>Why do some release calendars show games on 30 June 2027?</h2></div>'
+            f'<p><strong>Short answer:</strong> because they turn a window into a date. Some database-driven calendars store "spring 2027" or "Q2 2027" as the last day of that period, so the game shows up on 30 June even though its maker never said June. '
+            + (f'Here only {_mand([g["title"] for g in _jreal])} {"has" if len(_jreal) == 1 else "have"} 30 June set by {"its maker" if len(_jreal) == 1 else "their makers"}.' if _jreal else '')
+            + '</p><div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {0}>Shown on 30 June by one calendar we checked</th><th {0}>What the maker has actually said</th></tr></thead><tbody>'.format(_TH)
+            + "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong></td><td {_TD}>Exact day: {e(nice_date(g))}</td></tr>' for g in _jph_dated)
+            + "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong></td><td {_TD}>{e(g["window"])}, no day yet</td></tr>' for g in _jph_win)
+            + f'</tbody></table></div><p class="muted" style="margin-bottom:28px">Checked on 29 December 2026 against the makers\' own announcements as logged on each game\'s page. A date on DayOneDrop always means the publisher or two trusted outlets gave that exact day; a window stays a window.</p>'
+            f'<div class="out" id="method" style="margin:0 0 28px"><div class="row"><span><strong>Who checks this page, and how?</strong> DayOneDrop is edited by Awais Chaudhary and the ZAWN Technologies team. A June date goes on this page only when the publisher or platform holder announces it, or two trusted outlets report it; leaks, retailer listings and placeholder dates never count. '
+            f'The window check, delay read and counts are our own, computed from those checked dates. Last checked {e(UPDATED)}. Full <a href="{href("about.html", 1)}#editorial">editorial policy</a>; spotted a mistake? <a href="{href("contact.html", 1)}">Tell us</a>.</span></div></div>')
+        _mq += f" Another {len(_jcand)} spring or summer 2027 games have no day yet and could still land in June (see our window check)."
+        _mjun_faq = [("Which other games could come out in June 2027?", _jshort2 + " The spring games include " + ", ".join(g["title"] for g in _jsp[:4]) + "; the summer games include " + ", ".join(g["title"] for g in _jsu[:4]) + "."),
+                     ("Why do some lists put Spyro, Kirby or Final Fantasy VII Revelation on 30 June 2027?", "That is a placeholder, not a real date. " + "; ".join(f"{g['title']} is set for {nice_date(g)}" for g in _jph_dated) + ". Some calendars turn a vague window into the last day of the quarter, so games end up on 30 June 2027 by mistake.")]
     _mgow = next((g for g in games if g["slug"] == "god-of-war-laufey"), None) if m == 5 else None
     _mgow_html = ((f'<div class="sec-head" id="god-of-war-laufey"><h2>What do we know about God of War: Laufey, and what is still unconfirmed?</h2><span class="muted">checked {e(GOW_TRACK_CHECKED)}</span></div>'
         f'<p><strong>Short answer:</strong> God of War: Laufey is confirmed for {e(nice_date(_mgow))} on PS5 only, at $69.99, with no early access. '
@@ -2708,6 +2743,7 @@ for m in month_pages_list():
     # and a confirmed-vs-expected table of January shows that can change the list. Built from games.json / PRICES / GP_DAY_ONE / EA_LAUNCH / PORTS;
     # show facts checked 28 Dec 2026 (sources named in JAN_SHOWS).
     _mjan_faq = []
+    if m == 6: _mjan_faq += _mjun_faq
     # 29 Dec 2026 quality pass (February 2027): the same week-by-week table and method box now also run for February.
     # 29 Dec 2026 quality pass #2 (March 2027): and for March, with the March DLC row (DLC_X, Gematsu + Siliconera 10 Dec 2026).
     # 29 Dec 2026 quality pass #3 (April 2027): week table, method box and week FAQ now also run for April.
