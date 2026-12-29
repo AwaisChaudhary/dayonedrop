@@ -6063,7 +6063,10 @@ _bg_quick = ((f"{len(_bg)} big games are confirmed for 2027. The first is {_bg_n
 _BG_EVENTS = [
     ("2026-12-10", None, f'<a href="{href("game-awards-2026.html", 0)}">The Game Awards 2026</a>: Fable, Final Fantasy VII Revelation, God of War Laufey and Resident Evil Veronica are up for Most Anticipated Game. Big shows like this are where new dates usually appear.'),
     ("2026-12-11", "until-dawn-2", "Until Dawn 2 75-minute gameplay showcase, 7pm PT, streamed on YouTube from the Alamo Drafthouse in Los Angeles, seven weeks before the 28 January launch."),
+    ("2027-01-07", "metroid-ravenous", "Metroid Ravenous Direct, about 15 minutes at 6am PT / 9am ET / 2pm GMT, three weeks before the 28 January launch (Nintendo Wire, Shacknews)."),
     ("2027-01-20", "marvels-iron-man", "Marvel's Iron Man Direct on YouTube and Disney+, the first deep look after the 3 December trailer."),
+    ("2027-01-21", "forza-horizon-6", "PS5 Premium Edition early access starts, five days before the 26 January launch."),
+    ("2027-02-18", "fable", "Premium Edition early access starts on Xbox, PS5 and PC, five days before the 23 February launch."),
 ]
 _bg_ev = [(datetime.date.fromisoformat(d), sl, t) for d, sl, t in _BG_EVENTS if datetime.date.fromisoformat(d) >= _bg_today
           and not (sl == "lords-of-the-fallen-ii" and _gbs[sl]["date"])]
@@ -6072,6 +6075,38 @@ _bg_ev_html = ((f'<div class="sec-head"><h2>What is coming up next for the bigge
     + "".join(f'<div class="row"><span>{(("<strong>" + _gname(_gbs[sl]) + "</strong><br>") if sl else "")}<span class="muted">{t}</span></span>'
               f'<b class="mono" style="white-space:nowrap">{"By 31 Dec" if sl == "lords-of-the-fallen-ii" else f"{d.day} {MONTHS[d.month - 1][:3]}"}</b></div>' for d, sl, t in _bg_ev)
     + f'</div><p class="muted" style="margin-bottom:28px">We update dates on this page the day they are confirmed. Add the dated ones to your calendar from the <a href="{href("calendar.html", 0)}">2027 release calendar</a>.</p>') if _bg_ev else "")
+# 30 Dec 2026 recovery/AdSense pass: "Which of the biggest 2027 games are already finished?" computed from gone-gold history
+# in games.json (_risk_gold; each gold entry is from the publisher or 2+ outlets) for picks out in the next 100 days.
+_bg_gwin = [g for g in _bg_up if _bg_days(g) <= 100]
+def _bg_gold_day(g):
+    h = _risk_gold(g)
+    d = _h_hd(h[-1].get("when", "")) if h else None
+    return d
+_bg_gold = [g for g in _bg_gwin if _bg_gold_day(g)]
+_bg_lead = sorted(((datetime.date.fromisoformat(g["date"]) - _bg_gold_day(g)).days for g in _bg_gold))
+def _bg_gread(g):
+    gd = _bg_gold_day(g); left = _bg_days(g)
+    if gd:
+        return ("Finished", f"Went gold on {gd.day} {MONTHS[gd.month - 1][:3]} {gd.year}, {(datetime.date.fromisoformat(g['date']) - gd).days // 7} weeks before launch. A delay now would be very unusual.")
+    if g["slug"] in PORTS:
+        return ("Port", PORTS[g["slug"]] + " The game itself is finished; no separate gold news is expected.")
+    if "Nintendo" in (g.get("dev") or ""):
+        return ("No news", "Nintendo-published games almost never announce going gold, so silence means nothing here. Watch for a Direct or a delay notice instead.")
+    if left <= 35:
+        return ("Watch", f"No gold news with {left} days to go. Not a bad sign on its own, but the picks that did announce it did so {_bg_lead[0] // 7} or more weeks out." if _bg_lead else f"No gold news with {left} days to go.")
+    return ("Too early", f"{left} days away. The picks that announced gold did it {_bg_lead[0] // 7} to {_bg_lead[-1] // 7} weeks before launch, so no news yet is expected." if _bg_lead else f"{left} days away: too early for gold news.")
+_bg_gold_rows = "".join(
+    f'<tr><td {_TD}><strong>{_gname(g)}</strong></td><td {_TD} style="white-space:nowrap">{e(short_date(g))} · {_bg_days(g)} days</td>'
+    f'<td {_TD}><strong>{_bg_gread(g)[0]}</strong></td><td {_TD}>{e(_bg_gread(g)[1])}</td></tr>' for g in _bg_gwin)
+_bg_gold_q = (f"{len(_bg_gold)} of the {len(_bg_gwin)} big games due in the next 100 days have gone gold, meaning the launch version is finished and being printed: "
+              + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _bg_gold)
+              + (f". They announced it {_bg_lead[0] // 7} to {_bg_lead[-1] // 7} weeks before launch. " if _bg_lead else ". ")
+              + "No gold news is normal for the rest, and Nintendo rarely announces it at all.") if _bg_gwin else ""
+_bg_gold_html = (f'<div class="sec-head" id="gone-gold"><h2>Which of the biggest 2027 games are already finished?</h2><span class="muted">our date check · {len(_bg_gold)} gone gold</span></div>'
+    f'<p><strong>Short answer:</strong> {e(_bg_gold_q)}</p>'
+    f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Game</th><th {_TH}>Out</th><th {_TH}>Finished?</th><th {_TH}>Our read</th></tr></thead><tbody>{_bg_gold_rows}</tbody></table></div>'
+    f'<p class="muted" style="margin-bottom:28px">How we check: "gone gold" is counted only when the developer or publisher says it, or two trusted outlets report it, and the date goes into the game\'s history on our board. '
+    f'Checked {e(nice_date({"date": UPDATED}))}. For every 2027 game, not just these picks, see <a href="{href("delayed-games-2027.html", 0)}">which 2027 games have been delayed</a> and the <a href="{href("calendar.html", 0)}">2027 release calendar</a>.</p>') if _bg_gwin else ""
 _bg_chg = []
 for _g in _bg:
     for _h in _g.get("history") or []:
@@ -6196,8 +6231,8 @@ bg_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Biggest
            f'<h1>The biggest games of 2027:<br><span class="amber">{len(_bg)} launches to plan for.</span></h1>'
            f'<p class="lead">The 2027 games from the biggest series and studios, in release order, with the date, the consoles and one line on why each one matters. Filter by your console, see what is coming up next, then make your own top list and share it.</p>'
            f'<p class="muted" style="margin:0">Last checked {e(UPDATED)} · dates confirmed by publishers or two trusted outlets · our picks, not a sales forecast</p></div></header>'
-           f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_bg_quick)}</span></div></div>'
-           f'<div class="sec-head"><h2>When do the biggest games of 2027 come out?</h2><span class="muted">{len(_bg_dated)} dated · {len(_bg_open)} season or year only</span></div>{_bg_chips}<div id="bg-list">{_bg_secs}</div>{_bg_ev_html}{_bg_tga_html if _bg_tga_live else _bg_tga_post}{_bg_price_html}{_bg_early_html}{_bg_po_html}{_bg_chg_html}{_bg_plan}</div></section>'
+           f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_bg_quick)}{e((" Already finished (gone gold): " + ", ".join(g["title"] for g in _bg_gold) + ".") if _bg_gold else "")}</span></div></div>'
+           f'<div class="sec-head"><h2>When do the biggest games of 2027 come out?</h2><span class="muted">{len(_bg_dated)} dated · {len(_bg_open)} season or year only</span></div>{_bg_chips}<div id="bg-list">{_bg_secs}</div>{_bg_ev_html}{_bg_gold_html}{_bg_tga_html if _bg_tga_live else _bg_tga_post}{_bg_price_html}{_bg_early_html}{_bg_po_html}{_bg_chg_html}{_bg_plan}</div></section>'
            + AD.format("big-mid") +
            f'<section><div class="wrap">{_bg_tool}</div></section>'
            f'<section><div class="wrap">'
@@ -6226,6 +6261,7 @@ bg_faq = [
     ("When does Persona 4 Revival come out on Switch 2?", "On 20 May 2027. PS5, Xbox Series X|S and PC get it first, on 18 February 2027."),
     ("When does Pokémon Winds and Waves come out?", "Sometime in 2027 on Switch 2. No month or exact date has been announced yet."),
     ("Which 2027 games are nominated for Most Anticipated Game at The Game Awards 2026?", "Fable, Final Fantasy VII Revelation, God of War Laufey and Resident Evil Veronica. The fifth nominee, The Witcher 4, is targeting 2028. The winner " + ("is named on 10 December 2026." if _bg_tga_live else "was The Witcher 4, so none of the 2027 nominees won.")),
+    ("Have any of the biggest 2027 games gone gold?", _bg_gold_q or "None of the next big games has announced it yet."),
     ("Can I play the biggest 2027 games early?", "Yes, with the right edition: " + "; ".join(f"{g['title']} ({x})" for g, x in _bg_early) + (". Free demo out now: " + ", ".join(f"{g['title']} ({x})" for g, x in _bg_demo) if _bg_demo else "") + "."),
     ("Should I pre-order the biggest 2027 games?", _bg_po_q[0].upper() + _bg_po_q[1:] + " Early access: " + (", ".join(g["title"] for g in _bg_po_cnt.get("Only for early access", [])) or "none") + ". Limited boxed editions: " + (", ".join(g["title"] for g in _bg_po_cnt.get("Only the boxed special edition", [])) or "none") + "."),
     ("Which big 2027 games are not worth pre-ordering yet?", "The ones with no exact day: " + ", ".join(f"{g['title']} ({g['window']})" for g in _bg_po_cnt.get("Nothing to lock in yet", [])) + ". Wishlist them instead and wait for a date and price."),

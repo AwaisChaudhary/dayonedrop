@@ -1798,3 +1798,13 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41, unchanged; no new candidates).
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright file:// 1280/390 on months/june-2027, may-2027, index, calendar: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/months/june-2027
+
+## 2026-12-30 07:20 PKT (scheduled SEO run, RECOVERY MODE + SAFETY RULES; 1 page per run, no new pages, no new sitemap URLs) - ADSENSE PASS 2026-12-30
+- Daily count: 3rd page changed on 30 Dec PKT (cap 8). Picked /biggest-games-2027 (priority page, last own pass 26 Dec, outside the 3-day rule); every other priority page had a pass 27-30 Dec.
+- QUALITY https://getdayonedrop.com/biggest-games-2027 : new H2 'Which of the biggest 2027 games are already finished?' (#gone-gold, "our date check"), computed from gone-gold history in games.json for picks due in the next 100 days (14 today): Finished / Port / No news (Nintendo-published, rarely announces gold) / Watch (under 5 weeks, no gold news) / Too early, with our read; short answer (3 of 14 gone gold, announced 5-9 weeks before launch), method box, links to /delayed-games-2027 and /calendar. Quick answer gains an 'Already finished (gone gold)' line; new FAQ 'Have any of the biggest 2027 games gone gold?'.
+- 'What is coming up next' gained 3 dated events from already-verified board data: Metroid Ravenous Direct 7 Jan (Nintendo Wire + Shacknews), Forza Horizon 6 PS5 Premium early access 21 Jan, Fable Premium early access 18 Feb.
+- DATA: Stranger Than Heaven went gold 8 Dec 2026 on PS5, Xbox Series X|S and PC (official @STH_Game post, reported by DualShockers 8 Dec and PlayStation Universe; Playfront embed of the official post). Added to facts + history (so _risk_tier now reads it as gone gold everywhere).
+- Checked, nothing found: gold news for Tomb Raider: Legacy of Atlantis, Persona 4 Revival, Fable; 2027 Xbox Developer Direct still not announced.
+- THIN PAGES: none pruned (sitemap 41, unchanged; no new candidates).
+- Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright file:// 1280/390 on biggest-games-2027, index, calendar, games/stranger-than-heaven: 0 page errors, 0 overflow.
+- IndexNow pending https://getdayonedrop.com/biggest-games-2027

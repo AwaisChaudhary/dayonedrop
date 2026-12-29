@@ -601,7 +601,8 @@
     "It is a single-player game. No Switch 2 version has been announced.",
     "US prices: $69.99 Standard, $89.99 Deluxe and $129.99 for the Collector's Edition. No edition has early access.",
     "It is listed as PS5 Pro Enhanced on the PlayStation Store, but SEGA has not given frame rates.",
-    "Official PC requirements (Steam, 16 December 2026): RTX 2060, RX 5600 XT or Arc A580 with 10 GB of RAM for 1080p Low at 40 fps with upscaling; RTX 4070, RX 6700 XT or Arc B580 with 16 GB for 1080p High at 60 fps without it. Windows 11 and 65 GB of storage."
+    "Official PC requirements (Steam, 16 December 2026): RTX 2060, RX 5600 XT or Arc A580 with 10 GB of RAM for 1080p Low at 40 fps with upscaling; RTX 4070, RX 6700 XT or Arc B580 with 16 GB for 1080p High at 60 fps without it. Windows 11 and 65 GB of storage.",
+    "It went gold on 8 December 2026: the official Stranger Than Heaven account said the launch version is finished, five weeks before release (DualShockers, PlayStation Universe)."
    ],
    "history": [
     {
@@ -615,6 +616,10 @@
     {
      "when": "5 June 2026",
      "text": "Release date of 15 January 2027 confirmed at Summer Game Fest."
+    },
+    {
+     "when": "8 Dec 2026",
+     "text": "Went gold on PS5, Xbox Series X|S and PC, five weeks before the 15 January 2027 launch."
     }
    ],
    "date": "2027-01-15",
@@ -622,7 +627,7 @@
    "month": 1,
    "status": "dated",
    "about": "A new crime drama from Ryu Ga Gotoku Studio, the Like a Dragon team. It follows one man across five cities and fifty years of 20th-century Japan.",
-   "sources": "Gematsu, RPG Site, VGChartz, Notebookcheck, Prima Games, PlayStation Store and Xbox Store (prices)",
+   "sources": "Gematsu, RPG Site, VGChartz, Notebookcheck, Prima Games, PlayStation Store and Xbox Store (prices); official @STH_Game post via DualShockers and PlayStation Universe (8 Dec 2026, gone gold)",
    "faq": [
     [
      "Is Stranger Than Heaven on Game Pass?",
