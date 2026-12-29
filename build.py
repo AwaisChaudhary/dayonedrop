@@ -2890,6 +2890,52 @@ _l_del_html = ('<div class="sec-head" id="slip-risk"><h2>Which later-2027 games 
         + '</tbody></table></div>') if _l_risk_top else "")
     + ((f'<p><strong>Watch:</strong> ' + ", ".join(f'{e(g["title"])} ({e(g["window"])})' for g in _l_risk[2][2]) + '. They have a season or month, but have moved before.</p>') if _l_risk[2][2] else "")
     + f'<p class="muted" style="margin-bottom:28px">How we judge it: DayOneDrop\'s own reading, built only from each game\'s release window and its delay history on our tracker, not from publisher statements or rumours. A game moves down a tier the day it gets a month or an exact date. Every move is logged on the <a href="{href("delayed-games-2027.html", 0)}">2027 delay tracker</a>.</p>')
+# 29 Dec 2026 recovery/AdSense pass: 'date watch' for the big undated later-2027 games: last official word (from each game's history),
+# how long the publisher has been quiet (computed), and our read of the next real chance for an exact day. Next-chance notes are our own reading.
+_L_WATCH = [
+    ("marvels-iron-man", "Scheduled: EA's Marvel's Iron Man Direct on 20 January 2027 (YouTube and Disney+). The likeliest of these to get a day soon."),
+    ("pokemon-winds-and-waves", "Pokémon Day, 27 February 2027. The games were announced at the Pokémon Presents on Pokémon Day 2026, and The Pokémon Company has held a Presents on that day for several years."),
+    ("kingdom-hearts-iv", "No event announced. With a late-2027 window and directors saying it will not leave 2027, a day could come at any Square Enix showcase or at Summer Game Fest in June."),
+    ("resident-evil-veronica", "No event announced. Capcom revealed it at Summer Game Fest and narrowed it at The Game Awards, so a Capcom Spotlight stream or June 2027 are the likely moments."),
+    ("xenoblade-genesis", "Any general Nintendo Direct. Nintendo has not dated it since the 9 June 2026 Direct; the 7 January 2027 Direct is about Metroid Ravenous."),
+    ("the-witcher-3-songs-of-the-past", "No event announced. CD Projekt Red last showed it in August 2026, next to The Witcher 3 Remastered."),
+    ("monster-hunter-wilds-ascendance", "No event announced. Capcom confirmed 2027 in an investor release; its earnings updates and Capcom Spotlight streams are where windows usually narrow."),
+    ("dragon-ball-xenoverse-3", "No event announced. Bandai Namco's European site already says late 2027; its Dragon Ball Games Battle Hour stream (where the game was revealed) is the obvious stage."),
+    ("bloodstained-the-scarlet-engagement", "No event announced. Koji Igarashi gave the last update by video in August 2026; a PlayStation State of Play, where it was first shown, is a likely venue."),
+]
+_l_bys = {g["slug"]: g for g in GAMES}
+def _l_lastoff(g):
+    best = None
+    for h in g.get("history") or []:
+        hd = _hist_date(h.get("when", ""))
+        if hd and (best is None or hd > best[0]): best = (hd, h)
+    return best
+_l_watch = []
+for _s, _nx in _L_WATCH:
+    _g = _l_bys.get(_s)
+    if not _g or _g["date"] or _g not in _late: continue   # drops out the day it gets an exact date or leaves this page
+    _lo = _l_lastoff(_g)
+    if not _lo: continue
+    (_y, _mo, _d), _h = _lo
+    _ld = datetime.date(_y, _mo, _d or 15)
+    _days = (_upd - _ld).days
+    _l_watch.append((_g, (f"{_d} " if _d else "") + f"{MONTHS[_mo - 1][:3]} {_y}", _h["text"], max(_days, 0) // 30, _nx))
+_l_watch.sort(key=lambda x: (0 if x[4].startswith("Scheduled") else 1, x[3]))
+_l_quiet = sorted([w for w in _l_watch if w[3] >= 3], key=lambda w: -w[3])
+_l_watch_html = (('<div class="sec-head" id="date-watch"><h2>When could the big late-2027 games get exact dates?</h2><span class="muted">our date watch</span></div>'
+    f'<p><strong>Short answer:</strong> ' + (f'{e(_l_watch[0][0]["title"])} has the only scheduled chance so far (see below). ' if _l_watch[0][4].startswith("Scheduled") else "")
+    + (f'{_ljoin([e(w[0]["title"]) for w in _l_quiet[:3]])} have gone longest since the last change we logged. ' if _l_quiet else "")
+    + 'None of the nine has an exact day yet. The table shows the last confirmed change on our tracker for each game, how long ago that was, and where we expect the next date to come from.</p>'
+    '<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+    '<th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">Window now</th><th style="text-align:left;padding:6px">Last change we logged</th><th style="text-align:left;padding:6px">Time since</th><th style="text-align:left;padding:6px">Next chance for a date (our read)</th></tr></thead><tbody>'
+    + "".join(f'<tr><td {_TC0}><strong>' + (f'<a href="{href("games/" + g["slug"] + ".html", 0)}">{e(g["title"])}</a>' if g["page"] else e(g["title"])) + f'</strong>' + (' <span class="muted">(delayed before)</span>' if g["status"] == "delayed" else "")
+              + f'</td><td {_TC0}>{e(g["window"])}</td><td {_TC0}><span class="mono">{e(wd)}</span><br>{e(wt)}</td><td {_TC0} class="mono">' + ("under 1 month" if mq < 1 else f"{mq} month" + ("s" if mq != 1 else "")) + f'</td><td {_TC0}>{e(nx)}</td></tr>'
+              for g, wd, wt, mq, nx in _l_watch)
+    + '</tbody></table></div>'
+    f'<p class="muted" style="margin-bottom:28px">How we build it: the window and last change come from each game\'s checked history on our tracker (publisher posts or two trusted outlets); "time since" counts months from that change to {e(UPDATED)}. Music videos and small social posts with no date, platform or content news are not logged, so a long gap means no date news, not total silence. The next-chance column is our own reading of where each publisher has shown the game before, not a leak or a promise. A game leaves this table the day it gets an exact date.</p>') if _l_watch else "")
+_l_method = (f'<div class="out" id="method" style="margin:0 0 28px"><div class="row"><span><strong>Who checks this page, and how?</strong> DayOneDrop is edited by Awais Chaudhary and the ZAWN Technologies team. '
+    'A later-2027 date or window goes on this page only when the publisher or platform holder announces it, or two trusted outlets report it; leaks, retailer placeholder dates and "insider" posts never count. '
+    f'The slip-risk tiers and the date watch are our own reading of those checked facts. Last checked {e(UPDATED)}. Full <a href="{href("about.html", 1)}#editorial">editorial policy</a>; spotted a mistake? <a href="{href("contact.html", 1)}">Tell us</a>.</span></div></div>')
 _TC = 'style="padding:6px;border-top:1px solid var(--rule);vertical-align:top"'
 _l_tga_html = (('<div class="sec-head"><h2>What did The Game Awards 2026 change for later-2027 games?</h2><span class="muted">' + str(len(_l_tga_g)) + '</span></div>'
                 f'<p>The show on 10 December 2026 was the last big showcase of the year. For the second half of 2027 it mostly added new games and narrowed windows; '
@@ -2914,7 +2960,7 @@ _lbody = (f'<header class="hero"><div class="wrap"><span class="kicker">{e(_l_fr
     + _lsec("Which games have an exact date later in 2027?", _l_dated, "Exact release dates confirmed by the publisher.")
     + _lsec("Which games have a season or month but no day?", _l_win, "A season, quarter or month has been given, but no exact day.")
     + _lsec("Which games are confirmed for 2027 with no month?", _l_tba, "Announced for 2027 with no month. These are the most likely to move into 2028.")
-    + '</div>' + _l_mtable + _l_tga_html + _l_big + _l_cons + _l_ports_html + _l_del_html + _l_when
+    + '</div>' + _l_mtable + _l_tga_html + _l_big + _l_cons + _l_ports_html + _l_watch_html + _l_del_html + _l_when + _l_method
     + f'<div class="sec-head"><h2>Earlier in 2027 and related pages</h2></div><ul>' + "".join(f'<li><a href="{href("months/" + MONTH_SLUGS[m - 1] + ".html", 0)}">Games coming out in {MONTHS[m - 1]} 2027</a></li>' for m in month_pages_list())
     + f'<li><a href="{href("calendar.html", 0)}">Full 2027 release calendar</a>, with free calendar feeds</li><li><a href="{href("games-without-release-date-2027.html", 0)}">2027 games with no release date yet</a></li>'
     f'<li><a href="{href("delayed-games-2027.html", 0)}">Games delayed to 2027</a></li><li><a href="{href("games-2028.html", 0)}">Games coming out in 2028</a></li></ul></div></section>')
@@ -2930,6 +2976,7 @@ _lfaq = [
     ("Which later-2027 games have already been delayed?", (f"{len(_l_del_loose)}: " + ", ".join(g["title"] for g in _l_del_loose) + ".") if _l_del_loose else "None of the undated later-2027 games we track have been delayed so far."),
     ("Which later-2027 games could slip into 2028?", (f"By our reading, the {len(_l_risk_top)} games with no month that have already been delayed once: " + ", ".join(g["title"] for g in _l_risk_top) + f". Another {len(_l_risk[1][2])} have only \"2027\" and no delay yet. Games with an exact day or a season are steadier.") if _l_risk_top else "None of the later-2027 games combine a year-only window with a past delay right now."),
     ("When is Kingdom Hearts 4 coming out?", "Square Enix says late 2027 on PS5, Xbox Series X|S, PC and Switch 2, with no exact day yet. Its directors said in August 2026 that it will not slip out of 2027."),
+    ] + ([("Which late-2027 game is most likely to get a release date next?", f"{_l_watch[0][0]['title']}: " + _l_watch[0][4].replace("Scheduled: ", "") + " Others have no scheduled event; see our date watch table.")] if _l_watch and _l_watch[0][4].startswith("Scheduled") else []) + ([("Which big late-2027 games have gone longest without date news?", "Longest since the last change we logged, as of " + UPDATED + ": " + "; ".join(f"{w[0]['title']} ({w[3]} months, last on {w[1]})" for w in _l_quiet[:4]) + ". A long gap does not mean a delay, but it is worth watching.")] if _l_quiet else []) + [
     ("When will later 2027 dates be announced?", "The Game Awards on 10 December 2026 has passed without exact days for the second half of 2027. The next chances are an Xbox Developer Direct (usually late January, not announced yet), Nintendo Directs and State of Play streams, then Summer Game Fest and the Xbox Games Showcase in June and gamescom in August."),
 ]
 page("later-2027.html", f"Games Coming Out Later in 2027: {_l_from} to December ({len(_late)})",

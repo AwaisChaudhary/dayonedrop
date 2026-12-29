@@ -1753,3 +1753,11 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - Data: Lufia I & II physical editions via Limited Run Games close 10 Jan 2027 (Origin $39.99, Origin SteelBook $59.99, Symphony of Estpolis $99.99; RPGamer + TurnBasedLovers). Melty Blood: Twi-Lumina also on Xbox One (Aniplex press release + Gematsu).
 - Thin-page check: no new candidates (indexable set unchanged at 41 sitemap URLs, all previously checked over ~400 words except required About/Privacy/Terms). Nothing PRUNED.
 - IndexNow pending https://getdayonedrop.com/months/april-2027
+
+## 2026-12-29 (scheduled SEO run, 16:19 PKT, RECOVERY MODE + SAFETY RULES; 1 page per run, no new pages, no new sitemap URLs)
+- Daily count: 4th page changed on 29 Dec (cap 8). Calendar, platform pages, biggest-games, games-like-gta-6 and Jan-Apr month pages all had passes in the last 3 days; picked /later-2027 (indexed hub; last own pass 23 Dec).
+- ADSENSE PASS 2026-12-29 / QUALITY https://getdayonedrop.com/later-2027 : new H2 'When could the big late-2027 games get exact dates?' (#date-watch, "our date watch"): for 9 big undated games (Iron Man, Kingdom Hearts IV, RE Veronica, Xenoverse 3, Bloodstained, Witcher 3 Songs of the Past, Xenoblade Genesis, MH Wilds Ascendance, Pokémon Winds and Waves) the window, last change logged in games.json history, months since (computed from UPDATED) and our read of the next real chance for a date (Iron Man Direct 20 Jan 2027: Gematsu + Wccftech + EA/Epic news; Pokémon Day 27 Feb). Rows drop out automatically when a game gets a day. Added a who-checks method box and 2 FAQs (FAQ JSON-LD). Title/meta unchanged.
+- Checked, not logged: Pokémon Winds and Waves had an orchestral music video on 13 May 2026 (Screen Rant via OpenCritic only, no date news); table text says music/social posts are not logged. No 2027 Xbox Developer Direct announced yet.
+- THIN PAGES: none pruned (sitemap 41, unchanged; no new candidates).
+- Checks: node --check OK; preview + live build (sitemap 41); Playwright file:// 1280/390 on later-2027, index, calendar: 0 page errors, 0 overflow.
+- IndexNow pending https://getdayonedrop.com/later-2027
