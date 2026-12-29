@@ -1729,3 +1729,12 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - Remaining / acceptable: seo_audit.py flags /calendar webcal:// feed links as broken; they are subscribe links to the existing feeds/*.ics files (false positive).
 - Checks: Playwright 390px / and /calendar (local HTTP): 0 page errors, no overflow.
 - IndexNow pending: none (no page changed).
+
+## 2026-12-29 (scheduled SEO run, 10:19 PKT, RECOVERY MODE + SAFETY RULES; 1 page per run, no new pages, no new sitemap URLs)
+- Daily count: 2nd page changed on 29 Dec (cap 8). Calendar, platform pages, biggest-games, games-like-gta-6, January and February had passes in the last 3 days; picked /months/march-2027 (indexed, last own pass 25 Dec evening).
+- ADSENSE PASS 2026-12-29 / QUALITY https://getdayonedrop.com/months/march-2027 : the week-by-week comparison table and method box now also run for March (build.py `m in (1, 2, 3)`): new H2 'Which week of March 2027 is best for new games?' (#weeks, "our table") replaces the one-line busiest-week paragraph (filler cut). Today: 8-14 Mar busiest (13 launches, pick Clutch), 1-7 Mar priciest ($249.96 for 4 priced standard editions, pick Wo Long 2), 15-21 Mar The Duskbloods week, 22-28 Mar quietest (4). New 'Who checks this page, and how?' author/method box. +2 FAQs (FAQ JSON-LD): busiest March week (computed), "Is there any DLC coming in March 2027?". Title/meta unchanged.
+- DATA (DEMAND competitor-watch gap #1, open since 21 Dec, now closed): Resident Evil Requiem: Echoes of Spencer story DLC, 19 Mar 2027, Capcom, revealed at The Game Awards 10 Dec 2026 (Gematsu + Siliconera 10 Dec; Wccftech headline gives PS5, Xbox, PC, Switch 2); Anniversary Edition (base game + Deluxe Kit + DLC) same day (Gematsu). Added to DLC_X (/dlc-2027, noindexed, data only) and the March FAQ. Left out: DLC price (not stated by either source), playable character (Gematsu says Canine; Siliconera does not confirm).
+- THIN PAGES: none pruned (sitemap 41, unchanged).
+- Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on months/march-2027, dlc-2027, index, calendar: 0 page errors, 0 overflow.
+- NEXT: Villion:Code (26 Jan) still missing (DEMAND 28 Dec item 2).
+- IndexNow pending https://getdayonedrop.com/months/march-2027

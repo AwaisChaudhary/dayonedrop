@@ -2494,6 +2494,7 @@ MONTH_FAQ = {1: [
     ("Will any March 2027 games be delayed?", "None has been delayed since its March date was set, as of 25 December 2026. The big Nintendo games (Kirby and the World Beyond on 4 March, The Duskbloods on 18 March) and Wo Long 2 (4 March) take pre-orders and look safe. We would watch the games that slipped before: 007 First Light on Switch 2, Wandering Sword, Baptiste, Road Kings and Shadow of the Road, plus No Rest for the Wicked, which still has no exact day."),
     ("Is State of Decay 3 fully out on 2 March 2027?", "No. 2 March is the start of Early Access on PC only (Steam Early Access and Xbox PC Game Preview). The PS5 and Xbox Series X|S versions come with the full launch, which has no date yet."),
     ("When does No Rest for the Wicked 1.0 come out?", "In March 2027, on PC and PS5, with no exact day announced. Moon Studios delayed it from October 2026 in September. Xbox and Switch 2 versions have no date."),
+    ("Is there any DLC coming in March 2027?", "Yes. Echoes of Spencer, the first story DLC for Resident Evil Requiem, comes out on 19 March 2027, the same day as a Resident Evil Requiem Anniversary Edition that bundles the base game, the Deluxe Kit and the DLC. Capcom revealed it at The Game Awards on 10 December 2026; you need Resident Evil Requiem to play it."),
 ], 4: [
     ("Will any April 2027 games be delayed?", "None has been delayed since its April day was set, as of 26 December 2026. Final Fantasy VII Revelation (8 April), Exodus (7 April), Spyro: A Realm Beyond (2 April), Mega Man: Dual Override (23 April) and Injustice 3 (27 April) look safe. Lords of the Fallen II (29 April) has already slipped twice, so it is the one we would watch, along with Toxic Crusaders, Stronghold 4's Early Access and Mariachi Legends."),
     ("Is there a demo for any April 2027 game?", "Yes. Exodus has a free demo on PS5, Xbox Series X|S and PC (since 10 December 2026; progress does not carry over), and Toxic Crusaders has a free demo on Steam. Injustice 3 pre-orders include access to a beta in March 2027."),
@@ -2674,7 +2675,8 @@ for m in month_pages_list():
     # show facts checked 28 Dec 2026 (sources named in JAN_SHOWS).
     _mjan_faq = []
     # 29 Dec 2026 quality pass (February 2027): the same week-by-week table and method box now also run for February.
-    if m in (1, 2) and dated:
+    # 29 Dec 2026 quality pass #2 (March 2027): and for March, with the March DLC row (DLC_X, Gematsu + Siliconera 10 Dec 2026).
+    if m in (1, 2, 3) and dated:
         _jw = {}
         for g in dated:
             d_ = datetime.date.fromisoformat(g["date"]); _jw.setdefault(d_ - datetime.timedelta(days=d_.weekday()), []).append(g)
@@ -2726,7 +2728,7 @@ for m in month_pages_list():
             + f'</p><div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>When</th><th {_TH}>Show</th><th {_TH}>Status</th><th {_TH}>What it could change</th></tr></thead><tbody>'
             + "".join(f'<tr><td {_TD} class="mono" style="white-space:nowrap">{e(wl)}</td><td {_TD}><strong>{e(nm)}</strong></td><td {_TD}><strong>{e(st)}</strong><br><span class="muted">{e(src)}</span></td><td {_TD}>{e(eff)}</td></tr>' for _d, wl, nm, st, src, eff in _jshow)
             + f'</tbody></table></div><p class="muted" style="margin-bottom:28px">"Confirmed" means the publisher or platform holder announced the show; "expected" means trusted outlets predict it from past years, but nothing is official. We update this table the day a show is announced, and add any new date it brings to the <a href="{href("calendar.html", 1)}">2027 calendar</a> and the <a href="{href("platforms/xbox-series.html", 1)}">Xbox page</a>.</p>' + _mmethod)
-        if m == 2: _mjan_faq.append((f"Which week of {mname} 2027 has the most game releases?", _jshort + " Week by week, Monday to Sunday, using confirmed dates and US standard-edition prices."))
+        if m in (2, 3): _mjan_faq.append((f"Which week of {mname} 2027 has the most game releases?", _jshort + " Week by week, Monday to Sunday, using confirmed dates and US standard-edition prices."))
         if m == 1: _mjan_faq.append(("Are there any game showcases in January 2027?", "Two are confirmed: a Metroid Ravenous Direct on 7 January 2027 (6am PT / 9am ET / 2pm GMT, about 15 minutes) and a Marvel's Iron Man Direct on 20 January 2027 on YouTube and Disney+. An Xbox Developer Direct is expected in mid to late January but Microsoft has not announced it; Pure Xbox expects 14 or 21 January."))
     _mdays = {}
     for g in dated: _mdays.setdefault(g["date"], []).append(g)
@@ -9931,6 +9933,7 @@ page("remakes-2027.html", "Upcoming Game Remakes 2027: Every Remake & Remaster D
 _DLC_SLUGS = ["final-fantasy-xiv-evercold", "the-witcher-3-songs-of-the-past", "monster-hunter-wilds-ascendance"]
 _dlc_b = sorted([g for g in GAMES if g["slug"] in _DLC_SLUGS], key=lambda g: (g["month"] or 13, g["date"] or "9999"))
 DLC_X = [("Guild Wars Afterlife", "Guild Wars Reforged", "ArenaNet", ["PC"], "13 Jan 2027", "2027-01-13", "The original Guild Wars' first paid DLC in nearly 20 years: a randomised roguelike dungeon mode in the Mists. Needs Guild Wars Reforged."),
+         ("Resident Evil Requiem: Echoes of Spencer", "Resident Evil Requiem", "Capcom", ["PS5", "Xbox Series X|S", "PC", "Switch 2"], "19 Mar 2027", "2027-03-19", "The first story DLC, about the legacy of Umbrella founder Oswell E. Spencer; announced at The Game Awards 2026. A Resident Evil Requiem Anniversary Edition with the base game, Deluxe Kit and this DLC launches the same day."),
          ("Civilization VII: Earthrise", "Sid Meier's Civilization VII", "Firaxis / 2K", [], "2027", "", "The first paid expansion: a space-race era. A free Arc of Tomorrow update adds the Atomic Age."),
          ("Pokopia Expansion Pass Part 3", "Pokémon Pokopia", "Nintendo / The Pokémon Company", ["Switch 2"], "2027", "", "The third and final part of the Expansion Pass. No name yet."),
          ("New Starfield story content", "Starfield", "Bethesda", ["Xbox Series X|S", "PC", "PS5"], "2027", "", "Bethesda says more story content is coming in 2027. No name or date beyond the year.")]
@@ -9939,7 +9942,7 @@ def _dlcx(x): return _rmx(e(x[0]), "DLC for " + x[1], x[2], x[3], x[4], x[6])
 def _dlcg(g): return _rmx(_gname(g), "Expansion", g.get("dev") or "Studio TBC", g["platforms"], nice_date(g), g.get("about") or g["genre"], g["slug"])
 _dlc_rows = sorted([(g["month"] or 13, g["date"] or "9999", _dlcg(g)) for g in _dlc_b] + [((int(x[5][5:7]) if x[5] else 13), x[5] or "9999", _dlcx(x)) for x in DLC_X])
 _dlc_n = len(_dlc_rows)
-_dlc_quick = ("The DLC coming in 2027: Guild Wars Afterlife (13 January), Final Fantasy XIV: Evercold (23 February), The Witcher 3: Songs of the Past, Monster Hunter Wilds: Ascendance, "
+_dlc_quick = ("The DLC coming in 2027: Guild Wars Afterlife (13 January), Final Fantasy XIV: Evercold (23 February), Resident Evil Requiem: Echoes of Spencer (19 March), The Witcher 3: Songs of the Past, Monster Hunter Wilds: Ascendance, "
               "Civilization VII: Earthrise, Pokopia's third Expansion Pass part and new Starfield story content (all 2027, no day yet). No new Cyberpunk 2077 expansion is announced.")
 dlc_body = (f'<header class="hero"><div class="wrap"><span class="kicker">DLC and expansions</span>'
             f'<h1>DLC coming in 2027:<br><span class="amber">every expansion with a date.</span></h1>'
