@@ -2163,6 +2163,51 @@ def _risk_why(g):
     dt = [h for h in hs if any(k in h.get("text", "").lower() for k in ("dated", "date", "window", "set for", "for 2027", "2027 on"))]
     h = (_risk_gold(g) or mv or dt or hs or [{}])[-1]
     return (f'{h.get("when", "")}: {h.get("text", "")}'.strip(": ")) if h else ""
+# 30 Dec 2026 recovery/AdSense pass (PS5 page): what changes on PS Plus in January 2027.
+# Removals: Push Square 15 Dec 2026 (Liam Croft, "will leave PS Plus Extra on 19th January 2027", platforms), ComicBook.com 15 Dec 2026,
+# Notebookcheck 28 Dec 2026 (all three: same six games, 19 January). December 2026 monthly games and claim window: PlayStation Blog 25 Nov 2026
+# (already on /ps-plus-monthly-games). January 2027 monthly games: not announced when checked 30 Dec 2026 15:30 UTC.
+PSP_LEAVING = [  # (title, platforms, board slug of a related 2027 game or "", our note)
+    ("Like a Dragon: Infinite Wealth", "PS5, PS4", "stranger-than-heaven", "Ryu Ga Gotoku Studio's last big RPG. The studio's next game, Stranger Than Heaven, launches on 15 January, four days before this one leaves."),
+    ("Resident Evil Village", "PS5, PS4", "", "Finish it by 18 January, or buy it to keep playing after it leaves."),
+    ("No More Heroes 3", "PS5, PS4", "", "Finish it by 18 January, or buy it to keep playing after it leaves."),
+    ("Tin Hearts", "PS5, PS4", "", "Finish it by 18 January, or buy it to keep playing after it leaves."),
+    ("Tails Noir", "PS5, PS4", "", "Finish it by 18 January, or buy it to keep playing after it leaves."),
+    ("Omega Quintet", "PS4 only", "", "The only one of the six with no PS5 version; it plays on PS5 through backward compatibility."),
+]
+PSP_LEAVE_DAY = "2027-01-19"
+
+
+def _ps_plus_jan():
+    from datetime import date as _d
+    left = (_d.fromisoformat(PSP_LEAVE_DAY) - _d.fromisoformat(UPDATED)).days
+    bys = {g["slug"]: g for g in GAMES}
+    if left < 0:
+        status = "left on 19 January 2027"
+    else:
+        status = f"{left} days left"
+    rows = ""
+    for t, pl, sl, note in PSP_LEAVING:
+        rel = f' Related: {_glink(bys[sl], 1)}.' if sl in bys else ''
+        rows += f'<tr><td {_TD}><strong>{e(t)}</strong></td><td {_TD}>{e(pl)}</td><td {_TD} class="mono">{e(status)}</td><td {_TD}>{e(note)}{rel}</td></tr>'
+    dec_open = UPDATED <= "2027-01-04"
+    claim = ("December 2026's monthly games, Tony Hawk's Pro Skater 3+4, Dragon Ball Xenoverse 2 and Amnesia: The Bunker, can still be added to your library until Monday 4 January 2027. "
+             if dec_open else "")
+    jan = ("Sony had not revealed January 2027's monthly games when we checked on 30 December. It usually names them on the PlayStation Blog on the last Wednesday of the month, and they go live on the first Tuesday, which is 5 January 2027. "
+           if UPDATED < "2027-01-05" else "")
+    h = (f'<div class="sec-head" id="ps-plus"><h2>What changes on PS Plus in January 2027?</h2><span class="muted">our checklist</span></div>'
+         f'<p><strong>Short answer:</strong> six games leave the PS Plus Extra and Premium Game Catalog on <strong>Tuesday 19 January 2027</strong>: Like a Dragon: Infinite Wealth, Resident Evil Village, No More Heroes 3, Tin Hearts, Tails Noir and Omega Quintet. {e(claim)}{e(jan)}</p>'
+         f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+         f'<th {_TH}>Leaving the Game Catalog</th><th {_TH}>Platforms</th><th {_TH}>Time left</th><th {_TH}>Our note</th></tr></thead><tbody>{rows}</tbody></table></div>'
+         f'<p><strong>What this means for you:</strong> catalog games are not yours to keep. Once a game leaves, you need to buy it to keep playing, though your save data stays on the console or in cloud storage. '
+         f'Monthly games (Essential) are different: claim them in time and they stay in your library while you subscribe. None of the big 2027 PS5 games on our board is announced for PS Plus on launch day, so plan to buy those (see <a href="#ps5-buy">which to buy on day one</a>).</p>'
+         f'<p class="muted" style="margin-bottom:28px">Sources: the removal list and date were reported by Push Square (15 December 2026), ComicBook.com (15 December) and Notebookcheck (28 December), which agree on all six games; December\'s monthly games come from the PlayStation Blog (25 November). '
+         f'The notes are our own. "Time left" counts from {e(UPDATED)}, the day this page was last checked. More on <a href="{href("ps-plus-monthly-games.html", 1)}">PS Plus monthly games</a> and <a href="{href("game-pass-2027.html", 1)}">what leaves Game Pass</a>.</p>')
+    faqs = [("Which games leave PS Plus in January 2027?", "Six games leave the PS Plus Extra and Premium Game Catalog on Tuesday 19 January 2027: Like a Dragon: Infinite Wealth, Resident Evil Village, No More Heroes 3, Tin Hearts, Tails Noir (all PS5 and PS4) and Omega Quintet (PS4)."),
+            ("When are the PS Plus games for January 2027 revealed?", "Sony usually names the monthly games on the PlayStation Blog on the last Wednesday of the month, and they arrive on the first Tuesday, 5 January 2027. December 2026's games (Tony Hawk's Pro Skater 3+4, Dragon Ball Xenoverse 2, Amnesia: The Bunker) can be claimed until 4 January 2027.")]
+    return h, faqs
+
+
 def _ps5_risk(games, long="PS5", anchor="ps5-delays"):
     big = [g for g in games if g["slug"] in BIG_WHY_SLUGS]
     if not big: return "", []
@@ -2411,6 +2456,8 @@ def _plat_more(plat, long, games):
             f'<p class="muted" style="margin-bottom:28px">Choosing a console? See <a href="{href("which-console-2027.html", 1)}">which console to buy for 2027 games</a>.</p>')
     faqs.append((f"Does {long} get more 2027 games than other consoles?", f"{long} has {ordw} confirmed 2027 games of PS5, Xbox Series X|S, PC and Switch 2 on our list: {len(cnt[plat])}. " + ", ".join(f"{l2}: {len(cnt[p2])}" for p2, _s, l2 in PLAT_PAGES if p2 != plat) + "."))
     if plat == "PS5":
+        _pp, _ppf = _ps_plus_jan()
+        out += _pp; faqs.extend(_ppf)
         out += (f'<div class="sec-head"><h2>When is the next State of Play?</h2></div>'
                 f'<p>Sony has not announced one yet. The last full State of Play aired on 3 September 2026, alongside a State of Play Japan, and dated Until Dawn 2 for 28 January 2027. '
                 f'There were four State of Play shows in 2026 (February, June, a Phantom Blade Zero special in August, and September). No show had been announced when we checked on {e(UPDATED)}. '
@@ -2500,7 +2547,7 @@ for plat, slug, long in PLAT_PAGES:
             + (f' Boxed copies of ' + (lambda xs: ', '.join(xs[:-1]) + ' and ' + xs[-1])([g["title"] for g in sorted([x for x in GAMES if x["slug"] in {c[0] for c in SW2_CARTS if c[1] == "key"}], key=lambda x: x["date"] or "9999")]) + ' are Game-Key Cards (download needed); <a href="#game-key-cards">see which have the full game on the cartridge</a>. Big Switch 2 releases cost <a href="#switch-2-prices">$59.99 to $69.99</a>, usually the same as on PS5: see <a href="#switch-2-buy">which to buy on day one</a> and <a href="#switch-2-delays">which big Switch 2 games could still be delayed</a>.' if plat == "Switch 2" else '')
             + (f' The next big {e(long)} release is {_glink(_nbig, 1)} on {e(nice_date(_nbig))} ({(datetime.date.fromisoformat(_nbig["date"]) - datetime.date.fromisoformat(UPDATED)).days} days).' if _nbig else '')
             + (f' Big releases cost $59.99 to $69.99: <a href="#xbox-prices">see Xbox prices</a> and <a href="#game-pass-value">whether Game Pass is cheaper</a>, <a href="#xbox-buy">which to buy and which to play on Game Pass</a>, <a href="#game-pass-month">the best single month of Game Pass</a> and <a href="#xbox-delays">which big games could still be delayed</a>.' if plat == "Xbox Series X|S" else '')
-            + (' Big releases cost $49.99 to $69.99: <a href="#ps5-prices">see PS5 prices</a>, <a href="#ps5-buy">which to buy on day one</a>, <a href="#ps5-pro">which games run at 60fps</a> and <a href="#ps5-delays">which big games could still be delayed</a>.' if plat == "PS5" else '')
+            + (' Big releases cost $49.99 to $69.99: <a href="#ps5-prices">see PS5 prices</a>, <a href="#ps5-buy">which to buy on day one</a>, <a href="#ps5-pro">which games run at 60fps</a>, <a href="#ps5-delays">which big games could still be delayed</a> and <a href="#ps-plus">what leaves PS Plus in January</a>.' if plat == "PS5" else '')
             + f'</span></div></div>'
             + _plat_glance(plat, long, games) + _plat_big(plat, long, games) + _soon_html + _ps5x[0] + _ps5b[0] + _ps5r[0] + _pf_tool(plat, long, games)
             + ('<nav class="chips" aria-label="Jump to month" style="margin-bottom:22px">' + "".join(f'<a class="chip" style="text-decoration:none" href="#m{m}">{"No date yet" if m == 13 else MONTHS[m - 1][:3] + " 2027"}</a>' for m in sorted(by_month)) + '</nav>')
