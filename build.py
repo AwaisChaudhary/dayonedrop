@@ -737,6 +737,61 @@ _h_new_html = (f'<div class="sec-head" style="margin-top:28px"><h2>Which 2027 re
               f'<td style="padding:6px">{e(ALREADY_OUT[g["slug"]][1])}</td><td style="padding:6px;white-space:nowrap">{e(short_date(g).title().lstrip("0") if g["date"] else g["window"])}</td></tr>' for g in _h_ao)
     + '</tbody></table></div>'
     + f'<p class="muted">Useful if you only want new games: these {len(_h_ao)} can be skipped if you already own them on another system. PC players: the <a href="{href("platforms/pc.html", 0)}#already">PC 2027 page</a> lists every one you can already play on PC, and <a href="{href("exclusives-2027.html", 0)}">2027 exclusives</a> keeps ports apart from true exclusives.</p>') if _h_ao else ""
+# --- home quality pass 30 Dec 2026 (recovery/AdSense): how often 2027 dates change, counted from the date history kept for every game; plus a method box ---
+def _h_ym(w):
+    p = str(w).replace(",", " ").split()
+    if len(p) >= 2 and p[-2][:3].lower() in _H_MON3 and p[-1].isdigit():
+        return int(p[-1]), _H_MON3[p[-2][:3].lower()]
+    return None
+def _h_kind(t):
+    tl = t.lower()
+    if _hre.search(r"went gold|gone gold|\bdirect\b|showcase details|pre-order", tl): return None
+    if _hre.search(r"brought forward|moved (up|earlier|forward)", tl): return "earlier"
+    if _hre.search(r"delay|pushed (back|to)|moved (from|to|back|out)|moved to later|postpone|slipped", tl): return "delay"
+    if _hre.search(r"(date|dated)\b[^.]{0,25}\b(set|announced|confirmed|revealed)|\bdated (for )?\d|date set|announced with an? \d{1,2} \w+ 2027|announced for [^.]{0,40}on \d{1,2} \w+ 2027|release date announced", tl): return "dated"
+    if _hre.search(r"window (set|narrowed)|narrowed", tl): return "window"
+    return None
+_h_chg = {}
+_h_chg_ex = {}
+for _g in GAMES:
+    for _h in _g.get("history") or []:
+        _k, _kd = _h_ym(_h.get("when", "")), _h_kind(_h.get("text", ""))
+        if _k and _kd and (2026, 7) <= _k <= (_h_today.year, _h_today.month):
+            _h_chg.setdefault(_k, {"dated": 0, "window": 0, "delay": 0, "earlier": 0})[_kd] += 1
+            _h_chg_ex.setdefault((_k, _kd), []).append((_g, _h))
+_h_chg_m = sorted(_h_chg)
+_h_tot = {k: sum(_h_chg[m][k] for m in _h_chg_m) for k in ("dated", "window", "delay", "earlier")}
+def _h_ml(k): return f"{MONTHS[k[1] - 1]} {k[0]}"
+_h_top_dated = max(_h_chg_m, key=lambda m: _h_chg[m]["dated"]) if _h_chg_m else None
+_h_top_delay = max(_h_chg_m, key=lambda m: _h_chg[m]["delay"]) if _h_chg_m else None
+_h_tga = sorted([g for g, h in _h_chg_ex.get((_h_top_dated, "dated"), []) if "game awards" in h.get("text", "").lower()], key=lambda g: (not g["page"], g["date"] or "9999")) if _h_chg_m else []
+_h_ratio = (_h_tot["dated"] / _h_tot["delay"]) if _h_tot.get("delay") else 0
+_h_rel_answer = ((f"Often. Since {_h_ml(_h_chg_m[0])} we have logged {_h_tot['dated']} new exact release days, {_h_tot['window']} new or narrower windows, "
+                  f"{_h_tot['delay']} delays and {_h_tot['earlier']} move{'' if _h_tot['earlier'] == 1 else 's'} to an earlier date for games on this board: "
+                  f"about {_h_ratio:.1f} new dates for every delay. {_h_ml(_h_top_dated)} brought the most new dates ({_h_chg[_h_top_dated]['dated']}), "
+                  f"and {_h_ml(_h_top_delay)} the most delays ({_h_chg[_h_top_delay]['delay']}).") if _h_chg_m and _h_tot["delay"] else "")
+_h_rel_html = ((f'<div class="sec-head" id="how-often" style="margin-top:28px"><h2>How often do 2027 release dates change?</h2><span class="muted">our tracker, by month</span></div>'
+    f'<p><strong>Short answer:</strong> {e(_h_rel_answer)}</p>'
+    f'<div style="overflow-x:auto"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.95rem"><thead><tr>'
+    f'<th style="text-align:left;padding:6px">Month the news came</th><th style="text-align:right;padding:6px">New exact days</th><th style="text-align:right;padding:6px">New or narrower windows</th>'
+    f'<th style="text-align:right;padding:6px">Delays</th><th style="text-align:right;padding:6px">Moved earlier</th></tr></thead><tbody>'
+    + "".join(f'<tr><td style="padding:6px">{_h_ml(m)}' + (' <span class="muted">(so far)</span>' if m == (_h_today.year, _h_today.month) else '') + '</td>'
+              + "".join(f'<td style="padding:6px;text-align:right">{_h_chg[m][k]}</td>' for k in ("dated", "window", "delay", "earlier")) + '</tr>' for m in _h_chg_m)
+    + f'<tr><td style="padding:6px"><strong>Total</strong></td>' + "".join(f'<td style="padding:6px;text-align:right"><strong>{_h_tot[k]}</strong></td>' for k in ("dated", "window", "delay", "earlier")) + '</tr>'
+    + '</tbody></table></div>'
+    + (f'<p>What this means for you: dates arrive in bursts around big shows and in the last weeks before a launch window. {len(_h_tga)} of {_h_ml(_h_top_dated)}\'s {_h_chg[_h_top_dated]["dated"]} new days came at The Game Awards (10 December), including '
+       + (", ".join(_hlink(g) for g in _h_tga[:3]) + " and " + _hlink(_h_tga[3]) if len(_h_tga) > 3 else ", ".join(_hlink(g) for g in _h_tga))
+       + f'; most of the rest are smaller games fixing their January to March days. Delays come in waves too, often a few weeks before a planned launch, so a big game dated for next month that has not '
+         f'<a href="{href("biggest-games-2027.html", 0)}#gone-gold">gone gold</a> is the one to watch. Every delay, with its old and new date, is on the <a href="{href("delayed-games-2027.html", 0)}">delayed games tracker</a>.</p>'
+       if _h_top_dated == (2026, 12) else f'<p>Every delay, with its old and new date, is on the <a href="{href("delayed-games-2027.html", 0)}">delayed games tracker</a>.</p>')
+    + f'<p class="muted">How we count: each game on the board keeps a dated history of every date, window and delay announcement. This table counts those entries by the month the news broke; '
+      f'trailers, prices and pre-orders are left out, and a game can appear more than once (for example a PC date one month and a console date the next). Counted from the {len(GAMES)} games on the board on {e(UPDATED)}.</p>') if _h_rel_answer else "")
+_h_method = (f'<div class="out" id="method" style="margin:28px 0 0"><div class="row"><span><strong>Who checks this board, and how?</strong> '
+    f'DayOneDrop is an independent fan site edited by Awais Chaudhary and the ZAWN Technologies team. A game gets an exact day on the board only when its publisher or platform holder announces it, '
+    f'or two trusted outlets (such as IGN, GameSpot, Gematsu, Push Square or Nintendo Life) report it; leaks, rumours and retailer placeholder dates never count. '
+    f'We re-check the board every day and after every showcase, and when a date moves we keep the old one in the game\'s history instead of deleting it: '
+    f'{sum(1 for g in GAMES if g.get("history"))} of the {len(GAMES)} games have a dated history so far. Last checked {e(UPDATED)}. '
+    f'Read the <a href="{href("about.html", 0)}#editorial">editorial policy</a>; spotted a wrong date? <a href="{href("contact.html", 0)}">Tell us</a>.</span></div></div>')
 _h_m2 = sorted(range(12), key=lambda i: -_h_mc[i])[:3]
 _h_busy_big = [g for g in _h_big_d if g["month"] == _h_busy + 1]
 _h_last_delay = None
@@ -759,7 +814,7 @@ _h_section = (f'<section><div class="wrap">'
     + "".join(f'<div class="row"><span><a href="{href("platforms/" + sl + ".html", 0)}">{e(lg)}</a></span><b>{n} games</b></div>' for p, sl, lg, n in _h_plat)
     + f'<div class="row"><span><a href="{href("months/" + MONTH_SLUGS[_h_busy] + ".html", 0) if (_h_busy + 1) in month_pages_list() else href("calendar.html", 0)}">Busiest month: {MONTHS[_h_busy]} 2027</a></span><b>{_h_mc[_h_busy]} games</b></div>'
     + f'<div class="row"><span><a href="{href("delayed-games-2027.html", 0)}">Delayed so far</a></span><b>{len(_h_delayed)} games</b></div>'
-    + '</div></div></div>' + _h_week_html + _h_big_html + _h_new_html + '</div></section>')
+    + '</div></div></div>' + _h_week_html + _h_big_html + _h_new_html + _h_rel_html + _h_method + '</div></section>')
 _h_related = (f'<section><div class="wrap"><div class="sec-head"><h2>Which tools help me plan 2027?</h2></div><ul>'
     f'<li><a href="{href("biggest-games-2027.html", 0)}">The biggest games of 2027, with a shareable top-10 maker</a></li>'
     f'<li><a href="{href("release-clashes-2027.html", 0)}">Release clash finder: which of my games land the same week?</a></li>'
@@ -805,6 +860,8 @@ home_faq = [
     ("Which month of 2027 has the most game releases?", f"{MONTHS[_h_busy]} 2027, with {_h_mc[_h_busy]} games on an exact date, then " + " and ".join(f"{MONTHS[i]} ({_h_mc[i]})" for i in _h_m2[1:]) + "." + (f" The biggest {MONTHS[_h_busy]} launches are " + (", ".join(g["title"] for g in _h_busy_big[:3]) + " and " + _h_busy_big[3]["title"] if len(_h_busy_big) > 3 else ", ".join(g["title"] for g in _h_busy_big)) + "." if _h_busy_big else "")),
     ("Can release dates change?", f"Yes. {len(_h_delayed)} games on our board have been delayed so far, including God of War: Laufey, which moved from 16 February to 20 May 2027." + (f" The latest delay we logged: {_h_last_delay[1]['title']} ({_h_last_delay[0].day} {MONTHS[_h_last_delay[0].month - 1][:3]}), {_h_last_delay[2]['text'][0].lower() + _h_last_delay[2]['text'][1:].rstrip('.')}." if _h_last_delay else "") + " We update the board when publishers announce changes."),
     *([("How many 2027 games are brand-new and not ports?", _h_new_answer + " Examples: " + ", ".join(f"{g['title']} (already on {ALREADY_OUT[g['slug']][1]})" for g in _h_ao_port[:3]) + ".")] if _h_ao else []),
+    *([("How often do 2027 release dates change?", _h_rel_answer)] if _h_rel_answer else []),
+    ("Who checks the release dates on DayOneDrop?", f"DayOneDrop's editors, led by Awais Chaudhary. A date goes on the board only when the publisher or platform holder announces it, or two trusted outlets report it. The board is re-checked daily and after every showcase, and old dates stay in each game's history. Last checked {UPDATED}."),
     ("What time do games unlock?", "Most console games unlock at midnight local time on release day, but some publishers use one worldwide time. We add exact unlock times as soon as publishers share them."),
 ]
 page("index.html", "2027 Game Release Dates: Live Launch Board | DayOneDrop",
