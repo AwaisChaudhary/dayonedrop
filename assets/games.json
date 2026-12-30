@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "games": [
   {
    "slug": "armatus",
@@ -1605,8 +1605,8 @@
      ]
     },
     {
-     "h": "What does the free 21 January update add for everyone?",
-     "p": "You do not need the expansion for these. They arrive for every player on 21 January, the day PS5 early access starts.",
+     "h": "What does the free 21 January update (Exotics & Tuners) add for everyone?",
+     "p": "Playground calls it the Exotics & Tuners update. You do not need the expansion for any of it: it arrives for every player on every platform on 21 January, the day PS5 early access starts.",
      "rows": [
       [
        "Underglow",
@@ -1627,6 +1627,70 @@
       [
        "Display",
        "HDR presentation improvements (and ultrawide fixes on PC)"
+      ],
+      [
+       "Wheels",
+       "Shift lights on Logitech wheels, a separate Force Feedback menu and more wheel options (see below)"
+      ]
+     ]
+    },
+    {
+     "h": "Can you play Forza Horizon 6 on PS5 with a steering wheel?",
+     "p": "Yes. Wheel support is part of the game on every platform, and the free 21 January update improves it on the same day PS5 early access opens, so PS5 wheel players start on the newest version. Playground has not published a PS5-only wheel list on its news pages; its support article 'FH6 Supported Wheels and Devices' lists what works on each platform from 21 January. Check it before you buy a wheel for this game.",
+     "rows": [
+      [
+       "Logitech RS50 and Logitech Pro wheel",
+       "Logitech said in Playground's wheel AMA that these work on PlayStation and Xbox"
+      ],
+      [
+       "Shift lights",
+       "Added for Logitech wheels on all platforms in the 21 January update"
+      ],
+      [
+       "Force feedback",
+       "Moves to its own settings menu, with an option to switch back to the original launch behaviour if you prefer it"
+      ],
+      [
+       "DirectInput-only wheels (e.g. MOZA)",
+       "Newly supported from 21 January; Playground says it is still working with MOZA to improve this"
+      ],
+      [
+       "Still to come",
+       "Playground says another 'highly requested' wheel feature will be revealed in January"
+      ],
+      [
+       "Our advice",
+       "Controller players lose nothing by buying day one. If you race on a wheel, confirm your exact model on the support list first, especially non-Logitech wheels on PS5"
+      ]
+     ]
+    },
+    {
+     "h": "Which Festival Playlist rewards can PS5 players still get at launch?",
+     "p": "Because PS5 players join eight months after Xbox and PC, they land in the middle of a season. Series 9 (Legendary Explorers) starts on 31 December 2026 on Xbox and PC, and its weekly cars are already scheduled. Our read of Playground's 22 December schedule against the PS5 dates:",
+     "rows": [
+      [
+       "2024 Subaru Outback Wilderness (31 Dec to 7 Jan)",
+       "Gone before PS5 launch"
+      ],
+      [
+       "2024 Lexus GX 550 Overtrail (7 to 14 Jan)",
+       "Gone before PS5 launch"
+      ],
+      [
+       "1973 Land Rover Range Rover (14 to 21 Jan)",
+       "Gone before PS5 launch"
+      ],
+      [
+       "2007 Toyota Hilux Arctic Trucks AT38 (21 to 28 Jan)",
+       "Yes: Premium players from 21 Jan, Standard and Deluxe players from 26 Jan (only two days left)"
+      ],
+      [
+       "2005 Subaru Forester STi Version (31 Dec to 28 Jan)",
+       "Yes, until 28 January"
+      ],
+      [
+       "Legend Island 'Discover Japan' content (Wagashi mascots, the Marathon Street Race, a hidden Treasure Car)",
+       "Yes: it stays in the game for good once you earn a Gold Wristband and reach Legend Island"
       ]
      ]
     },
@@ -1712,9 +1776,17 @@
     [
      "How much space does Forza Horizon 6 need on PS5?",
      "Playground has not published the PS5 size yet. On Xbox Series X|S the install was about 135 GB, so plan for at least that much free space."
+    ],
+    [
+     "Can you use a steering wheel with Forza Horizon 6 on PS5?",
+     "Yes. Logitech's RS50 and Pro wheel work on PlayStation, and the free 21 January 2027 update adds Logitech shift lights and new force feedback options on every platform. Check Playground's 'FH6 Supported Wheels and Devices' support article for your exact model."
+    ],
+    [
+     "Will PS5 players miss the Festival Playlist cars?",
+     "Some. Series 9 started on Xbox and PC on 31 December 2026; the Outback, GX 550 and Range Rover weeks end before PS5 launch, but the Toyota Hilux AT38 (21 to 28 January) and the Subaru Forester STi (until 28 January) can still be earned on PS5."
     ]
    ],
-   "sources": "Forza.net PS5 pre-order announcement (8 Oct 2026); Game Informer (8 Oct 2026); GamingBolt (8 Oct 2026, US prices); God is a Geek (9 Oct 2026, US and euro prices); PCQuest (14 Oct 2026, US prices); AR-PAY (euro prices); PSU (date, early access); Racers Paradise and the free update: Gematsu, Push Square and Dexerto (11 Dec 2026); Xbox install size: Pure Xbox (1 May 2026). Checked 24 Dec 2026"
+   "sources": "Forza.net PS5 pre-order announcement (8 Oct 2026); Game Informer (8 Oct 2026); GamingBolt (8 Oct 2026, US prices); God is a Geek (9 Oct 2026, US and euro prices); PCQuest (14 Oct 2026, US prices); AR-PAY (euro prices); PSU (date, early access); Racers Paradise and the free update: Gematsu, Push Square and Dexerto (11 Dec 2026); Xbox install size: Pure Xbox (1 May 2026). Wheels: Forza.net wheel AMA (18 Dec 2026); Series 9 schedule: Forza.net (22 Dec 2026); PS5 date re-confirmed on the Forza.net hub. Checked 31 Dec 2026"
   },
   {
    "slug": "everything-is-crab",
