@@ -1616,6 +1616,72 @@ GP_DAY_ONE = {"persona-4-revival", "fable", "wo-long-2", "armatus", "spyro-a-rea
 def _gp_dayone(g):
     return g["slug"] in GP_DAY_ONE
 _xbox_faqs = []
+# 31 Dec 2026 recovery/AdSense pass (Xbox page): Developer Direct tracker. Past shows from Wikipedia's show list
+# (air dates + featured games) and its cited announcement reports (The Verge 9 Jan 2025, Wccftech 8 Jan 2026; 2023 announced 11 Jan).
+# 2027 estimate: Pure Xbox (13 Dec 2026) and New Game Network (15 Dec 2026), both "14 or 21 January", nothing confirmed.
+XBOX_DD_PAST = [
+    ("2023-01-25", "2023-01-11", "Minecraft Legends, Forza Motorsport, Hi-Fi Rush, The Elder Scrolls Online: Necrom, Redfall"),
+    ("2024-01-18", None, "Avowed, Senua's Saga: Hellblade II, Visions of Mana, Ara: History Untold, Indiana Jones and the Great Circle"),
+    ("2025-01-23", "2025-01-09", "Ninja Gaiden 4, Ninja Gaiden 2 Black, South of Midnight, Clair Obscur: Expedition 33, Doom: The Dark Ages"),
+    ("2026-01-22", "2026-01-08", "Fable, Forza Horizon 6, Beast of Reincarnation, Kiln"),
+]
+XBOX_DD_EST = ["2027-01-14", "2027-01-21"]
+# Our read per Xbox-published 2027 game: what the show could still add. Status column is computed from games.json.
+XBOX_DD_WATCH = [
+    ("fable", "Playground Games", "Little left to announce: date, prices and Game Pass are set. Expect a final gameplay look a month before launch, not news."),
+    ("forza-horizon-6", "Playground Games / Panic Button", "PS5 version only; the Xbox and PC game has been out since May 2026. A slot would be about the first expansion, not a date."),
+    ("clockwork-revolution", "inXile Entertainment", "The one to watch. Xbox console exclusive with only a year; Fable, the last big Xbox-made RPG, had a segment at the 2026 show."),
+    ("spyro-a-realm-beyond", "Toys for Bob (Activision)", "Already dated at The Game Awards. A gameplay segment is possible; a date change is unlikely a few weeks after it was set."),
+    ("the-simpsons-hit-and-run", "Beenox (Activision)", "Revealed in December with only 'summer 2027'. A day this early would be a surprise."),
+    ("senua", "Ninja Theory", "Only '2027' since June 2026. Hellblade II was shown at the 2024 Developer Direct, so a return is plausible, but nothing points to it."),
+]
+def _ddfmt(x):
+    return f"{x.day} {x.strftime('%B')} {x.year}"
+def _ddwd(x):
+    return f"{x.strftime('%A')} {_ddfmt(x)}"
+def _xbox_dd_section(games):
+    import datetime as _dt
+    upd = _dt.date.fromisoformat(UPDATED)
+    G = {g["slug"]: g for g in DATA["games"]}
+    rows = ""
+    leads = []
+    for air, ann, feat in XBOX_DD_PAST:
+        a = _dt.date.fromisoformat(air)
+        lead = (a - _dt.date.fromisoformat(ann)).days if ann else None
+        if lead: leads.append(lead)
+        rows += (f'<tr><td class="tc"><strong>{a.year}</strong></td><td class="tc">{e(_ddwd(a))}</td>'
+                 f'<td class="tc">{e(f"{lead} days before" if lead else "Not recorded")}</td><td class="tc">{e(feat)}</td></tr>')
+    lead = max(set(leads), key=leads.count)
+    est = []
+    for d in XBOX_DD_EST:
+        x = _dt.date.fromisoformat(d)
+        n = x - _dt.timedelta(days=lead)
+        est.append((x, n))
+    est_txt = " and ".join(f"{_ddwd(x)} would mean an announcement around {n.day} {n.strftime('%B')}" for x, n in est)
+    wrows = ""
+    for slug, maker, read in XBOX_DD_WATCH:
+        g = G.get(slug)
+        if not g: continue
+        plats = ", ".join(g["platforms"])
+        wrows += (f'<tr><td class="tc"><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(maker)}</span></td>'
+                  f'<td class="tc">{e(nice_date(g))}<br><span class="muted">{e(plats)}</span></td><td class="tc">{e(read)}</td></tr>')
+    h = (f'<div class="sec-head" id="developer-direct"><h2>Is there an Xbox Developer Direct in January 2027?</h2><span class="muted">checked {e(_ddfmt(upd))}</span></div>'
+         f'<p><strong>Quick answer:</strong> probably, but Microsoft had not announced one when we checked on {e(_ddfmt(upd))}. The show has aired every January since 2023, and in the three years with a recorded announcement Xbox revealed it exactly {lead} days ahead. '
+         f'Pure Xbox (13 December) and New Game Network (15 December) both expect Thursday 14 or 21 January 2027; that is their estimate from past years, not an Xbox date. Using the {lead}-day pattern, {e(est_txt)}. '
+         f'So if there is still no news by about {est[-1][1].day} {est[-1][1].strftime("%B")}, a later date (or no show) becomes more likely than 21 January.</p>'
+         f'<h3 style="margin:18px 0 8px">When did past Developer Directs air, and what did they show?</h3>'
+         f'<div style="overflow-x:auto;margin-bottom:8px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem">'
+         f'<thead><tr><th class="tc">Year</th><th class="tc">Aired</th><th class="tc">Announced</th><th class="tc">Games featured</th></tr></thead><tbody>{rows}</tbody></table></div>'
+         f'<p class="muted">Air dates and line-ups from Wikipedia\'s Developer Direct list; announcement dates from the reports it cites (The Verge, 9 January 2025; Wccftech, 8 January 2026). Three of the four shows aired on a Thursday; 2023 was a Wednesday.</p>'
+         f'<h3 style="margin:18px 0 8px">Which Xbox-published 2027 games could it cover?</h3>'
+         f'<div style="overflow-x:auto;margin-bottom:8px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem">'
+         f'<thead><tr><th class="tc">Game</th><th class="tc">Where it stands</th><th class="tc">What the show could add (our read)</th></tr></thead><tbody>{wrows}</tbody></table></div>'
+         f'<p class="muted" style="margin-bottom:28px">The status column comes from our <a href="{href("calendar.html", 1)}">2027 calendar</a> data, which only changes when the publisher or two trusted outlets confirm it. The last column is our opinion, not a leak: no line-up has been announced, and Pure Xbox notes Xbox could skip the show entirely. '
+         f'Undated games are also tracked on <a href="{href("later-2027.html", 1)}">later 2027</a>, and every show we expect is on the <a href="{href("months/january-2027.html", 1)}#shows">January 2027 page</a>.</p>')
+    _xbox_faqs.append(("When is the Xbox Developer Direct 2027?", f"Microsoft has not announced it (checked {UPDATED}). Past shows aired on 25 January 2023, 18 January 2024, 23 January 2025 and 22 January 2026; Pure Xbox and New Game Network expect Thursday 14 or 21 January 2027."))
+    _xbox_faqs.append(("When will Xbox announce the 2027 Developer Direct?", f"Going by past years, about {lead} days before it airs: the 2023, 2025 and 2026 shows were each announced two weeks ahead. A 21 January show would mean news around {est[-1][1].day} {est[-1][1].strftime('%B')}."))
+    _xbox_faqs.append(("Which games will be at the Xbox Developer Direct 2027?", "No line-up is confirmed. Clockwork Revolution, an Xbox console exclusive with only a 2027 window, is the game with the most to announce; Fable (23 February) is already fully dated."))
+    return h
 def _xbox_extra(games):
     """Xbox-only answers: Game Pass, Xbox-made games on PS5, Xbox/PC-only games (9 Dec 2026 recovery quality pass)."""
     _xbox_faqs.clear()
@@ -1846,10 +1912,7 @@ def _plat_extra(plat, long, games, excl):
                 f'<div class="out" style="margin-bottom:28px">{"".join(plat_row(g, 1, plat) for g in late)}</div>')
     if plat == "Xbox Series X|S":
         out += _xbox_extra(games)
-        out += (f'<div class="sec-head" id="developer-direct"><h2>Is there an Xbox Developer Direct in January 2027?</h2></div>'
-                f'<p>Probably, but Microsoft had not announced one when we checked on {e(UPDATED)}. The show has run every January since it started: 25 January 2023, 18 January 2024, 23 January 2025 and 22 January 2026. '
-                f'The last three were all on a Thursday, and the 2023 and 2026 shows were announced two weeks ahead. Pure Xbox (13 December) and New Game Network (15 December) both expect Thursday 14 or 21 January 2027; that is their estimate from past years, not an Xbox date. Fable (23 February) is the likely headliner, and Forza Horizon 6 reaches PS5 the same month. Fable and Clockwork Revolution are the obvious candidates, but no line-up is confirmed.</p>')
-        _xbox_faqs.append(("When is the Xbox Developer Direct 2027?", "Microsoft has not announced it. Past shows were on 25 January 2023, 18 January 2024, 23 January 2025 and 22 January 2026, so mid to late January 2027 is likely. The 2026 show was announced two weeks before it aired."))
+        out += _xbox_dd_section(games)
         out += (f'<div class="sec-head"><h2>When is the next Xbox Games Showcase?</h2></div>'
                 f'<p>Microsoft has not announced the 2027 show yet. Every showcase since 2023 aired on a Sunday in early June. See <a href="{href("xbox-games-showcase-2027.html", 1)}">Xbox Games Showcase 2027</a> for past dates and the Xbox games still waiting for a release date.</p>')
     if plat == "PC":

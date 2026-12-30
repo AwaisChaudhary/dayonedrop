@@ -1875,3 +1875,11 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41, unchanged; all indexed pages are hubs/tools/platform/month pages or had impressions).
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright file:// 1280/390 on platforms/ps5 and index: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/platforms/ps5
+
+## 2026-12-31 (PKT) recovery run: quality pass on /platforms/xbox-series
+- ADSENSE PASS 2026-12-31 / QUALITY https://getdayonedrop.com/platforms/xbox-series#developer-direct : the Developer Direct paragraph is now a tracker (built by _xbox_dd_section in build.py): Quick answer; past-shows table 2023-2026 (air date + weekday, how far ahead each was announced, games featured; Wikipedia show list + cited The Verge 9 Jan 2025 / Wccftech 8 Jan 2026 reports); our 14-day-lead read (14 Jan show = news ~31 Dec, 21 Jan show = news ~7 Jan); watch table for 6 Xbox-published 2027 games (status computed from games.json + our read); 3 FAQs (date, when it will be announced, line-up). Estimate sources: Pure Xbox 13 Dec 2026, New Game Network 15 Dec 2026. Microsoft still has NOT announced the show (re-checked 30 Dec).
+- Only 1 page this run (SAFETY RULES 24-31 Dec: max 1 page improvement per run). /new-tv-shows is noindexed, so skipped; Jan 2027, GTA 6 alternatives and new-games-this-week were changed within 3 days.
+- NEXT RUN / DATA CHECK: the day Xbox announces the Developer Direct, update XBOX_DD_EST, the January shows table (/months/january-2027#shows) and the 'what changed' row.
+- THIN PAGES: none pruned (sitemap 41 unchanged; no Search Console click data available this run, and the remaining indexed pages are hubs/tools/platform/month pages).
+- Checks: node --check OK; preview + live build (sitemap 41); Playwright file:// 1280/390 on platforms/xbox-series: 0 page errors, 0 overflow.
+- IndexNow pending https://getdayonedrop.com/platforms/xbox-series
