@@ -2195,6 +2195,66 @@ def _sw2_buy(games):
     return h, faqs
 
 
+
+# 30 Dec 2026 recovery/AdSense pass (PC page): PC-specific buy-on-day-one calls, the last console page without one (#ps5-buy, #xbox-buy, #switch-2-buy).
+# Computed only from already-sourced data: PRICES (PC = US column, NO_PC_PRICE), GP_DAY_ONE (PC Game Pass), ALREADY_OUT (Steam Early Access),
+# DEMO_NOW, PC_SPECS / PC_SPECS_2 (official specs, 2+ outlets), PORTS, _risk_tier history. Specs status re-checked 30 Dec 2026: still nothing official
+# for Metro 2039 (only "ray-tracing GPU", PC Guide + Outsider Gaming) or the full Wo Long 2 (demo specs only).
+# Rule order: already out on PC > no exact day > PC Game Pass > Early Access now > Steam demo > no official specs > date moved before > paid early start > price.
+def _pc_price(g):
+    s = g["slug"]
+    if s not in PRICES or s in NO_PC_PRICE: return None
+    return "$49.99" if s == "titan-quest-ii" else PRICES[s][0].replace(" (Xbox Store)", "")
+def _pc_min_gpu(s):
+    if s == "fable": return PC_SPECS[0][4]
+    return next((ts[0][3] for x, _gb, ts in PC_SPECS_2 if x == s), None)
+def _pc_buy_call(g):
+    s = g["slug"]; pr = _pc_price(g); pf = _price_first(pr) if pr else None
+    ptxt = f" ${pf:,.2f}" if pf else ""
+    ea = PRICES[s][2] if s in PRICES and PRICES[s][2] and "on PS5" not in PRICES[s][2] else ""
+    gpu = _pc_min_gpu(s)
+    if s in PORTS or ALREADY_OUT.get(s, ("", "", False))[2] and ALREADY_OUT[s][0] != "1.0": return 0, "Already out on PC", "The PC version is already out, so full reviews and PC performance tests exist today. Read them and buy whenever it suits you; the 2027 date is for another console."
+    if not g["date"]: return 7, "Nothing to buy yet", f'Only "{g["window"]}" so far, with no exact day or PC price. Wishlist it on Steam; you lose nothing by waiting for a date.'
+    if s in GP_DAY_ONE:
+        return 1, "Play it on PC Game Pass", (f"It joins PC Game Pass on launch day, so one month (${PCGP_PRICE:.2f}) costs less than the game" + (f" ({ptxt.strip()})" if pf else "")
+                + ". Use that month to check how it runs on your PC, then buy only if you want to keep it" + (f". The paid early start is not included ({ea.split(':')[0]})" if ea else "") + ".")
+    if ALREADY_OUT.get(s, ("",))[0] == "1.0": return 2, "Try it in Early Access", f"It is already playable in Steam Early Access, so you can test it on your own PC now; Steam refunds within 14 days and under 2 hours of play. Buying now usually includes the 1.0 release" + (ptxt + "." if pf else ".")
+    if s in DEMO_NOW and "PC" in DEMO_NOW[s]: return 2, "Try the free demo first", "A free demo is on Steam now: it is the best test of how the game runs on your own hardware before you pay" + (ptxt + "." if pf else ".")
+    if not gpu: return 3, "Wait for specs and a PC test", "No full official PC specs confirmed by the publisher or two trusted outlets yet, so there is no settings or frame-rate target to judge your PC against. Wait for them and a launch-day PC performance test" + (f"; it costs{ptxt}." if pf else ".")
+    if _risk_tier(g)[0] == 1: return 4, "Wait", f"Its date has moved before ({_risk_why(g).rstrip('.')}). Official minimum: {gpu}. Keep it on your Steam wishlist until reviews are near."
+    if ea: return 5, "Only for early access", f"{ea}. That is all you get by paying ahead; Steam keys never sell out. Official minimum: {gpu}."
+    return 6, "Wait for reviews", (f"Official minimum: {gpu}. PC launches are where performance problems show up first, so read one PC performance test before you pay" + (ptxt + "." if pf else "; no confirmed PC price yet."))
+def _pc_buy(games):
+    big = [g for g in games if g["slug"] in BIG_WHY_SLUGS]
+    if not big: return "", []
+    calls = {g["slug"]: _pc_buy_call(g) for g in big}
+    rows = sorted(big, key=lambda g: (calls[g["slug"]][0], g["date"] or "9999", g["title"]))
+    cnt = {}
+    for g in big: cnt.setdefault(calls[g["slug"]][1], []).append(g)
+    gp = sorted(cnt.get("Play it on PC Game Pass", []), key=lambda x: x["date"] or "9999")
+    nospec = [g for g in cnt.get("Wait for specs and a PC test", []) if g["date"]]
+    nd = len([g for g in big if g["date"]])
+    gpv = sum(_price_first(_pc_price(g)) or 0 for g in gp if _pc_price(g))
+    lead = (f"play {len(gp)} of them on PC Game Pass first ({_gi_and([g['title'] for g in gp])}), and for the rest wait for a PC performance test. " if gp else "wait for a PC performance test on almost all of them. ") + (
+            f"Of our {len(big)} biggest PC games of 2027, {nd} have an exact day and {len(nospec)} of those still have no full official PC specs"
+            + (f" ({_gi_and([g['title'] for g in sorted(nospec, key=lambda x: x['date'])])})" if nospec else "") + ".")
+    h = (f'<div class="sec-head" id="pc-buy"><h2>Which 2027 PC games should I buy on day one?</h2><span class="muted">our read</span></div>'
+         f'<p><strong>Short answer:</strong> {e(lead[0].upper() + lead[1:])}'
+         + (f' Bought one by one, the {len(gp)} PC Game Pass launches cost ${gpv:,.2f}; PC Game Pass is ${PCGP_PRICE:.2f} a month.' if gp and gpv else '') + '</p>'
+         f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+         f'<th {_TH}>Game</th><th {_TH}>PC date</th><th {_TH}>Our call</th></tr></thead><tbody>'
+         + "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong><br><span class="muted">{e((_pc_price(g) or "No PC price yet").split(",")[0])}</span></td><td {_TD}>{e(nice_date(g))}</td>'
+                   f'<td {_TD}><strong class="amber">{e(calls[g["slug"]][1])}</strong><br>{e(calls[g["slug"]][2])}</td></tr>' for g in rows)
+         + '</tbody></table></div>'
+         f'<p class="muted" style="margin-bottom:28px">How we make the call: games already out on PC first, then PC Game Pass day-one games, Early Access and free Steam demos, games with no official PC specs, games whose date has moved before, paid early starts and the rest; games with no exact day come last. '
+         f'Prices are US standard editions from the <a href="#pc-prices">PC price table</a>; minimum graphics cards from the <a href="#pc-specs">official specs table</a> (Steam pages and publishers, reported by two trusted outlets); the date record is each game\'s history on our <a href="{href("delayed-games-2027.html", 1)}">delay tracker</a>. '
+         f'This is our opinion, not a review: nobody has played the final PC versions yet. Checked {e(UPDATED)} by the DayOneDrop team (<a href="{href("about.html", 1)}#editorial">how we check dates</a>). The same calls for consoles: <a href="{href("platforms/ps5.html", 1)}#ps5-buy">PS5</a>, <a href="{href("platforms/xbox-series.html", 1)}#xbox-buy">Xbox</a> and <a href="{href("platforms/switch-2.html", 1)}#switch-2-buy">Switch 2</a>.</p>')
+    faqs = [("Which 2027 PC games should I buy on day one?", lead[0].upper() + lead[1:] + " " + " ".join(f"{g['title']}: {calls[g['slug']][1][0].lower() + calls[g['slug']][1][1:]}." for g in rows if g["date"]))]
+    if nospec:
+        faqs.append(("Which big 2027 PC games have no full PC system requirements yet?", _gi_and([g["title"] for g in sorted(nospec, key=lambda x: x["date"])]) + (" have" if len(nospec) > 1 else " has") + " an exact release date but no full official PC specs (with settings or frame-rate targets) confirmed by the publisher or two trusted outlets yet. Metro 2039's developer has only said it needs a graphics card with ray tracing. Publishers usually post full specs on the Steam page a few weeks before launch; we add them to the specs table once two trusted outlets report them."))
+    return h, faqs
+
+
 def _plat_soon(plat, long, games):
     """Next-60-days table for a platform page (8 Dec 2026 recovery quality pass)."""
     t0 = datetime.date.fromisoformat(UPDATED)
@@ -2325,7 +2385,7 @@ for plat, slug, long in PLAT_PAGES:
     _more_html, _more_faqs = _plat_more(plat, long, games)
     _ps5r = _ps5_risk(games) if plat == "PS5" else _ps5_risk(games, "Xbox", "xbox-delays") if plat == "Xbox Series X|S" else _pc_risk(games) if plat == "PC" else _sw2_risk(games) if plat == "Switch 2" else ("", [])
     _ps5x = _ps5_extra(games) if plat == "PS5" else _xbox_prices(games) if plat == "Xbox Series X|S" else _pc_prices(games) if plat == "PC" else _sw2_prices(games) if plat == "Switch 2" else ("", [])
-    _ps5b = _ps5_buy(games) if plat == "PS5" else _xbox_buy(games) if plat == "Xbox Series X|S" else _sw2_buy(games) if plat == "Switch 2" else ("", [])
+    _ps5b = _ps5_buy(games) if plat == "PS5" else _xbox_buy(games) if plat == "Xbox Series X|S" else _sw2_buy(games) if plat == "Switch 2" else _pc_buy(games) if plat == "PC" else ("", [])
     _nbig = next((g for g in dated if g["slug"] in BIG_WHY_SLUGS and g["date"] >= UPDATED), None)
     body = (f'<header class="hero"><div class="wrap"><span class="kicker">{e(long)} lineup</span>'
             f'<h1>Upcoming {e(long)} games 2027:<br><span class="amber">every release date.</span></h1>'
@@ -2339,7 +2399,7 @@ for plat, slug, long in PLAT_PAGES:
                if excl else f'. None of them are {e(long)} exclusives right now.')
             + (f' {len(_soon)} {e(long)} games launch in the next 60 days.' if _soon else '')
             + (f' {sum(1 for g in games if g["slug"] in GP_TRACKED_ALL)} are confirmed for Game Pass, and most games from Xbox\'s own studios also come to PS5.' if plat == "Xbox Series X|S" else '')
-            + (f' An RTX 2070, a Ryzen 5 3600 and 16 GB of RAM meet the <a href="#pc-specs">official minimum specs</a> of {len(PC_SPECS_2) + 1} big 2027 games, including Stranger Than Heaven, Fable and Final Fantasy VII Revelation. Most big games cost <a href="#pc-prices">$59.99 to $69.99</a>, and {sum(1 for g in games if ALREADY_OUT.get(g["slug"], ("",))[0] == "1.0")} are <a href="#already">already playable in Early Access</a>. Every big dated PC game launches the same day as on consoles; see <a href="#pc-delays">which could still be delayed</a>.' if plat == "PC" else '')
+            + (f' An RTX 2070, a Ryzen 5 3600 and 16 GB of RAM meet the <a href="#pc-specs">official minimum specs</a> of {len(PC_SPECS_2) + 1} big 2027 games, including Stranger Than Heaven, Fable and Final Fantasy VII Revelation. Most big games cost <a href="#pc-prices">$59.99 to $69.99</a>, and {sum(1 for g in games if ALREADY_OUT.get(g["slug"], ("",))[0] == "1.0")} are <a href="#already">already playable in Early Access</a>. Every big dated PC game launches the same day as on consoles; see <a href="#pc-buy">which to buy on day one</a> and <a href="#pc-delays">which could still be delayed</a>.' if plat == "PC" else '')
             + (f' Boxed copies of ' + (lambda xs: ', '.join(xs[:-1]) + ' and ' + xs[-1])([g["title"] for g in sorted([x for x in GAMES if x["slug"] in {c[0] for c in SW2_CARTS if c[1] == "key"}], key=lambda x: x["date"] or "9999")]) + ' are Game-Key Cards (download needed); <a href="#game-key-cards">see which have the full game on the cartridge</a>. Big Switch 2 releases cost <a href="#switch-2-prices">$59.99 to $69.99</a>, usually the same as on PS5: see <a href="#switch-2-buy">which to buy on day one</a> and <a href="#switch-2-delays">which big Switch 2 games could still be delayed</a>.' if plat == "Switch 2" else '')
             + (f' The next big {e(long)} release is {_glink(_nbig, 1)} on {e(nice_date(_nbig))} ({(datetime.date.fromisoformat(_nbig["date"]) - datetime.date.fromisoformat(UPDATED)).days} days).' if _nbig else '')
             + (f' Big releases cost $59.99 to $69.99: <a href="#xbox-prices">see Xbox prices</a> and <a href="#game-pass-value">whether Game Pass is cheaper</a>, <a href="#xbox-buy">which to buy and which to play on Game Pass</a>, <a href="#game-pass-month">the best single month of Game Pass</a> and <a href="#xbox-delays">which big games could still be delayed</a>.' if plat == "Xbox Series X|S" else '')

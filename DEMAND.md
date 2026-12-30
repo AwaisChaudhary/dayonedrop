@@ -25,7 +25,7 @@ AdSense rejected getdayonedrop.com on 2 Dec 2026 for "Low-value content" (re-rev
 Log each pass under "ADSENSE PASS <date>" in CONTENT-LOG.md.
 
 ## DEMAND RUN 2026-12-21 (scheduled quality run, evening) - existing pages only
-N157. DONE 21 Dec 'What PC specs do the big 2027 games need?' on /platforms/pc now covers 7 games. Evidence: Wccftech, DSOGaming, KitGuru, TechPowerUp and PC Gamer each run one article per game; none compares them. RE-CHECK WEEKLY: Metro 2039 (4 Feb, specs due), Wo Long 2 (4 Mar), Spyro (2 Apr: GTX 1060 / RTX 2080 on System Requirements Lab + Vandal, official status unclear), Injustice 3 (none found).
+N157. DONE 21 Dec 'What PC specs do the big 2027 games need?' on /platforms/pc now covers 7 games. Evidence: Wccftech, DSOGaming, KitGuru, TechPowerUp and PC Gamer each run one article per game; none compares them. RE-CHECK WEEKLY: Metro 2039 (4 Feb, specs due), Wo Long 2 (4 Mar), Spyro (2 Apr: GTX 1060 / RTX 2080 on System Requirements Lab + Vandal, official status unclear), Injustice 3 (none found). RE-CHECKED 30 Dec: Metro 2039, Wo Long 2, Mega Man: Dual Override still none. Squadron 42 has Steam minimum specs (OC3D 17 Dec: i5-10400/Ryzen 5 3600, RTX 2060 Super/RX 6600, 16 GB, 200 GB SSD) - add to PC_SPECS_2 once a second trusted outlet or the Steam page is confirmed.
 N158. DONE 23 Dec (delay-risk verdict table + June FAQs). Was: /months/june-2027 has had no dedicated pass (2 dated games on the last day of June); do it next with /platforms/switch-2 prices.
 
 ## COMPETITOR WATCH 21 Dec 2026 (daily; GameRant 2027 calendar (upd. 17 Dec), Dexerto 2027 calendar (upd. 11 Dec, only part of the table loads), Wikipedia 2027 list (stored copy 14 Dec); gameinformer.com/2027 could NOT be read this run)
