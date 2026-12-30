@@ -1890,3 +1890,10 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - Only 1 page this run (SAFETY RULES 24-31 Dec). THIN PAGES: none pruned (sitemap 41 unchanged; no Search Console click data available this run; remaining indexed pages are hubs/tools/platform/month/game pages with history).
 - Checks: node --check OK; preview + live build (sitemap 41); Playwright file:// 1280/390 on games/forza-horizon-6: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/games/forza-horizon-6
+
+## 2026-12-31 AUDIT (daily technical SEO pass, 04:25 PKT)
+- Found (149 files incl. games/, months/, platforms/ / 41 indexable, sitemap 41 URLs): 0 real issues. Checked: seo_audit.py (https:// domain: titles, descriptions, canonicals, H1, JSON-LD, broken internal links, orphans, sitemap gaps, thin pages) plus own script: duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in from indexable pages, img alt/width/height and src exists, og:image exists, FAQPage JSON-LD questions vs visible FAQs (both directions), BreadcrumbList, JSON-LD parses, robots.txt (Sitemap line, no Disallow: /), sitemap.xml (parses, no duplicates, every loc indexable and = canonical, every indexable page listed, image:loc files exist), noindex only where intended, canonical = clean URL, hreflang (none used).
+- Fixed: nothing needed; no page edited. Rebuild produced no diff.
+- Remaining / acceptable: seo_audit.py flags /calendar webcal:// feed links as broken; they are subscribe links to the existing feeds/*.ics files (false positive). 108 noindex pages are the recovery fold (out of sitemap).
+- Checks: Playwright 390px /platforms/switch-2 and / (local HTTP, external requests blocked): 0 page errors, scrollWidth 390, no overflow. Live robots/sitemap fetch not possible from this cloud run (proxy blocks the domains); repo copies checked instead.
+- IndexNow pending: none (no page changed).
