@@ -1822,3 +1822,11 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41, unchanged; all 41 indexed pages are hubs/tools/platform/month pages or had impressions).
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright 1280/390 on platforms/switch-2, platforms/ps5, index: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/platforms/switch-2
+
+## 2026-12-30 DATA CHECK (daily, 05:41 UTC; RECOVERY MODE)
+- Checked: last run's list first: 13Z PC date (still only Gematsu/Inven PS5 + Switch 2 on 14 Jan; no PC day found); Endurance Motorsport Series (still "first half of 2027", no day); The 9th Dragon console dates (none found, stays PC); Calx (only GamesRadar/Gematsu June 2026 PC + "later in 2026" consoles; no 2027 date confirmed); Rugby League 27 (nothing new). "Delayed to 2027" news (Serial World, Acts of Blood, Duskbloods, Golf With Your Friends 2, Corpse Party II: all tracked). Turok Origins, The Expanse: Osiris Reborn, Pokemon Winds and Waves: still windows only. 2027 Xbox Developer Direct: still only reports, not announced by Xbox.
+- Added (page false, board 263): Hyperspace Neptunia: Unlimited, western release 2027 on PS5, Switch 2, PC (plus PS4/Switch), Compile Heart / Idea Factory International (publisher announcement via Gematsu 3 Nov; RPGamer, RPG Site, Anime News Network, Siliconera). Japan release was 27 Aug 2026.
+- Left out: Zaleste (delayed to 2027 in Japan only; PS5/PS4/Switch 1, no Switch 2); Trails beyond the Horizon II (still 2027 in Japan only); 13Z PC/Xbox day (single source).
+- No date changes for tracked games.
+- Checks: node --check OK; preview + live build (147 pages, sitemap 41 unchanged); Playwright file:// index, calendar, platforms/ps5: 0 page errors, new game shown.
+- NEXT RUN, check first: 13Z PC date; Endurance Motorsport Series window; The 9th Dragon console dates; Hyperspace Neptunia western date; Xbox Developer Direct date.

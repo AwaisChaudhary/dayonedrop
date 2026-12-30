@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "games": [
   {
    "slug": "armatus",
@@ -10353,6 +10353,35 @@
     }
    ],
    "sources": "Gematsu (23 Dec 2026), atelier mimina Steam post, Niche Gamer, DualShockers"
+  },
+  {
+   "slug": "hyperspace-neptunia-unlimited",
+   "title": "Hyperspace Neptunia: Unlimited",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PS5",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Compile Heart / Idea Factory International",
+   "genre": "Action RPG",
+   "status": "window",
+   "page": false,
+   "about": "The first new mainline Neptunia game in about ten years, with new characters and combat built around flying; it came out in Japan in August 2026 and Idea Factory International is bringing it to English-speaking players.",
+   "facts": [
+    "Western release due in 2027 on PS5, Switch 2 and PC (Steam), plus PS4 and original Switch; no exact date yet.",
+    "Already out in Japan since 27 August 2026.",
+    "Published in the west by Idea Factory International; developed by Compile Heart."
+   ],
+   "history": [
+    {
+     "when": "3 Nov 2026",
+     "text": "Western release announced for 2027."
+    }
+   ],
+   "sources": "Idea Factory International (via Gematsu, 3 Nov 2026), RPGamer, RPG Site, Anime News Network, Siliconera"
   }
  ]
 }
