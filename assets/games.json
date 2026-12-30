@@ -276,6 +276,38 @@
    "sources": "Gematsu (16 Nov 2026), Final Weapon (16 Nov 2026)"
   },
   {
+   "slug": "slime-rancher-2-switch-2",
+   "title": "Slime Rancher 2 (Switch 2)",
+   "date": "2027-01-12",
+   "window": "",
+   "month": 1,
+   "platforms": [
+    "Switch 2"
+   ],
+   "dev": "Monomi Park",
+   "genre": "Life sim / exploration",
+   "status": "dated",
+   "page": false,
+   "about": "Monomi Park's colourful slime-farming adventure, already out in full on PC and Xbox, comes to Switch 2 on 12 January 2027.",
+   "facts": [
+    "Switch 2 version launches 12 January 2027 (ComicBook.com, Gaming Route, late December 2026).",
+    "Monomi Park first announced it for January 2027 at Nintendo's Indie World in October 2026 (Gematsu).",
+    "The Switch 2 version comes with an exclusive in-game toy, the Glo Glo Squiggle (Gematsu).",
+    "No price has been announced for the Switch 2 version."
+   ],
+   "history": [
+    {
+     "when": "Oct 2026",
+     "text": "Switch 2 version announced for January 2027 at Indie World."
+    },
+    {
+     "when": "Dec 2026",
+     "text": "Exact day set: 12 January 2027."
+    }
+   ],
+   "sources": "Gematsu (28 Oct 2026); ComicBook.com (28 Dec 2026); Gaming Route (29 Dec 2026)"
+  },
+  {
    "slug": "lucky-luke-the-lonesome-cowboy-collection",
    "title": "Lucky Luke: The Lonesome Cowboy Collection",
    "platforms": [
@@ -2474,78 +2506,6 @@
    "sources": "PlayStation Blog (2 Jun and 3 Sep 2026); PlayStation Store page (cast, editions, single-player, PS5 Pro features); Gematsu, Push Square and GamesRadar (date, story); GamingBolt and Push Square (price, 10 Sep 2026); GamingBolt (single-player, Nov 2026); Firesprite, Rely on Horror, Insider Gaming and GamingBolt (11 Dec showcase time, length and venue). Insider Gaming and Softonic (15 Dec 2026, frame rate and storage); Proven Gamer (12 Dec 2026, showcase). Proven Gamer, iHorror and 3DM (12 Dec 2026, composer and theme song); Push Square and Insider Gaming (17 Dec 2026, gone gold). Checked 26 Dec 2026"
   },
   {
-   "slug": "warhammer-40-000-dark-heresy",
-   "title": "Warhammer 40,000: Dark Heresy",
-   "platforms": [
-    "PS5",
-    "Xbox Series X|S",
-    "PC"
-   ],
-   "dev": "Owlcat Games",
-   "genre": "RPG",
-   "page": true,
-   "facts": [
-    "Warhammer 40,000: Dark Heresy comes out on 28 January 2027 on PS5, Xbox Series X|S and PC.",
-    "On PC it will be sold on Steam, the Epic Games Store and GOG.",
-    "A Switch 2 version is confirmed for later. Owlcat has not given it a date.",
-    "Owlcat Games, the studio behind Warhammer 40,000: Rogue Trader and the Pathfinder games, is making and publishing it.",
-    "It is a party-based, story-driven CRPG with tactical turn-based combat.",
-    "You play an acolyte of the Inquisition in the Calixis Sector, investigating crimes and heresy. Your choices change how the story plays out.",
-    "Companions include humans, abhumans, psykers, a Pariah and xenos such as a Kroot. Each one helps in fights and gives advice during investigations.",
-    "A beta is running on Steam for people who bought a Founder's Pack, Developer's Digital Pack or Collector's Edition. It closes on 7 January 2027.",
-    "No digital price or Game Pass status has been announced.",
-    "Boxed copies for PS5 ($59.99 / £49.99) and Switch 2 ($69.99 / £59.99, full game on the cartridge) come later, on 30 April 2027."
-   ],
-   "history": [
-    {
-     "when": "May 2025",
-     "text": "Announced at the Warhammer Skulls 2025 showcase."
-    },
-    {
-     "when": "Dec 2025",
-     "text": "Open alpha started for Founder's Pack owners."
-    },
-    {
-     "when": "May 2026",
-     "text": "Alpha moved into beta on Steam."
-    },
-    {
-     "when": "Nov 2026",
-     "text": "Release date set for 28 January 2027 (announced 9 November), with Switch 2 to follow later."
-    }
-   ],
-   "date": "2027-01-28",
-   "window": "",
-   "month": 1,
-   "status": "dated",
-   "about": "A party-based, turn-based CRPG from the makers of Rogue Trader. You start as a lowly acolyte of the Inquisition and hunt heresy across the Calixis Sector.",
-   "seo_title": "Warhammer 40K Dark Heresy Release Date, Platforms and Beta",
-   "qa_note": "A Switch 2 version is coming later, with no date yet.",
-   "sources": "Owlcat Games announcement via Gematsu and RPG Site (9 Nov 2026), Windows Central, Wccftech, Inven Global (12 Nov 2026) and Impulse Gamer (13 Nov 2026) for boxed copies",
-   "faq": [
-    [
-     "Is Warhammer 40,000: Dark Heresy coming to Switch 2?",
-     "Yes, but later. Owlcat confirmed a Switch 2 version after the 28 January 2027 launch on PS5, Xbox Series X|S and PC, with no date yet."
-    ],
-    [
-     "Is Dark Heresy turn-based?",
-     "Yes. Like Rogue Trader, it is a party-based CRPG with tactical turn-based combat."
-    ],
-    [
-     "Can I play the Dark Heresy beta?",
-     "Only on Steam, and only if you bought a Founder's Pack, Developer's Digital Pack or Collector's Edition. The beta closes on 7 January 2027."
-    ],
-    [
-     "Is Dark Heresy on Game Pass or PS4?",
-     "Neither has been announced. It is confirmed for PS5, Xbox Series X|S and PC, plus Switch 2 later."
-    ],
-    [
-     "Is Dark Heresy a sequel to Rogue Trader?",
-     "No. It is a new game from the same studio, set in the Calixis Sector, where you play a member of the Inquisition instead of a Rogue Trader."
-    ]
-   ]
-  },
-  {
    "slug": "witchbrook",
    "title": "Witchbrook",
    "platforms": [
@@ -4209,6 +4169,87 @@
     }
    ],
    "sources": "Gematsu, RPG Site (20 Oct 2026); Siliconera"
+  },
+  {
+   "slug": "warhammer-40-000-dark-heresy",
+   "title": "Warhammer 40,000: Dark Heresy",
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Owlcat Games",
+   "genre": "RPG",
+   "page": true,
+   "facts": [
+    "Warhammer 40,000: Dark Heresy comes out on 25 February 2027 on PS5, Xbox Series X|S and PC. It was due on 28 January until Owlcat delayed it on 29 December 2026.",
+    "Owlcat said the game needs a little more time to launch in the best possible state, and that it wants to spend the extra weeks refining its mechanics.",
+    "On PC it will be sold on Steam, the Epic Games Store and GOG.",
+    "A Switch 2 version is confirmed for later. Owlcat has not given it a date.",
+    "Owlcat Games, the studio behind Warhammer 40,000: Rogue Trader and the Pathfinder games, is making and publishing it.",
+    "It is a party-based, story-driven CRPG with tactical turn-based combat.",
+    "You play an acolyte of the Inquisition in the Calixis Sector, investigating crimes and heresy. Your choices change how the story plays out.",
+    "Companions include humans, abhumans, psykers, a Pariah and xenos such as a Kroot. Each one helps in fights and gives advice during investigations.",
+    "A beta is running on Steam for people who bought a Founder's Pack, Developer's Digital Pack or Collector's Edition. After the delay it now closes on 11 February 2027, and Founder's Packs are on sale until 4 February.",
+    "No digital price or Game Pass status has been announced.",
+    "Boxed copies for PS5 ($59.99 / £49.99) and Switch 2 ($69.99 / £59.99, full game on the cartridge) come later, on 30 April 2027."
+   ],
+   "history": [
+    {
+     "when": "May 2025",
+     "text": "Announced at the Warhammer Skulls 2025 showcase."
+    },
+    {
+     "when": "Dec 2025",
+     "text": "Open alpha started for Founder's Pack owners."
+    },
+    {
+     "when": "May 2026",
+     "text": "Alpha moved into beta on Steam."
+    },
+    {
+     "when": "Nov 2026",
+     "text": "Release date set for 28 January 2027 (announced 9 November), with Switch 2 to follow later."
+    },
+    {
+     "when": "Dec 2026",
+     "text": "Delayed from 28 January to 25 February 2027 (announced 29 December); the beta was extended to 11 February."
+    }
+   ],
+   "date": "2027-02-25",
+   "window": "",
+   "month": 2,
+   "status": "delayed",
+   "about": "A party-based, turn-based CRPG from the makers of Rogue Trader. You start as a lowly acolyte of the Inquisition and hunt heresy across the Calixis Sector.",
+   "seo_title": "Warhammer 40K Dark Heresy Release Date, Platforms and Beta",
+   "qa_note": "Delayed from 28 January to 25 February 2027. A Switch 2 version is coming later, with no date yet.",
+   "sources": "Owlcat Games announcement via Gematsu and RPG Site (9 Nov 2026), Windows Central, Wccftech, Inven Global (12 Nov 2026) and Impulse Gamer (13 Nov 2026) for boxed copies; delay to 25 Feb 2027: Owlcat statement via Gematsu (29 Dec 2026) and GosuGamers",
+   "faq": [
+    [
+     "Has Warhammer 40,000: Dark Heresy been delayed?",
+     "Yes. On 29 December 2026 Owlcat moved it from 28 January to 25 February 2027 on PS5, Xbox Series X|S and PC, to give the team more time to polish it."
+    ],
+    [
+     "Is Warhammer 40,000: Dark Heresy coming to Switch 2?",
+     "Yes, but later. Owlcat confirmed a Switch 2 version after the 25 February 2027 launch on PS5, Xbox Series X|S and PC, with no date yet."
+    ],
+    [
+     "Is Dark Heresy turn-based?",
+     "Yes. Like Rogue Trader, it is a party-based CRPG with tactical turn-based combat."
+    ],
+    [
+     "Can I play the Dark Heresy beta?",
+     "Only on Steam, and only if you bought a Founder's Pack, Developer's Digital Pack or Collector's Edition. The beta now closes on 11 February 2027."
+    ],
+    [
+     "Is Dark Heresy on Game Pass or PS4?",
+     "Neither has been announced. It is confirmed for PS5, Xbox Series X|S and PC, plus Switch 2 later."
+    ],
+    [
+     "Is Dark Heresy a sequel to Rogue Trader?",
+     "No. It is a new game from the same studio, set in the Calixis Sector, where you play a member of the Inquisition instead of a Rogue Trader."
+    ]
+   ]
   },
   {
    "slug": "calame",

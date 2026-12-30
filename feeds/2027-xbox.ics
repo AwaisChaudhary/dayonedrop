@@ -328,20 +328,6 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:warhammer-40-000-dark-heresy-xbox-series-xs@getdayonedrop.com
-DTSTAMP:20261230T000000Z
-DTSTART;VALUE=DATE:20270128
-DTEND;VALUE=DATE:20270129
-SUMMARY:Warhammer 40\,000: Dark Heresy launches (PS5\, Xbox\, PC)
-DESCRIPTION:Warhammer 40\,000: Dark Heresy launches on PS5\, Xbox Series X
- |S\, PC. A party-based\, turn-based CRPG from the makers of Rogue Trader. 
- You start as a lowly acolyte of the Inquisition and hunt heresy across the
-  Calixis Sector. Latest date: https://getdayonedrop.com/games/warhammer-40
- -000-dark-heresy
-URL:https://getdayonedrop.com/games/warhammer-40-000-dark-heresy
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:witchbrook-xbox-series-xs@getdayonedrop.com
 DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270128
@@ -684,6 +670,20 @@ DESCRIPTION:The Detectorist Guild launches on PS5\, Xbox Series X|S\, PC.
  Stop Studios and PQube\, out on 25 February 2027. Latest date: https://get
  dayonedrop.com/calendar
 URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:warhammer-40-000-dark-heresy-xbox-series-xs@getdayonedrop.com
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:Warhammer 40\,000: Dark Heresy launches (PS5\, Xbox\, PC)
+DESCRIPTION:Warhammer 40\,000: Dark Heresy launches on PS5\, Xbox Series X
+ |S\, PC. A party-based\, turn-based CRPG from the makers of Rogue Trader. 
+ You start as a lowly acolyte of the Inquisition and hunt heresy across the
+  Calixis Sector. Delayed before: dates can move. Latest date: https://getd
+ ayonedrop.com/games/warhammer-40-000-dark-heresy
+URL:https://getdayonedrop.com/games/warhammer-40-000-dark-heresy
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

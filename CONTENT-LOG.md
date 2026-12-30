@@ -1859,3 +1859,11 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41, unchanged; all indexed pages are hubs/tools/platform/month pages or had impressions).
 - Checks: node --check OK; preview + live build (sitemap 41); JSON-LD parses; Playwright file:// 1280/390 on index and calendar: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/
+
+## 2026-12-30 DATA CHECK (daily, 17:41 UTC; RECOVERY MODE)
+- Checked: last run's list first: 13Z PC date (still no PC day; Steam page only), Xbox Developer Direct 2027 (still not announced by Xbox), Endurance Motorsport Series / The 9th Dragon / Hyperspace Neptunia western date (nothing new). "Delayed to 2027" news and Gematsu/Gaming Route 29 Dec roundups.
+- DELAY: Warhammer 40,000: Dark Heresy moved from 28 Jan to 25 Feb 2027 on PS5, Xbox Series X|S, PC (Owlcat statement, via Gematsu 29 Dec and GosuGamers); beta extended to 11 Feb, Founder's Packs on sale to 4 Feb. Status delayed, history + FAQ added, Switch 2 still later. Boxed PS5/Switch 2 30 Apr date kept (not mentioned in delay news). build.py: removed from January risk list (lead now notes it left January), added to February risk list as "Watch".
+- Added (page false, board 264): Slime Rancher 2 (Switch 2), 12 Jan 2027, Monomi Park (January 2027 window: Gematsu 28 Oct, developer announcement; exact day: ComicBook.com 28 Dec + Gaming Route 29 Dec).
+- Left out: Zenless Zone Zero 3.5 and Arknights: Endfield 2.0 (updates, not releases); The End of History 11 Jan (only seen in a sidebar headline, not verified); 13Z PC/Xbox day (single source).
+- Checks: node --check OK; preview + live build (147 pages, sitemap 41 unchanged); Playwright file:// index, calendar, platforms/ps5, Dark Heresy guide, months/january-2027: 0 page errors.
+- NEXT RUN, check first: Slime Rancher 2 Switch 2 official eShop/Monomi Park confirmation of 12 Jan; The End of History date/platforms; 13Z PC date; Xbox Developer Direct date; Dark Heresy boxed date after the delay.

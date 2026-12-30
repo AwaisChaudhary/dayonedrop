@@ -1,6 +1,6 @@
 {
 "about.html": [
-"15a851e55b8785ed",
+"aefb79a88d6a3ee8",
 "2026-12-30"
 ],
 "after-gta-6.html": [
@@ -12,7 +12,7 @@
 "2026-11-30"
 ],
 "backlog-planner-2027.html": [
-"9f58dca6e33cbcbd",
+"5cf8ce44c7dc7b7b",
 "2026-12-30"
 ],
 "biggest-games-2027.html": [
@@ -24,7 +24,7 @@
 "2026-12-03"
 ],
 "calendar.html": [
-"7626c275489e3b93",
+"e9bf0b4d2b10cbef",
 "2026-12-30"
 ],
 "co-op-games-2027.html": [
@@ -36,7 +36,7 @@
 "2026-12-17"
 ],
 "countdown.html": [
-"131475710ae7ddcb",
+"3e0da655ee25f0b9",
 "2026-12-30"
 ],
 "cozy-games-2027.html": [
@@ -44,7 +44,7 @@
 "2026-12-03"
 ],
 "delayed-games-2027.html": [
-"68550eaed44c72ed",
+"c982435226750527",
 "2026-12-30"
 ],
 "disney-movies-2027.html": [
@@ -60,7 +60,7 @@
 "2026-11-27"
 ],
 "exclusives-2027.html": [
-"cc84c43ff3e672d2",
+"598e07f8fdba8199",
 "2026-12-30"
 ],
 "family-games-2027.html": [
@@ -76,7 +76,7 @@
 "2026-12-30"
 ],
 "game-pass-2027.html": [
-"ef18fdd30a3c0dbc",
+"2265514b9e7b2575",
 "2026-12-30"
 ],
 "games-2028.html": [
@@ -84,7 +84,7 @@
 "2026-12-03"
 ],
 "games-by-genre-2027.html": [
-"c2387df5162316f8",
+"c8b51af0ec95f0a2",
 "2026-12-30"
 ],
 "games-december-2026.html": [
@@ -216,11 +216,11 @@
 "2026-12-03"
 ],
 "games-without-release-date-2027.html": [
-"57ee81c7515ea9fc",
+"62b86157a7be9042",
 "2026-12-30"
 ],
 "games.html": [
-"2f2fde8a82c31c42",
+"2ea451b0055c72c8",
 "2026-12-30"
 ],
 "games/007-first-light.html": [
@@ -268,7 +268,7 @@
 "2026-12-04"
 ],
 "games/forza-horizon-6.html": [
-"fef0b3c0739bc3bc",
+"bdef98fab78bb405",
 "2026-12-30"
 ],
 "games/game-of-thrones-war-for-westeros.html": [
@@ -312,7 +312,7 @@
 "2026-12-04"
 ],
 "games/metroid-ravenous.html": [
-"127765e3b39f78bb",
+"d4470131c8543820",
 "2026-12-30"
 ],
 "games/monster-hunter-wilds-ascendance.html": [
@@ -376,7 +376,7 @@
 "2026-12-04"
 ],
 "games/until-dawn-2.html": [
-"e48263c1c42c79f2",
+"75327db50fc39c44",
 "2026-12-30"
 ],
 "games/warhammer-40-000-dark-heresy.html": [
@@ -408,7 +408,7 @@
 "2026-12-03"
 ],
 "index.html": [
-"fad2fee1f7fbce57",
+"00c4014cd0c3c063",
 "2026-12-30"
 ],
 "indie-games-2027.html": [
@@ -436,27 +436,27 @@
 "2026-12-03"
 ],
 "months/april-2027.html": [
-"d935356c10d5f798",
+"9a11cc6504816c62",
 "2026-12-30"
 ],
 "months/february-2027.html": [
-"d91c8b1e6dadde85",
+"d3056819e5b49a21",
 "2026-12-30"
 ],
 "months/january-2027.html": [
-"2d12c617efc46cb3",
+"537d045f299d17b7",
 "2026-12-30"
 ],
 "months/june-2027.html": [
-"7e1a9231f29a43a3",
+"f46bdbffb01f72d0",
 "2026-12-30"
 ],
 "months/march-2027.html": [
-"ff94b2b0805307c2",
+"4322961c672fc567",
 "2026-12-30"
 ],
 "months/may-2027.html": [
-"f76b7dfdbc019014",
+"b9b727b007d20139",
 "2026-12-30"
 ],
 "movies-2027.html": [
@@ -476,7 +476,7 @@
 "2026-12-03"
 ],
 "new-games-this-week.html": [
-"b81dc3cb39b873e8",
+"0e69bc5f159fa9b5",
 "2026-12-30"
 ],
 "new-tv-shows-december-2026.html": [
@@ -504,19 +504,19 @@
 "2026-12-03"
 ],
 "platforms/pc.html": [
-"9896fe07205c13cd",
+"dc0d8fe4eb397754",
 "2026-12-30"
 ],
 "platforms/ps5.html": [
-"87028b75486c499c",
+"56c3d9f75f396a8e",
 "2026-12-30"
 ],
 "platforms/switch-2.html": [
-"f1ecc596bdf40052",
+"02dd64486ff2829d",
 "2026-12-30"
 ],
 "platforms/xbox-series.html": [
-"fe5a755766acea8d",
+"191230a126ff6043",
 "2026-12-30"
 ],
 "privacy.html": [
@@ -532,7 +532,7 @@
 "2026-12-03"
 ],
 "release-clashes-2027.html": [
-"f9a9dae93114f8c1",
+"ea2d51856873b167",
 "2026-12-30"
 ],
 "remakes-2027.html": [
@@ -540,7 +540,7 @@
 "2026-12-03"
 ],
 "rpgs-2027.html": [
-"282e801150056f34",
+"bfd216004f24bcfe",
 "2026-12-30"
 ],
 "shooter-games-2027.html": [
@@ -568,11 +568,11 @@
 "2026-12-15"
 ],
 "tools.html": [
-"5c9728fa8ac155fa",
+"fb0ae4b474cd0ca1",
 "2026-12-30"
 ],
 "which-console-2027.html": [
-"1560121191af0509",
+"bc5c4bedd0a26c5e",
 "2026-12-30"
 ],
 "winter-2027-anime.html": [

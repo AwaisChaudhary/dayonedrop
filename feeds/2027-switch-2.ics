@@ -21,6 +21,19 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:slime-rancher-2-switch-2-switch-2@getdayonedrop.com
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Slime Rancher 2 (Switch 2) launches (Switch 2)
+DESCRIPTION:Slime Rancher 2 (Switch 2) launches on Switch 2. Monomi Park's
+  colourful slime-farming adventure\, already out in full on PC and Xbox\, 
+ comes to Switch 2 on 12 January 2027. Latest date: https://getdayonedrop.c
+ om/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:lucky-luke-the-lonesome-cowboy-collection-switch-2@getdayonedrop.com
 DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270113
