@@ -2146,6 +2146,55 @@ def _sw2_risk(games):
     return h, faqs
 
 
+# 30 Dec 2026 recovery/AdSense pass (Switch 2 page): Switch-2-specific buy-on-day-one calls, same idea as #ps5-buy and #xbox-buy.
+# Computed only from already-sourced data: SW2_PRICES / SW2_CARTS (Switch 2 price and boxed format), DEMO_NOW, plat_dates and
+# _sw2_split (Switch 2 version later or split off), _risk_tier history. Dates re-checked 30 Dec 2026: Metroid Ravenous 28 Jan 2027
+# (Nintendo store + Gematsu + Wccftech), Kirby and the World Beyond 4 Mar 2027 (Gematsu + Shacknews + Nintendo Everything), The Duskbloods 18 Mar 2027 (unchanged).
+# Rule order: no exact day > Switch 2 demo > Switch 2 later than other versions > date moved before > dearer than PS5 > Game-Key Card > Switch 2 only > same-day port.
+def _sw2_buy_call(g):
+    s = g["slug"]
+    sp = {x[0]: (x[1], x[2]) for x in SW2_PRICES}.get(s)
+    pf = _price_first(sp[0]) if sp else None
+    ptxt = f" ${pf:,.2f}" if pf else ""
+    fmt = {c[0]: c[1] for c in SW2_CARTS}.get(s)
+    later = (g.get("plat_dates") or {}).get("Switch 2")
+    if not g["date"]: return 6, "Nothing to buy yet", f'Only "{g["window"]}" so far, with no exact day or Switch 2 price. Wishlist it on the eShop; you lose nothing by waiting for a date.'
+    if s in DEMO_NOW and "Switch 2" in DEMO_NOW[s]: return 1, "Try the free demo first", "A free demo is on the Nintendo eShop now, so you can judge it on your own Switch 2 before paying" + (ptxt + "." if pf else ".")
+    if later or _sw2_split(g):
+        return 2, "Wait for a Switch 2 test", ("The other versions come out first" + (f" ({nice_date(next(x for x in GAMES if x['slug'] == s))})" if later else "")
+                + ", so reviews of the game itself will be out before yours. What they will not tell you is how it runs on Switch 2: wait for a Switch 2 performance test before you pay.")
+    if _risk_tier(g)[0] == 1: return 3, "Wait", f"Its date has moved before ({_risk_why(g).rstrip('.')}). Keep it on your wishlist until launch is close and reviews are near."
+    if sp and sp[1]: return 4, "Check the other console", f"It costs {sp[0].split(',')[0]} on Switch 2 but {sp[1]} on PS5. If you own both, the PS5 copy is cheaper; if Switch 2 is your only console, wait for reviews."
+    if fmt == "key": return 4, "Boxed copy is only a key", f"The boxed copy is a Game-Key Card: the box holds a key and the game downloads, so it is not a full cartridge. Buy whichever version suits you" + (f" ({sp[0].split(',')[0]})" if sp else "") + ", but there is no reason to pre-order the box to secure a copy."
+    if g["platforms"] == ["Switch 2"]: return 5, "Wait for reviews", ("Switch 2 only, so every review will be of the version you would buy. " + (f"Standard price{ptxt}." if pf else "No confirmed Switch 2 price yet."))
+    return 5, "Wait for a Switch 2 test", ("It launches on Switch 2 the same day as on the other consoles, and early reviews often test PS5 or PC first. Wait for a Switch 2 performance check before you pay" + (ptxt + "." if pf else "; there is no confirmed Switch 2 price yet."))
+def _sw2_buy(games):
+    big = [g for g in games if g["slug"] in BIG_WHY_SLUGS]
+    if not big: return "", []
+    calls = {g["slug"]: _sw2_buy_call(g) for g in big}
+    rows = sorted(big, key=lambda g: (calls[g["slug"]][0], g["date"] or "9999", g["title"]))
+    cnt = {}
+    for g in big: cnt.setdefault(calls[g["slug"]][1], []).append(g)
+    nd = len([g for g in big if g["date"]])
+    test = len(cnt.get("Wait for a Switch 2 test", []))
+    only = [g for g in big if g["platforms"] == ["Switch 2"] and g["date"]]
+    lead = (f"wait for reviews or a Switch 2 test on almost all of them. Of our {len(big)} biggest Switch 2 games of 2027, {nd} have an exact day; "
+            f"{test} are multi-platform games where the open question is how the Switch 2 version runs, and {len(cnt.get('Nothing to buy yet', []))} have no exact day yet. "
+            + (f"The Nintendo-published ones ({_gi_and([g['title'] for g in sorted(only, key=lambda x: x['date'])])}) are Switch 2 only, so their reviews will cover exactly the version you buy." if only else ""))
+    h = (f'<div class="sec-head" id="switch-2-buy"><h2>Which 2027 Switch 2 games should I buy on day one?</h2><span class="muted">our read</span></div>'
+         f'<p><strong>Short answer:</strong> {e(lead[0].upper() + lead[1:])} None of them is announced for Nintendo Switch Online, so on Switch 2 the choice is buy now or buy later.</p>'
+         f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+         f'<th {_TH}>Game</th><th {_TH}>Switch 2 date</th><th {_TH}>Our call</th></tr></thead><tbody>'
+         + "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(({x[0]: x[1] for x in SW2_PRICES}.get(g["slug"]) or "No Switch 2 price yet").split(",")[0])}</span></td><td {_TD}>{e(nice_date(g))}</td>'
+                   f'<td {_TD}><strong class="amber">{e(calls[g["slug"]][1])}</strong><br>{e(calls[g["slug"]][2])}</td></tr>' for g in rows)
+         + '</tbody></table></div>'
+         f'<p class="muted" style="margin-bottom:28px">How we make the call: games with no exact day first, then free Switch 2 demos, Switch 2 versions that come out later than the others, games whose date has moved before, games that cost more on Switch 2 than on PS5, Game-Key Cards, Switch-2-only games and same-day multi-platform launches. '
+         f'Prices and boxed formats are the ones in the <a href="#switch-2-prices">price</a> and <a href="#game-key-cards">Game-Key Card</a> tables above (Nintendo eShop, the publisher or two trusted outlets); the date record is each game\'s history on our <a href="{href("delayed-games-2027.html", 1)}">delay tracker</a>. '
+         f'This is our opinion, not a review: nobody has played the final Switch 2 versions yet. Checked {e(UPDATED)} by the DayOneDrop team (<a href="{href("about.html", 1)}#editorial">how we check dates</a>). The same calls for other consoles: <a href="{href("platforms/ps5.html", 1)}#ps5-buy">PS5</a> and <a href="{href("platforms/xbox-series.html", 1)}#xbox-buy">Xbox</a>.</p>')
+    faqs = [("Which 2027 Switch 2 games should I buy on day one?", lead[0].upper() + lead[1:] + " " + " ".join(f"{g['title']}: {calls[g['slug']][1].lower()}." for g in rows if g["date"]))]
+    return h, faqs
+
+
 def _plat_soon(plat, long, games):
     """Next-60-days table for a platform page (8 Dec 2026 recovery quality pass)."""
     t0 = datetime.date.fromisoformat(UPDATED)
@@ -2276,7 +2325,7 @@ for plat, slug, long in PLAT_PAGES:
     _more_html, _more_faqs = _plat_more(plat, long, games)
     _ps5r = _ps5_risk(games) if plat == "PS5" else _ps5_risk(games, "Xbox", "xbox-delays") if plat == "Xbox Series X|S" else _pc_risk(games) if plat == "PC" else _sw2_risk(games) if plat == "Switch 2" else ("", [])
     _ps5x = _ps5_extra(games) if plat == "PS5" else _xbox_prices(games) if plat == "Xbox Series X|S" else _pc_prices(games) if plat == "PC" else _sw2_prices(games) if plat == "Switch 2" else ("", [])
-    _ps5b = _ps5_buy(games) if plat == "PS5" else _xbox_buy(games) if plat == "Xbox Series X|S" else ("", [])
+    _ps5b = _ps5_buy(games) if plat == "PS5" else _xbox_buy(games) if plat == "Xbox Series X|S" else _sw2_buy(games) if plat == "Switch 2" else ("", [])
     _nbig = next((g for g in dated if g["slug"] in BIG_WHY_SLUGS and g["date"] >= UPDATED), None)
     body = (f'<header class="hero"><div class="wrap"><span class="kicker">{e(long)} lineup</span>'
             f'<h1>Upcoming {e(long)} games 2027:<br><span class="amber">every release date.</span></h1>'
@@ -2291,7 +2340,7 @@ for plat, slug, long in PLAT_PAGES:
             + (f' {len(_soon)} {e(long)} games launch in the next 60 days.' if _soon else '')
             + (f' {sum(1 for g in games if g["slug"] in GP_TRACKED_ALL)} are confirmed for Game Pass, and most games from Xbox\'s own studios also come to PS5.' if plat == "Xbox Series X|S" else '')
             + (f' An RTX 2070, a Ryzen 5 3600 and 16 GB of RAM meet the <a href="#pc-specs">official minimum specs</a> of {len(PC_SPECS_2) + 1} big 2027 games, including Stranger Than Heaven, Fable and Final Fantasy VII Revelation. Most big games cost <a href="#pc-prices">$59.99 to $69.99</a>, and {sum(1 for g in games if ALREADY_OUT.get(g["slug"], ("",))[0] == "1.0")} are <a href="#already">already playable in Early Access</a>. Every big dated PC game launches the same day as on consoles; see <a href="#pc-delays">which could still be delayed</a>.' if plat == "PC" else '')
-            + (f' Boxed copies of ' + (lambda xs: ', '.join(xs[:-1]) + ' and ' + xs[-1])([g["title"] for g in sorted([x for x in GAMES if x["slug"] in {c[0] for c in SW2_CARTS if c[1] == "key"}], key=lambda x: x["date"] or "9999")]) + ' are Game-Key Cards (download needed); <a href="#game-key-cards">see which have the full game on the cartridge</a>. Big Switch 2 releases cost <a href="#switch-2-prices">$59.99 to $69.99</a>, usually the same as on PS5. See <a href="#switch-2-delays">which big Switch 2 games could still be delayed</a>.' if plat == "Switch 2" else '')
+            + (f' Boxed copies of ' + (lambda xs: ', '.join(xs[:-1]) + ' and ' + xs[-1])([g["title"] for g in sorted([x for x in GAMES if x["slug"] in {c[0] for c in SW2_CARTS if c[1] == "key"}], key=lambda x: x["date"] or "9999")]) + ' are Game-Key Cards (download needed); <a href="#game-key-cards">see which have the full game on the cartridge</a>. Big Switch 2 releases cost <a href="#switch-2-prices">$59.99 to $69.99</a>, usually the same as on PS5: see <a href="#switch-2-buy">which to buy on day one</a> and <a href="#switch-2-delays">which big Switch 2 games could still be delayed</a>.' if plat == "Switch 2" else '')
             + (f' The next big {e(long)} release is {_glink(_nbig, 1)} on {e(nice_date(_nbig))} ({(datetime.date.fromisoformat(_nbig["date"]) - datetime.date.fromisoformat(UPDATED)).days} days).' if _nbig else '')
             + (f' Big releases cost $59.99 to $69.99: <a href="#xbox-prices">see Xbox prices</a> and <a href="#game-pass-value">whether Game Pass is cheaper</a>, <a href="#xbox-buy">which to buy and which to play on Game Pass</a>, <a href="#game-pass-month">the best single month of Game Pass</a> and <a href="#xbox-delays">which big games could still be delayed</a>.' if plat == "Xbox Series X|S" else '')
             + (' Big releases cost $49.99 to $69.99: <a href="#ps5-prices">see PS5 prices</a>, <a href="#ps5-buy">which to buy on day one</a>, <a href="#ps5-pro">which games run at 60fps</a> and <a href="#ps5-delays">which big games could still be delayed</a>.' if plat == "PS5" else '')
