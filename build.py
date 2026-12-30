@@ -1050,7 +1050,7 @@ _cal_wk_n = len({g["slug"] for _d, g, _h in _cal_wk})
 CAL_DISAGREE = [
     ("emberville", "2027-01-07", "27 January (Shacknews)", "The studio moved its Early Access start from October 2026 to 7 January. Game Informer, GameRant and RPGGamers list the same day."),
     ("brokenlore-ascend", "2027-01-07", "14 January (Game Informer)", "Gematsu, DLH.net and Dexerto all give 7 January."),
-    ("romancing-saga-3-destinies-united", "2027-02-04", "16 February (Shacknews, GameRant)", "Square Enix brought it forward to 4 February in November. Steam and Nintendo's store show 4 February."),
+    ("romancing-saga-3-destinies-united", "2027-02-04", "16 February (Shacknews, GameRant, GamesRadar+)", "Square Enix brought it forward to 4 February on 12 November (reported by Anime News Network, RPGamer and Nintendo Everything). Steam and Nintendo's store show 4 February; re-checked 30 December."),
     ("wandering-sword", "2027-03-18", "20 January (Shacknews)", "The console versions were delayed on 11 December."),
     ("revamp", "Spring 2027", "25 March (Game Informer), 27 March (Shacknews)", "The studio told Gematsu it can no longer confirm 25 March, so we show spring until there is a firm day."),
     ("lords-of-the-fallen-ii", "2027-04-29", "27 April (Game Informer)", "CI Games announced 29 April at The Game Awards."),
@@ -1059,8 +1059,17 @@ CAL_DISAGREE = [
 ]
 _cal_by = {g["slug"]: g for g in GAMES}
 _cal_dis = [(_cal_by[s], o, w) for s, d, o, w in CAL_DISAGREE if s in _cal_by and d in (_cal_by[s]["date"], _cal_by[s]["window"])]
+# Which of the 2027 games on two big lists match our board (read 30 Dec 2026; January to April exact days only). (list, its updated date, dated Jan-Apr games, same day as ours, different day, not on our board + why)
+CAL_CHECK = [
+    ("GamesRadar+ 2027 release schedule", "updated 23 Dec 2026", 71, 68, "Romancing SaGa 3 (shows the old 16 February)", "Arcane Eats Early Access (one source so far) and Resident Evil Requiem's Echoes of Spencer DLC, which is on our DLC list, not the games board"),
+    ("Shacknews 2027 video games list", "updated 6 Dec 2026", 44, 38, "Emberville, Wandering Sword, Romancing SaGa 3 and ReVamp (see the table below)", "Broken Shell and Fallgrade, two small PC games we add once a second source confirms the day"),
+]
+_cal_chk_tbl = ('<div style="overflow-x:auto;margin-bottom:10px"><table class="gen-table" id="cal-check" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+    + "".join(f'<th {_CT}>{x}</th>' for x in ("List (checked 30 Dec 2026)", "Jan-Apr games with a day", "Same day as ours", "Different day", "Not on our board")) + '</tr></thead><tbody>'
+    + "".join(f'<tr><td {_CD}><strong>{e(a)}</strong><br><span class="muted">{e(b)}</span></td><td {_CD}>{n}</td><td {_CD}><strong>{ok}</strong></td><td {_CD}>{e(d)}</td><td {_CD}>{e(m)}</td></tr>' for a, b, n, ok, d, m in CAL_CHECK)
+    + '</tbody></table></div>')
 _cal_dis_sec = (f'<div class="sec-head" id="different-dates"><h2>Why does another site show a different 2027 date?</h2><span class="muted">{len(_cal_dis)} games</span></div>'
-    f'<p>Often because a game moved after that list was written. We compared this calendar with the 2027 lists at Game Informer, Shacknews and GameRant on 17 December 2026, and with Wikipedia\'s 2027 list on 24 December. These games had different days:</p>'
+    f'<p>Often because a game moved after that list was written. We compared this calendar with the 2027 lists at Game Informer, Shacknews and GameRant on 17 December 2026, and with Wikipedia\'s 2027 list on 24 December. On 30 December we checked every January to April game with an exact day on two more lists against our board:</p>' + _cal_chk_tbl + '<p>These games still had a different day somewhere:</p>'
     '<div style="overflow-x:auto;margin-bottom:10px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>' + "".join(f'<th {_CT}>{x}</th>' for x in ("Game", "Our date", "Also seen as", "Why we use ours")) + '</tr></thead><tbody>'
     + "".join(f'<tr><td {_CD}><strong>{_cal_glink(g)}</strong></td><td {_CD}>{e(nice_date(g))}</td><td {_CD}>{e(o)}</td><td {_CD}><span style="display:inline-block;min-width:190px">{e(w)}</span></td></tr>' for g, o, w in _cal_dis) + '</tbody></table></div>'
     f'<p class="muted" style="margin-bottom:28px">A one-day difference is normally a time zone: a midnight launch in Japan or Europe is still the day before in the US. Found a date you think is wrong? <a href="{href("contact.html", 0)}">Tell us</a> and we will check it.</p>') if _cal_dis else ""
@@ -1123,6 +1132,34 @@ _cc_method = (f'<div class="out" id="method" style="margin:28px 0"><div class="r
     f'DayOneDrop is edited by Awais Chaudhary and the ZAWN Technologies team. A date goes on this calendar only when the publisher or platform holder announces it, or two trusted outlets (such as IGN, GameSpot, Gematsu or Push Square) report it; leaks and retailer listings never count. '
     f'We re-check the list every day and after every showcase, compare it with other big 2027 lists each week (the <a href="#different-dates">different-dates table</a> shows what we found), and keep every old date in the game\'s history instead of deleting it. '
     f'Last checked {e(UPDATED)}. Full <a href="{href("about.html", 0)}#editorial">editorial policy</a>; spotted a mistake? <a href="{href("contact.html", 0)}">Tell us</a>.</span></div></div>')
+# 30 Dec 2026 recovery/AdSense pass: launch weekday by month (computed from games.json) + 30 Dec comparison with two other 2027 lists.
+_WDN = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+_cwd_g = [g for g in _cal_dated if g["date"].startswith("2027")]
+_cwd_m = {}
+for g in _cwd_g:
+    _cwd_m.setdefault(g["month"], [0] * 7)[datetime.date.fromisoformat(g["date"]).weekday()] += 1
+_cwd_tot = [sum(_cwd_m[m][i] for m in _cwd_m) for i in range(7)]
+_cwd_rank = sorted(range(7), key=lambda i: -_cwd_tot[i])
+_cwd_n = len(_cwd_g)
+_cwd_wkend = _cwd_tot[5] + _cwd_tot[6]
+_cwd_cols = [i for i in range(7) if _cwd_tot[i]] or [0, 1, 2, 3, 4]
+_cwd_big = {i: [g for g in _cwd_g if g["slug"] in BIG_WHY_SLUGS and datetime.date.fromisoformat(g["date"]).weekday() == i] for i in range(7)}
+def _cwd_ml(m):
+    return f'<a href="{href("months/" + MONTH_SLUGS[m - 1] + ".html", 0)}">{MONTHS[m - 1]}</a>' if m in month_pages_list() else MONTHS[m - 1]
+_cwd_tbl = ('<div style="overflow-x:auto;margin-bottom:10px"><table class="gen-table" id="cal-weekdays" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+    + f'<th {_CT}>Month</th>' + "".join(f'<th {_CT}>{_WDN[i][:3]}</th>' for i in _cwd_cols) + f'<th {_CT}>Most common day</th></tr></thead><tbody>'
+    + "".join(f'<tr><td {_CD}>{_cwd_ml(m)}</td>' + "".join(f'<td {_CD}>{(("<strong>%d</strong>" % c) if c == max(r) else c) if c else "–"}</td>' for c in [r[i] for i in _cwd_cols])
+              + f'<td {_CD}>{_WDN[r.index(max(r))]}{" (tie)" if r.count(max(r)) > 1 else ""}</td></tr>' for m, r in sorted(_cwd_m.items()))
+    + f'<tr><td {_CD}><strong>All 2027</strong></td>' + "".join(f'<td {_CD}><strong>{_cwd_tot[i]}</strong></td>' for i in _cwd_cols) + f'<td {_CD}><strong>{_WDN[_cwd_rank[0]]}</strong></td></tr></tbody></table></div>')
+_cwd_short = (f'{_WDN[_cwd_rank[0]]}. {_cwd_tot[_cwd_rank[0]]} of the {_cwd_n} games with an exact 2027 day ({round(100 * _cwd_tot[_cwd_rank[0]] / _cwd_n)}%) launch on a {_WDN[_cwd_rank[0]]}, '
+    f'then {_WDN[_cwd_rank[1]]} ({_cwd_tot[_cwd_rank[1]]}) and {_WDN[_cwd_rank[2]]} ({_cwd_tot[_cwd_rank[2]]}). '
+    + ("No dated 2027 game launches on a Saturday or Sunday." if not _cwd_wkend else f"Only {_cwd_wkend} launch on a weekend.")) if _cwd_n else ""
+_cwd_sec = (f'<div class="sec-head" id="weekdays"><h2>Which day of the week do 2027 games come out?</h2><span class="muted">{_cwd_n} dated games</span></div>'
+    f'<p><strong>Short answer:</strong> {e(_cwd_short)}</p>{_cwd_tbl}'
+    + "".join(f'<p style="margin:6px 0"><strong>Big games on a {_WDN[i]}:</strong> ' + ", ".join(f'{_cal_glink(g)} ({int(g["date"][8:])} {MONTHS[g["month"] - 1][:3]})' for g in _cwd_big[i]) + '</p>' for i in _cwd_rank if _cwd_big[i])
+    + f'<p class="muted" style="margin:10px 0 28px">How we count: one row per game on its main launch day (later console versions are in the <a href="#which-version">which-version table</a>); paid early access days and Early Access launches count on the day the publisher gave. '
+      f'Launch days are the publisher\'s local day: a game that unlocks at midnight in Japan or Europe can be playable on the evening before in the Americas, so check the time on the game\'s page before you plan a night off. '
+      f'Week-by-week detail for each month is on the month pages; the <a href="{href("new-games-this-week.html", 0)}">new games this week</a> page shows the current week.</p>') if _cwd_n else ""
 cal = f'''<header class="hero"><div class="wrap"><span class="kicker">2027 calendar</span><h1>The 2027 game<br><span class="amber">release calendar.</span></h1>
 <p class="lead">Every confirmed date, month by month. Highlighted days have a launch. Games with only a season or year are listed in their likely month.</p>
 <p class="muted" style="margin:0">Last checked {e(UPDATED)} · {len(_cal_dated)} exact dates{f' · <a href="#changes">{_cal_wk_n} games changed in the last 7 days</a>' if _cal_wk_n else ''}</p></div></header>
@@ -1137,6 +1174,7 @@ cal = f'''<header class="hero"><div class="wrap"><span class="kicker">2027 calen
 {_cal_pm_tbl}
 <p class="muted" style="margin-bottom:28px">Exact dates by quarter: {_cal_q[0]} in January to March, {_cal_q[1]} in April to June, {_cal_q[2]} in July to September and {_cal_q[3]} in October to December. The back half of 2027 fills up as publishers announce dates, usually at summer showcases.</p>
 {_cc_sec}
+{_cwd_sec}
 {_cal_recent_sec}
 {_cal_ver_sec}
 {_cal_dis_sec}
@@ -1158,8 +1196,10 @@ cal_faq = [
     ("Can I subscribe to the 2027 game release calendar?", f"Yes. Subscribe free in Google Calendar, Apple Calendar or Outlook to all {_feed_n['2027-games']} dated 2027 games, or to only PS5, Xbox, PC or Switch 2. It updates itself when a date changes."),
     ("Can I make a calendar with only the 2027 games I want?", "Yes. In the 'Can I make a calendar with only the games I want?' tool on this page, tick your games (or load your starred list), then download one .ics file for Apple Calendar, Outlook or Google Calendar. It is a one-off file, so use a subscription if you want delays to update automatically."),
     ("What are the biggest game release dates in 2027?", ", ".join(f"{g['title']} ({int(g['date'][8:])} {MONTHS[g['month'] - 1]})" for g in _cal_big if g["slug"] in _CAL_TOP) + "."),
-    *([("Why do 2027 release dates differ between sites?", "Often one list still has the old date after a game moved, or copied a typo. In our 17 and 24 December 2026 checks we found " + str(len(_cal_dis)) + " games with a different day on Game Informer, Shacknews, GameRant or Wikipedia, such as " + _cal_dis[min(2, len(_cal_dis) - 1)][0]["title"] + ". The table on this page shows both dates and why we use ours.")] if _cal_dis else []),
+    *([("Why do 2027 release dates differ between sites?", "Often one list still has the old date after a game moved, or copied a typo. In our 17, 24 and 30 December 2026 checks we found " + str(len(_cal_dis)) + " games with a different day on Game Informer, Shacknews, GameRant, GamesRadar+ or Wikipedia, such as " + _cal_dis[min(2, len(_cal_dis) - 1)][0]["title"] + ". The table on this page shows both dates and why we use ours.")] if _cal_dis else []),
     *([("Do all versions of a 2027 game come out on the same day?", f"Most do, but {_cal_ver_n} games on our 2027 calendar do not. " + "; ".join(f"{g['title']} ({a[0].lower() + a[1:]}; then {b})" for g, a, b, _c in _cal_ver[:4]) + ". The full list is in the 'Which version of a 2027 game comes out on which day?' table on this page.")] if _cal_ver else []),
+    *([("What day of the week do 2027 games come out?", _cwd_short + " The 'Which day of the week do 2027 games come out?' table on this page splits it by month.")] if _cwd_n else []),
+    ("How does this calendar compare with other 2027 release lists?", "On 30 December 2026 we checked every January to April 2027 game with an exact day on two big lists. " + " ".join(f"{a} ({b}): {ok} of {n} on the same day as ours; different day: {d}." for a, b, n, ok, d, m in CAL_CHECK) + " The table on this page explains each difference and why we keep our date."),
     ("How likely are 2027 release dates to change?", f"By our count, {_cc_all[0]} of the {len(GAMES)} games we track ({_cc_pct(_cc_all[0], len(GAMES))}) have an exact day that has never moved, {_cc_all[1]} have a day but slipped before, and {_cc_all[2]} have only a season or year. "
         f"Dates in January to June are the firmest; {_cal_yearonly} games still say only '2027' and are the likeliest to move, possibly into 2028. {len(_cc_moved)} games on the board have already been delayed or moved at least once."),
     *([("Which 2027 games have gone gold?", "These dated 2027 games have gone gold, which means the launch version is finished and the date is very unlikely to move: " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _cc_gold) + ".")] if _cc_gold else []),
