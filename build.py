@@ -5680,6 +5680,8 @@ _gp_news_html = (f'<div class="sec-head" style="margin-top:28px"><h2>What change
         ("17 Dec", f'<a href="{href("games/persona-4-revival.html", 0)}">Persona 4 Revival</a> (18 Feb) checked again: day one on Ultimate and PC Game Pass (Xbox Store, Prima Games, Beebom)', "It now shows as Game Pass day one"),
         ("22-24 Dec", "Pure Xbox, TrueAchievements, Gamerpapers and Screen Rant round up six games confirmed for Game Pass in January 2027; Xbox's own January wave post is still to come", "Our January list below matches theirs; Nubby's Number Factory (14 Jan) is the one game it adds, as a console launch"),
         ("24 Dec", "Xbox Developer Direct 2027 still not announced; Pure Xbox and New Game Network both expect mid to late January", "Watch for Fable (23 Feb, day one) and new Game Pass dates there"),
+        ("28 Dec", "EA's service-updates page lists three EA Play games leaving: College Football 25 (14 Jan or 5 May 2027), Sea of Solitude (15 Feb) and Madden NFL 25 (16 Mar)", "They leave Game Pass Ultimate too; see the leaving table below"),
+        ("30 Dec", "Developer Direct 2027 still has no date (re-checked 30 Dec); no second December Game Pass wave came, as Neowin said on 1 December", "The next Xbox Game Pass post should be the January wave and January leavers"),
     ])
     + '</tbody></table></div>'
     '<p class="muted" style="margin-top:8px">Sources: Pure Xbox (4 Dec 2026), GamesRadar and GodisaGeek (10 Dec 2026), Digital Citizen (Xbox Games Showcase, June 2026) and gg.deals (11 Dec 2026); Gematsu, VGChartz, Chucklefish, PlayDay.one and Xboxygen for the 17 December additions. Neowin calls the 1 December list the final Game Pass wave of 2026, so the next list should cover January.</p>')
@@ -5691,7 +5693,7 @@ _gp_jan = [g for g in _gp_dated if g["month"] == 1 and g["slug"] in GP_DAY_ONE]
 _gp_jan_rows = sorted([(g["date"], _gname(g), ("PC Game Pass only" if g["platforms"] == ["PC"] else "Ultimate and PC Game Pass"), e(g.get("about") or "")) for g in _gp_jan]
                       + [(d, e(t), tr, e(w)) for d, t, tr, w in GP_JAN_EXTRA])
 _gp_jan_html = (f'<div class="sec-head" style="margin-top:28px"><h2>Which games join Game Pass in January 2027?</h2><span class="muted">{len(_gp_jan_rows)}</span></div>'
-                f'<p>{len(_gp_jan_rows)} are confirmed so far, all on launch day. Xbox has not posted its official January wave yet (as of 24 December); it usually names the first half of the month in its first week, so expect more older games to be added then.</p>'
+                f'<p>{len(_gp_jan_rows)} are confirmed so far, all on launch day. Xbox has not posted its official January wave yet (re-checked 30 December); it usually names the first half of the month in its first week, and Pure Xbox expects the January leavers around 3 January, so expect more older games to be added then.</p>'
                 '<div style="overflow-x:auto"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Date</th><th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">Plans</th><th style="text-align:left;padding:6px">What it is</th></tr></thead><tbody>'
                 + "".join(f'<tr><td {_GPC} class="mono">{int(d[8:])}&nbsp;Jan</td><td {_GPC}><strong>{n}</strong></td><td {_GPC}>{e(tr)}</td><td {_GPC}>{w}</td></tr>' for d, n, tr, w in _gp_jan_rows)
                 + '</tbody></table></div>'
@@ -5718,6 +5720,38 @@ if _gp_val_rows:
         + '</tbody></table></div>'
         '<p class="muted" style="margin-top:8px">How we work it out: standard-edition US prices from our <a href="' + href("biggest-games-2027.html", 0) + '">2027 price checks</a>, Game Pass at the April 2026 prices above, no sales or regional pricing. Frostrail (PC Game Pass only, no price found) and games without a price are left out. '
         'What the sum does not show: Game Pass games can leave the service, Deluxe-edition extras and early access are not included, and on PS5 you have to buy every one of these games. If you only want one big game, buying it once is cheaper than four or more months of Ultimate.</p>')
+# --- 30 Dec 2026 recovery quality pass: games leaving Game Pass (dated, computed "left / days left") ---
+# 31 Dec 2026 removals: Xbox Wire list via Neowin (1 Dec 2026: "Microsoft has announced seven more games ... leaving ... December 31", cloud, console and PC)
+#   + Comic Book Co (28 Dec 2026, same seven, citing Pure Xbox 20 Dec). Arkheron (Comic Book Co only) left out until a second source.
+# EA Play removals: EA service-updates page via Pure Xbox (28 Dec 2026) + Comic Book Co (28 Dec 2026). College Football 25: EA lists 14 Jan or 5 May 2027;
+#   gamesleaving.com says 6 Jan (unsourced) -> we show 14 Jan with the May caveat.
+GP_LEAVING = [
+    ("2026-12-31", "Final Fantasy", "Console, PC and cloud", "The first Final Fantasy, a short RPG"),
+    ("2026-12-31", "Legend of Mana", "Console, PC and cloud", "Mana remaster"),
+    ("2026-12-31", "Trials of Mana", "Console, PC and cloud", "Mana remake"),
+    ("2026-12-31", "Visions of Mana", "Console, PC and cloud", "The newest Mana game, and the longest of the three"),
+    ("2026-12-31", "House Flipper", "Console, PC and cloud", "Renovation sim"),
+    ("2026-12-31", "Nickelodeon All-Star Brawl 2", "Console, PC and cloud", "Platform fighter"),
+    ("2026-12-31", "Brews & Bastards", "Console, PC and cloud", "Co-op brawler"),
+    ("2027-01-14", "EA Sports College Football 25", "EA Play, so Ultimate (and PC Game Pass where listed)", "EA lists 14 January or 5 May 2027; plan for January"),
+    ("2027-02-15", "Sea of Solitude", "EA Play, so Ultimate (and PC Game Pass where listed)", "Short adventure; a Director's Cut is due on Xbox Series X|S in spring 2027"),
+    ("2027-03-16", "EA Sports Madden NFL 25", "EA Play, so Ultimate (and PC Game Pass where listed)", "Last year's Madden"),
+]
+def _gp_left_txt(d):
+    import datetime as _dt
+    n = (_dt.date.fromisoformat(d) - _dt.date.fromisoformat(UPDATED)).days
+    return "Gone" if n < 0 else ("Last day today" if n == 0 else f"{n} day{'s' if n != 1 else ''} left")
+def _gpl_date(d): return f"{int(d[8:])} {MONTHS[int(d[5:7]) - 1][:3]} {d[:4]}"
+_gpl_up = [x for x in GP_LEAVING if x[0] >= UPDATED]
+_gp_leave_html = (f'<div class="sec-head" style="margin-top:28px" id="leaving"><h2>Which games are leaving Game Pass soon?</h2><span class="muted">{len(_gpl_up)} still to go</span></div>'
+    + (f'<p><strong>Short answer:</strong> {len([x for x in _gpl_up if x[0] == _gpl_up[0][0]])} game{"s" if len([x for x in _gpl_up if x[0] == _gpl_up[0][0]]) != 1 else ""} leave{"" if len([x for x in _gpl_up if x[0] == _gpl_up[0][0]]) != 1 else "s"} on {_gpl_date(_gpl_up[0][0])}, then three EA games go between January and March 2027 as they drop out of EA Play. '
+       'Leaving Game Pass does not delete your save: if you buy the game later, you carry on where you stopped, and Game Pass members usually get a member discount on games while they are still in the library.</p>' if _gpl_up else '<p>No announced removals are still to come. Xbox names leaving games about two weeks ahead.</p>')
+    + '<div style="overflow-x:auto"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Leaves</th><th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">Status</th><th style="text-align:left;padding:6px">Plans affected</th><th style="text-align:left;padding:6px">Note</th></tr></thead><tbody>'
+    + "".join(f'<tr><td {_GPC} class="mono">{e(_gpl_date(d))}</td><td {_GPC}><strong>{e(t)}</strong></td><td {_GPC}>{e(_gp_left_txt(d))}</td><td {_GPC}>{e(pl)}</td><td {_GPC}>{e(n)}</td></tr>' for d, t, pl, n in GP_LEAVING)
+    + '</tbody></table></div>'
+    '<p class="muted" style="margin-top:8px">How we check this: a game is listed only when Xbox or the publisher has named it and two outlets agree on the date. '
+    'December removals: Xbox\'s 1 December post via Neowin, re-checked against Comic Book Co (28 Dec). EA games: EA\'s own service-updates page via Pure Xbox (28 Dec 2026) and Comic Book Co; one tracker lists College Football 25 for 6 January without a source, so we use EA\'s 14 January. '
+    'None of the 2027 games on this page are leaving: new games stay on Game Pass for months after launch. Last checked ' + e(UPDATED) + '.</p>')
 _gp_quick = (f"{_gp_total} games are announced for Xbox Game Pass in 2027 so far. The first ones are "
              + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _gp_dated[:2]) + (f" and {_gp_dated[2]['title']} ({nice_date(_gp_dated[2])})" if len(_gp_dated) > 2 else "")
              + ". " + _and_list([g["title"] for g in _gp if g["slug"] in GP_DAY_ONE]) + " are confirmed for Game Pass on launch day."
@@ -5749,7 +5783,7 @@ gp_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Xbox Ga
            f'<p>These tracked 2027 games are coming to Xbox or PC but are not announced for Game Pass, so plan to buy them: '
            f'{e(", ".join(g["title"] for g in _xb_buy[:14]))}{" and more" if len(_xb_buy) > 14 else ""}. Publishers can add games to Game Pass later.</p>'
            f'<p class="muted">Which Game Pass plan gets new games on launch day can change, so check Xbox\'s own Game Pass page before you subscribe.</p>'
-           + _gp_news_html + _gp_jan_html + _gp_plans_html + _gp_val_html + _gp_extra + _gp_dec_html +
+           + _gp_news_html + _gp_jan_html + _gp_leave_html + _gp_plans_html + _gp_val_html + _gp_extra + _gp_dec_html +
            f'<div class="sec-head" style="margin-top:28px"><h2>Related pages and tools</h2></div><ul>'
            f'<li><a href="{href("new-games-this-week.html", 0)}">New games this week</a>, week by week, with an Xbox filter</li>'
            f'<li><a href="{href("platforms/xbox-series.html", 0)}">Every Xbox Series X|S game coming in 2027</a></li>'
@@ -5770,6 +5804,8 @@ gp_faq = [
     ("Is the Knights of the Old Republic Remake on Game Pass?", "Not confirmed. An early Xbox Store listing on 10 December 2026 showed a Game Pass tag, but the page was pulled the same day. We add it to this list once Xbox or the publisher confirms it."),
     ("Which games join Game Pass in January 2027?", (lambda xs: f"{len(xs)} tracked games so far, all on launch day: " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in xs) + ". Frostrail is on PC Game Pass only, and the console version of Nubby's Number Factory also joins on 14 January.")([g for g in _gp_dated if g["month"] == 1])),
     ("Is Game Pass Ultimate worth it in early 2027?", (f"If you want two or more of the big day-one games, yes. Buying the {sum(len(r[1]) for r in _gp_val_rows)} priced day-one games out by the end of {MONTHS[_gp_val_rows[-1][0] - 1]} costs ${_gp_val_rows[-1][2]:,.2f} at standard US prices; Ultimate from January to then costs ${_gp_val_rows[-1][3]:,.2f}. For a single game, buying it is cheaper." if _gp_val_rows else "It depends on how many day-one games you want.")),
+    ("Which games are leaving Game Pass soon?", "Seven games leave on 31 December 2026 on console, PC and cloud: Final Fantasy, Legend of Mana, Trials of Mana, Visions of Mana, House Flipper, Nickelodeon All-Star Brawl 2 and Brews & Bastards. Then three EA Play games leave Game Pass Ultimate: EA Sports College Football 25 (14 January 2027; EA also lists 5 May), Sea of Solitude (15 February) and Madden NFL 25 (16 March)."),
+    ("Do I lose my save when a game leaves Game Pass?", "No. Your save stays in the cloud, so if you buy the game later you carry on where you stopped. You just cannot play it until you buy it or it returns to Game Pass."),
     ("Is Nubby's Number Factory on Game Pass?", "Yes. Its console version joins Game Pass Ultimate, Premium and PC Game Pass on 14 January 2027, according to Screen Rant and Gamerpapers."),
     ("Are Grave Seasons, Erosion and Holstin on Game Pass?", "Yes. All three are Game Pass titles: Grave Seasons on 9 March 2027, Erosion on 2 April 2027 and Holstin in summer 2027."),
     ("Are Game Pass games also on PS5?", f"Many are. {', '.join(g['title'] for g in _gp_ps5)} are also coming to PS5, where you buy them."),

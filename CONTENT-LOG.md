@@ -1838,3 +1838,9 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41, unchanged; all indexed pages are hubs/tools/platform/month pages or had impressions).
 - Checks: node --check OK; preview + live build (sitemap 41); FAQ JSON-LD parses; Playwright file:// 1280/390 on platforms/pc, platforms/ps5, index: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/platforms/pc
+
+## 2026-12-30 (11:20 UTC run) RECOVERY quality pass / ADSENSE PASS 2026-12-30
+- Daily cap check: 4 page-changing commits today before this run (under 8); 1 page improved per the 24-31 Dec safety rules (overrides the task's "2 pages").
+- QUALITY https://getdayonedrop.com/game-pass-2027 (last pass 24 Dec): new H2 'Which games are leaving Game Pass soon?' (#leaving) with a dated table of 10 removals and a computed days-left/gone status: 7 games leaving 31 Dec 2026 on console, PC and cloud (Xbox post via Neowin 1 Dec + Comic Book Co 28 Dec; Arkheron left out, single source) and 3 EA Play games leaving Ultimate (College Football 25 14 Jan or 5 May 2027, Sea of Solitude 15 Feb, Madden NFL 25 16 Mar; EA service updates via Pure Xbox 28 Dec + Comic Book Co). Method note on the conflicting 6 Jan date from an unsourced tracker. 2 new FAQs (leaving soon; do I lose my save). December changes table adds 28 Dec and 30 Dec rows; January wave note re-checked 30 Dec (Pure Xbox expects January leavers ~3 Jan). Developer Direct 2027: still no date (re-checked 30 Dec).
+- Thin-page check: indexable set unchanged (41 sitemap URLs, all previously checked). Nothing PRUNED.
+- IndexNow pending https://getdayonedrop.com/game-pass-2027
