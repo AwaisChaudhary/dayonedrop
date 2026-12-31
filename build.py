@@ -2823,6 +2823,22 @@ MONTH_BUY = {4: [
 MONTH_BUY_SRC = {4: "our checked price list (publisher listings or two trusted outlets), plus RPGamer and TurnBasedLovers for Lufia (29 December 2026)"}
 # 28 Dec 2026: January 2027 shows, confirmed vs expected (re-check each run; a row with a date drops off the day after).
 JAN_SHOWS_CHECKED = "2026-12-28"
+# 31 Dec 2026 recovery/AdSense pass (January 2027): unlock times for the big January games, checked 31 Dec 2026.
+# Only the publisher or the official store counts for an hour; fan-site times are left out until official.
+JAN_UNLOCK_CHECKED = "2026-12-31"
+JAN_UNLOCK = [
+    # slug, confirmed unlock (UTC datetime or ""), what is confirmed, source
+    ("danganronpa-2x2", "", "No hour announced yet.", "Spike Chunsoft has given the day only"),
+    ("ananta", "", "No hour confirmed by NetEase yet. Fan sites quote a time from the PS Store listing; we wait for an official post.", "NetEase gave the day only (launch trailer, Q3 2026 results)"),
+    ("stranger-than-heaven", "", "No hour announced yet. On Xbox and PC it is a day-one Game Pass game.", "Xbox.com store page lists the day only"),
+    ("titan-quest-ii", "", "No hour announced yet for the 1.0 launch.", "Grimlore / THQ Nordic gave the day only"),
+    ("forza-horizon-6", "2027-01-26T16:00", "8am PT / 4pm UTC worldwide on 26 January. Premium Edition early access starts at the same hour on 21 January.", "Forza Support PS5 FAQ (updated 1 Dec 2026); forza.net pre-order post (8 Oct 2026)"),
+    ("metroid-ravenous", "", "No hour announced yet. Nintendo usually unlocks eShop games at midnight local time in each region.", "Nintendo gave the day only"),
+    ("until-dawn-2", "", "No worldwide hour announced. The US PlayStation Store lists 28 Jan at 05:00 UTC, which is midnight Eastern time; that is a store listing, not an announced global unlock.", "PlayStation Store US listing; PlayStation Blog (3 Sep 2026)"),
+    ("witchbrook", "", "No hour announced yet.", "Chucklefish gave the day only"),
+]
+# Fixed UTC offsets in late January 2027 (no daylight saving shift in January for any of these).
+JAN_ZONES = [("Los Angeles (PT)", -8), ("New York (ET)", -5), ("London (GMT)", 0), ("Paris / Berlin (CET)", 1), ("Karachi (PKT)", 5), ("Delhi (IST)", 5.5), ("Tokyo (JST)", 9), ("Sydney (AEDT)", 11)]
 JAN_SHOWS = [
     ("2027-01-07", "Thu 7 Jan", "Metroid Ravenous Direct", "Confirmed", "Nintendo, announced 15 Dec 2026 (Shacknews, Game Informer, Nintendo Everything)", "About 15 minutes on Metroid Ravenous only, three weeks before its 28 January launch. Expect a closer look, not a new date."),
     ("2027-01-20", "Wed 20 Jan", "Marvel's Iron Man Direct", "Confirmed", "EA and Marvel Games, announced 3 Dec 2026 (Wccftech, God is a Geek)", "On YouTube and Disney+. The game is set for 2027 on PS5, Xbox Series X|S and PC with no exact day; this is the likeliest moment for one, but EA has not promised it."),
@@ -2932,6 +2948,37 @@ for m in month_pages_list():
         _mprice += (f'<div class="sec-head"><h2>Can I play any {mname} 2027 games early?</h2></div><ul style="margin-bottom:28px">'
                     + "".join(f'<li><strong>{_glink(g, 1)}</strong>: {e(x)}</li>' for g, x in _mearly)
                     + (f'<li>Free demos out now: ' + ", ".join(f'{_glink(g, 1)} on {e(DEMO_NOW[g["slug"]])}' for g in _mdemo) + '</li>' if _mdemo else '') + '</ul>')
+    _mjan_unlock_faq = []
+    _JWD = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    if m == 1:
+        _ju = [(next(g for g in GAMES if g["slug"] == sl), t, txt, src) for sl, t, txt, src in JAN_UNLOCK if any(g["slug"] == sl for g in GAMES)]
+        _ju = sorted([r for r in _ju if r[0]["date"] and r[0]["date"].startswith("2027-01")], key=lambda r: r[0]["date"])
+        _juc = [r for r in _ju if r[1]]
+        def _jz(t, off):
+            d = datetime.datetime.fromisoformat(t) + datetime.timedelta(hours=off)
+            hh = d.hour % 12 or 12
+            return f'{_JWD[d.weekday()][:3]} {d.day} {MONTHS[d.month - 1][:3]}, {hh}{(":%02d" % d.minute) if d.minute else ""}{"am" if d.hour < 12 else "pm"}'
+        if _ju:
+            _mprice += (f'<div class="sec-head" id="unlock"><h2>What time do the big January 2027 games unlock?</h2><span class="muted">checked {e(JAN_UNLOCK_CHECKED)}</span></div>'
+                f'<p><strong>Short answer:</strong> only {len(_juc)} of the {len(_ju)} big January games {"has" if len(_juc) == 1 else "have"} an official unlock hour so far: '
+                + "; ".join(f'{e(g["title"])} at {e(txt.split(" worldwide")[0].split(" on ")[0])} on {g["date"][8:].lstrip("0")} January' for g, t, txt, src in _juc)
+                + '. The rest have a day but no hour, so plan on midnight local time on console stores until the publisher says otherwise. We add each hour the day it is announced.</p>'
+                f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Game</th><th {_TH}>Day</th><th {_TH}>Unlock time</th><th {_TH}>Source</th></tr></thead><tbody>'
+                + "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(", ".join(g["platforms"]))}</span></td><td {_TD} class="mono" style="white-space:nowrap">{e(_JWD[datetime.date.fromisoformat(g["date"]).weekday()][:3])} {int(g["date"][8:])} Jan</td>'
+                          f'<td {_TD}><strong>{"Confirmed" if t else "Not announced"}</strong><br>{e(txt)}</td><td {_TD}><span class="muted">{e(src)}</span></td></tr>' for g, t, txt, src in _ju)
+                + '</tbody></table></div>')
+            for g, t, txt, src in _juc:
+                _mprice += (f'<h3 style="font-size:1.05rem;margin:18px 0 8px">When does {e(g["title"])} unlock in my time zone?</h3>'
+                    f'<p>Our conversion of the official {e(datetime.datetime.fromisoformat(t).strftime("%H:%M"))} UTC time. Places east of London get it in the evening, and in Tokyo and Sydney it is already the next day.</p>'
+                    f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Where you are</th><th {_TH}>Launch</th>'
+                    + (f'<th {_TH}>Premium early access</th>' if g["slug"] == "forza-horizon-6" else '') + '</tr></thead><tbody>'
+                    + "".join(f'<tr><td {_TD}>{e(z)}</td><td {_TD} class="mono">{e(_jz(t, off))}</td>' + (f'<td {_TD} class="mono">{e(_jz(t.replace("-26T", "-21T"), off))}</td>' if g["slug"] == "forza-horizon-6" else '') + '</tr>' for z, off in JAN_ZONES)
+                    + '</tbody></table></div>')
+            _mprice += (f'<p class="muted" style="margin-bottom:28px">How we check: an hour goes here only when the publisher or the official store gives it; times quoted only by fan or deal sites are left out. '
+                f'For comparison, when Forza Horizon 6 came out on Xbox and PC in May 2026, Xbox unlocked it at midnight local time in each region and Steam at one worldwide time, 4:01am UTC (GamesRadar+, 19 May 2026); the PS5 version uses a single worldwide hour instead. '
+                f'Every launch day is also on the <a href="{href("countdown.html", 1)}">release countdown</a> and in the <a href="{href("calendar.html", 1)}">2027 calendar</a> feeds.</p>')
+            _mjan_unlock_faq = [("What time does Forza Horizon 6 come out on PS5?", "At 8am PT / 11am ET / 4pm UTC on Tuesday 26 January 2027, at the same moment worldwide, according to Playground Games' PS5 FAQ. Premium Edition owners can start at the same hour on Thursday 21 January."),
+                                ("What time do January 2027 games unlock?", "Most big January games have a release day but no announced hour yet, so expect midnight local time on PlayStation, Xbox and Nintendo stores. Forza Horizon 6 on PS5 is the exception: it unlocks at 4pm UTC worldwide on 26 January (21 January for Premium early access).")]
     if len(_mea) > 1:
         _mprice += (f'<div class="sec-head"><h2>Which {mname} 2027 launches are Early Access, not finished games?</h2><span class="muted">{len(_mea)}</span></div>'
                     f'<p style="margin-bottom:28px">{", ".join(_glink(g, 1) for g in _mea)}. These start on PC in {mname} and keep changing until their full release, so wait if you only want the finished version.</p>')
@@ -3175,7 +3222,7 @@ for m in month_pages_list():
       + ([("Is God of War Laufey coming to PC?", "Not announced. It is confirmed for PS5 only on 20 May 2027, and Sony has said nothing about PC. God of War (2018) and Ragnarök each reached PC two to four years after their console launch."),
           ("Is there a God of War Laufey demo or early access?", "No. No demo has been announced, and no edition plays early: the $79.99 Digital Deluxe adds extras but unlocks on 20 May like the $69.99 Standard Edition."),
           ("What did the God of War Laufey Game Awards trailer show?", "Mostly gameplay: Faye's Flora Magic, a Jötnar Strike, special magic moves, the Serpent Bow and a short scene with Kratos, ending on the 20 May 2027 date.")] if _mgow else []) \
-      + ([(f"Can I play any {mname} 2027 games early?", "Yes, with the right pre-order or edition: " + "; ".join(f"{g['title']} ({x})" for g, x in _mearly) + ".")] if _mearly else []) + ([(f"Which games come to another console in {mname} 2027?", "; ".join(f"{g['title']} on {p}, {_mlate_nice(pd)} 2027 (out on other systems on {nice_date(g)})" for pd, p, g in _mlate) + ".")] if _mlate else []) + [(f, a) for f, a in MONTH_FAQ.get(m, [])] + _mjan_faq + [(f"Which {mname} 2027 games are on {l2}?", (f"{pc[p2]}, including {_mpl_n(p2)}. Use the console filter on this page for the full list.") if pc[p2] else f"None of the {mname} 2027 games we track are confirmed for {l2} yet.") for p2, s2, l2 in PLAT_PAGES if p2 in ("PS5", "Switch 2")]
+      + ([(f"Can I play any {mname} 2027 games early?", "Yes, with the right pre-order or edition: " + "; ".join(f"{g['title']} ({x})" for g, x in _mearly) + ".")] if _mearly else []) + ([(f"Which games come to another console in {mname} 2027?", "; ".join(f"{g['title']} on {p}, {_mlate_nice(pd)} 2027 (out on other systems on {nice_date(g)})" for pd, p, g in _mlate) + ".")] if _mlate else []) + [(f, a) for f, a in MONTH_FAQ.get(m, [])] + _mjan_faq + (_mjan_unlock_faq if m == 1 else []) + [(f"Which {mname} 2027 games are on {l2}?", (f"{pc[p2]}, including {_mpl_n(p2)}. Use the console filter on this page for the full list.") if pc[p2] else f"None of the {mname} 2027 games we track are confirmed for {l2} yet.") for p2, s2, l2 in PLAT_PAGES if p2 in ("PS5", "Switch 2")]
     page(f, f"Games Coming Out in {mname} 2027: All {len(games)} Release Dates | DayOneDrop",
          (f"All {len(games)} video games releasing in {mname} 2027 on PS5, Xbox, PC and Switch 2, with dates, prices, Game Pass and early access. Checked {UPDATED}." if len(_mpr) >= 2 else
           f"All {len(games)} video games releasing in {mname} 2027 on PS5, Xbox, PC and Switch 2, in date order with platforms and delays. Checked {UPDATED}.")[:160],
