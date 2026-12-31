@@ -6346,6 +6346,65 @@ if _ds_rows:
         f'Checked {e(UPDATED)} by the DayOneDrop team (<a href="{href("about.html", 0)}#editorial">how we check dates</a>). Every past move is on the <a href="{href("delayed-games-2027.html", 0)}">delay tracker</a>.</p>')
 else:
     _ds_q, _ds_wk_txt, _ds_html = "", "", ""
+# 31 Dec 2026 recovery/AdSense pass (DEMAND COMPETITOR WATCH #5 'release week at a glance'): one row per launch week for the next 8 weeks,
+# with the big games, the cheapest way in (Game Pass day one, free demo, free to play, Early Access), the standard US price of the big ones
+# and our pick of the week. Computed only from games.json / PRICES / GP_DAY_ONE / DEMO_NOW / EA_LAUNCH / _risk_tier / _wk_verdict (each sourced where defined).
+# Near dates re-checked 31 Dec 2026: Armatus 7 Jan (Gematsu, GamingBolt), Danganronpa 2x2 14 Jan (Spike Chunsoft, Gematsu, RPG Site),
+# Stranger Than Heaven 15 Jan (Gematsu, RPG Site), Ananta 15 Jan (Gematsu, RPG Site, PC Gamer): no change.
+_ag_start = _wk_mon(_wk_bstart) if _wk_bstart else None
+_ag_rows = []
+if _ag_start:
+    for _i in range(8):
+        _mo = _ag_start + datetime.timedelta(days=7 * _i)
+        _su = (_mo + datetime.timedelta(days=6)).isoformat()
+        _gs = sorted([g for g in GAMES if g["date"] and _mo.isoformat() <= g["date"] <= _su], key=lambda g: (g["date"], g["title"]))
+        _big = [g for g in _gs if g["slug"] in BIG_WHY_SLUGS or g["page"]]
+        _pr = [(g, _price_first(PRICES[g["slug"]][0])) for g in _big if g["slug"] in PRICES]
+        _pr = [(g, p) for g, p in _pr if p is not None]
+        _ways = [(n, [g for g in _gs if c(g)]) for n, c in (("on Game Pass day one", lambda g: g["slug"] in GP_DAY_ONE),
+                                                           ("free demo out now", lambda g: g["slug"] in DEMO_NOW),
+                                                           ("free to play", lambda g: g.get("free") or PRICES.get(g["slug"], ("",))[0].lower().startswith("free")),
+                                                           ("PC Early Access", lambda g: g["slug"] in EA_LAUNCH))]
+        _ways = [(n, xs) for n, xs in _ways if xs]
+        _cand = sorted(_big, key=lambda g: (_risk_tier(g)[0], g["slug"] in PORTS, g["slug"] not in BIG_WHY_SLUGS, g["date"]))
+        if _cand:
+            _pk = _cand[0]; _pk_txt = (_pk["title"], _wk_verdict(_pk)[0])
+        else:
+            _alt = next((g for n, xs in _ways if n != "PC Early Access" for g in xs), None)
+            _pk_txt = (_alt["title"], _wk_verdict(_alt)[0]) if _alt else ("", "Backlog week")
+        _ag_rows.append((_mo, len(_wk_map.get(_mo, [])), _big, _ways, _pr, _pk_txt))
+if _ag_rows:
+    _ag_end = _ag_rows[-1][0] + datetime.timedelta(days=6)
+    _ag_busy = max(_ag_rows, key=lambda r: (r[1], -r[0].toordinal()))
+    _ag_dear = max(_ag_rows, key=lambda r: (sum(p for _g, p in r[4]), -r[0].toordinal()))
+    _ag_tot = sum(p for r in _ag_rows for _g, p in r[4]); _ag_np = sum(len(r[4]) for r in _ag_rows)
+    _ag_nb = sum(len(r[2]) for r in _ag_rows)
+    _ag_gp = [g for r in _ag_rows for g in r[2] if g["slug"] in GP_DAY_ONE]
+    _ag_quiet = [r for r in _ag_rows if not r[2]]
+    _ag_q = (f"In the {len(_ag_rows)} launch weeks from {_dnice(_ag_rows[0][0].isoformat())[:-5]} to {_dnice(_ag_end.isoformat())}, the busiest is the week of {_wk_lab(_ag_busy[0])} with {_ag_busy[1]} launches, "
+             f"and the most expensive is the week of {_wk_lab(_ag_dear[0])}, where the big games cost ${sum(p for _g, p in _ag_dear[4]):,.2f} together at standard US price. "
+             f"Buying all {_ag_np} priced big games of these weeks would cost ${_ag_tot:,.2f}"
+             + (f"; {_and([g['title'] for g in _ag_gp])} {'is' if len(_ag_gp) == 1 else 'are'} on Game Pass from day one, which cuts that on Xbox and PC" if _ag_gp else "")
+             + (f". {len(_ag_quiet)} of the {len(_ag_rows)} weeks {'has' if len(_ag_quiet) == 1 else 'have'} no big launch." if _ag_quiet else ". Every one of these weeks has at least one big launch."))
+    _ag_gp_txt = (f"{_and([g['title'] for g in _ag_gp])} {'is' if len(_ag_gp) == 1 else 'are'} on Game Pass Ultimate and PC Game Pass from launch day, so on Xbox and PC you can play {'it' if len(_ag_gp) == 1 else 'them'} without buying." if _ag_gp else "")
+    def _ag_ways(ws):
+        return "<br>".join(f'<span class="mono amber">{len(xs)}</span> {e(n)}: {e(", ".join(g["title"] for g in xs[:3]) + (f" +{len(xs) - 3}" if len(xs) > 3 else ""))}' for n, xs in ws) or '<span class="muted">Buy only</span>'
+    _ag_html = (f'<div class="sec-head" style="margin-top:28px" id="at-a-glance"><h2>Which weeks of early 2027 are worth your money?</h2><span class="muted">our week-by-week read</span></div>'
+        f'<p><strong>Short answer:</strong> {e(_ag_q)}</p>'
+        f'<p>Most release lists give you 60 or more January games with no way to tell which matter. This table boils each week down to one line: the big games, the cheapest way to play something new that week, what the big ones cost and our pick.</p>'
+        f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+        f'<th {_TH}>Week</th><th {_TH}>Launches</th><th {_TH}>Big games</th><th {_TH}>Cheapest way in</th><th {_TH}>Big games at full price</th><th {_TH}>Our pick of the week</th></tr></thead><tbody>'
+        + "".join(f'<tr><td {_BTD} class="mono">{e(_dm(m))}&ndash;{e(_dm(m + datetime.timedelta(days=6)))}</td><td {_BTD} class="mono" style="text-align:center">{n}</td>'
+                  f'<td {_BTD}>' + (", ".join(_gname(g) for g in big) if big else '<span class="muted">None</span>') + '</td>'
+                  f'<td {_BTD}>{_ag_ways(ws)}</td>'
+                  f'<td {_BTD}>' + (f'${sum(p for _g, p in pr):,.2f}' + (f'<br><span class="muted">{len(big) - len(pr)} not priced or free</span>' if len(big) > len(pr) else '') if pr else ('<span class="muted">No price yet</span>' if big else '<span class="muted">&ndash;</span>')) + '</td>'
+                  f'<td {_BTD}>' + (f'<strong>{e(pk[0])}</strong><br>' if pk[0] else '') + f'<span class="amber">{e(pk[1])}</span></td></tr>' for m, n, big, ws, pr, pk in _ag_rows)
+        + '</tbody></table></div>'
+        f'<p class="muted" style="margin-bottom:28px">How we read it: "Big games" are the ones we follow with their own guide or rank among the year\'s most-awaited; "Our pick" is the big game with the safest date record (finished or never delayed), ports last, and the call next to it is the same one as in the <a href="#day-one">day-one table</a>. '
+        f'"Full price" adds up the standard US edition of each priced big game (on PC some cost less; free-to-play games count as $0). Game Pass deals apply on Xbox and PC only; see the <a href="{href("game-pass-2027.html", 0)}">Game Pass 2027 list</a>. '
+        f'Dates for the first two weeks re-checked 31 December 2026 against the publishers and two outlets each. Checked {e(UPDATED)} by the DayOneDrop team (<a href="{href("about.html", 0)}#editorial">how we check dates</a>). For a full month view, see <a href="{href("months/january-2027.html", 0)}">January</a> and <a href="{href("months/february-2027.html", 0)}">February 2027</a>.</p>')
+else:
+    _ag_q, _ag_html, _ag_busy, _ag_tot, _ag_np, _ag_gp_txt = "", "", None, 0, 0, ""
 _wk_moved_html = ((f'<div class="sec-head" style="margin-top:28px"><h2>Which games were taken off this month\'s schedule?</h2><span class="muted">{len(DEC26_MOVED)}</span></div>'
                    f'<p>These were dated for December 2026 and have since been delayed into 2027, so they are not in the weeks above. Retail lists and older articles may still show the old date.</p>'
                    f'<div class="out" style="margin-bottom:12px">' + "".join(f'<div class="row"><span><strong>{_gname(g)}</strong><br><span class="muted">Was {e(_dnice(x[0])[:-5])} · {e((g.get("history") or [{}])[-1].get("text", ""))}</span></span><b>{e(nice_date(g))}</b></div>' for x, g in DEC26_MOVED)
@@ -6359,7 +6418,8 @@ wk_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Week by
            f'"This week" moves on by itself, so you can bookmark this page and check it every Monday.</p>'
            f'<p class="muted" style="margin:0">Last checked {e(UPDATED)} · {len(_wk_items)} dated launches · each date confirmed by the publisher or two trusted outlets</p></div></header>'
            f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> <span id="wk-quick">{e(_wk_quick)}</span></span></div></div>'
-           f'<div class="tool" id="wk-tool"><h2 style="font-size:1.5rem;margin-top:0">What games come out this week on my console?</h2>'
+           + (f'<p class="muted" style="margin:-12px 0 24px">Not sure which week matters? Our <a href="#at-a-glance">week-by-week read</a> picks one game per week and adds up what the big launches cost.</p>' if _ag_html else '')
+           + f'<div class="tool" id="wk-tool"><h2 style="font-size:1.5rem;margin-top:0">What games come out this week on my console?</h2>'
            f'<p class="muted">Tap your console. Past weeks are hidden, games already out are marked "Out now" and the next launch is highlighted. Your choice is remembered on this device.</p>{_wk_chips}'
            f'<p class="mono amber" id="wk-count" aria-live="polite" style="margin:12px 0 0">{len(_wk_items)} games</p><p class="muted" id="wk-next" style="margin:6px 0 0"></p></div>{_wk_tga}</div></section>'
            + AD.format("wk-mid") +
@@ -6370,7 +6430,7 @@ wk_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Week by
            + (f'<div class="sec-head" style="margin-top:28px"><h2>What games came out last week?</h2><span class="muted">{len(_wk_prev)}</span></div>'
               f'<p>{e(_wk_prev_txt)} Missed one? Most new releases get their first discount in the next big store sale, such as the <a href="{href("steam-sale-dates.html", 0)}">Steam Winter Sale</a>.</p>'
               f'<div class="out" style="margin-bottom:28px">{"".join(_wk_row(x) for x in _wk_prev)}</div>' if _wk_prev else '')
-           + _wk_xmas_html + _wk_holi_html + _wk_buy_html + _ds_html + _wk_moved_html
+           + _wk_xmas_html + _wk_holi_html + _wk_buy_html + _ag_html + _ds_html + _wk_moved_html
            + f'<div class="sec-head" style="margin-top:28px"><h2>When is the next big release?</h2></div>'
            + (f'<p>{_wk_nextbig["name"]} on {e(_wk_dayname(_wk_nextbig["date"]))} {e(nice_date({"date": _wk_nextbig["date"], "window": ""}))} ({e(", ".join(_wk_nextbig["plats"]))}).</p>'
               f'<div class="cdw"><span class="lbl">Countdown to {e(_wk_nextbig["title"])}</span><div class="cd" data-countdown="{_wk_nextbig["date"]}">'
@@ -6400,6 +6460,9 @@ wk_faq = [
     [("Should I buy the next new games on day one?", _wk_buy_q + " Play Game Pass games there first, try demos before launch, wait for version 1.0 of Early Access games and read reviews before paying full price."),
      ("Which upcoming games have a free demo?", ("; ".join(f"{g['title']}: demo on {DEMO_NOW[g['slug']]}, full game out {_dnice(g['date'])}" for g in _wk_demos) + ".") if _wk_demos else "None of the next launches has a demo out yet.")]
     if _wk_buy_html else []) + (
+    [("Which week of early 2027 has the most new games?", _ag_q.split(", and the most expensive")[0] + "."),
+     ("How much would the big new games of January and February 2027 cost?", f"About ${_ag_tot:,.2f} at standard US prices: that is every one of the {_ag_np} big games launching between {_dnice(_ag_rows[0][0].isoformat())[:-5]} and {_dnice(_ag_end.isoformat())} that has a confirmed price. The most expensive week is {_wk_lab(_ag_dear[0])}. " + _ag_gp_txt)]
+    if _ag_html else []) + (
     [("Are next week's game release dates confirmed?", _ds_q + " Rumoured dates are never listed."),
      ("What changed on the release schedule this week?", _ds_wk_txt)] if _ds_html else []) + (
     [("Which December 2026 games were delayed?", "; ".join(f"{g['title']}: was {_dnice(x[0])[:-5]}, now {nice_date(g)}" for x, g in DEC26_MOVED) + ".")] if DEC26_MOVED and _wk_today.month == 12 else []) + [
