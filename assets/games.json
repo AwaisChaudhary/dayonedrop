@@ -10664,6 +10664,34 @@
     }
    ],
    "sources": "Idea Factory International (via Gematsu, 3 Nov 2026), RPGamer, RPG Site, Anime News Network, Siliconera"
+  },
+  {
+   "slug": "infinite-alliance",
+   "title": "Infinite Alliance",
+   "date": null,
+   "window": "2027",
+   "month": 12,
+   "platforms": [
+    "PC"
+   ],
+   "dev": "Critical Games / Electric Airship",
+   "genre": "Crossover RPG",
+   "status": "delayed",
+   "page": false,
+   "about": "A free crossover RPG that brings together characters from 20-odd indie JRPGs, now planned for 2027 on PC through Steam.",
+   "facts": [
+    "Developed by Critical Games and published by Electric Airship.",
+    "Free to play, with heroes drawn from many indie JRPGs.",
+    "Moved to 2027; the team says it will only name an exact date once it is sure the game is ready.",
+    "Only a Steam (PC) version has been shown so far."
+   ],
+   "history": [
+    {
+     "when": "19 Dec 2026",
+     "text": "Launch moved to 2027."
+    }
+   ],
+   "sources": "Electric Airship press release (19 Dec 2026), COGconnected (18 Dec 2026), Bleeding Cool (24 Dec 2026)"
   }
  ]
 }

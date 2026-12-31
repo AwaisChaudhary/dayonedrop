@@ -1943,3 +1943,10 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41 unchanged; no Search Console click data available this run).
 - Checks: node --check OK; preview + live build (147 pages, sitemap 41); JSON-LD parses; Playwright file:// 1280/390 on games/until-dawn-2: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/games/until-dawn-2
+
+## 2026-12-31 DATA CHECK (daily, 12:41 UTC; RECOVERY MODE)
+- Checked: last run's list first: Xbox Developer Direct 2027 (still only reports, no Xbox announcement); 13Z PC/Xbox date (still only PS5/Switch 2 14 Jan confirmed); Slime Rancher 2 Switch 2, Crescent County exact day, Dark Heresy boxed date (nothing new). Gematsu news 29-30 Dec (Dark Heresy 25 Feb already tracked; ZZZ 3.5, Arknights Endfield 2.0 are updates, not releases). "Delayed to 2027" news.
+- Added (page false, board 267): Infinite Alliance, 2027, PC (Steam), Critical Games / Electric Airship, free crossover RPG; moved to 2027 (Electric Airship press release 19 Dec, COGconnected 18 Dec, Bleeding Cool 24 Dec).
+- Left out: Bus Simulator 27, Planet Zoo 2, Ariana and the Elder Codex (2026 releases, not 2027); TSURUGIHIME (PC early access only, no window); Trails beyond the Horizon II (Japan only).
+- No date changes for tracked games.
+- NEXT RUN, check first: Xbox Developer Direct date; 13Z PC date; Crescent County exact day; Infinite Alliance month/console versions.
