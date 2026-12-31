@@ -8093,16 +8093,30 @@ _gp_chips = ('<div class="chips" role="group" aria-label="Follow which past Rock
 # Unofficial builds not fully playable: PC Gamer 24 Nov (early portions ~10-16 fps), Android Headlines 3 Dec. No Steam/Rockstar Launcher PC listing
 # re-checked 21 Dec (Saffarazzi) and 20 Dec (Bonus-XP: "still waiting for an official version"). PC Gamer (Wes Fenlon, Nov 2025): earliest PC Nov 2027 (opinion).
 # RDR2 PC: announced 4 Oct 2019, out 5 Nov 2019 = 32 days (already sourced above).
+# 31 Dec 2026 pass: VODKA port named first in Take-Two GitHub notice dated 22 Dec (KeenGamer 24 Dec, linked notice 2026-12-22-take-two.md),
+# network of 2,441 repos disabled (KeenGamer, Beebom 24 Dec); v0.9.2 released 23 Dec outside GitHub; SKUZA quit 24 Dec on X (Beebom, KeenGamer, God is a Geek 25 Dec).
+# Rockstar site still lists PS5 + Xbox Series X|S only (KeenGamer 24 Dec, God is a Geek 25 Dec). 15 Dec larp notice single-source: left out.
+_TD_S ='style="padding:6px;border-top:1px solid var(--rule);vertical-align:top"'
+_gp_td = [  # (date, what Take-Two did, target, result, sources)
+    (datetime.date(2026, 12, 1), "11 GitHub copyright notices", "Ten fan PC port projects", "About 7,800 repositories removed; notices mention Take-Two's own \"commercial release\"", "GamesRadar, XDA Developers"),
+    (datetime.date(2026, 12, 3), "Further GitHub notice", "The \"VIctory\" port", "Same \"commercial release\" wording", "Gamereactor, Hypebeast, Dexerto"),
+    (datetime.date(2026, 12, 19), "Cease-and-desist letters (reported)", "Two \"Project Whiplash\" developers", "Both left the project", "Game Rant, VGTimes, Bonus-XP"),
+    (datetime.date(2026, 12, 22), "GitHub copyright notice", "VODKA, the best-known port, plus eight more repositories", "A network of 2,441 repositories disabled; the developer stopped the project on 24 December", "KeenGamer, Beebom, God is a Geek"),
+]
+_gp_td_tbl = ('<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+              f'<th {_TH}>Date</th><th {_TH}>Days after launch</th><th {_TH}>What Take-Two did</th><th {_TH}>Aimed at</th><th {_TH}>Result</th><th {_TH}>Reported by</th></tr></thead><tbody>'
+              + "".join(f'<tr><td {_TD_S}>{e(_gp_nice(d))}</td><td {_TD_S}>{(d - GTA6_OUT).days}</td><td {_TD_S}><strong>{e(a)}</strong></td><td {_TD_S}>{e(t)}</td><td {_TD_S}>{e(r)}</td><td {_TD_S}>{e(src)}</td></tr>' for d, a, t, r, src in _gp_td)
+              + '</tbody></table></div>')
+_gp_td_gaps = [(_gp_td[i][0] - _gp_td[i-1][0]).days for i in range(1, len(_gp_td))]
 _gp_ann_gap = (datetime.date(2019, 11, 5) - datetime.date(2019, 10, 4)).days
 _gp_earliest = _TD + datetime.timedelta(days=_gp_ann_gap)
 _gp_pc = [x for x in LIKE_GTA if "pc" in x[3].split()]
 _gp_quick = ("GTA 6 has no PC release date. It came out on PS5 and Xbox Series X|S on 19 November 2026, and Rockstar has not announced a PC version. "
-             "The strongest sign yet came on 1 and 3 December 2026, when Take-Two's takedown notices against unofficial PC ports referred to its own future \"commercial release\" of the game; on 19-20 December outlets reported that Take-Two had also sent cease-and-desist letters to two developers of a fan port. There is still no Steam store page. "
+             "The strongest sign yet came on 1 and 3 December 2026, when Take-Two's takedown notices against unofficial PC ports referred to its own future \"commercial release\" of the game; since then it has sent letters to fan port developers (reported 19-20 December) and, on 22 December, had the best-known port, VODKA, taken off GitHub; its developer quit two days later. There is still no Steam store page and Rockstar's site lists only PS5 and Xbox. "
              f"If it follows Red Dead Redemption 2's gap, PC would land around {_gp_nice(_gp_est[1][2])}; a GamesBeat report says Rockstar is aiming for early 2027, but that is not confirmed.")
-_TD_S ='style="padding:6px;border-top:1px solid var(--rule);vertical-align:top"'
 _gp_ready = [  # (signal, RDR2 2019, GTA 6 now)
     ("Official PC announcement", "4 October 2019, 32 days before launch", "Not yet"),
-    ("Store pages and pre-orders (Steam, Epic, Rockstar Games Launcher)", "Opened in October 2019, before launch", "None (re-checked 25 December 2026)"),
+    ("Store pages and pre-orders (Steam, Epic, Rockstar Games Launcher)", "Opened in October 2019, before launch", "None (re-checked 31 December 2026)"),
     ("Official PC system requirements", "Published before launch", "None"),
     ("Take-Two names PC in its release plans", "Yes, once announced", "No: consoles only, though its takedown notices mention a \"commercial release\""),
     ("PC release", "5 November 2019", "No date"),
@@ -8132,7 +8146,7 @@ _gp_body = (f'<header class="hero"><div class="wrap"><span class="kicker">GTA 6 
             f'<div class="row"><span>PC version announced?</span><b>No</b></div>'
             f'<div class="row"><span>Out on PS5 and Xbox Series X|S</span><b>{e(_gp_nice(GTA6_OUT))}</b></div>'
             f'<div class="row"><span>Take-Two hint at a PC release?<br><span class="muted">"Commercial release" wording in its 1 Dec 2026 takedown notices</span></span><b>Yes</b></div>'
-            f'<div class="row"><span>Take-Two acting against fan PC ports?<br><span class="muted">Takedowns 1 and 3 Dec; letters to port developers reported 19-20 Dec 2026</span></span><b>Yes</b></div>'
+            f'<div class="row"><span>Take-Two acting against fan PC ports?<br><span class="muted">Takedowns 1, 3 and 22 Dec; letters to port developers reported 19-20 Dec 2026</span></span><b>Yes</b></div>'
             f'<div class="row"><span>GTA 6 store page on Steam?</span><b>No</b></div>'
             f'<div class="row"><span>GTA 6 Online announced?</span><b>No</b></div>'
             f'<div class="row"><span>PC players have waited</span><b class="mono" data-since="{GTA6_OUT.isoformat()}">{(_TD - GTA6_OUT).days} days</b></div></div>'
@@ -8152,7 +8166,12 @@ _gp_body = (f'<header class="hero"><div class="wrap"><span class="kicker">GTA 6 
             f'The notices say those projects aimed to make "an unauthorized, functioning PC build" of the game "prior to Take-Two\'s commercial release". That wording implies Take-Two plans to sell GTA 6 on PC, but it gives no date and is not a platform announcement.</p>'
             f'<p>A further notice followed on 3 December 2026, aimed at another PC port project called "VIctory". It repeats the "commercial release" wording and says leaked console builds of the game were being shared from about 20 November, the day after launch (Gamereactor 5 December; Hypebeast also reports the second wave). '
             f'Gamereactor points out the phrase may simply be standard legal wording, so treat it as a strong hint rather than an announcement.</p>'
+            f'<div class="sec-head" style="margin-top:28px"><h2>Is Take-Two shutting down the GTA 6 PC ports?</h2><span class="muted">our tracker</span></div>'
+            f'<p><strong>Short answer:</strong> yes, and it is getting more direct. Take-Two has acted against fan PC ports {len(_gp_td)} times in the {(_gp_td[-1][0] - GTA6_OUT).days} days after launch, and has gone from removing code to also writing to the people behind it. Here is every step we could confirm with at least two outlets:</p>{_gp_td_tbl}'
+            f'<p>Our read: the gaps between actions were {", ".join(str(g) for g in _gp_td_gaps)} days, and each wave went after a more popular project. That is what a publisher protecting a paid PC release would do, but none of it is an announcement: Rockstar\'s site still lists only PS5 and Xbox Series X|S. Ports keep reappearing outside GitHub, so expect more notices in January; a PC store page, not a takedown, is the signal that matters. '
+            f'Running any of these builds needs leaked game files and unsigned programs, which is why we say <a href="#buy">don\'t</a>.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>What is the latest GTA 6 PC news?</h2><span class="muted">December 2026</span></div><div class="out" style="margin-bottom:28px">'
+            f'<div class="row"><span><strong>VODKA, the best-known fan PC port, is taken down and abandoned</strong><br><span class="muted">Take-Two named VODKA first in a GitHub copyright notice dated 22 December, and GitHub disabled a network of 2,441 repositories. Its developer released a final version outside GitHub on 23 December and said on 24 December: "I will no longer be developing, maintaining or distributing the project" (KeenGamer, Beebom, God is a Geek). Still no word on an official PC version.</span></span><b>22 Dec</b></div>'
             f'<div class="row"><span><strong>Take-Two sends cease-and-desist letters to fan port developers</strong><br><span class="muted">Two developers of the "Project Whiplash" PC port received letters and left the project, according to a post on the project\'s Discord (Game Rant, VGTimes, Bonus-XP, 19-20 December). Take-Two has not commented publicly. It is the first time Take-Two is reported to have gone after port developers directly rather than only their code.</span></span><b>19 Dec</b></div>'
             f'<div class="row"><span><strong>Rockstar North test apps appear on Steam\'s back end</strong><br><span class="muted">Spotted on SteamDB and reported by Notebookcheck on 9 December. The entries that have names link to GTA IV and GTA V, not GTA 6, and test apps are often just internal builds.</span></span><b>9 Dec</b></div>'
             f'<div class="row"><span><strong>Second takedown notice, against the "VIctory" port</strong><br><span class="muted">Same "commercial release" wording (Gamereactor, Hypebeast).</span></span><b>3 Dec</b></div>'
@@ -8168,11 +8187,11 @@ _gp_body = (f'<header class="hero"><div class="wrap"><span class="kicker">GTA 6 
             f'<p>Rockstar\'s last PC launch shows the order of events. We track each step for GTA 6 and tick it off when it happens:</p>{_gp_ready_tbl}'
             f'<p>Our read: Red Dead Redemption 2 reached PC {_gp_ann_gap} days after it was announced. Even if Rockstar announced GTA 6 for PC today, the same gap would put launch around {e(_gp_nice(_gp_earliest))} at the earliest, so a surprise release in the next few weeks is very unlikely. '
             f'The next scheduled moment to watch is Take-Two\'s quarterly results for October to December, which it usually reports in early February.</p>'
-            f'<div class="sec-head" style="margin-top:28px"><h2>Should you buy GTA 6 on console or wait for PC?</h2></div>'
+            f'<div class="sec-head" id="buy" style="margin-top:28px"><h2>Should you buy GTA 6 on console or wait for PC?</h2></div>'
             f'<p>It depends on what you already own. This is our verdict, not Rockstar\'s advice:</p>{_gp_buy_tbl}'
             f'<div class="sec-head" style="margin-top:28px"><h2>Is there a GTA 6 PC download?</h2></div>'
             f'<p>No official one. Any "GTA 6 PC" download, early beta or launcher you find today is an unofficial port or a fake: Take-Two is taking the port projects down, and files like these are a common way to spread malware. Do not run unsigned programs that claim to be GTA 6 for PC. '
-            f'The fan "ports" people talk about are rebuilt from leaked console files and are not fully playable: PC Gamer\'s 24 November explainer found the furthest ones running early sections at around 10 to 16 frames per second, and Android Headlines (3 December) said frame rates were still not stable. Take-Two is removing them and, since 19 December, writing to their developers. '
+            f'The fan "ports" people talk about are rebuilt from leaked console files and are not fully playable: PC Gamer\'s 24 November explainer found the furthest ones running early sections at around 10 to 16 frames per second, and Android Headlines (3 December) said frame rates were still not stable. Take-Two is removing them and, since 19 December, writing to their developers; the best-known one, VODKA, was abandoned on 24 December. '
             f'The real version will appear on Rockstar\'s own site and its launcher first, and almost certainly on Steam and the Epic Games Store.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>What do the GTA 6 PC rumours say?</h2></div><div class="out" style="margin-bottom:12px">'
             f'<div class="row"><span><strong>Take-Two expects a "commercial release"</strong><br><span class="muted">Wording in Take-Two\'s own takedown notices on GitHub, 1 December 2026 (GamesRadar, XDA Developers). No date.</span></span><b>Official filing</b></div>'
@@ -8203,9 +8222,10 @@ gp_faq = [("Is GTA 6 out on PC?", "No. GTA 6 came out on 19 November 2026 on PS5
           ("When does GTA 6 Online come out?", "Rockstar has not announced GTA 6 Online. Bloomberg reported that multiplayer is expected in 2027, and Kotaku reported on 9 December 2026 that it is not expected before summer 2027."),
           ("Is GTA 6 on Steam?", "No. There is no GTA 6 store page on Steam, Epic or the Rockstar Games Launcher. Rockstar North test apps seen on Steam in December 2026 link to GTA IV and GTA V, not GTA 6."),
           ("How long before release will the GTA 6 PC version be announced?", "Rockstar has not said. Red Dead Redemption 2 was announced for PC on 4 October 2019 and came out on 5 November 2019, about a month later."),
-          ("What is the latest GTA 6 PC news?", "On 19-20 December 2026 outlets reported that Take-Two had sent cease-and-desist letters to two developers of the Project Whiplash fan port, who then left the project. That follows takedown notices on 1 and 3 December that mention Take-Two's own future \"commercial release\". There is still no PC announcement or date."),
+          ("What is the latest GTA 6 PC news?", "On 22 December 2026 Take-Two had the VODKA fan port and a network of 2,441 GitHub repositories taken down, and VODKA's developer quit on 24 December. On 19-20 December outlets reported cease-and-desist letters to two Project Whiplash developers. That follows takedown notices on 1 and 3 December that mention Take-Two's own future \"commercial release\". There is still no PC announcement or date."),
           ("Can you play GTA 6 on PC right now?", "Not officially. Fan builds made from leaked console files exist but are not fully playable, run at low and unstable frame rates, and are being removed by Take-Two. Fake downloads can carry malware."),
           ("Should I buy GTA 6 on console or wait for the PC version?", f"If you already own a PS5 or Xbox Series X|S, play it now: there is no PC date and estimates run from early 2027 to about {_gp_nice(_gp_est[1][2])}. If you only play on PC, waiting avoids paying twice, since Rockstar has said nothing about console-to-PC upgrades."),
+          ("What happened to the VODKA GTA 6 PC port?", "Take-Two named it in a GitHub copyright notice dated 22 December 2026 and GitHub disabled 2,441 repositories linked to it. Its developer put out a last version on 23 December and said on 24 December that he would no longer develop, maintain or distribute it. It was never an official version."),
           ("Is the GTA 6 March 2027 PC date real?", "No source has confirmed it. It comes from a GameGPU post that reads Take-Two's financial reports and names no insider.")]
 page("gta-6-pc-release-date.html", "GTA 6 PC Release Date: Is GTA 6 on PC? (Dec 2026) | DayOneDrop",
      f"GTA 6 has no PC release date or Steam page yet, but Take-Two's December takedown notices mention a \"commercial release\". Latest news, reports, a date estimator.",

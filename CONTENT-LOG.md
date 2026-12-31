@@ -1912,3 +1912,10 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - Left out: TSURUGIHIME (early access delayed to 2027, PC early access only, no full-release window); Trails beyond the Horizon II (still 2027 in Japan only); Zenless Zone Zero 3.5 (update, not a release); 13Z PC/Xbox day (single source).
 - No date changes for tracked games.
 - NEXT RUN, check first: Xbox Developer Direct date; 13Z PC date; Slime Rancher 2 Switch 2 eShop confirmation; Crescent County exact day; Dark Heresy boxed date.
+
+## 2026-12-31 13:20 PKT (scheduled SEO run, RECOVERY MODE + SAFETY RULES; 1 page per run, no new pages, no new sitemap URLs) - ADSENSE PASS 2026-12-31
+- Picked /gta-6-pc-release-date (last own pass 25 Dec, among the oldest strong pages; every priority-list page had a pass 27-31 Dec). Only 1 page this run (SAFETY RULES 24-31 Dec cap of 1 per run beats the recovery brief's 2).
+- ADSENSE PASS 2026-12-31 / QUALITY https://getdayonedrop.com/gta-6-pc-release-date : new H2 'Is Take-Two shutting down the GTA 6 PC ports?' (our tracker, _gp_td in build.py): short answer + table of the 4 actions confirmed by 2+ outlets (1 Dec 11 notices/~7,800 repos; 3 Dec VIctory; 19 Dec Whiplash letters; 22 Dec VODKA notice, 2,441-repo network) with computed days-after-launch, plus our read (gaps 2/16/3 days, a store page not a takedown is the real signal). New news row: VODKA taken down 22 Dec, last version 23 Dec, developer quit 24 Dec (KeenGamer 24 Dec, Beebom 24 Dec, God is a Geek 25 Dec); Rockstar site still PS5/Xbox only. Quick answer, status rows, store re-check date (31 Dec), download section and 'latest news' FAQ updated; 1 new FAQ (What happened to the VODKA port?). Title/meta unchanged. Left out: 15 Dec 'larp' notice (single source).
+- THIN PAGES: none pruned (sitemap 41 unchanged; no Search Console click data available this run).
+- Checks: node --check OK; preview + live build (147 pages, sitemap 41); JSON-LD parses; Playwright file:// 1280/390 on gta-6-pc-release-date and index: 0 page errors, 0 overflow.
+- IndexNow pending https://getdayonedrop.com/gta-6-pc-release-date
