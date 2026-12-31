@@ -1975,3 +1975,10 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41 unchanged; no Search Console click data available this run).
 - Checks: node --check OK; preview + live build (147 pages, sitemap 41); JSON-LD parses; Playwright file:// 1280/390 on games-like-gta-6, games/kingdom-hearts-iv, index, new-games-this-week: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/games-like-gta-6 https://getdayonedrop.com/games/kingdom-hearts-iv
+
+## 2027-01-01 AUDIT (daily technical SEO pass, 04:15 PKT)
+- Found (41 indexable, 108 noindex recovery fold, sitemap 41 URLs): 0 real issues. Checked: seo_audit.py (https:// domain: titles, descriptions, canonicals, H1, JSON-LD, broken internal links, orphans, sitemap gaps, thin pages) plus own script: duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in from indexable pages, img alt/width/height, FAQPage JSON-LD questions vs visible text, BreadcrumbList, robots.txt (Sitemap line, no Disallow: /) + sitemap.xml (parses, every indexable page listed, no noindex URL listed, no dead loc), noindex only where intended, canonical/hreflang consistency.
+- Fixed: nothing needed; no page edited. Rebuild produced no diff.
+- Remaining / acceptable: seo_audit.py flags /calendar webcal:// feed links as broken; they are subscribe links to the existing feeds/*.ics files (false positive).
+- Checks: Playwright 390px /calendar and / (local HTTP, external requests blocked): 0 page errors, scrollWidth 390, no overflow. Live robots/sitemap fetch not possible from this cloud run (proxy blocks the domains); repo copies checked instead.
+- IndexNow pending: none (no page changed).
