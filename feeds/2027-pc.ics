@@ -84,6 +84,19 @@ URL:https://getdayonedrop.com/calendar
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:the-end-of-history-pc@getdayonedrop.com
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:The End of History launches (PS5\, Xbox\, PC)
+DESCRIPTION:The End of History launches on PS5\, Xbox Series X|S\, PC. A s
+ andbox strategy RPG set in a made-up medieval world\, leaving Steam Early 
+ Access as version 1.0 on 11 January 2027 and arriving on PS5 and Xbox Seri
+ es X|S the same day. Latest date: https://getdayonedrop.com/calendar
+URL:https://getdayonedrop.com/calendar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:maximum-thunderness-pc@getdayonedrop.com
 DTSTAMP:20261231T000000Z
 DTSTART;VALUE=DATE:20270112

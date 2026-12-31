@@ -1905,3 +1905,10 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41 unchanged; no Search Console click data available this run; remaining indexed pages are hubs/tools/platform/month/game pages).
 - Checks: node --check OK; preview + live build (147 pages, sitemap 41); JSON-LD parses; Playwright file:// 1280/390 on games-december-2026 and index: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/games-december-2026
+
+## 2026-12-31 DATA CHECK (daily, 05:41 UTC; RECOVERY MODE)
+- Checked: last run's list first: Slime Rancher 2 Switch 2 12 Jan (still ComicBook.com + Gaming Route; no eShop page seen, kept); The End of History (verified, added); Xbox Developer Direct 2027 (still only reports, not announced by Xbox); 13Z PC date, Dark Heresy boxed date (nothing new). "Delayed to 2027" news (Serial World, Dark Heresy, Corpse Party II, Golf With Your Friends 2, Prison Architect 2: all tracked). Gematsu release-date roundups (Rockbeasts, Whisk, Monster Jam Mania, Mega Man: Dual Override, Into the Dead: all tracked).
+- Added (page false, board 266): The End of History, 11 Jan 2027, PS5 / Xbox Series X|S / PC, Tatamibeya / WorldMap (Gematsu 28 Dec, Critical Hits 28 Dec, Instant Gaming citing the Steam post). Crescent County, summer 2027, PS5 / Xbox Series X|S / PC / Switch 2, Electric Saint / Kinetic Publishing (publisher press release + GamesBeat + Nintendo Life, 12 Aug 2026; was missing from the board).
+- Left out: TSURUGIHIME (early access delayed to 2027, PC early access only, no full-release window); Trails beyond the Horizon II (still 2027 in Japan only); Zenless Zone Zero 3.5 (update, not a release); 13Z PC/Xbox day (single source).
+- No date changes for tracked games.
+- NEXT RUN, check first: Xbox Developer Direct date; 13Z PC date; Slime Rancher 2 Switch 2 eShop confirmation; Crescent County exact day; Dark Heresy boxed date.

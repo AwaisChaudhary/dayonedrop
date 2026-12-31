@@ -197,6 +197,40 @@
    "sources": "Gematsu (7 Oct 2026), Netto's Game Room (21 Nov 2026)"
   },
   {
+   "slug": "the-end-of-history",
+   "title": "The End of History",
+   "date": "2027-01-11",
+   "window": "",
+   "month": 1,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC"
+   ],
+   "dev": "Tatamibeya (WorldMap, publisher)",
+   "genre": "Medieval sandbox strategy RPG",
+   "status": "dated",
+   "page": false,
+   "about": "A sandbox strategy RPG set in a made-up medieval world, leaving Steam Early Access as version 1.0 on 11 January 2027 and arriving on PS5 and Xbox Series X|S the same day.",
+   "facts": [
+    "Version 1.0 launches 11 January 2027 on PS5, Xbox Series X|S and PC (Steam).",
+    "Gematsu lists the launch at 9:00 UTC (1:00 a.m. PT / 4:00 a.m. ET).",
+    "It has been in Steam Early Access since 10 December 2025; 1.0 adds gamepad support.",
+    "Developed by Tatamibeya and published by WorldMap."
+   ],
+   "history": [
+    {
+     "when": "Sep 2026",
+     "text": "Console versions announced for Q1 2027."
+    },
+    {
+     "when": "28 Dec 2026",
+     "text": "Release date set for 11 January 2027."
+    }
+   ],
+   "sources": "Gematsu (28 Dec 2026), Critical Hits (28 Dec 2026), Instant Gaming News citing the Steam announcement (28 Dec 2026)"
+  },
+  {
    "page": false,
    "history": [
     {
@@ -7980,6 +8014,37 @@
     }
    ],
    "sources": "Gematsu (26 Aug 2026), Game Informer (27 Aug 2026), Insider Gaming"
+  },
+  {
+   "slug": "crescent-county",
+   "title": "Crescent County",
+   "date": null,
+   "window": "Summer 2027",
+   "month": 7,
+   "platforms": [
+    "PS5",
+    "Xbox Series X|S",
+    "PC",
+    "Switch 2"
+   ],
+   "dev": "Electric Saint (Kinetic Publishing, publisher)",
+   "genre": "Open-world delivery adventure",
+   "status": "window",
+   "page": false,
+   "about": "A single-player delivery adventure where you ride a motorbroom around the magical isle of Mor, due in summer 2027 on PS5, Xbox Series X|S, Switch 2 and PC.",
+   "facts": [
+    "Due in summer 2027; no exact day yet.",
+    "Coming to PC (Steam and Epic Games Store), PS5, Xbox Series X|S and Nintendo Switch 2.",
+    "Developed by Electric Saint and published by Kinetic Publishing.",
+    "Mixes motorbroom driving and deliveries with building relationships across an open island."
+   ],
+   "history": [
+    {
+     "when": "12 Aug 2026",
+     "text": "Announced for summer 2027 with its new publisher."
+    }
+   ],
+   "sources": "Kinetic Publishing press release (12 Aug 2026), GamesBeat (12 Aug 2026), Nintendo Life (12 Aug 2026)"
   },
   {
    "slug": "showa-american-story",
