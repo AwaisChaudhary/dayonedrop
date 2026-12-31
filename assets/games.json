@@ -2589,6 +2589,58 @@
        "PS5 only at launch (the 2024 remake of the first game is on PS5 and PC)"
       ]
      ]
+    },
+    {
+     "h": "Can you play Until Dawn 2 with friends, and how does it compare with Until Dawn and The Quarry?",
+     "p": "Short answer: no built-in way. PlayStation lists Until Dawn 2 as single-player only, so there is no couch co-op mode and no online mode. That makes it the odd one out next to The Quarry, Supermassive's 2022 horror game, which shipped with a pass-the-controller mode and added online voting a month later. Our comparison of the three:",
+     "head": [
+      "Game",
+      "Studio",
+      "Out",
+      "Platforms",
+      "Playable cast",
+      "Play with friends?",
+      "Pick it if you"
+     ],
+     "table": [
+      [
+       "Until Dawn 2",
+       "Firesprite (story help from AdHoc Studio)",
+       "28 Jan 2027",
+       "PS5 only",
+       "8 (Dead True crew)",
+       "No: single-player only",
+       "Want the new story and a $49.99 price"
+      ],
+      [
+       "Until Dawn (2015)",
+       "Supermassive Games",
+       "Aug 2015",
+       "PS4 (plays on PS5)",
+       "8",
+       "No: single-player only",
+       "Want the original story Dr Hill comes from"
+      ],
+      [
+       "Until Dawn (2024 remake)",
+       "Ballistic Moon",
+       "4 Oct 2024",
+       "PS5, PC",
+       "8",
+       "No: single-player only",
+       "Want the first story rebuilt for PS5 or PC"
+      ],
+      [
+       "The Quarry (2022)",
+       "Supermassive Games",
+       "June 2022",
+       "PS5, PS4, Xbox Series X|S, Xbox One, PC",
+       "Group of camp counsellors",
+       "Yes: couch co-op (each player picks characters and you hand over the controller) from launch; free online 'Wolf Pack' mode from 8 July 2022, where a host invites up to 7 others who vote on key choices",
+       "Are playing as a group, or need Xbox"
+      ]
+     ],
+     "note": "Our read: for a horror night with friends on PS5, you can still play Until Dawn 2 the old way, with one person on the controller and the room arguing over every choice, but nothing in the game tracks who controls whom. If the shared choices are the point, The Quarry is the only one of the three built for it. Sources: PlayStation Store (Until Dawn 2 single-player); Wikipedia (Until Dawn 2015 and 2024 remake dates, studios, platforms); GamesRadar and GamingBolt, 8 July 2022 (The Quarry couch co-op and online mode)."
     }
    ],
    "faq": [
@@ -2615,6 +2667,14 @@
     [
      "Is Until Dawn 2 multiplayer or co-op?",
      "No. PlayStation says it is a single-player game only."
+    ],
+    [
+     "Can you play Until Dawn 2 with friends?",
+     "Not with a built-in mode. Until Dawn 2 is single-player only, with no couch co-op or online play. You can still pass the controller around a room, but the game does not track it. The Quarry (2022) is the one with a proper pass-the-controller mode and online voting for up to eight players."
+    ],
+    [
+     "Is Until Dawn 2 like The Quarry?",
+     "Yes in style: both are choice-driven horror games where any of the young cast can die. The differences: Until Dawn 2 is PS5 only, single-player only and made by Firesprite, while The Quarry is by Supermassive (who made the first Until Dawn), is also on Xbox and PC, and has couch co-op and online modes."
     ],
     [
      "Do I need to play Until Dawn before Until Dawn 2?",
@@ -2653,7 +2713,7 @@
      "Blanck Mass wrote the score. The theme song, 'Your Eyes' by Ella Boh, came out on streaming services on 18 December 2026."
     ]
    ],
-   "sources": "PlayStation Blog (2 Jun and 3 Sep 2026); PlayStation Store page (cast, editions, single-player, PS5 Pro features); Gematsu, Push Square and GamesRadar (date, story); GamingBolt and Push Square (price, 10 Sep 2026); GamingBolt (single-player, Nov 2026); Firesprite, Rely on Horror, Insider Gaming and GamingBolt (11 Dec showcase time, length and venue). Insider Gaming and Softonic (15 Dec 2026, frame rate and storage); Proven Gamer (12 Dec 2026, showcase). Proven Gamer, iHorror and 3DM (12 Dec 2026, composer and theme song); Push Square and Insider Gaming (17 Dec 2026, gone gold). Checked 26 Dec 2026"
+   "sources": "PlayStation Blog (2 Jun and 3 Sep 2026); PlayStation Store page (cast, editions, single-player, PS5 Pro features); Gematsu, Push Square and GamesRadar (date, story); GamingBolt and Push Square (price, 10 Sep 2026); GamingBolt (single-player, Nov 2026); Firesprite, Rely on Horror, Insider Gaming and GamingBolt (11 Dec showcase time, length and venue). Insider Gaming and Softonic (15 Dec 2026, frame rate and storage); Proven Gamer (12 Dec 2026, showcase). Proven Gamer, iHorror and 3DM (12 Dec 2026, composer and theme song); Push Square and Insider Gaming (17 Dec 2026, gone gold). Wikipedia (Until Dawn 2015 and 2024 remake); GamesRadar and GamingBolt (8 Jul 2022, The Quarry multiplayer). Checked 31 Dec 2026"
   },
   {
    "slug": "witchbrook",
