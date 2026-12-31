@@ -5492,7 +5492,7 @@ LIKE_COMPARE = [
 # 18 Dec 2026 recovery pass: GTA 6 Online timing. Kotaku report 9 Dec 2026 (via Dexerto, Digital Trends, TechPowerUp): not before summer 2027, maybe as a beta,
 # could slip; Rockstar did not comment. Earlier Bloomberg report: multiplayer expected in 2027. Nothing official from Rockstar or Take-Two.
 # 25 Dec 2026 re-check: still nothing official (Xboxygen 19 Dec and PlayDay 21 Dec both list the date as unconfirmed; an alleged 20 Dec datamine was disputed).
-GTA6_ONLINE = ("Rockstar has not announced GTA 6 Online or a date (re-checked 28 December 2026). Kotaku reported on 9 December 2026 that the online mode is not expected before summer 2027, "
+GTA6_ONLINE = ("Rockstar has not announced GTA 6 Online or a date (re-checked 31 December 2026). Kotaku reported on 9 December 2026 that the online mode is not expected before summer 2027, "
                "possibly starting as a beta, and that it could slip later; Rockstar did not comment. Until then, GTA Online on GTA V is still running.")
 # 25 Dec 2026 quality pass: how long each pick takes. Hours rounded from 2+ sources each: HowLongToBeat averages as reported by GTA BOOM (Sep 2026) and
 # Pro Game Guides; Prima Games and Gamepressure (GTA V); GameSpot and Push Square (RDR2); PC Gamer and GamesRadar+ (Cyberpunk); GamesRadar+ (RDR, Dec 2025);
@@ -5531,27 +5531,56 @@ LIKE_BETTER = [
 # No patch after 8 Dec found by search 28 Dec. Online: Kotaku 9 Dec via Dexerto, TechPowerUp, TweakTown. Sales: Take-Two 8-K (SEC) + Game Developer + TweakTown
 # ($3.79B day one, 32.5M units before launch, 20 Nov). Alinea Analytics 60M estimate 10 Dec (GTA BOOM, TechJuice): labelled an estimate. PC facts: see GTA 6 PC block below.
 GTA6_TRACK = [  # (what, status, latest date iso, what we know, sources)
-    ("Patches", "Confirmed", "2026-12-08", "Two title updates so far: 30 November (story-mission blockers, crashes) and 8 December (three broken missions, autosaves, Wanted levels, vanishing player models, pop-in). The 8 December download is about 0.6 GB on PS5 and 1.77 GB on Xbox Series X|S. No newer patch found on 28 December.", "Rockstar patch notes via Shacknews, Game Informer, Insider Gaming, Screen Rant"),
+    ("Patches", "Confirmed", "2026-12-08", "Two title updates so far: 30 November (story-mission blockers, crashes) and 8 December (three broken missions, autosaves, Wanted levels, vanishing player models, pop-in). The 8 December download is about 0.6 GB on PS5 and 1.77 GB on Xbox Series X|S. No newer patch by 31 December: a '1.004' update is talked about online but Rockstar has not announced or dated one.", "Rockstar patch notes via Shacknews, Game Informer, Insider Gaming, Screen Rant; no-new-patch check: WindowsForum (29 Dec), GamerHeadlines (31 Dec)"),
     ("Launch sales", "Confirmed", "2026-11-20", "Take-Two: $3.79 billion of sales on day one and 32.5 million units sold before launch day. No newer official figure.", "Take-Two filing (SEC 8-K), Game Developer, TweakTown"),
-    ("Sales after three weeks", "Estimate only", "2026-12-10", "Analytics firm Alinea Analytics estimates about 60 million copies sold in three weeks. This is not a Take-Two number.", "GTA BOOM, TechJuice"),
+    ("Sales to 28 December", "Estimate only", "2026-12-30", "Analytics firm Alinea Analytics now estimates 65.4 million copies and about $5.7 billion on PS5 and Xbox through 28 December, including about 2.5 million copies ($203.9 million) in Christmas week (22-28 December). Its 10 December estimate was about 60 million. These are not Take-Two numbers.", "Wccftech, Gaming Route (30 Dec), GamerHeadlines (31 Dec); earlier estimate: GTA BOOM, TechJuice"),
+    ("Next official sales figures", "Expected, not dated", "2026-12-31", "Take-Two has not set a date. Its October-December results came out in early February in each of the last five years, so early February 2027 is the likely next official update. This is our estimate from that pattern.", "GamerHeadlines (31 Dec), Take-Two investor calendar history"),
     ("GTA 6 Online", "Reported, not confirmed", "2026-12-09", "Not announced. Kotaku (several sources) says summer 2027 at the earliest, possibly as a beta, and it could slip. Rockstar did not comment.", "Kotaku via Dexerto, TechPowerUp, TweakTown"),
-    ("PC version", "Reported, not confirmed", "2026-12-20", "Not announced and no store page. Take-Two's 1 and 3 December takedown notices mention its own future \"commercial release\"; on 19-20 December outlets reported cease-and-desist letters to two fan-port developers. GamesBeat reports an early-2027 target.", "GamesRadar, XDA Developers, Game Rant, GamesBeat via Vice"),
-    ("Holiday event or story DLC", "Not announced", "2026-12-28", "Rockstar has announced no Christmas event, snow update or story expansion; none is mentioned in any patch notes so far.", "No announcement found in our news search, 28 December"),
+    ("PC version", "Reported, not confirmed", "2026-12-22", "Not announced and no store page (Rockstar's site still lists PS5 and Xbox Series X|S only on 31 December). Take-Two's 1 and 3 December takedown notices mention its own future \"commercial release\"; on 19-20 December outlets reported cease-and-desist letters to two fan-port developers, and on 22 December another unofficial port, VODKA, was taken down. GamesBeat reports an early-2027 target.", "GamesRadar, XDA Developers, Game Rant, GamesBeat via Vice; VODKA: KeenGamer, Beebom (24 Dec)"),
+    ("Holiday event or story DLC", "Not announced", "2026-12-31", "Rockstar ran no Christmas or New Year event, snow update or story expansion in GTA 6, and none is mentioned in any patch notes so far.", "No announcement found in our news search, 31 December; GamerHeadlines (30 Dec)"),
     ("GTA 7", "Not announced", "2026-11-19", "No name, date or setting. Strauss Zelnick on launch day: ask again after \"several hundred hours\" of GTA 6.", "Dexerto (Zelnick on TBPN)"),
 ]
+# 1 Jan 2027 quality pass: sales-pace check computed from Alinea Analytics' published estimates (each figure in 2+ outlets, read 1 Jan 2027).
+# 44.9M opening weekend 19-22 Nov: TweakTown 23 Nov, Wccftech; 53M first week to 26 Nov: GamesBeat 27 Nov, Wccftech, GGRecon; 60M first 21 days: GTA BOOM 10 Dec, OtakuKart;
+# 65.4M through 28 Dec + 2.5M in 22-28 Dec: Wccftech 29 Dec, Gaming Route 30 Dec, GamerHeadlines 31 Dec. Estimates, not Take-Two figures; 44.9M includes pre-launch sales.
+G6_PACE = [("2026-11-22", "Opening weekend (19-22 Nov)", 44.9), ("2026-11-26", "First week (to 26 Nov)", 53.0), ("2026-12-09", "First 21 days (to 9 Dec)", 60.0), ("2026-12-28", "To 28 December", 65.4)]
+def _g6_rate(k): return f"{k / 1000:.1f} million a day" if k >= 1000 else f"{k:,.0f},000 a day"
+def _g6_pace_rows():
+    out, prev = [], None
+    for d, lab, m in G6_PACE:
+        dd = datetime.date.fromisoformat(d)
+        if prev:
+            days = (dd - prev[0]).days
+            add = m - prev[1]
+            out.append((lab, f"{m:.1f}M", f"+{add:.1f}M in {days} days", _g6_rate(add / days * 1000)))
+        else:
+            out.append((lab, f"{m:.1f}M", "includes 32.5M sold before launch", "n/a"))
+        prev = (dd, m)
+    return out
+_g6_pace = _g6_pace_rows()
+_g6_xmas_day = 2.5 / 7 * 1000
+_g6_last_day = (G6_PACE[-1][2] - G6_PACE[-2][2]) / (datetime.date.fromisoformat(G6_PACE[-1][0]) - datetime.date.fromisoformat(G6_PACE[-2][0])).days * 1000
+_g6_pace_html = (f'<h3 id="sales-pace" style="margin-top:18px">Is GTA 6 still selling? Our pace check</h3>'
+    f'<p>Take-Two has given no number since launch day, so we lined up the four analyst estimates that at least two outlets reported and worked out how fast sales were growing between them. All four are Alinea Analytics estimates for PS5 and Xbox, not official figures.</p>'
+    f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Estimate</th><th style="text-align:left;padding:6px">Copies (total)</th><th style="text-align:left;padding:6px">Added since the last one</th><th style="text-align:left;padding:6px">Average pace</th></tr></thead><tbody>'
+    + "".join(f'<tr><td {_TD}><strong>{e(a)}</strong></td><td {_TD} class="mono">{e(b)}</td><td {_TD}>{e(c)}</td><td {_TD} class="mono">{e(d)}</td></tr>' for a, b, c, d in _g6_pace)
+    + f'<tr><td {_TD}><strong>Christmas week (22-28 Dec)</strong></td><td {_TD} class="mono">2.5M in the week</td><td {_TD}>part of the row above</td><td {_TD} class="mono">{e(_g6_rate(_g6_xmas_day))}</td></tr>'
+    + f'</tbody></table></div>'
+    f'<p class="muted" style="margin-bottom:28px">Our read: sales slowed fast after launch, as they do for every big game, but did not stop. The pace fell from about {e(_g6_pace[1][3])} in the rest of the first week to about {e(_g6_pace[3][3])} from 9 to 28 December, and Christmas week ran above that average (about {e(_g6_rate(_g6_xmas_day))}), so the holidays gave a small lift. '
+    f'Sources: TweakTown (23 Nov) and Wccftech for the opening weekend; GamesBeat (27 Nov), Wccftech and GGRecon for week one; GTA BOOM (10 Dec) and OtakuKart for 21 days; Wccftech (29 Dec), Gaming Route (30 Dec) and GamerHeadlines (31 Dec) for 28 December. Paces are our own arithmetic on rounded numbers.</p>')
 _like_soon = [g for g in GAMES if g["slug"] in ("stranger-than-heaven", "forza-horizon-6", "fable", "ananta")]
 _like_soon.sort(key=lambda g: (g["date"] or "9999"))
 _like_ananta = next((g for g in _like_soon if g["slug"] == "ananta"), None)
 _g6t_d = lambda d: nice_date({"date": d, "window": ""})
-_g6t_new = [x for x in GTA6_TRACK if x[1] != "Not announced" and (datetime.date.fromisoformat(UPDATED) - datetime.date.fromisoformat(x[2])).days <= 7]
-_g6t_html = (f'<div class="sec-head" id="tracker"><h2>What has changed with GTA 6 since launch, and what is only rumoured?</h2><span class="muted">checked 28 December 2026</span></div>'
-    f'<p><strong>Short answer:</strong> confirmed so far are two patches (latest {e(_g6t_d("2026-12-08"))}) and Take-Two\'s launch sales. GTA 6 Online and a PC version are only reported, not announced, and there is no holiday event or story DLC. '
+_g6t_new = [x for x in GTA6_TRACK if x[1] not in ("Not announced", "Expected, not dated") and (datetime.date.fromisoformat(UPDATED) - datetime.date.fromisoformat(x[2])).days <= 7]
+_g6t_html = (f'<div class="sec-head" id="tracker"><h2>What has changed with GTA 6 since launch, and what is only rumoured?</h2><span class="muted">checked 31 December 2026</span></div>'
+    f'<p><strong>Short answer:</strong> confirmed so far are two patches (latest {e(_g6t_d("2026-12-08"))}, none since) and Take-Two\'s launch sales. The newest sales number, 65.4 million copies by 28 December, is an analyst estimate, not Take-Two\'s; the next official figures are most likely in early February 2027. GTA 6 Online and a PC version are only reported, not announced, and there was no holiday event or story DLC. '
     + (f'Changed in the last 7 days: {e("; ".join(x[0] + " (" + _g6t_d(x[2]) + ")" for x in _g6t_new))}.' if _g6t_new else 'Nothing confirmed changed in the last 7 days.') + '</p>'
     f'<p>We track what GTA 6 players ask about next, so you know whether to wait for something or play one of the games below now. "Confirmed" means Rockstar or Take-Two said it; "reported" means trusted outlets say it and Rockstar has not; an estimate is a third-party number.</p>'
     f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">What</th><th style="text-align:left;padding:6px">Status</th><th style="text-align:left;padding:6px">Latest news</th><th style="text-align:left;padding:6px">What we know</th><th style="text-align:left;padding:6px">Sources</th></tr></thead><tbody>'
     + "".join(f'<tr><td {_TD}><strong>{e(a)}</strong></td><td {_TD}>{e(b)}</td><td {_TD} class="mono">{e(_g6t_d(c))}</td><td {_TD}>{e(w)}</td><td {_TD}><span class="muted">{e(src)}</span></td></tr>' for a, b, c, w, src in GTA6_TRACK)
     + f'</tbody></table></div>'
-    f'<p class="muted" style="margin-bottom:28px">Our read: nothing here is a reason to wait. If you want online play, GTA Online on GTA V is the stand-in until at least mid-2027; on PC, play GTA V or a pick below rather than an unofficial port. Full PC detail: <a href="{href("gta-6-pc-release-date.html", 0)}">GTA 6 PC release date</a>. Rockstar\'s next moves: <a href="{href("after-gta-6.html", 0)}">what comes after GTA 6</a>.</p>')
+    f'<p class="muted" style="margin-bottom:12px">Our read: nothing here is a reason to wait. If you want online play, GTA Online on GTA V is the stand-in until at least mid-2027; on PC, play GTA V or a pick below rather than an unofficial port. Full PC detail: <a href="{href("gta-6-pc-release-date.html", 0)}">GTA 6 PC release date</a>. Rockstar\'s next moves: <a href="{href("after-gta-6.html", 0)}">what comes after GTA 6</a>.</p>' + _g6_pace_html)
 like_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Games like GTA 6</span>'
              f'<h1>Games like GTA 6:<br><span class="amber">what to play next.</span></h1>'
              f'<p class="lead">Open-world crime games you can play right now on PS5, Xbox, PC, phones and Roblox, plus the 2027 games coming next.</p>'
@@ -5636,8 +5665,11 @@ like_faq = [
     ("Is there a GTA-style game coming in 2027?", "Stranger Than Heaven is the closest: a 20th-century Japanese crime drama from Ryu Ga Gotoku Studio. No other open-world crime game has a 2027 date yet."),
     ("What game like GTA 6 can I play on Switch 2?", _plat_list("switch") + ". GTA 6 is not on Switch 2."),
     ("When does GTA 6 Online come out?", GTA6_ONLINE),
-    ("Has GTA 6 had any patches?", "Yes. Rockstar released title updates on 30 November and 8 December 2026, fixing story-mission blockers, crashes, autosaves, Wanted levels and vanishing player models. No newer patch had been found as of 28 December 2026."),
-    ("How many copies has GTA 6 sold?", "Take-Two's last official figures (20 November 2026) were $3.79 billion of day-one sales and 32.5 million units sold before launch. Alinea Analytics estimated about 60 million copies after three weeks, but that is an estimate, not a Take-Two figure."),
+    ("Has GTA 6 had any patches?", "Yes. Rockstar released title updates on 30 November and 8 December 2026, fixing story-mission blockers, crashes, autosaves, Wanted levels and vanishing player models. No newer patch had been released or announced as of 31 December 2026."),
+    ("How many copies has GTA 6 sold?", "Take-Two's last official figures (20 November 2026) were $3.79 billion of day-one sales and 32.5 million units sold before launch. Alinea Analytics estimates 65.4 million copies and about $5.7 billion through 28 December 2026, but that is an estimate, not a Take-Two figure."),
+    ("Are GTA 6 sales slowing down?", f"Yes, as expected after launch, but they have not stopped. Going by Alinea Analytics estimates (not Take-Two figures), GTA 6 added about {_g6_pace[3][2].split(' in ')[0].lstrip('+')} copies between 9 and 28 December, roughly {_g6_pace[3][3]}, against about {_g6_pace[1][3]} in the rest of launch week. Christmas week (22-28 December) ran a little above that December average at about 2.5 million copies."),
+    ("When will Take-Two share new GTA 6 sales numbers?", "No date is set. Take-Two has reported its October-December quarter in early February in each of the last five years, so the next official GTA 6 figures will most likely come in early February 2027. That is our estimate from the pattern, not an announcement."),
+    ("Did GTA 6 have a Christmas or New Year event?", "No. Rockstar added no holiday event, snow or story content to GTA 6 in December 2026. For online play, GTA Online on GTA V is still the stand-in until GTA 6 Online arrives."),
     ("Which game like GTA 6 is the shortest?", "Mafia: The Old Country: about 10-12 hours for the story. Cyberpunk 2077's main plot takes 15-20 hours, but 40-50 with side jobs. Red Dead Redemption 2 is the longest single story here at roughly 45-51 hours."),
     ("How long is GTA V's story mode?", "About 30-32 hours for the story alone and 47-55 hours with side missions, by HowLongToBeat averages and Prima Games. Seeing everything takes close to 80 hours."),
     ("What games like GTA 6 can I play online with friends?", "; ".join(f"{a} ({d.replace('Yes: ', '')})" for a, _b, _c, d in _like_online) + ". On Roblox, Jailbreak is free and online."),

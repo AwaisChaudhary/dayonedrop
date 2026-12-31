@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "games": [
   {
    "slug": "armatus",
@@ -8301,6 +8301,7 @@
     "Square Enix gave it a late 2027 window at Disney's D23 fan event in August 2026. There is no exact day yet.",
     "Announced for PS5, Xbox Series X|S, PC and Nintendo Switch 2.",
     "Co-director Tai Yasue promised it will launch in 2027, calling it \"a 100 percent thing\".",
+    "In Famitsu's year-end issue, published on 28 December 2026, co-director Tai Yasue said 2027 will be the year the team finishes development and releases the game, and promised \"one of the largest volumes of content in the series' history\".",
     "Tetsuya Nomura said talk of another delay \"is not happening\".",
     "Coco was the first Pixar world shown; the December 2026 trailer added the Haunted Mansion and Zootopia.",
     "The trailer showed King Mickey, Donald, Goofy and Hades, with playable King Mickey sections.",
@@ -8339,9 +8340,13 @@
     {
      "when": "10 Dec 2026",
      "text": "The Game Awards trailer: Haunted Mansion and Zootopia worlds, Vincent Valentine from Final Fantasy VII; still late 2027."
+    },
+    {
+     "when": "28 Dec 2026",
+     "text": "Famitsu year-end feature: Tai Yasue says development will be completed and the game released in 2027, with one of the largest amounts of content in the series."
     }
    ],
-   "sources": "Shacknews, PC Gamer, Kotaku, Beebom, GamesRadar, Nintendo Everything, VGC, Wccftech, Game Informer, Dexerto, TweakTown; RPG Site (11 Dec 2026: window, platforms, wishlist) and Vice (10 Dec 2026: window); Game Informer and GameSpot (June 2018: how the Kingdom Hearts III date was announced). Checked 26 Dec 2026",
+   "sources": "Shacknews, PC Gamer, Kotaku, Beebom, GamesRadar, Nintendo Everything, VGC, Wccftech, Game Informer, Dexerto, TweakTown; RPG Site (11 Dec 2026: window, platforms, wishlist) and Vice (10 Dec 2026: window); Famitsu year-end feature (28 Dec 2026) via Gematsu, Nintendo Wire (29 Dec), Forbes (28 Dec) and dLcompare (29 Dec, no pre-orders yet); Game Informer and GameSpot (June 2018: how the Kingdom Hearts III date was announced). Checked 1 Jan 2027",
    "faq": [
     [
      "What is the Kingdom Hearts 4 release date?",
@@ -8357,11 +8362,19 @@
     ],
     [
      "Can I pre-order Kingdom Hearts 4?",
-     "Not yet. As of 26 December 2026 there is no price, edition or pre-order; you can only add it to your wishlist."
+     "Not yet. As of 1 January 2027 there is no price, edition or pre-order; you can only add it to your wishlist."
     ],
     [
      "Will Kingdom Hearts 4 be delayed?",
-     "Nothing points to a delay. The directors said at D23 in August 2026 that it will launch in 2027, and the December 2026 Game Awards trailer still said late 2027."
+     "Nothing points to a delay. The directors said at D23 in August 2026 that it will launch in 2027, the December 2026 Game Awards trailer still said late 2027, and on 28 December 2026 co-director Tai Yasue told Famitsu that 2027 is the year the game will be finished and released."
+    ],
+    [
+     "What did Square Enix say about Kingdom Hearts 4 at the end of 2026?",
+     "In Famitsu's year-end issue (28 December 2026), co-director Tai Yasue said 2027 will be the year the team completes development and releases the game, and promised new worlds, gameplay that changes with each world and one of the largest volumes of content in the series. He gave no exact date."
+    ],
+    [
+     "What is still unknown about Kingdom Hearts 4?",
+     "The exact release day, the price, the editions, any demo and the English voice cast. The window (late 2027), the four platforms, three Disney worlds (Coco, the Haunted Mansion, Zootopia) and the main city, Quadratum, are confirmed."
     ],
     [
      "Which Disney worlds are in Kingdom Hearts 4?",
@@ -8401,8 +8414,12 @@
    "sections": [
     {
      "h": "Is Kingdom Hearts 4 still on track for late 2027?",
-     "p": "Yes. Square Enix restated late 2027 at The Game Awards in December 2026, and the directors' earlier comments all point the same way.",
+     "p": "Yes. Square Enix restated late 2027 at The Game Awards in December 2026, and on 28 December co-director Tai Yasue told Famitsu that 2027 is the year the game is finished and released. Every statement since August points the same way.",
      "rows": [
+      [
+       "28 Dec 2026 (Famitsu year-end issue)",
+       "Tai Yasue: \"2027 will be the year we finally complete development on Kingdom Hearts IV and release the game\" (Gematsu translation); promises new worlds, gameplay that changes with each world and one of the biggest amounts of content in the series"
+      ],
       [
        "10 Dec 2026 (The Game Awards)",
        "New gameplay trailer; window still \"late 2027\" on PS5, Xbox Series X|S, PC and Switch 2; no exact day"
@@ -8421,9 +8438,71 @@
       ],
       [
        "Next news",
-       "No date event is announced. An exact day is the next big thing to watch for; we update this page when it lands"
+       "No date event is announced. An exact day is the next big thing to watch for; we update this page when it lands (last checked 1 January 2027)"
       ]
      ]
+    },
+    {
+     "h": "What is confirmed about Kingdom Hearts 4, and what is still unknown?",
+     "p": "Short answer: the window, the four platforms, three Disney worlds and the main city are confirmed. The exact day, price, editions and a demo are not. Here is every open question in one place, with the latest word on each, so you can see what is still to come.",
+     "head": [
+      "Question",
+      "Status",
+      "Latest word"
+     ],
+     "table": [
+      [
+       "Release window",
+       "Confirmed",
+       "Late 2027: D23 (14 Aug 2026), The Game Awards (10 Dec 2026), Yasue in Famitsu (28 Dec 2026)"
+      ],
+      [
+       "Exact release day",
+       "Not announced",
+       "No date event announced; our estimate is a date announcement around spring 2027 (see below)"
+      ],
+      [
+       "Platforms",
+       "Confirmed",
+       "PS5, Xbox Series X|S, PC and Switch 2; no PS4, Xbox One or Switch 1 version"
+      ],
+      [
+       "Disney worlds",
+       "3 confirmed",
+       "Coco (D23, Aug 2026), the Haunted Mansion and Zootopia (The Game Awards, Dec 2026); total world count not given"
+      ],
+      [
+       "Main setting and story",
+       "Confirmed",
+       "Quadratum, a Tokyo-like city; opens the Lost Master Arc"
+      ],
+      [
+       "Final Fantasy guests",
+       "1 confirmed",
+       "Vincent Valentine (Game Awards 2026 trailer); size of his role not given"
+      ],
+      [
+       "Size",
+       "Described, no numbers",
+       "Script about twice Kingdom Hearts III's (Famitsu, Aug 2026); \"one of the largest volumes of content\" in the series (Famitsu, Dec 2026)"
+      ],
+      [
+       "English voice cast",
+       "In progress",
+       "English recording about 60 to 70 percent done in August 2026; no newer update and no cast list"
+      ],
+      [
+       "Price, editions, pre-orders",
+       "Not announced",
+       "Wishlist only as of 1 January 2027"
+      ],
+      [
+       "Demo or beta",
+       "Not announced",
+       "Nothing said by Square Enix"
+      ]
+     ],
+     "note": "Status is our own summary of what Square Enix has said, checked against at least two outlets per line (sources at the bottom of the page). \"Not announced\" means no official word, not that it will not happen. Last checked 1 January 2027."
     },
     {
      "h": "What did the Kingdom Hearts 4 Game Awards trailer show?",
@@ -8479,11 +8558,11 @@
     },
     {
      "h": "Should you pre-order Kingdom Hearts 4?",
-     "p": "There is nothing to pre-order yet: no price, editions or pre-order bonuses had been announced when we last checked (26 December 2026). Square Enix only offers a wishlist for now.",
+     "p": "There is nothing to pre-order yet: no price, editions or pre-order bonuses had been announced when we last checked (1 January 2027). Square Enix only offers a wishlist for now.",
      "rows": [
       [
        "Delay risk",
-       "Low to medium. The directors said in August 2026 that it will not leave 2027 and that development is in its final stages, but there is still no exact day, and Kingdom Hearts III slipped once from its first target year"
+       "Low to medium. The directors said in August 2026 that it will not leave 2027 and that development is in its final stages, and Yasue repeated 2027 on 28 December, but there is still no exact day, and Kingdom Hearts III slipped once from its first target year"
       ],
       [
        "Price",
@@ -8522,6 +8601,10 @@
       [
        "Script",
        "Roughly twice as long as Kingdom Hearts III's"
+      ],
+      [
+       "Amount of content",
+       "\"One of the largest volumes of content in the series' history\", says Tai Yasue (Famitsu, 28 December 2026). No hours or world count given"
       ],
       [
        "Engine",
