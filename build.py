@@ -5071,7 +5071,8 @@ _dfree = [x for x in DEC26 if "free to play" in x[5].lower()]
 _dout = [x for x in DEC26 if x[0] <= UPDATED]
 _dcome = [x for x in DEC26 if x[0] > UPDATED]
 _dindie = [x for x in DEC26 if not x[6] and x[7] == "new"]
-_dstatus = (f"As of {_dnice(UPDATED)[:-5]}, {len(_dout)} of the {len(DEC26)} December games {'is' if len(_dout) == 1 else 'are'} out and {len(_dcome)} {'is' if len(_dcome) == 1 else 'are'} still to come"
+_dstatus = (f"All {len(DEC26)} December games are out, and nothing else is dated before 2027 starts." if not _dcome else
+            f"As of {_dnice(UPDATED)[:-5]}, {len(_dout)} of the {len(DEC26)} December games {'is' if len(_dout) == 1 else 'are'} out and {len(_dcome)} {'is' if len(_dcome) == 1 else 'are'} still to come"
             + (f", starting with {_dcome[0][1]} on {_dnice(_dcome[0][0])[:-5]}." if _dcome else "."))
 # Quality pass 11 Dec 2026 (run 10 Dec): moved-out list on the December page itself + launch-day table (computed).
 _dmoved_html = ((f'<div class="sec-head"><h2>Which December 2026 games moved to 2027?</h2><span class="muted">{len(DEC26_MOVED)}</span></div>'
@@ -5088,11 +5089,43 @@ _ddays_html = ('<div class="sec-head"><h2>Which days in December 2026 have game 
                + "".join(f'<tr><td style="padding:6px;border-top:1px solid var(--rule);white-space:nowrap">{e(_dnice(d)[:-5])}</td><td style="padding:6px;border-top:1px solid var(--rule)">{datetime.date.fromisoformat(d).strftime("%a")}</td>'
                          f'<td class="mono" style="padding:6px;text-align:center;border-top:1px solid var(--rule)">{len(xs)}</td><td style="padding:6px;border-top:1px solid var(--rule)">{e(", ".join(x[1] for x in xs))}</td></tr>' for d, xs in sorted(_dday.items()))
                + '</tbody></table></div>')
+# Quality pass 31 Dec 2026 (RECOVERY + ADSENSE PASS): month is over, so the page now says how December's big games were received.
+# Each row has two named reviews read on 30-31 Dec 2026 (scores as printed by the outlet) + our own short read. Path of Exile 2 1.0 left out (no two scored reviews found).
+DEC_REVIEWS = [
+    ("Warhammer 40,000: Dawn of War IV", [("PC Gamer", "93/100"), ("Game Informer", "8.5/10")], "Buy",
+     "The best-reviewed launch of the month. PC Gamer calls it an all-time great RTS; Game Informer notes slow-to-respond building and ability commands and some crashes at the start of cutscenes."),
+    ("Thief: The Dark Project Remastered", [("PC Gamer", "92/100"), ("Shacknews", "8/10")], "Buy",
+     "Comes with every original and Gold mission plus a new expansion, The Tarnished Mirror. The mission 10 crash PC Gamer hit was patched on 12 December; Shacknews still finds the jumping stiff and the guards basic."),
+    ("Rayman Legends Retold", [("Shacknews", "8/10"), ("GamesRadar+", "no score")], "Buy for co-op",
+     "Both praise the new 3D look and four-player co-op. GamesRadar+ found hazards harder to read against the busy new backgrounds; Shacknews disliked the new dialogue and some cheap deaths."),
+    ("Xenoblade Chronicles 3: Nintendo Switch 2 Edition", [("Nintendo Everything", "4/5"), ("RPG Site", "no score, comparison")], "Upgrade if you own it",
+     "RPG Site measured the main game at a 60fps target and loading from the dashboard cut from about 43 to 22 seconds. The new Heroes' Vault mode runs worse than the main game in both reviews."),
+    ("Monster Hunter Wilds (Switch 2)", [("Nintendo Everything", "4/5"), ("RPG Site", "no score, performance test")], "Buy if Switch 2 is your only console",
+     "A strong port with blurry handheld visuals. RPG Site recommends the 30fps cap docked and still saw dips below 30 in later areas; PS5 and PC remain the smoother way to play."),
+    ("Professor Layton and the New World of Steam", [("Nintendo Life", "7/10"), ("Push Square", "7/10"), ("Game Informer", "6.5/10")], "Wait for a sale unless you love Layton",
+     "All three like the puzzles more than the story. Nintendo Life finished the main story in about 11 hours; Push Square found some puzzles poorly explained."),
+    ("Dragon Quest Monsters: The Withered World", [("Game Informer", "8/10"), ("RPGFan", "50/100")], "Split: try it if you love monster fusion",
+     "Reviews disagree. Game Informer liked the battles and monster synthesis; RPGFan found the story predictable and the areas repetitive. OpenCritic's Top Critic Average was 74 with 56% of critics recommending it (29 Dec)."),
+    ("Attack on Titan 3", [("RPG Site", "9/10"), ("Game Informer", "3/10")], "Most divided: anime fans only",
+     "The widest gap of the month. RPG Site praised the full-story campaign and revamped combat; Game Informer called it repetitive with long loading screens. Japanese voices only."),
+]
+_drev = [r for r in DEC_REVIEWS if any(_dec_base(x[1]) == _dec_base(r[0].replace(" (Switch 2)", "")) for x in DEC26)]
+_drev_html = ('<div class="sec-head" id="reviews"><h2>Which December 2026 games are worth playing?</h2><span class="muted">our read of the reviews</span></div>'
+              f'<p><strong>Short answer:</strong> {e(_drev[0][0])} and {e(_drev[1][0])} got the best reviews of the month (both reviewed on PC). '
+              f'{e(_drev[-1][0])} and Dragon Quest Monsters split critics the most, so read a review that matches your taste before buying either.</p>'
+              '<div style="overflow-x:auto"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+              '<th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">Two reviews</th><th style="text-align:left;padding:6px">Our read</th><th style="text-align:left;padding:6px">Why</th></tr></thead><tbody>'
+              + "".join(f'<tr><td style="padding:6px;border-top:1px solid var(--rule)"><strong>{e(t)}</strong></td>'
+                        f'<td style="padding:6px;border-top:1px solid var(--rule);white-space:nowrap">' + "<br>".join(f'{e(o)} <span class="mono">{e(sc)}</span>' for o, sc in rv) + '</td>'
+                        f'<td style="padding:6px;border-top:1px solid var(--rule)">{e(v)}</td><td style="padding:6px;border-top:1px solid var(--rule)">{e(why)}</td></tr>' for t, rv, v, why in _drev)
+              + '</tbody></table></div>'
+              '<p class="muted" style="margin:8px 0 28px">How we read it: scores are copied as each outlet printed them (PC Gamer, Game Informer, Shacknews, Nintendo Life, Push Square, Nintendo Everything, RPGFan, RPG Site, GamesRadar+, OpenCritic), checked 30-31 December 2026. '
+              '"Our read" is DayOneDrop\'s own short take from those reviews, not a playthrough. Path of Exile 2\'s 1.0 launch is left out until two scored reviews of the 1.0 version are out.</p>')
 dec_body = (f'<header class="hero"><div class="wrap"><span class="kicker">December 2026</span>'
             f'<h1>Games coming out in December 2026:<br><span class="amber">{len(DEC26)} launches before 2027.</span></h1>'
-            f'<p class="lead">Every confirmed video game release for December 2026 on PS5, Xbox Series X|S, PC and Switch 2, in date order. Games that are already out get marked as you scroll the month.</p>'
+            f'<p class="lead">Every confirmed video game release for December 2026 on PS5, Xbox Series X|S, PC and Switch 2, in date order, plus <a href="#reviews">which ones reviewed well</a> now that the month is over.</p>'
             f'<p class="muted" style="margin:0">Last checked {e(UPDATED)} · each date is on at least two trusted release calendars or confirmed by the publisher</p></div></header>'
-            f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_dquick)} {e(_dstatus)}</span></div></div>'
+            f'<section><div class="wrap"><div class="out" style="margin-bottom:24px"><div class="row"><span><strong>Quick answer:</strong> {e(_dquick)} {e(_dstatus)} The best-reviewed were {e(_drev[0][0])} and {e(_drev[1][0])}; <a href="#reviews">see our read of every big game\'s reviews</a>.</span></div></div>'
             f'<div class="tool" id="dec-tool"><h2 style="font-size:1.5rem;margin-top:0">What comes out in December 2026 on my console?</h2>'
             f'<p class="muted">Tap your console. Released games are marked "Out now", and the next launch is highlighted. Your choice is remembered on this device.</p>{_dchips}'
             f'<p class="mono amber" id="dec-count" aria-live="polite" style="margin:12px 0 0">{len(DEC26)} games</p><p class="muted" id="dec-next" style="margin:6px 0 0"></p></div></div></section>'
@@ -5102,7 +5135,8 @@ dec_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Decemb
             f'<p class="empty" id="dec-none" hidden>No December 2026 games for that console. Try another one.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>What are the biggest games of December 2026?</h2><span class="muted">{len(_dbig)}</span></div>'
             f'<div class="out" style="margin-bottom:28px">{"".join(_drowd(x) for x in _dbig)}</div>'
-            f'<div class="sec-head"><h2>What is the busiest day in December 2026?</h2><span class="mono amber">{len(_dbusy[1])} launches</span></div>'
+            + _drev_html +
+                        f'<div class="sec-head"><h2>What is the busiest day in December 2026?</h2><span class="mono amber">{len(_dbusy[1])} launches</span></div>'
             f'<p>{e(_dnice(_dbusy[0]))} is the busiest day of the month: ' + e(", ".join(x[1] for x in _dbusy[1])) + '.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>How many December 2026 games are on each console?</h2></div>{_dtbl}'
             f'<div class="sec-head" style="margin-top:28px"><h2>Which December 2026 games were delayed?</h2><span class="muted">{len(_ddelay)}</span></div>'
@@ -5125,10 +5159,10 @@ dec_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Decemb
             f'<div class="sec-head"><h2>Are any December 2026 games free to play?</h2></div>'
             f'<p>Yes: ' + e(", ".join(f"{x[1]} ({_dnice(x[0])[:-5]})" for x in _dfree)) + '. For free games to keep, see <a href="' + href("epic-free-games.html", 0) + '">Epic free games this week</a> (its 2026 holiday mystery games started on 10 December: see the next answer) and the <a href="' + href("ps-plus-monthly-games.html", 0) + '">PS Plus monthly games</a>.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>Are there free PC games over Christmas 2026?</h2></div>'
-            f'<p>Yes. The Epic Games Store started its 2026 holiday "mystery game" giveaways on Thursday 10 December at 11am ET (4pm UK), the same day as The Game Awards. The first mystery game stays free for a week, until 17 December at 11am ET, and its name is only shown when it unlocks (Digital Citizen, Notebookcheck, KitGuru). '
+            f'<p>Yes. The Epic Games Store started its 2026 holiday "mystery game" giveaways on Thursday 10 December at 11am ET (4pm UK), the same day as The Game Awards. The first mystery game stayed free for a week, until 17 December at 11am ET, and each name was only shown when it unlocked (Digital Citizen, Notebookcheck, KitGuru). '
             f'Epic has not said how many mystery games follow or whether they turn daily, as they did in late December 2025. Epic\'s holiday sale also starts on 10 December. Track each week\'s game on our <a href="{href("epic-free-games.html", 0)}">Epic free games</a> page.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>When is the Steam Winter Sale 2026?</h2></div>'
-            f'<p>17 December 2026 to 4 January 2027, per Valve\'s published schedule, so most December PC releases will get their first discount within weeks. Live timer on our <a href="{href("steam-sale-dates.html", 0)}">Steam sale dates</a> page. Before that, the console Black Friday sales end between 29 November and 5 December: <a href="{href("black-friday-game-sales-2026.html", 0)}">every end date</a>.</p>'
+            f'<p>17 December 2026 to 4 January 2027, per Valve\'s published schedule, so the sale is still on at the turn of the year; check it before buying a December PC release at full price. Live timer on our <a href="{href("steam-sale-dates.html", 0)}">Steam sale dates</a> page. Before that, the console Black Friday sales end between 29 November and 5 December: <a href="{href("black-friday-game-sales-2026.html", 0)}">every end date</a>.</p>'
             f'<div class="sec-head" style="margin-top:28px"><h2>Are there any big games out at Christmas 2026?</h2></div>'
             f'<p>No big confirmed launches land between {e(_dnice(_dlast[0])[:-5])} and the end of the year in the release calendars we checked. Publishers rarely launch in the last two weeks of December, '
             f'so the Christmas gap is the time to catch up on GTA 6 (out since 19 November 2026) and the early-December releases above.</p>'
@@ -5146,6 +5180,8 @@ dec_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Decemb
             f'<li><a href="{href("countdown.html", 0)}">Game release countdown</a>: a live timer for any game</li></ul></div></section>')
 dec_faq = [
     ("What games come out in December 2026?", _dquick),
+    ("Which December 2026 games got the best reviews?", f"{_drev[0][0]} ({_drev[0][1][0][0]} {_drev[0][1][0][1]}, {_drev[0][1][1][0]} {_drev[0][1][1][1]}) and {_drev[1][0]} ({_drev[1][1][0][0]} {_drev[1][1][0][1]}, {_drev[1][1][1][0]} {_drev[1][1][1][1]}), both reviewed on PC. On Switch 2, the Xenoblade Chronicles 3 upgrade and Monster Hunter Wilds each got 4/5 from Nintendo Everything."),
+    ("Is Attack on Titan 3 good?", "Critics are split. RPG Site gave it 9/10 for its full-story campaign and revamped combat; Game Informer gave it 3/10 for repetitive missions and long loading screens. It suits fans who want to replay the whole anime story."),
     ("What is the biggest game coming out in December 2026?", "Dragon Quest Monsters: The Withered World (3 December), Monster Hunter Wilds on Switch 2 (4 December), Professor Layton and the New World of Steam and Attack on Titan 3 (both 10 December) and the Path of Exile 2 1.0 launch (11 December) are the biggest."),
     ("What games come out on PS5 in December 2026?", f"{len(_dcnt['PS5'])}: " + ", ".join(f"{x[1]} ({_dnice(x[0])[:-5]})" for x in _dcnt["PS5"]) + "."),
     ("What Switch 2 games come out in December 2026?", f"{len(_dcnt['Switch 2'])}: " + ", ".join(f"{x[1]} ({_dnice(x[0])[:-5]})" for x in _dcnt["Switch 2"]) + "."),
