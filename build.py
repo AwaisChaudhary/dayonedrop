@@ -11805,11 +11805,40 @@ _wc_cost_tbl = ('<div style="overflow-x:auto;margin-bottom:8px"><table class="ge
                 + '</tbody></table></div>')
 _wc_price_quick = (f"Cheapest way in today: {_wc_cheap[_wc_cost_rank[0]][1]} at {_usd(_wc_cheap[_wc_cost_rank[0]][2])} works out at about ${_wc_ppb[_wc_cost_rank[0]]:,.0f} of hardware per big 2027 game it plays, "
                    f"the lowest of the four; {_lab[_wc_bp[0]]} + {_lab[_wc_bp[1]]} (cheapest models) costs {_usd(_wc_bpcost)} together.")
-_wc_price_sec = (f'<div class="sec-head" id="wc-prices"><h2>How much does each console cost in December 2026?</h2><span class="muted">US list prices</span></div>'
+# 31 Dec 2026 recovery/AdSense pass: 2026 price rises computed from WC_PRICES "last change" deltas, December re-check, 2027 outlook.
+# Re-check: no US list price changed in December 2026 (Shattered price round-up 28 Dec 2026 and LevelUp 28 Nov 2026 list the same prices; PlayStation Blog 27 Mar 2026 for PS5).
+# Tariff note: proposed US tariffs on 14 trading partners incl. China and Vietnam, possibly from January 2027, not final (BBC via Notebookcheck 26 Nov 2026 and Gizmochina 27 Nov 2026; rates differ between reports, so no rate is quoted).
+def _wc_delta(ch):
+    m = _re.match(r"\+\$(\d+)", ch or "")
+    return float(m.group(1)) if m else None
+_wc_rise = [(pl, m, pr - _wc_delta(ch), pr, _wc_delta(ch)) for pl, m, pr, dd, ch in WC_PRICES if _wc_delta(ch)]
+_wc_rise_max = max(_wc_rise, key=lambda r: r[4] / r[2])
+_wc_rise_min = min(_wc_rise, key=lambda r: r[4] / r[2])
+_wc_cheap_then = min(r[2] for r in _wc_rise)
+_wc_cheap_now = min(r[3] for r in _wc_rise)
+_wc_rise_q = (f"No US console list price changed in December 2026, so the 2026 rises still stand: {len(_wc_rise)} models went up by ${int(_wc_rise_min[4])} to ${int(max(r[4] for r in _wc_rise))}, "
+              f"from {_wc_rise_min[4] / _wc_rise_min[2] * 100:.0f}% ({_wc_rise_min[1]}) to {_wc_rise_max[4] / _wc_rise_max[2] * 100:.0f}% ({_wc_rise_max[1]}). "
+              f"The cheapest new console now costs {_usd(_wc_cheap_now)}, against {_usd(_wc_cheap_then)} at the start of 2026. No maker has announced a 2027 price change.")
+_wc_rise_tbl = ('<div style="overflow-x:auto;margin-bottom:8px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.9rem"><thead><tr>'
+                '<th style="text-align:left;padding:6px">Model</th><th style="padding:6px">Start of 2026</th><th style="padding:6px">Now</th><th style="padding:6px">Rise</th></tr></thead><tbody>'
+                + "".join(f'<tr><td {_wc_td}>{e(m)}</td><td {_wc_td} class="mono" align="center">{_usd(a)}</td><td {_wc_td} class="mono" align="center">{_usd(b)}</td>'
+                          f'<td {_wc_td} class="mono" align="center">+{_usd(d)} ({d / a * 100:.0f}%)</td></tr>' for _p, m, a, b, d in sorted(_wc_rise, key=lambda r: -r[4] / r[2]))
+                + '</tbody></table></div>')
+_wc_rise_sec = (f'<div class="sec-head" id="wc-2027-prices"><h2>Will console prices go up or down in 2027?</h2><span class="muted">our read</span></div>'
+                f'<p><strong>Short answer:</strong> {e(_wc_rise_q)}</p>{_wc_rise_tbl}'
+                f'<h3 style="font-size:1.1rem">What could move prices in 2027?</h3>'
+                f'<p>In late November 2026 the US government proposed new import tariffs on 14 trading partners, including China and Vietnam, where many consoles are built; reports say they could start as early as January 2027, but they are not final and the reported rates differ. '
+                f'All three makers pointed to economic pressure, market conditions or higher memory and storage costs for their 2026 rises, and none has promised a cut. Holiday deals in 2026 came as bundles, not lower list prices.</p>'
+                f'<p><strong>Our read:</strong> nothing points to a price cut soon, so waiting for one is a gamble. If the games you want launch in early 2027, buying at today\'s list price (or in a bundle) is the safer bet; if your first must-have game is late 2027 or later, waiting costs nothing but carries the risk of another rise. '
+                f'We update this table the day a maker announces a change.</p>'
+                f'<p class="muted" style="margin-bottom:28px">Start-of-2026 prices are worked out from each maker\'s announced rise (Sony PlayStation Blog, 27 Mar 2026; Microsoft via Pure Xbox and GamesRadar+; Nintendo via PC Gamer and Nintendo Life). '
+                f'December re-check against the Shattered price round-up (28 Dec 2026) and LevelUp (28 Nov 2026); tariff plan as reported by the BBC, Notebookcheck (26 Nov 2026) and Gizmochina (27 Nov 2026). Checked {e(UPDATED)}.</p>')
+_wc_price_sec = (f'<div class="sec-head" id="wc-prices"><h2>How much does each console cost going into 2027?</h2><span class="muted">US list prices</span></div>'
                  f'<p>Every console got more expensive in 2026. Sony raised PS5, PS5 Digital and PS5 Pro on 2 April, Microsoft raised every Xbox Series X|S model in August, and Nintendo moved Switch 2 from $449.99 to $499.99 on 1 September. '
                  f'These are the list prices now; shops and bundles can be lower, especially in sales.</p>{_wc_price_tbl}'
-                 f'<p class="muted" style="margin-bottom:28px">Sources: Sony via TheStreet (28 Mar 2026) and Vice (1 Apr 2026); Pure Xbox (26 Jun 2026) and GamesRadar+ (3 Aug 2026) for Xbox; PC Gamer, Game Informer, VGC and Nintendo Life for Switch 2; Tom\'s Guide (8 Nov 2026) for all current prices. '
+                 f'<p class="muted" style="margin-bottom:28px">Sources: Sony via TheStreet (28 Mar 2026) and Vice (1 Apr 2026); Pure Xbox (26 Jun 2026) and GamesRadar+ (3 Aug 2026) for Xbox; PC Gamer, Game Informer, VGC and Nintendo Life for Switch 2; Tom\'s Guide (8 Nov 2026) for all current prices (re-checked 31 Dec 2026: no change in December). '
                  f'"Add-on" means the console ships without a disc drive but Sony sells one separately. A PC has no single price: the Steam Machine is shown as a ready-made option.</p>'
+                 + _wc_rise_sec +
                  f'<div class="sec-head"><h2>Which console is the best value for 2027 games?</h2><span class="muted">{e(_lab[_wc_cost_rank[0]])}</span></div>'
                  f'<p>Our own sum: the cheapest model of each system divided by how many 2027 games it gets. It ignores game prices and subscriptions, so read it as "how much hardware you pay for each game you can play", not a total cost.</p>{_wc_cost_tbl}'
                  f'<p style="margin-bottom:8px">{e(_wc_price_quick)} '
@@ -11826,7 +11855,7 @@ _wc_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Consol
             f'<section><div class="wrap"><div class="sec-head"><h2>Which console has the most 2027 games?</h2><span class="muted">{e(_lab[_wc_top])}</span></div>'
             f'<p class="muted">Every 2027 game we track with announced platforms. "Only here" means no other system is announced. "Big games" are the {len(_wc_bigset)} on our <a href="{href("biggest-games-2027.html", 0)}">biggest games of 2027</a> list.</p>{_wc_tbl}{_wc_price_sec}'
             f'<div class="sec-head"><h2>Which console gets the most new games from January to March 2027?</h2><span class="muted">{e(_lab[_wc_early_rank[0]])}</span></div>'
-            f'<p class="muted">Buying a console for Christmas? These are the dated games each system gets in the first three months of 2027, so you know what you can play straight away.</p>{_wc_early_tbl}{_wc_extra}'
+            f'<p class="muted">Buying a console now? These are the dated games each system gets in the first three months of 2027, so you know what you can play straight away.</p>{_wc_early_tbl}{_wc_extra}'
             f'<div class="sec-head"><h2>Which big 2027 games are only on one console?</h2><span class="muted">{len(_wc_ex_big)}</span></div>'
             f'<p class="muted">These are the ones that decide it for most people. No other version is announced.</p>'
             f'<div class="out" style="margin-bottom:28px">{"".join(_wc_row(g) for g in _wc_ex_big) or "<div class=empty>None right now.</div>"}</div>'
@@ -11859,14 +11888,16 @@ _wc_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Consol
             f'<li><a href="{href("calendar.html", 0)}">2027 release calendar</a> with a console filter</li>'
             f'<li><a href="{href("games-december-2026.html", 0)}">Games coming out in December 2026</a>: what to play on a new console now</li>'
             f'<li><a href="{href("game-pass-2027.html", 0)}">Every 2027 game on Xbox Game Pass</a></li></ul></div></section>')
-wc_faq = [("Which console has the most 2027 games?", f"{_lab[_wc_top]}, with {len(_wc_on[_wc_top])} of the {len(_wc_known)} 2027 games we track with confirmed platforms. " + ", ".join(f"{_lab[p]}: {len(_wc_on[p])}" for p in _wc_rank[1:]) + "."),
+wc_faq = [("Will console prices go up in 2027?", _wc_rise_q + " New US import tariffs were proposed in November 2026 for as early as January 2027 but are not final."),
+          ("How much more do consoles cost than at the start of 2026?", "; ".join(f"{m}: {_usd(a)} to {_usd(b)} (+{d / a * 100:.0f}%)" for _p, m, a, b, d in _wc_rise) + "."),
+          ("Which console has the most 2027 games?", f"{_lab[_wc_top]}, with {len(_wc_on[_wc_top])} of the {len(_wc_known)} 2027 games we track with confirmed platforms. " + ", ".join(f"{_lab[p]}: {len(_wc_on[p])}" for p in _wc_rank[1:]) + "."),
           ("Which console has the most 2027 exclusives?", f"{_lab[_wc_exrank[0]]}, with {len(_wc_ex[_wc_exrank[0]])} games no other system has announced: " + ", ".join(g["title"] for g in _wc_ex[_wc_exrank[0]][:6]) + "."),
           ("Should I buy a PS5 or a Switch 2 for 2027 games?", f"PS5 gets more 2027 games ({len(_wc_on['PS5'])} vs {len(_wc_on['Switch 2'])}), including God of War: Laufey. Switch 2 is the only place for Pokémon Winds and Waves, Kirby and the World Beyond and Metroid Ravenous. Use the picker to check the games you want."),
           ("What is the best two-console combo for 2027?", f"{_lab[_wc_bp[0]]} + {_lab[_wc_bp[1]]}: it covers {_wc_bp[3]} of the {len(_wc_bigset)} biggest 2027 games and {_wc_bp[2]} of {len(_wc_known)} tracked games."),
           ("Which console gets the most games in early 2027?", f"{_lab[_wc_early_rank[0]]}, with {len(_wc_early[_wc_early_rank[0]])} dated games from January to March 2027. " + ", ".join(f"{_lab[p]}: {len(_wc_early[p])}" for p in _wc_early_rank[1:]) + "."),
           ("Should I buy a PS5 or an Xbox for 2027 games?", f"PS5 gets more 2027 games ({len(_wc_on['PS5'])} vs {len(_wc_on['Xbox Series X|S'])}), and Xbox's own 2027 games ({_and([g['title'] for g in _wc_xstudio])}) also come to PS5. Xbox makes sense if you want Game Pass, where {_and([g['title'] for g in _wc_gp1])} launch on day one."),
           ("Which console gets its first big 2027 game soonest?", f"{_lab[_wc_soonest]}: {_wc_first[_wc_soonest][0]['title']} on {int(_wc_pdate(_wc_first[_wc_soonest][0], _wc_soonest)[8:])} {MONTHS[int(_wc_pdate(_wc_first[_wc_soonest][0], _wc_soonest)[5:7]) - 1]} 2027. " + "; ".join(f"{_lab[p]}: {_wc_first[p][0]['title']}" for p in PLATS if p != _wc_soonest and _wc_first[p][0]) + "."),
-          ("How much do PS5, Xbox and Switch 2 cost in December 2026?", "US list prices: Switch 2 $499.99 (since 1 September 2026), Xbox Series S from $499.99 and Series X $799.99 (since August 2026), PS5 Digital $599.99, PS5 $649.99 and PS5 Pro $899.99 (since 2 April 2026). Shops and bundles can be cheaper."),
+          ("How much do PS5, Xbox and Switch 2 cost now?", "US list prices, unchanged through December 2026: Switch 2 $499.99 (since 1 September 2026), Xbox Series S from $499.99 and Series X $799.99 (since August 2026), PS5 Digital $599.99, PS5 $649.99 and PS5 Pro $899.99 (since 2 April 2026). Shops and bundles can be cheaper."),
           ("Which console is the best value for 2027 games?", f"By our sum, {_lab[_wc_cost_rank[0]]}: {_wc_cheap[_wc_cost_rank[0]][1]} at {_usd(_wc_cheap[_wc_cost_rank[0]][2])} is about ${_wc_ppb[_wc_cost_rank[0]]:,.0f} of hardware per big 2027 game it plays. " + "; ".join(f"{_lab[p]}: about ${_wc_ppb[p]:,.0f}" for p in _wc_cost_rank[1:]) + ". Game and subscription prices are not included."),
           ("Does PS5 play PS4 games?", "Yes. PlayStation says the overwhelming majority of the 4,000+ PS4 games play on PS5. PS5 does not play PS3 discs."),
           ("Does Switch 2 play Switch 1 games?", "Yes, both cartridges and digital games. Nintendo's compatibility list flags a few dozen with problems, and Nintendo Labo VR Kit cannot be played."),
