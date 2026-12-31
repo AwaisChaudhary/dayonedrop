@@ -1531,6 +1531,10 @@ for g in featured:
     # 4 Dec 2026: optional extra question-style H2 sections from games.json ("sections": [{"h", "p", "rows": [[label, value], ...]}]).
     sec_html = "".join(f'<div class="sec-head" style="margin-top:8px"><h2>{e(x["h"])}</h2></div>' + (f'<p>{e(x["p"])}</p>' if x.get("p") else "")
                        + ('<div class="out" style="margin-bottom:28px">' + "".join((f'<div class="row"><span>{e(a)}</span><b>{e(b)}</b></div>' if len(b) <= 28 else f'<div class="row"><span><strong>{e(a)}</strong><br>{e(b)}</span></div>') for a, b in x["rows"]) + '</div>' if x.get("rows") else "")
+                       # 31 Dec 2026: optional comparison table ("head": [...], "table": [[...], ...], "note": "...") for multi-column sections.
+                       + (f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.9rem"><thead><tr>' + "".join(f'<th style="text-align:left;padding:6px">{e(c)}</th>' for c in x["head"]) + '</tr></thead><tbody>'
+                          + "".join('<tr>' + "".join('<td class="tc">' + (f'<strong>{e(c)}</strong>' if i == 0 else e(c)) + '</td>' for i, c in enumerate(r)) + '</tr>' for r in x["table"]) + '</tbody></table></div>' if x.get("table") else "")
+                       + (f'<p class="muted" style="margin-bottom:28px">{e(x["note"])}</p>' if x.get("note") else "")
                        for x in g.get("sections", []))
     sec_html = f'<section><div class="wrap">{sec_html}</div></section>' if sec_html else ""
     body = f'''<header class="hero"><div class="wrap"><span class="kicker">Release guide</span>
@@ -1822,7 +1826,7 @@ def _pc_already_html():
 # Switch 2 boxed formats and prices for 2027 games (15 Dec 2026 recovery pass; each line 2+ sources, see games.json facts):
 # (slug, format, note, US price)
 SW2_CARTS = [
-    ("metroid-ravenous", "", "Nintendo has not confirmed the boxed format yet", "$59.99 digital, $69.99 physical"),
+    ("metroid-ravenous", "cart", "Nintendo first-party; the $59.99 eShop download card in shops holds only a code (Notebookcheck 28 Dec, Player.One 29 Dec 2026)", "$59.99 digital, $69.99 physical"),
     ("muramasa-revenant-blades", "split", "Full game on the cartridge in North America only; Game-Key Card in Europe and Japan", "$59.99"),
     ("eternal-anima", "cart", "Full game on the cartridge in North America", "$59.99"),
     ("kirby-and-the-world-beyond", "key", "Published by Nintendo; 9.7 GB download; a matching pink Joy-Con 2 set launches alongside", "$69.99 digital, $79.99 boxed"),
@@ -1839,15 +1843,15 @@ def _sw2_carts():
     html = (f'<div class="sec-head" id="game-key-cards"><h2>Which 2027 Switch 2 games are Game-Key Cards?</h2><span class="muted">{len(rows)} checked</span></div>'
             f'<p><strong>Short answer:</strong> of the big 2027 Switch 2 boxed releases with a confirmed format, {nk} are Game-Key Cards (the box holds a key and the game downloads, so you need internet and storage space): '
             + ", ".join(_glink(r[0], 1) for r in rows if r[1] == "key") +
-            f'. {nc} have the full game on the cartridge, but only in North America. Nintendo has not said which format Metroid Ravenous uses.</p>'
+            f'. {nc} have the full game on the cartridge, including Metroid Ravenous; for the third-party games in that group (Muramasa: Revenant Blades and Eternal Anima) that is confirmed only in North America.</p>'
             f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.9rem">'
             f'<thead><tr><th {_TH}>Game</th><th {_TH}>Out</th><th {_TH}>Boxed copy</th><th {_TH}>US price</th></tr></thead><tbody>'
             + "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong><br><span class="muted">{e(n)}</span></td><td {_TD}>{e(nice_date(g))}</td><td {_TD}>{e(_SW2_LAB[f])}</td><td {_TD}>{e(pr)}</td></tr>' for g, f, n, pr in rows)
             + '</tbody></table></div>'
             f'<p class="muted" style="margin-bottom:28px">Each format is confirmed by the publisher or at least two of Nintendo Life, GamesRadar, RPG Site, Gaming Age, Nintendo Everything and other trusted outlets. Like a normal cartridge, a Game-Key Card has to be in the console to play, but it needs a download the first time. Not listed means not confirmed yet.</p>')
     faqs = [("Which 2027 Switch 2 games are Game-Key Cards?", ", ".join(r[0]["title"] for r in rows if r[1] == "key") + " are confirmed Game-Key Cards on Switch 2, so the box only holds a key and the game downloads."),
-            ("Which 2027 Switch 2 games have the full game on the cartridge?", "So far only in North America: " + ", ".join(r[0]["title"] for r in rows if r[1] in ("cart", "split")) + ". In Europe and Japan, Muramasa: Revenant Blades is a Game-Key Card."),
-            ("Is Metroid Ravenous a Game-Key Card?", "Nintendo has not said. It costs $59.99 digital and $69.99 physical in the US, and the $119.99 Special Edition includes the physical game, a SteelBook and a Samus amiibo.")]
+            ("Which 2027 Switch 2 games have the full game on the cartridge?", "So far: " + ", ".join(r[0]["title"] for r in rows if r[1] in ("cart", "split")) + ". Muramasa: Revenant Blades and Eternal Anima are confirmed as full cartridges only in North America; in Europe and Japan, Muramasa is a Game-Key Card."),
+            ("Is Metroid Ravenous a Game-Key Card?", "No. The $69.99 boxed copy has the full game on the cartridge (Notebookcheck, Player.One, Dec 2026). The $59.99 eShop download card sold in shops holds only a download code, plus a lenticular Samus art card. The $119.99 Special Edition adds a SteelBook and a Samus amiibo.")]
     return html, faqs
 
 
