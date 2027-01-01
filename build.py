@@ -1314,7 +1314,7 @@ _gi_week_dated = sorted({g["slug"] for _d, g, h in _gi_week if _cre.search(r"dat
 _gi_week_html = "".join(
     f'<div class="row tl"><span><strong>{_gi_link(g)}</strong> <span class="muted">· {e(nice_date(g))}</span><br><span class="muted">{e(h["text"])}</span></span>'
     f'<b class="mono" style="white-space:nowrap">{d.day} {MONTHS[d.month - 1][:3]}</b></div>' for d, g, h in _gi_week[:16])
-_gi_ports = {"state-of-decay-3", "forza-horizon-6", "007-first-light", "gal-guardians-servants-of-the-dark-switch-2"}  # keep in step with PORTS below: new versions of games already out elsewhere
+_gi_ports = {"state-of-decay-3", "forza-horizon-6", "007-first-light", "gal-guardians-servants-of-the-dark-switch-2", "slime-rancher-2-switch-2", "aliens-fireteam-elite-2-switch-2"}  # keep in step with PORTS below: new versions of games already out elsewhere
 _gi_one = {p: sorted([g for g in GAMES if g["platforms"] == [p] and g["slug"] not in _gi_ports], key=lambda x: (0 if x["slug"] in BIG_WHY_SLUGS else 1, x["date"] or "9999", x["title"])) for p, _s, _l in PLAT_PAGES_FOOT}
 _gi_one_tbl = ('<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
     '<th style="text-align:left;padding:6px">Only on</th><th style="padding:6px">Games</th><th style="text-align:left;padding:6px">Biggest names</th></tr></thead><tbody>'
@@ -1428,7 +1428,11 @@ PORTS = {"forza-horizon-6": "Already out on Xbox Series X|S and PC since May 202
          # 4 Dec 2026: original launched 27 Mar 2025 (Gematsu, Nintendo Life); Switch 2 version 28 Jan 2027 (Gematsu, VGChartz, Niche Gamer)
          "gal-guardians-servants-of-the-dark-switch-2": "Already out since March 2025 on Switch 1, PC and other consoles. This is the Switch 2 version.",
          # 29 Dec 2026: Switch 2 version 25 Feb 2027 (Gematsu + RPG Site, 20 Oct 2026); original 2016-2022 on Vita/PS4/PC/Switch/PS5
-         "ys-viii-lacrimosa-of-dana-switch-2": "Already out since 2016 on PS4, PS5, PC and Switch 1. This is the Switch 2 version."}
+         "ys-viii-lacrimosa-of-dana-switch-2": "Already out since 2016 on PS4, PS5, PC and Switch 1. This is the Switch 2 version.",
+         # 1 Jan 2027: were wrongly counted as Switch 2 exclusives. Slime Rancher 2 1.0 on PC/PS5/Xbox 23 Sep 2025 (Monomi Park, Worthplaying, Gematsu);
+         # Aliens: Fireteam Elite 2 already out on PS5/Xbox/PC, Switch 2 version 9 Mar 2027 (Gematsu 15 Dec 2026, KeenGamer, Worthplaying)
+         "slime-rancher-2-switch-2": "Already out in full on PC, PS5 and Xbox Series X|S since September 2025. This is the Switch 2 version.",
+         "aliens-fireteam-elite-2-switch-2": "Already out on PS5, Xbox Series X|S and PC. This is the delayed Switch 2 version."}
 for g in featured:
     f = "games/" + g["slug"] + ".html"
     if not g["date"]:
@@ -3740,15 +3744,7 @@ _ex_dated = [g for g in _ex_all if g["date"] and g["date"] >= UPDATED]
 _ex_undated = [g for g in _ex_all if not g["date"]]
 _ex_guides = [g for g in _ex_all if g["page"]]
 _ex_next = _ex_dated[0] if _ex_dated else None
-_ex_next_html = ""
-if _ex_next:
-    _ex_next_html = (f'<div class="sec-head"><h2>Which 2027 exclusive comes out next?</h2><span class="muted">{e(_lab[_ex_next["platforms"][0]])} only</span></div>'
-        f'<div class="tool" style="margin-bottom:28px"><p style="margin-top:0"><strong>{_gname(_ex_next)}</strong> launches {e(nice_date(_ex_next))} on {e(_lab[_ex_next["platforms"][0]])} only.</p>'
-        f'<div class="cdw"><span class="lbl">Countdown to launch</span><div class="cd" data-countdown="{_ex_next["date"]}">'
-        '<div class="cd-unit"><span class="flaps" data-u="0"></span><span>Days</span></div><div class="cd-unit"><span class="flaps" data-u="1"></span><span>Hrs</span></div>'
-        '<div class="cd-unit"><span class="flaps" data-u="2"></span><span>Min</span></div><div class="cd-unit"><span class="flaps" data-u="3"></span><span>Sec</span></div></div></div>'
-        + ('<p class="muted" style="margin-bottom:0">After that: ' + ", ".join(f'{_gname(g)} ({e(short_date(g))}, {e(_lab[g["platforms"][0]])})' for g in _ex_dated[1:4]) + '.</p>' if len(_ex_dated) > 1 else '')
-        + '</div>')
+_ex_next_html = ""  # 1 Jan 2027: the "comes out next" countdown (it showed PC indies) is now part of the 90-day console table below
 _ex_next_html += ('<div class="sec-head"><h2>How many exclusives does each console get in 2027?</h2></div><div class="out" style="margin-bottom:28px">'
     + "".join(f'<div class="row"><span><a href="{href("platforms/" + _pslug[p] + ".html", 0)}">{e(_lab[p])}</a>: {len([g for g in _ex[p] if g["date"]])} dated, {len([g for g in _ex[p] if not g["date"]])} with no exact date</span><b>{len(_ex[p])}</b></div>' for p in PLATS)
     + '</div>')
@@ -3804,19 +3800,24 @@ _ex_90_days = {}
 for g in _ex_90: _ex_90_days.setdefault(g["date"], []).append(g)
 _ex_same = [v for v in _ex_90_days.values() if len(v) > 1]
 if _ex_90:
-    _ex_next_html += (f'<div class="sec-head"><h2>Which console exclusives come out in the next 90 days?</h2><span class="muted">{len(_ex_90)}</span></div>'
+    _ex_n1 = _ex_90[0]
+    _ex_next_html += (f'<div class="sec-head" id="next"><h2>Which console exclusive comes out next, and what follows in the next 90 days?</h2><span class="muted">{len(_ex_90)}</span></div>'
+        f'<p><strong>{_gname(_ex_n1)}</strong> is next: {e(nice_date(_ex_n1))}, only on {e(_lab[_ex_n1["platforms"][0]])}. PC-only games are left out here (they are mostly indies, see below), and so are late ports of games already out elsewhere.</p>'
+        f'<div class="cdw" style="margin-bottom:16px"><span class="lbl">Countdown to {e(_ex_n1["title"])}</span><div class="cd" data-countdown="{_ex_n1["date"]}">'
+        '<div class="cd-unit"><span class="flaps" data-u="0"></span><span>Days</span></div><div class="cd-unit"><span class="flaps" data-u="1"></span><span>Hrs</span></div>'
+        '<div class="cd-unit"><span class="flaps" data-u="2"></span><span>Min</span></div><div class="cd-unit"><span class="flaps" data-u="3"></span><span>Sec</span></div></div></div>'
         f'<div style="overflow-x:auto;margin-bottom:8px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem">'
         f'<thead><tr><th {_TH}>Date</th><th {_TH}>Game</th><th {_TH}>Only on</th><th {_TH}>Days left</th></tr></thead><tbody>'
         + "".join(f'<tr><td {_TD} class="mono">{e(short_date(g))}</td><td {_TD}><strong>{_gname(g)}</strong><br><span class="muted">{e(g["genre"] or "")}</span></td>'
                   f'<td {_TD}>{e(_lab[g["platforms"][0]])}</td><td {_TD} class="mono">{(datetime.date.fromisoformat(g["date"]) - _ex_t0).days}</td></tr>' for g in _ex_90)
         + '</tbody></table></div>'
-        + f'<p class="muted" style="margin-bottom:28px">Counted from {e(UPDATED)}. Late ports such as Forza Horizon 6 on PS5 are not counted here (they are below).'
+        + f'<p class="muted" style="margin-bottom:28px">Counted from {e(UPDATED)}. Late ports such as Forza Horizon 6 on PS5 and Slime Rancher 2 on Switch 2 are not counted here (they are below).'
         + "".join(f' {e(_and([g["title"] for g in v]))} both launch on {e(nice_date(v[0]))}, so PS5 and Switch 2 owners get a big exclusive the same day.' for v in _ex_same if len({x["platforms"][0] for x in v}) > 1)
         + '</p>')
 _ex_by_maker = [(g, "Sony" if any(s in (g["dev"] or "") for s in _EX_SONY_DEVS) else ("Nintendo" if "Nintendo" in (g["dev"] or "") else "Other")) for g in _ex_con_all]
 _ex_other = [g for g, m in _ex_by_maker if m == "Other"]
 _ex_next_html += ('<div class="sec-head"><h2>Who makes the 2027 console exclusives?</h2></div>'
-    f'<p>{"Every one of them" if not _ex_other else "Almost all of them"} is made or backed by the console maker itself. '
+    f'<p>{"Every one of them is" if not _ex_other else "Almost all of them are"} made or backed by the console maker itself. '
     f'The PS5 exclusives are made by PlayStation Studios teams ({e("; ".join(g["title"] + ": " + g["dev"] for g, m in _ex_by_maker if m == "Sony"))}). '
     f'Every Switch 2 exclusive has Nintendo as maker or partner ({e("; ".join(g["title"] + ": " + g["dev"] for g, m in _ex_by_maker if m == "Nintendo"))}). '
     + (f'Others: {e(_and([g["title"] for g in _ex_other]))}. ' if _ex_other else 'No outside publisher has a 2027 game on just one console (PC-only indies aside). ')
@@ -3910,7 +3911,8 @@ excl_faq = [
     ("Are there any Xbox exclusives in 2027?", ("Not on our board. " if not _ex["Xbox Series X|S"] else ", ".join(g["title"] for g in _ex["Xbox Series X|S"]) + ". ") + "Fable launches on Xbox Series X|S, PS5 and PC on 23 February 2027, and on Game Pass the same day."),
     ("What are the Switch 2 exclusives of 2027?", (", ".join(f"{g['title']} ({nice_date(g)})" for g in _ex["Switch 2"]) + ".") if _ex["Switch 2"] else "None on our board right now."),
     ("Is Forza Horizon 6 a PS5 exclusive?", "No. Forza Horizon 6 came out on Xbox Series X|S and PC in May 2026. The PS5 version launches 26 January 2027."),
-    ("Which 2027 exclusive comes out first?", (f"{_ex_next['title']} on {nice_date(_ex_next)}, only on {_lab[_ex_next['platforms'][0]]}." if _ex_next else "None with a date right now.")),
+    ("Which 2027 console exclusive comes out next?", (f"{_ex_next_con['title']} on {nice_date(_ex_next_con)}, only on {_lab[_ex_next_con['platforms'][0]]}." if _ex_next_con else "None with a date right now.") + (f" The first PC-only game is {_ex_next['title']} on {nice_date(_ex_next)}." if _ex_next and _ex_next['platforms'][0] == 'PC' else "")),
+    ("Is Slime Rancher 2 a Switch 2 exclusive?", "No. The Switch 2 version launches on 12 January 2027, but the full game has been out on PC, PS5 and Xbox Series X|S since 23 September 2025. The Switch 2 version adds one in-game toy, the Glo Glo Squiggle. Aliens: Fireteam Elite 2 is the same case: already out on PS5, Xbox and PC, with the Switch 2 version on 9 March 2027."),
     ("Which 2027 exclusives have no exact release date?", (", ".join(f"{g['title']} ({nice_date(g)}, {_lab[g['platforms'][0]]})" for g in _ex_undated) + ".") if _ex_undated else "Every exclusive on our board has a date."),
     ("Will PS5 exclusives like God of War Laufey come to PC?", "Not announced. Bloomberg reported in March 2026 that Sony no longer plans PC ports of its big single-player games, naming Ghost of Yotei and Saros. Sony did not comment, so this could change."),
     ("Which console gets the most 2027 games?", "On our board: " + ", ".join(f"{_lab[p]} {_cnt[p]}" for p in sorted(PLATS, key=lambda q: -_cnt[q])) + "."),
@@ -5776,11 +5778,19 @@ _dl_loose_html = ((f'<div class="sec-head"><h2>Which delayed games still have no
 # Competitor-watch gap 3 (27 Nov 2026): "date changes this month", built automatically from games.json history entries dated this month.
 _dc_mon = datetime.date.fromisoformat(UPDATED)
 _dc_keys = (f"{MONTHS[_dc_mon.month - 1][:3]} {_dc_mon.year}", f"{MONTHS[_dc_mon.month - 1]} {_dc_mon.year}")
-_dc_rows = [(g, h) for g in GAMES for h in g.get("history", []) if any(k.lower() in h.get("when", "").lower() for k in _dc_keys)
+# 1 Jan 2027: a rolling last-30-days window (the calendar-month version went empty on the 1st of every month).
+_dc_from = _dc_mon - datetime.timedelta(days=30)
+def _dc_in(w):
+    hd = _hist_date(w)
+    if not hd: return False
+    if hd[2]: return _dc_from <= datetime.date(*hd) <= _dc_mon
+    return (hd[0], hd[1]) in {(_dc_mon.year, _dc_mon.month), (_dc_from.year, _dc_from.month)}
+_dc_rows = [(g, h) for g in GAMES for h in g.get("history", []) if _dc_in(h.get("when", ""))
             and not h.get("text", "").lower().startswith("still") and any(w in h.get("text", "").lower() for w in ("delay", "date", "moved", "set for", "dated"))]
 _dc_rows.sort(key=lambda gh: (gh[0]["month"] or 13, gh[0]["date"] or "9999"))
-_dc_html = ((f'<div class="sec-head"><h2>Which 2027 release dates changed in {MONTHS[_dc_mon.month - 1]} {_dc_mon.year}?</h2><span class="muted">{len(_dc_rows)}</span></div>'
-             f'<p class="muted">Every date set, moved or delayed this month on our board, in release order. Built from each game\'s date history, so it updates on every data check.</p>'
+_dc_lbl = f"since {_dc_from.day} {MONTHS[_dc_from.month - 1]} {_dc_from.year}"
+_dc_html = ((f'<div class="sec-head"><h2>Which 2027 release dates changed in the last 30 days?</h2><span class="muted">{len(_dc_rows)}</span></div>'
+             f'<p class="muted">Every date set, moved or delayed on our board {e(_dc_lbl)}, in release order. Built from each game\'s date history, so it updates on every data check.</p>'
              f'<div class="out" style="margin-bottom:28px">' + "".join(f'<div class="row"><span><strong>{_gname(g)}</strong><br><span class="muted">{e(h["when"])}: {e(h["text"])}</span></span><b>{e(nice_date(g))}</b></div>' for g, h in _dc_rows) + '</div>') if _dc_rows else "")
 # Quality pass 3 Dec 2026 (recovery): shorter quick answer, most recent delays (by history date), console filter on the main list.
 _dl_recent = []
@@ -5796,13 +5806,41 @@ _dl_recent_html = ((f'<div class="sec-head"><h2>Which games were delayed most re
                     f'<div class="out" style="margin-bottom:28px">' + "".join(f'<div class="row"><span><strong>{_gname(g)}</strong><br><span class="muted">{e(h["text"])}</span></span><b style="white-space:nowrap">{e(_hist_lbl(hd))}</b></div>' for hd, g, h in _dl_recent) + '</div>') if _dl_recent else "")
 # Quality pass 10 Dec 2026: delayed games in the next 60 days (days left) and December 2026 launches that slipped into 2027 (from history text).
 _dl_60 = [g for g in _dl_dated if (datetime.date.fromisoformat(g["date"]) - _dl_today).days <= 60]
-_dl_60_html = ((f'<div class="sec-head"><h2>Which delayed games come out in the next 60 days?</h2><span class="muted">{len(_dl_60)}</span></div>'
+_dl_60_html = ((f'<div class="sec-head" id="next"><h2>Which delayed game launches next, and which follow in the next 60 days?</h2><span class="muted">{len(_dl_60)}</span></div>'
                 f'<p class="muted">The delayed games closest to launch, with the days left from {e(_dnice(UPDATED))}. These have a new exact date, so they are the safest bets to arrive on time now.</p>'
-                '<div style="overflow-x:auto;margin-bottom:28px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+                + (f'<div class="cdw" style="margin-bottom:16px"><span class="lbl">Next: {e(_dl_next["title"])}, {e(nice_date(_dl_next))}</span><div class="cd" data-countdown="{_dl_next["date"]}">'
+                   '<div class="cd-unit"><span class="flaps" data-u="0"></span><span>Days</span></div><div class="cd-unit"><span class="flaps" data-u="1"></span><span>Hrs</span></div>'
+                   '<div class="cd-unit"><span class="flaps" data-u="2"></span><span>Min</span></div><div class="cd-unit"><span class="flaps" data-u="3"></span><span>Sec</span></div></div></div>' if _dl_next else "")
+                + '<div style="overflow-x:auto;margin-bottom:28px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
                 '<th style="text-align:left;padding:6px">New date</th><th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">Consoles</th><th style="text-align:right;padding:6px">Days left</th></tr></thead><tbody>'
                 + "".join(f'<tr><td style="padding:6px;border-top:1px solid var(--rule);white-space:nowrap">{e(short_date(g))}</td><td style="padding:6px;border-top:1px solid var(--rule)">{_gname(g)}</td>'
                           f'<td style="padding:6px;border-top:1px solid var(--rule)">{e(", ".join(g["platforms"]))}</td><td class="mono" style="padding:6px;text-align:right;border-top:1px solid var(--rule)">{(datetime.date.fromisoformat(g["date"]) - _dl_today).days}</td></tr>' for g in _dl_60)
                 + '</tbody></table></div>') if _dl_60 else "")
+# 1 Jan 2027 recovery/AdSense pass: delayed games whose window ends within ~3 months but still have no exact day ("our read").
+# Computed from games.json only: window end = last day of the game's month field (we read "Early 2027" and "Q1 2027" as by 31 March).
+import calendar as _dl_cal
+_dl_due = []
+for g in _dl_loose:
+    if g["month"] and g["month"] <= 12 and not _yr_only(g):
+        _end = datetime.date(2027, g["month"], _dl_cal.monthrange(2027, g["month"])[1])
+        _wk = (_end - _dl_today).days // 7
+        if 0 <= _wk <= 13:
+            _last = next((h for h in reversed(g.get("history") or []) if _hist_date(h.get("when", ""))), None)
+            _call = (("High", "Under 8 weeks to the end of its window and still no day: most games name a day well before this, so a new slip is a real possibility.") if _wk < 8
+                     else ("Medium", "Still time to name a day, but watch for news in the next few weeks."))
+            _dl_due.append((g, _end, _wk, _last, _call))
+_dl_due.sort(key=lambda x: (x[1], x[0]["title"]))
+_dl_due_html = ((f'<div class="sec-head" id="no-day-yet"><h2>Which delayed games are due by {e(MONTHS[max(x[1] for x in _dl_due).month - 1])} but still have no day?</h2><span class="muted">our read · {len(_dl_due)}</span></div>'
+                 f'<p><strong>Short answer:</strong> {len(_dl_due)} delayed games promise a release by {e(MONTHS[max(x[1] for x in _dl_due).month - 1])} 2027 but have not named a day yet. '
+                 + (f'The tightest is {_gname(_dl_due[0][0])} ({e(nice_date(_dl_due[0][0]))}), with about {_dl_due[0][2]} weeks left. ' if _dl_due else '')
+                 + 'These are the delays most likely to move again, so hold off on pre-orders until a day is set.</p>'
+                 '<div style="overflow-x:auto;margin-bottom:8px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+                 f'<th {_TH}>Game</th><th {_TH}>Promised</th><th {_TH}>Window ends</th><th {_TH}>Weeks left</th><th {_TH}>Last date news</th><th {_TH}>Slip risk (our read)</th></tr></thead><tbody>'
+                 + "".join(f'<tr><td {_TD}><strong>{_gname(g)}</strong><br><span class="muted">{e(", ".join(g["platforms"]))}</span></td><td {_TD}>{e(g["window"])}</td>'
+                           f'<td {_TD} class="mono" style="white-space:nowrap">{end.day} {MONTHS[end.month - 1][:3]}</td><td {_TD} class="mono">{wk}</td>'
+                           f'<td {_TD}>{(e(last["when"]) + ": " + e(last["text"])) if last else "-"}</td><td {_TD}><strong>{e(c[0])}</strong><br><span class="muted">{e(c[1])}</span></td></tr>' for g, end, wk, last, c in _dl_due)
+                 + '</tbody></table></div>'
+                 f'<p class="muted" style="margin-bottom:28px">How we read it: we take the last day of each promised window ("Early 2027" and "Q1 2027" count as 31 March) and the weeks left from {e(_dnice(UPDATED))}. This is DayOneDrop\'s own reading of each game\'s date history, not a publisher statement. A game leaves this table the day it gets an exact date, and we update it on every data check.</p>') if _dl_due else "")
 _dl_dec = [g for g in _delayed if any("december 2026" in h.get("text", "").lower() and any(w in h.get("text", "").lower() for w in ("delay", "moved")) for h in g.get("history", []))
            or any(m[1]["slug"] == g["slug"] for m in DEC26_MOVED)]
 _dl_dec.sort(key=lambda g: (g["month"], g["date"] or "9999"))
@@ -5916,11 +5954,11 @@ delays_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Del
                f'<p class="muted" style="margin:0">Last checked {e(UPDATED)}</p></div></header>'
                f'<section><div class="wrap"><div class="out" style="margin-bottom:12px"><div class="row"><span><strong>Quick answer:</strong> {e(_dl_quick.strip())}</span></div></div><div class="sec-head"><h2>Which games have been delayed to 2027?</h2><span class="muted">{len(_delayed)}</span></div>'
                + _dl_chips + f'<div class="out" id="dl-list" style="margin-bottom:28px">{"".join(_drow(g) for g in _delayed)}</div>'
-               + _dl_recent_html + _dl_60_html + _dl_ag_html + _dl_len_html + _dl_po_html + _dl_dec_html + _dc_html +
+               + _dl_recent_html + _dl_60_html + _dl_due_html + _dl_ag_html + _dl_len_html + _dl_po_html + _dl_dec_html + _dc_html +
                f'<div class="sec-head"><h2>Which delayed games are on my console?</h2></div><div class="out" style="margin-bottom:28px">'
                + "".join(f'<div class="row"><span><a href="{href("platforms/" + s2 + ".html", 0)}">{e(l2)}</a> <span class="muted">· use the console buttons above the main list to see them</span></span>'
                          f'<b>{sum(1 for g in _delayed if p2 in g["platforms"])} delayed</b></div>' for p2, s2, l2 in PLAT_PAGES_FOOT) +
-               f'</div>' + _dl_next_html + _dl_loose_html + _dl_multi_html + _dl_gta6_html + _dl_early_html + f'<div class="sec-head"><h2>Which 2027 games were delayed to 2028?</h2></div>'
+               f'</div>' + _dl_loose_html + _dl_multi_html + _dl_gta6_html + _dl_early_html + f'<div class="sec-head"><h2>Which 2027 games were delayed to 2028?</h2></div>'
                f'<p>Tomb Raider: Catalyst is the big one: announced for 2027, it now follows in 2028, per Amazon Games (July 2026). The Witcher 4 was never a 2027 game; CD Projekt is targeting 2028. See every game aimed at 2028 on <a href="{href("games-2028.html", 0)}">games coming out in 2028</a>.</p>'
                f'<div class="sec-head"><h2>Which month do most delayed games land in?</h2></div>'
                f'<p>{e(_dl_month_txt)}</p>'
@@ -5936,6 +5974,7 @@ delays_faq = [
     ("Which delayed game comes out next?", f"{_dl_next['title']}, on {nice_date(_dl_next)}." if _dl_next else "None of the delayed games we track has an upcoming exact date."),
     ("Which delayed games come out in the next 60 days?", ("; ".join(f"{g['title']} on {nice_date(g)}" for g in _dl_60) + ".") if _dl_60 else "None of the delayed games we track launches in the next 60 days."),
     ("Which December 2026 games were delayed to 2027?", ("; ".join(f"{g['title']} (now {nice_date(g)})" for g in _dl_dec) + ".") if _dl_dec else "None of the December 2026 games we track has moved into 2027."),
+    ("Which delayed games are due soon but still have no exact day?", (", ".join(f"{g['title']} ({g['window']}, about {wk} weeks left)" for g, _end, wk, _l, _c in _dl_due) + ". By our read, the ones with under 8 weeks left are the likeliest to slip again.") if _dl_due else "None right now: every delayed game due in the next three months has an exact day."),
     ("Which delayed games still have no release date?", (", ".join(f"{g['title']} ({nice_date(g)})" for g in _dl_loose) + ".") if _dl_loose else "All delayed games we track have an exact date now."),
     ("Which games were delayed to 2027?", ("On our board: " + ", ".join(g["title"] for g in _delayed) + ".") if _delayed else "None of the games we track right now."),
     ("Is God of War Laufey delayed?", "Yes. It was planned for February 2027 and is now dated 20 May 2027 on PS5.") if any(g["slug"] == "god-of-war-laufey" for g in _delayed) else ("How do you track delays?", "We only mark a delay when the publisher or two trusted outlets confirm the new date."),
@@ -5945,7 +5984,7 @@ delays_faq = [
     ("How long are 2027 games being delayed?", _dl_len_txt or "None of the delayed games we track has an exact old and new day yet."),
     ("How do you check delays?", "We only mark a game as delayed when the publisher or at least two trusted gaming news sites confirm the new date or window."),
     ("Which month has the most delayed games?", _dl_month_txt),
-    (f"Which release dates changed in {MONTHS[_dc_mon.month - 1]} {_dc_mon.year}?", ("; ".join(f"{g['title']}: {h['text'].rstrip('.')}" for g, h in _dc_rows) + ".") if _dc_rows else "No tracked date changed this month yet."),
+    ("Which 2027 release dates changed in the last 30 days?", (f"{len(_dc_rows)} changes {_dc_lbl}, including " + "; ".join(f"{g['title']}: {h['text'].rstrip('.')}" for g, h in _dc_rows[:6]) + ".") if _dc_rows else "No tracked date changed in the last 30 days."),
     ("Which 2027 games were delayed to 2028?", "Tomb Raider: Catalyst. It was announced for 2027 and Amazon Games now says 2028."),
     ("Which games have been delayed more than once?", (", ".join(f"{g['title']} ({_ndel(g)} delays, now {nice_date(g)})" for g in _dl_multi) + ".") if _dl_multi else "None on our board yet."),
     ("Which games were delayed because of GTA 6?", " ".join(f"{g['title']}: {why}" for g, why, _ in _dl_gta6) + " We only list games whose developer or publisher named GTA 6 as a reason."),
