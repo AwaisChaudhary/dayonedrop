@@ -5374,6 +5374,33 @@ _ag_chips = ('<div class="chips" id="ag-plat" role="group" aria-label="Console">
 _ag_cd = ('<div class="cdw" id="ag-cdw"><span class="lbl">Countdown to <span id="ag-next">' + (e(_first["title"]) if _first else "") + '</span></span><div class="cd" id="ag-cd"' + (f' data-countdown="{_first["date"]}"' if _first else "") + '>'
           '<div class="cd-unit"><span class="flaps" data-u="0"></span><span>Days</span></div><div class="cd-unit"><span class="flaps" data-u="1"></span><span>Hrs</span></div>'
           '<div class="cd-unit"><span class="flaps" data-u="2"></span><span>Min</span></div><div class="cd-unit"><span class="flaps" data-u="3"></span><span>Sec</span></div></div></div>')
+# 1 Jan 2027 quality pass: GTA 6 length + finish-date planner (original, computed). Length figures: GamesRadar+ (upd. 18 Dec 2026: reviewer Josh West 60-80 h
+# for the story; Rockstar North's Rob Nelson 80 h on a pre-launch build; 100% 150+ h estimate) and Dexerto (Rob Nelson ~80 h). Older games: HowLongToBeat via Dexerto.
+_GL_HOURS = [(60, "Story, quicker pace", "low end of GamesRadar+ reviewer Josh West's 60-80 hours"), (80, "Story plus some side content", "Rob Nelson of Rockstar North (GamesRadar+, Dexerto)"), (150, "Close to 100%", "GamesRadar+ estimate: 150 hours or more")]
+_GL_PACE = [5, 10, 15, 20]
+def _gl_next(d):
+    return next((g for g in _ag_dated if _agd(g) >= max(d, _AG_TODAY)), None)
+def _gl_cell(h, pace):
+    wk = -(-h // pace)
+    d = _GTA6 + datetime.timedelta(days=wk * 7)
+    nx = _gl_next(d)
+    return (f'<strong>{d.day} {d.strftime("%b %Y")}</strong><br><span class="muted">{wk} weeks' + ("; done" if d <= _AG_TODAY else "") + '</span>'
+            + (f'<br><span class="muted">next: {e(nx["title"])}</span>' if nx else ""))
+_gl_weeks_in = (_AG_TODAY - _GTA6).days // 7
+_gl_10_80 = _GTA6 + datetime.timedelta(days=8 * 7)
+_gl_html = (f'<div class="sec-head" id="how-long" style="margin-top:28px"><h2>How long does GTA 6 take to beat, and when will you finish?</h2><span class="muted">our planner</span></div>'
+    f'<p><strong>Short answer:</strong> about 60 to 80 hours for the story. Rob Nelson of Rockstar North said he took 80 hours on a pre-launch build (GamesRadar+, Dexerto), and GamesRadar+ reviewer Josh West expects most players to need 60 to 80 hours to reach the credits. '
+    f'Going for 100% is a much bigger job: GamesRadar+ puts it at 150 hours or more. Rockstar has not published an official length. '
+    f'That is roughly double GTA 5 (about 32 hours for the story, 90 for 100%) and longer than Red Dead Redemption 2 (about 51 and 196), going by HowLongToBeat player averages listed by Dexerto.</p>'
+    f'<p>So when will you be done, and what will be out by then? The table starts from launch day, 19 November 2026 ({_gl_weeks_in} weeks ago on {e(nice_date({"date": UPDATED, "window": ""}))}), and shows the week you would finish at each pace, plus the next big game from our list that is not out yet on that day. '
+    f'For example, at 10 hours a week an 80-hour run ends around {_gl_10_80.day} {_gl_10_80.strftime("%B %Y")}.</p>'
+    f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.9rem"><thead><tr>'
+    f'<th {_TH}>How you play</th>' + "".join(f'<th {_TH}>{p} h a week</th>' for p in _GL_PACE) + '</tr></thead><tbody>'
+    + "".join(f'<tr><td {_TD}><strong>{h} hours</strong><br><span class="muted">{e(lbl)}</span></td>' + "".join(f'<td {_TD}>{_gl_cell(h, p)}</td>' for p in _GL_PACE) + '</tr>' for h, lbl, _src in _GL_HOURS)
+    + '</tbody></table></div>'
+    f'<p class="muted" style="margin-bottom:28px">How we worked it out: hours divided by hours played per week, rounded up to whole weeks from 19 November 2026. "Next" is the first pick on this page with a confirmed date on or after that week. '
+    f'The hour figures are the ones quoted by GamesRadar+ (updated 18 December 2026) and Dexerto; they are estimates, not official numbers, and your time will vary. Checked {e(UPDATED)}. '
+    f'Planning more than one game? Try the <a href="{href("backlog-planner-2027.html", 0)}">2027 backlog planner</a>.</p>')
 after_body = (f'<header class="hero"><div class="wrap"><span class="kicker">After GTA 6</span>'
               f'<h1>What to play after GTA 6:<br><span class="amber">the big games of 2027.</span></h1>'
               f'<p class="lead">Finished Leonida, or need a break? These are the biggest confirmed games coming next, in release order. Filter by your console and by what you enjoyed most in GTA 6.</p>'
@@ -5387,6 +5414,7 @@ after_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Afte
               f'<p class="empty" id="ag-none" hidden>None of our picks match that mix yet. Try another console or "Anything".</p>'
               + (f'<p class="muted">Already out from this list: {", ".join(e(g["title"]) for g in _ag_out)}.</p>' if _ag_out else "")
               + _ag_fit_html
+              + _gl_html
               + f'<div class="sec-head" style="margin-top:28px"><h2>How long is the wait after GTA 6 for each big game?</h2></div>'
               f'<p>GTA 6 launched on 19 November 2026. The table counts the weeks from that day to each pick, and the days left from our last check. Games with only a window, like {e(", ".join(g["title"] for g, _ in _picks if not g["date"]) or "none")}, have no count yet.</p>{_ag_gap}'
               f'<div class="sec-head" style="margin-top:28px"><h2>Which of these can I play on my console?</h2></div><div class="out" style="margin-bottom:12px">'
@@ -5440,6 +5468,8 @@ after_faq = [
     ("What should I play after GTA 6?", "If you liked the crime story, look at Stranger Than Heaven from the makers of Like a Dragon. For open-world driving, Forza Horizon 6 comes to PS5. For a huge world full of choices, Fable. The full list with dates is above."),
     ("What is the next big game after GTA 6?", (f"{_first['title']}, on {nice_date(_first)}, is the next big release on our list, {(_agd(_first) - _AG_TODAY).days} days from {nice_date({'date': UPDATED, 'window': ''})}." if _first else "See the list above for dates.")),
     ("How long do I have to wait after GTA 6 for the next big game?", (f"GTA 6 launched on 19 November 2026 and {_first['title']} follows on {nice_date(_first)}, {(_agd(_first) - _GTA6).days // 7} weeks later. " if _first else "") + (f"February 2027 then brings {len(_ag_feb)} big launches: " + ", ".join(g['title'] for g in _ag_feb) + "." if _ag_feb else "")),
+    ("How long does it take to beat GTA 6?", "About 60 to 80 hours for the story. Rockstar North's Rob Nelson took 80 hours on a pre-launch build, and GamesRadar+ reviewer Josh West expects most players to need 60 to 80 hours. 100% completion is estimated at 150 hours or more. Rockstar has not given an official length."),
+    ("When will I finish GTA 6 if I play 10 hours a week?", f"If you started on launch day, 19 November 2026, an 80-hour story run at 10 hours a week ends around {_gl_10_80.day} {_gl_10_80.strftime('%B %Y')}" + (f", and the next big game on our list after that is {_gl_next(_gl_10_80)['title']} ({nice_date(_gl_next(_gl_10_80))})." if _gl_next(_gl_10_80) else ".") + " The planner on this page covers 5 to 20 hours a week."),
     ("What should I play after GTA 6 on Switch 2?", "GTA 6 is not on Switch 2. From our list, these are: " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _ag_sw) + "."),
     ("Which games after GTA 6 are coming to PS5?", ", ".join(f"{g['title']} ({nice_date(g)})" for g, _ in _picks if "PS5" in g["platforms"]) + "."),
     ("Which upcoming game is most like GTA 6?", "No big 2027 game is a modern crime sandbox in the GTA mould. In our read the closest are " + _and_ag([f"{g['title']} ({nice_date(g)})" for g in _ag_close]) + ("; " + _and_ag([g["title"] for g in _ag_part]) + " each match one part of GTA, such as open-world driving or a world full of choices." if _ag_part else ".")),

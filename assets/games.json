@@ -5576,7 +5576,7 @@
    ],
    "seo_title": "The Duskbloods Release Date (18 Mar 2027), Price & Editions",
    "qa_note": "It costs $69.99 (Game-Key Card or digital), with a $79.99 Digital Deluxe, a $189.99 Collector's Edition and a $519.99 Limited Edition Switch 2 that does not include the game. US pre-orders are open. The date was announced at The Game Awards 2026 after a delay from 2026; it is an online PvPvE game for up to 8 players. Our read: buy it on day one only if you want launch-week matches; otherwise wait a few days to see how the servers hold up.",
-   "sources": "FromSoftware (official X posts, via Shacknews and Siliconera), VGC, Game Informer, Nintendo Everything, Gaming Age, Siliconera, Wccftech (10-12 Dec 2026); earlier: Shacknews, RPG Site, Kotaku, Nintendo Life, GamesRadar, PC Gamer; Nintendo (official news, 15 Dec 2026: publishers, editions); RPGamer (11 Dec 2026). Checked 26 Dec 2026",
+   "sources": "FromSoftware (official X posts, via Shacknews and Siliconera), VGC, Game Informer, Nintendo Everything, Gaming Age, Siliconera, Wccftech (10-12 Dec 2026); earlier: Shacknews, RPG Site, Kotaku, Nintendo Life, GamesRadar, PC Gamer; Nintendo (official news, 15 Dec 2026: publishers, editions); RPGamer (11 Dec 2026). Characters: RPG Site, Nintendo Life, GamesRadar+ (official character descriptions, Aug-Sep 2026); Wccftech, Notebookcheck (datamine). Checked 1 Jan 2027",
    "faq": [
     [
      "How much does The Duskbloods cost?",
@@ -5641,6 +5641,14 @@
     [
      "Did The Duskbloods network test have problems?",
      "Yes. Previews reported disconnections, slow matchmaking, frame rate dips and input lag, and called the final player-versus-player round unbalanced. FromSoftware later delayed the game to 2027 for balancing."
+    ],
+    [
+     "How many characters are in The Duskbloods?",
+     "Six are confirmed so far, all playable in the August 2026 network test: Albert, Bloodhand Jan, Trang Lanh, Sniper Layla, Senator Samir Patres and Zork. Miyazaki has said the full game has over a dozen. A datamine reported 13 in total, but FromSoftware has not confirmed the rest."
+    ],
+    [
+     "Which Duskbloods character should I play first?",
+     "In our read, Albert: an all-round fighter with a saber, a submachine gun and a ranged blood blade, with no big weakness while you learn the maps. Pick Sniper Layla if you prefer range, or Bloodhand Jan if you like Bloodborne-style aggression."
     ]
    ],
    "sections": [
@@ -5759,6 +5767,55 @@
        "None in the test: each character had fixed skills"
       ]
      ]
+    },
+    {
+     "h": "Which characters can you play in The Duskbloods, and which should you pick first?",
+     "p": "Short answer: six Bloodsworn are confirmed so far, all from the August 2026 network test: Albert, Bloodhand Jan, Trang Lanh, Sniper Layla, Senator Samir Patres and Zork. Miyazaki has said the full game has over a dozen. Each has a melee weapon, a ranged attack and two Bloodsworn skills. The weapons and skills below are from the official character descriptions as listed by RPG Site, Nintendo Life and GamesRadar+; the 'good for' column is our own read of each kit, not a tier list, since nobody has played the final balance yet.",
+     "head": [
+      "Bloodsworn",
+      "Weapons",
+      "Skills",
+      "Good for (our read)"
+     ],
+     "table": [
+      [
+       "Albert",
+       "Jeweled saber and a submachine gun",
+       "Blood Blade (fires a blade of blood)",
+       "First match: an all-rounder with no big weakness, so you can learn the maps before you specialise"
+      ],
+      [
+       "Bloodhand Jan",
+       "Axe, plus a flame jet from the left hand",
+       "Blink (faster dodges), Surrender to My Blood (blood slashes)",
+       "Players who like to rush in and dodge through attacks, as in Bloodborne"
+      ],
+      [
+       "Trang Lanh",
+       "Full Moon Blade, a round blade she can throw",
+       "Darkmoon (hides her for a short time), Mama Natha (a giant silver serpent)",
+       "Ambushes and picking off weakened players late in a last-one-standing match"
+      ],
+      [
+       "Sniper Layla",
+       "Katars up close and a sniper rifle",
+       "Neb-ra Vanishing (moves her in a swarm of insects), Verd Gatling Gun",
+       "Staying back in team fights against a boss, and players who prefer range"
+      ],
+      [
+       "Senator Samir Patres",
+       "Rapier and a ring that sends out a spirit bird",
+       "Bloodstake (a blood spike), Saurian Form (charges as a dinosaur)",
+       "Close-range fights where a charge can break up a group"
+      ],
+      [
+       "Zork",
+       "Undersea cable as a whip and a speargun",
+       "Missile (back-mounted cannons), Human Rocket (a thruster charge)",
+       "Patient players: slow, but each hit lands hard"
+      ]
+     ],
+     "note": "Not confirmed: a datamine of the network test files reported 13 Bloodsworn in total (Wccftech, Notebookcheck), and the reveal trailer showed more fighters who were not playable in the test (GamesRadar+). FromSoftware has not named the rest of the roster or said how characters are unlocked. We add each one here when Nintendo or FromSoftware shows it. Checked 1 January 2027."
     },
     {
      "h": "Why was The Duskbloods delayed to 2027?",

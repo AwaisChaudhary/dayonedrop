@@ -1990,3 +1990,12 @@ About: added "What makes DayOneDrop different" and "Who writes it" (Awais Chaudh
 - THIN PAGES: none pruned (sitemap 41 unchanged; no Search Console click data available this run).
 - Checks: node --check OK; preview + live build (147 pages, sitemap 41); Playwright file:// 1280/390 on platforms/ps5 and ps-plus-monthly-games: 0 page errors, 0 overflow.
 - IndexNow pending https://getdayonedrop.com/platforms/ps5
+
+## 2027-01-01 15:19 PKT (scheduled SEO run, RECOVERY MODE; 2 pages, no new pages, no new sitemap URLs) - ADSENSE PASS 2027-01-01
+- Every recovery-priority page had an own pass within 7 days, so picked the indexed pages with the oldest own passes: /games/the-duskbloods (26 Dec) and /after-gta-6 (27 Dec).
+- ADSENSE PASS 2027-01-01 / QUALITY https://getdayonedrop.com/after-gta-6#how-long : new H2 'How long does GTA 6 take to beat, and when will you finish?' (_gl_html in build.py, "our planner"): short answer (60-80 h story: GamesRadar+ reviewer Josh West, upd. 18 Dec; Rob Nelson of Rockstar North 80 h on a pre-launch build: GamesRadar+ + Dexerto; 100% 150+ h GamesRadar+ estimate; GTA 5 32/90 h and RDR2 51/196 h HowLongToBeat via Dexerto) + computed finish-date table (60/80/150 h x 5/10/15/20 h a week from 19 Nov 2026, with the next undated-out pick on that day). 2 FAQs (how long to beat GTA 6; when will I finish at 10 h a week).
+- ADSENSE PASS 2027-01-01 / QUALITY https://getdayonedrop.com/games/the-duskbloods : new H2 'Which characters can you play in The Duskbloods, and which should you pick first?' (games.json section): table of the 6 confirmed Bloodsworn (weapons, skills from official descriptions via RPG Site, Nintendo Life, GamesRadar+) with our 'good for' read; note on the unconfirmed 13-character datamine (Wccftech, Notebookcheck). 2 FAQs; sources line checked 1 Jan 2027.
+- Not used: Duskbloods 40 GB download size (only traced to one insider post on X, no store listing or trusted outlet).
+- THIN PAGES: none pruned (sitemap 41 unchanged; no Search Console click data available this run).
+- Checks: node --check OK; preview + live build (147 pages, sitemap 41); JSON-LD parses; Playwright file:// 1280/390 on after-gta-6, games/the-duskbloods, index: 0 page errors, 0 overflow.
+- IndexNow pending https://getdayonedrop.com/after-gta-6 https://getdayonedrop.com/games/the-duskbloods
