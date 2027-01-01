@@ -2233,7 +2233,15 @@ def _risk_why(g):
 # 30 Dec 2026 recovery/AdSense pass (PS5 page): what changes on PS Plus in January 2027.
 # Removals: Push Square 15 Dec 2026 (Liam Croft, "will leave PS Plus Extra on 19th January 2027", platforms), ComicBook.com 15 Dec 2026,
 # Notebookcheck 28 Dec 2026 (all three: same six games, 19 January). December 2026 monthly games and claim window: PlayStation Blog 25 Nov 2026
-# (already on /ps-plus-monthly-games). January 2027 monthly games: not announced when checked 30 Dec 2026 15:30 UTC.
+# (already on /ps-plus-monthly-games). January 2027 monthly games (1 Jan 2027 pass): PlayStation Blog 30 Dec 2026, as reported by
+# Screen Rant 30 Dec (Nicholas Becher), gg.deals 30 Dec, Forbes 30 Dec (Brian Mazique) and Push Square 31 Dec (Legends standalone); all agree on games, platforms, 5 Jan - 1 Feb.
+PSP_JAN = [  # (title, platforms, our note)
+    ("Ghost of Yōtei Legends", "PS5", "The co-op side of Ghost of Yōtei as a standalone game: four-player missions, a survival mode and a raid. It does not include Atsu's single-player story. Already free for owners of Ghost of Yōtei."),
+    ("Kena: Bridge of Spirits", "PS5, PS4", "A story-led action adventure with puzzle temples and tough boss fights. The pick for solo players this month."),
+    ("Party Animals", "PS5", "A physics brawler for up to eight players, online or on the couch. Best with friends."),
+    ("Tails of Iron 2: Whiskers of Winter", "PS5, PS4", "A hand-drawn, Souls-style action RPG: hard, short, and a good warm-up for the 2027 Soulslikes."),
+]
+PSP_JAN_WINDOW = ("2027-01-05", "2027-02-01")
 PSP_LEAVING = [  # (title, platforms, board slug of a related 2027 game or "", our note)
     ("Like a Dragon: Infinite Wealth", "PS5, PS4", "stranger-than-heaven", "Ryu Ga Gotoku Studio's last big RPG. The studio's next game, Stranger Than Heaven, launches on 15 January, four days before this one leaves."),
     ("Resident Evil Village", "PS5, PS4", "", "Finish it by 18 January, or buy it to keep playing after it leaves."),
@@ -2260,18 +2268,30 @@ def _ps_plus_jan():
     dec_open = UPDATED <= "2027-01-04"
     claim = ("December 2026's monthly games, Tony Hawk's Pro Skater 3+4, Dragon Ball Xenoverse 2 and Amnesia: The Bunker, can still be added to your library until Monday 4 January 2027. "
              if dec_open else "")
-    jan = ("Sony had not revealed January 2027's monthly games when we checked on 30 December. It usually names them on the PlayStation Blog on the last Wednesday of the month, and they go live on the first Tuesday, which is 5 January 2027. "
-           if UPDATED < "2027-01-05" else "")
+    jan_open = UPDATED <= PSP_JAN_WINDOW[1]
+    jan = (("January 2027's monthly games, for every PS Plus tier, are Ghost of Yōtei Legends, Kena: Bridge of Spirits, Party Animals and Tails of Iron 2: Whiskers of Winter, "
+            + ("claimable from Tuesday 5 January to Monday 1 February 2027. " if UPDATED < PSP_JAN_WINDOW[0] else "claimable until Monday 1 February 2027. "))
+           if jan_open else "")
+    jrows = "".join(f'<tr><td {_TD}><strong>{e(t)}</strong></td><td {_TD}>{e(pl)}</td><td {_TD}>{e(n)}</td></tr>' for t, pl, n in PSP_JAN)
+    jan_tbl = (f'<h3 id="ps-plus-january">Which PS Plus games can you claim in January 2027?</h3>'
+               f'<p>Four monthly games, announced on the PlayStation Blog on 30 December 2026. Add them to your library between <strong>Tuesday 5 January and Monday 1 February 2027</strong> and they stay playable while you subscribe.</p>'
+               f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+               f'<th {_TH}>Monthly game</th><th {_TH}>Platforms</th><th {_TH}>Our note</th></tr></thead><tbody>{jrows}</tbody></table></div>'
+               f'<p><strong>Our read:</strong> Ghost of Yōtei Legends is the headline, but check what you are getting: it is the online co-op mode on its own, not the open-world story. '
+               f'If you play alone, Kena: Bridge of Spirits is the better claim. January is a quiet month for PS Plus and a busy one for new PS5 games, so these are easy to claim now and play in the gaps.</p>'
+               if jan_open else "")
     h = (f'<div class="sec-head" id="ps-plus"><h2>What changes on PS Plus in January 2027?</h2><span class="muted">our checklist</span></div>'
          f'<p><strong>Short answer:</strong> six games leave the PS Plus Extra and Premium Game Catalog on <strong>Tuesday 19 January 2027</strong>: Like a Dragon: Infinite Wealth, Resident Evil Village, No More Heroes 3, Tin Hearts, Tails Noir and Omega Quintet. {e(claim)}{e(jan)}</p>'
          f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
          f'<th {_TH}>Leaving the Game Catalog</th><th {_TH}>Platforms</th><th {_TH}>Time left</th><th {_TH}>Our note</th></tr></thead><tbody>{rows}</tbody></table></div>'
+         + jan_tbl +
          f'<p><strong>What this means for you:</strong> catalog games are not yours to keep. Once a game leaves, you need to buy it to keep playing, though your save data stays on the console or in cloud storage. '
          f'Monthly games (Essential) are different: claim them in time and they stay in your library while you subscribe. None of the big 2027 PS5 games on our board is announced for PS Plus on launch day, so plan to buy those (see <a href="#ps5-buy">which to buy on day one</a>).</p>'
-         f'<p class="muted" style="margin-bottom:28px">Sources: the removal list and date were reported by Push Square (15 December 2026), ComicBook.com (15 December) and Notebookcheck (28 December), which agree on all six games; December\'s monthly games come from the PlayStation Blog (25 November). '
+         f'<p class="muted" style="margin-bottom:28px">Sources: the removal list and date were reported by Push Square (15 December 2026), ComicBook.com (15 December) and Notebookcheck (28 December), which agree on all six games; December\'s monthly games come from the PlayStation Blog (25 November); January\'s from the PlayStation Blog (30 December) as reported by Screen Rant, gg.deals and Forbes (30 December), with Push Square (31 December) on Ghost of Yōtei Legends being standalone. '
          f'The notes are our own. "Time left" counts from {e(UPDATED)}, the day this page was last checked. More on <a href="{href("ps-plus-monthly-games.html", 1)}">PS Plus monthly games</a> and <a href="{href("game-pass-2027.html", 1)}">what leaves Game Pass</a>.</p>')
     faqs = [("Which games leave PS Plus in January 2027?", "Six games leave the PS Plus Extra and Premium Game Catalog on Tuesday 19 January 2027: Like a Dragon: Infinite Wealth, Resident Evil Village, No More Heroes 3, Tin Hearts, Tails Noir (all PS5 and PS4) and Omega Quintet (PS4)."),
-            ("When are the PS Plus games for January 2027 revealed?", "Sony usually names the monthly games on the PlayStation Blog on the last Wednesday of the month, and they arrive on the first Tuesday, 5 January 2027. December 2026's games (Tony Hawk's Pro Skater 3+4, Dragon Ball Xenoverse 2, Amnesia: The Bunker) can be claimed until 4 January 2027.")]
+            ("What are the PS Plus games for January 2027?", "Ghost of Yōtei Legends (PS5), Kena: Bridge of Spirits (PS5, PS4), Party Animals (PS5) and Tails of Iron 2: Whiskers of Winter (PS5, PS4), announced on the PlayStation Blog on 30 December 2026. Claim them from Tuesday 5 January to Monday 1 February 2027."),
+            ("Is Ghost of Yōtei Legends on PS Plus the full Ghost of Yōtei?", "No. It is the standalone online co-op mode (four-player story missions, a survival mode and a raid). Atsu's single-player story is not included. Owners of Ghost of Yōtei already get Legends free.")]
     return h, faqs
 
 
@@ -7161,16 +7181,17 @@ page("xbox-games-showcase-2027.html", "Xbox Games Showcase 2027: Likely Date and
 
 # ---------------- PS PLUS MONTHLY GAMES (Keyword Planner worldwide 25 Nov 2026: "ps plus monthly games" 100k-1M, +900% 3-month, low comp) ----------------
 PSP = [  # month, games (title, platforms), claim window. Sources: PlayStation Blog via Worthplaying 28 Oct 2026, Exputer, Tech Insider.
+    ("January 2027", [("Ghost of Yōtei Legends", "PS5"), ("Kena: Bridge of Spirits", "PS5, PS4"), ("Party Animals", "PS5"), ("Tails of Iron 2: Whiskers of Winter", "PS5, PS4")], "5 January to 1 February 2027"),
     ("December 2026", [("Tony Hawk's Pro Skater 3+4", "PS5, PS4"), ("Dragon Ball Xenoverse 2", "PS5, PS4"), ("Amnesia: The Bunker", "PS4 / PS5")], "1 December 2026 to 4 January 2027"),
     ("November 2026", [("Dead Island 2", "PS5, PS4"), ("Tomb Raider IV–VI Remastered", "PS5, PS4"), ("Monster Train 2", "PS5")], "3 to 30 November 2026"),
     ("October 2026", [("F1 25", "PS5"), ("Hunt: Showdown 1896", "PS5"), ("Earth Defense Force: World Brothers 2", "PS5, PS4")], "October to 2 November 2026"),
 ]
 _psp_rows = "".join(f"<tr><td>{m}</td><td>{', '.join(f'{e(t)} <span class=muted>({pl})</span>' for t, pl in g) if g else '<strong>Revealed on Wednesday 25 November</strong> (usually about 4:30 pm UK, 9:30 pm PKT, 11:30 am ET)'}</td><td>{w}</td></tr>" for m, g, w in PSP)
-psp_body = (f'<header class="hero"><div class="wrap"><span class="kicker">PlayStation Plus</span><h1>PS Plus December 2026:<br><span class="amber">Tony Hawk 3+4, Xenoverse 2, Amnesia.</span></h1>'
+psp_body = (f'<header class="hero"><div class="wrap"><span class="kicker">PlayStation Plus</span><h1>PS Plus January 2027:<br><span class="amber">Ghost of Yōtei Legends, Kena, Party Animals.</span></h1>'
     f'<p class="lead">The free games every PS Plus member can claim each month, when the next ones are revealed, and how long you have to add them to your library.</p></div></header>'
-    f'<section style="padding-top:10px"><div class="wrap"><div class="tool"><p><strong>Quick answer:</strong> December 2026\'s PS Plus monthly games are <strong>Tony Hawk\'s Pro Skater 3+4, Dragon Ball Xenoverse 2 and Amnesia: The Bunker</strong>, claimable from <strong>Tuesday 1 December 2026 to Monday 4 January 2027</strong>. PS Plus Extra also adds Dynasty Warriors: Origins in December. November\'s games, <strong>Dead Island 2, Tomb Raider IV–VI Remastered and Monster Train 2</strong>, can be added until <strong>Monday 30 November</strong>. Sony usually reveals the monthly games on the last Wednesday of the month and releases them on the first Tuesday of the next.</p>'
+    f'<section style="padding-top:10px"><div class="wrap"><div class="tool"><p><strong>Quick answer:</strong> January 2027\'s PS Plus monthly games are <strong>Ghost of Yōtei Legends (PS5), Kena: Bridge of Spirits, Party Animals (PS5) and Tails of Iron 2: Whiskers of Winter</strong>, claimable from <strong>Tuesday 5 January to Monday 1 February 2027</strong> (PlayStation Blog, 30 December 2026). Ghost of Yōtei Legends is the standalone online co-op mode, not the single-player story. December\'s games, <strong>Tony Hawk\'s Pro Skater 3+4, Dragon Ball Xenoverse 2 and Amnesia: The Bunker</strong>, can be added until <strong>Monday 4 January 2027</strong>. Six games leave the Extra catalog on 19 January: see the <a href="{href("platforms/ps5.html", 0)}#ps-plus">PS5 page checklist</a>. <span class="muted">Last checked 1 January 2027.</span></p>'
     f'<p id="psp-cd" class="muted" aria-live="polite"></p></div></div></section>'
-    f'<script>(function(){{var t=Date.UTC(2026,11,1,0,0),el=document.getElementById("psp-cd");function f(){{var d=t-Date.now();if(d<=0){{el.textContent="December\'s monthly games unlock today or are already out: check the PlayStation Plus tab.";return}}var h=Math.floor(d/36e5);el.textContent=Math.ceil(h/24)+" day"+(Math.ceil(h/24)==1?"":"s")+" until December\'s games unlock on Tuesday 1 December (the exact hour varies by region).";}}f();setInterval(f,60000)}})();</script>'
+    f'<script>(function(){{var t=Date.UTC(2027,0,5,0,0),el=document.getElementById("psp-cd");function f(){{var d=t-Date.now();if(d<=0){{el.textContent="January\'s monthly games unlock today or are already out: check the PlayStation Plus tab.";return}}var h=Math.floor(d/36e5);el.textContent=Math.ceil(h/24)+" day"+(Math.ceil(h/24)==1?"":"s")+" until January\'s games unlock on Tuesday 5 January (the exact hour varies by region).";}}f();setInterval(f,60000)}})();</script>'
     f'<section><div class="wrap"><div class="sec-head"><h2>PS Plus monthly games, month by month</h2></div>'
     f'<div class="table-wrap"><table><thead><tr><th>Month</th><th>Games</th><th>Claim window</th></tr></thead><tbody>{_psp_rows}</tbody></table></div>'
     f'<p class="muted">Monthly games come with every tier: Essential, Extra and Premium. Once claimed, a game stays in your library for as long as you keep a PS Plus subscription.</p></div></section>'
@@ -7184,18 +7205,18 @@ psp_body = (f'<header class="hero"><div class="wrap"><span class="kicker">PlaySt
     f'<div class="sec-head" style="margin-top:28px"><h2>Related</h2></div><ul>'
     f'<li><a href="{href("platforms/ps5.html", 0)}">Every PS5 game coming in 2027</a></li>'
     f'<li><a href="{href("game-pass-2027.html", 0)}">Xbox Game Pass 2027</a>: every confirmed game</li>'
-    f'<li><a href="{href("games-december-2026.html", 0)}">Games coming out in December 2026</a></li>'
-    f'<li><a href="{href("black-friday-game-sales-2026.html", 0)}">PS Store Black Friday sale</a>: ends 30 November, with a live timer</li>'
+    f'<li><a href="{href("months/january-2027.html", 0)}">Games coming out in January 2027</a></li>'
     f'<li><a href="{href("new-games-this-week.html", 0)}">New games this week</a></li></ul></div></section>')
 psp_faq = [
+    ("What are the PS Plus games for January 2027?", "Ghost of Yōtei Legends (PS5), Kena: Bridge of Spirits (PS5, PS4), Party Animals (PS5) and Tails of Iron 2: Whiskers of Winter (PS5, PS4), announced on the PlayStation Blog on 30 December 2026. Claim them from 5 January to 1 February 2027."),
     ("What are the PS Plus games for December 2026?", "Tony Hawk's Pro Skater 3+4, Dragon Ball Xenoverse 2 and Amnesia: The Bunker, announced on the PlayStation Blog on 25 November 2026. Claim them from 1 December 2026 to 4 January 2027."),
     ("What are the PS Plus games for November 2026?", "Dead Island 2 (PS5, PS4), Tomb Raider IV–VI Remastered (PS5, PS4) and Monster Train 2 (PS5), claimable from 3 to 30 November 2026."),
     ("When are PS Plus monthly games announced?", "Usually on the last Wednesday of the month, on the PlayStation Blog, often around 4:30 pm UK time."),
     ("When do new PS Plus games come out?", "On the first Tuesday of the month. The previous month's games can be claimed until then."),
     ("Do I keep PS Plus games forever?", "You keep claimed monthly games for as long as you have an active PS Plus subscription of any tier."),
 ]
-page("ps-plus-monthly-games.html", "PS Plus December 2026 Games: Tony Hawk 3+4, Xenoverse 2",
-     "PS Plus December 2026 monthly games: Tony Hawk's Pro Skater 3+4, Dragon Ball Xenoverse 2 and Amnesia: The Bunker, 1 Dec to 4 Jan. November's games end 30 Nov.",
+page("ps-plus-monthly-games.html", "PS Plus January 2027 Games: Ghost of Yotei Legends, Kena",
+     "PS Plus January 2027 monthly games: Ghost of Yotei Legends, Kena: Bridge of Spirits, Party Animals and Tails of Iron 2, 5 Jan to 1 Feb. December's end 4 Jan.",
      psp_body, 0, psp_faq, crumbs=[("Home", DOMAIN + "/"), ("PS Plus monthly games", canon("ps-plus-monthly-games.html"))])
 
 # ---------------- EPIC FREE GAMES (Keyword Planner worldwide 25 Nov 2026: "epic free games" 10k-100k, low comp). UPDATE EVERY THURSDAY after 16:00 UTC. ----------------
