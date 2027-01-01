@@ -3533,6 +3533,62 @@ for _g in GAMES:
                 _cl_new[_g["slug"]] = (_hdt, _g)
 _cl_new = sorted([(d, g, [x for x in _wk[_monday(g)] if x is not g]) for d, g in _cl_new.values()], key=lambda t: (t[1]["date"], t[1]["title"]))
 _cl_new_crowd = [t for t in _cl_new if t[2]]
+# Quality pass 2 Jan 2027 (recovery): exact 2027 dates that moved to another 2027 day, and what the move did to the crowd around each game.
+# Moves re-checked 2 Jan 2027: Dark Heresy (Owlcat via GamesPress, Wccftech, KeenGamer), Wandering Sword (Gematsu, RPG Site), Romancing SaGa 3 (Siliconera, RPGamer), God of War: Laufey (Santa Monica Studio; in games.json since 4 Nov).
+_MV_MON = {m.lower(): i + 1 for i, m in enumerate(MONTHS)}
+_MV_EXTRA = {"god-of-war-laufey": "2027-02-16"}  # history line has no "from" date; old date is stated elsewhere on the site
+_cl_mv = []
+for _g in GAMES:
+    if not _g["date"]: continue
+    _old = _MV_EXTRA.get(_g["slug"])
+    _mvwhen = ""
+    for _h in _g.get("history") or []:
+        _m = _cre.search(r"from (\d{1,2}) ([A-Za-z]+)(?: (\d{4}))? to (\d{1,2}) ([A-Za-z]+) (\d{4})", _h.get("text", ""))
+        if _m and _m.group(2).lower() in _MV_MON and _m.group(5).lower() in _MV_MON:
+            _oy = int(_m.group(3) or _m.group(6))
+            if _oy == 2027 and int(_m.group(6)) == 2027:
+                _old = f"{_oy}-{_MV_MON[_m.group(2).lower()]:02d}-{int(_m.group(1)):02d}"
+                _mvwhen = _h.get("when", "")
+    if not _old or _old == _g["date"]: continue
+    _od = datetime.date.fromisoformat(_old)
+    _om = _od - datetime.timedelta(days=_od.weekday())
+    _ow = [x for x in _wk.get(_om, []) if x is not _g]
+    _nw = [x for x in _wk[_monday(_g)] if x is not _g]
+    _cl_mv.append((_g, _od, _ow, _nw, _mvwhen))
+_cl_mv.sort(key=lambda t: t[0]["date"])
+def _cl_mv_read(g, od, ow, nw):
+    nd = datetime.date.fromisoformat(g["date"])
+    ob = [x for x in ow if x["page"]]
+    nb = [x for x in nw if x["page"]]
+    way = "earlier" if nd < od else "later"
+    if len(nb) < len(ob):
+        r = f"Moved {way} into a week with fewer big games ({len(nb)} instead of {len(ob)})."
+    elif len(nb) > len(ob):
+        r = f"Moved {way} into a busier week for big games ({len(nb)} instead of {len(ob)}): " + ", ".join(x["title"] for x in nb[:2]) + "."
+    elif len(nw) < len(ow):
+        r = f"Moved {way}; same number of big games nearby, but {len(ow) - len(nw)} fewer launches that week."
+    else:
+        r = f"Moved {way} into a week at least as crowded as the one it left."
+    return r
+_cl_mv_dodge = [t for t in _cl_mv if len([x for x in t[3] if x["page"]]) < len([x for x in t[2] if x["page"]]) or (len([x for x in t[3] if x["page"]]) == len([x for x in t[2] if x["page"]]) and len(t[3]) < len(t[2]))]
+_cl_mv_q = ""
+if _cl_mv:
+    _cl_mv_q = (f"{len(_cl_mv)} games on our board have moved from one exact 2027 day to another so far. "
+                + (f"{len(_cl_mv_dodge)} of them ended up in a quieter week ({', '.join(t[0]['title'] for t in _cl_mv_dodge)}); " if _cl_mv_dodge else "None of them ended up in a quieter week; ")
+                + f"{'the other' if len(_cl_mv) - len(_cl_mv_dodge) == 1 else 'the other ' + str(len(_cl_mv) - len(_cl_mv_dodge))} landed next to as many or more launches. "
+                "Publishers give reasons like polish, performance or beta feedback, not rival games, so a clash alone is a weak reason to expect a move.")
+_cl_mv_html = ""
+if _cl_mv:
+    _cl_mv_html = (f'<div class="sec-head" id="moved"><h2>Do games move their date to dodge a crowded week?</h2><span class="muted">{len(_cl_mv)} moves in 2027</span></div>'
+        f'<p><strong>Short answer:</strong> {e(_cl_mv_q)}</p>'
+        f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+        f'<th {_TH}>Game</th><th {_TH}>Old date</th><th {_TH}>New date</th><th {_TH}>Others in the old week</th><th {_TH}>Others in the new week</th><th {_TH}>Our read</th></tr></thead><tbody>'
+        + "".join(f'<tr><td {_TD}><strong>{_gname(g)}</strong></td><td {_TD} style="white-space:nowrap">{e(short_date({"date": od.isoformat(), "window": ""}))}</td><td {_TD} style="white-space:nowrap">{e(short_date(g))}</td>'
+                  f'<td {_TD}>{len(ow)}' + (f'<br><span class="muted">big: {", ".join(_gname(x) for x in ow if x["page"])}</span>' if any(x["page"] for x in ow) else '') + '</td>'
+                  f'<td {_TD}>{len(nw)}' + (f'<br><span class="muted">big: {", ".join(_gname(x) for x in nw if x["page"])}</span>' if any(x["page"] for x in nw) else '') + '</td>'
+                  f'<td {_TD}>{e(_cl_mv_read(g, od, ow, nw))}</td></tr>' for g, od, ow, nw, w in _cl_mv)
+        + '</tbody></table></div>'
+        f'<p class="muted" style="margin-bottom:28px">How we count: only games whose exact 2027 day changed to another exact 2027 day (moves out of 2026 or from a season are on the <a href="{href("delayed-games-2027.html", 0)}">delay tracker</a>). "Others" are games on our board launching the same Monday-to-Sunday week, counted with today\'s dates, so the old-week number is what the game would face if it had stayed. "Big" means a game with a full DayOneDrop guide. Each move is confirmed by the publisher or two trusted outlets; checked {e(UPDATED)}.</p>')
 _bp_plat = lambda a, b2: "|".join(p for p in a["platforms"] if p in b2["platforms"])
 _picker = "".join(f'<label class="clash-opt"><input type="checkbox" value="{e(g["slug"])}"> <span>{e(g["title"])}</span> <span class="muted mono">{e(short_date(g))}</span></label>' for g in sorted([g for g in GAMES if g["date"]], key=lambda x: x["date"]))
 if _cl_next:
@@ -3638,7 +3694,7 @@ clash_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Clas
               f'<section><div class="wrap"><div class="sec-head"><h2>Which crowded weeks are coming up next?</h2><span class="muted">next {len(_cl_next)}</span></div>'
               f'<div class="out" style="margin-bottom:28px">' + ("".join(f'<div class="row"><span>Week of {e(_week_label(m))}<br><span class="muted">{", ".join(_gname(g) for g in gs)}</span></span><b>{len(gs)} · {e(_cl_until(m))}</b></div>' for m, gs in _cl_next) or '<div class="empty">No crowded weeks ahead.</div>') + '</div>'
               f'<div class="sec-head"><h2>Which new 2027 dates created a clash?</h2><span class="muted">last 21 days</span></div>'
-              f'<p class="muted">Games that got a release date or moved date since {e(_dm(_cl_from))} {_cl_from.year} (The Game Awards on 10 December added many), with how many other games now launch the same Monday-to-Sunday week.</p>'
+              f'<p class="muted">Games that got a release date or moved date since {e(_dm(_cl_from))} {_cl_from.year} with how many other games now launch the same Monday-to-Sunday week.</p>'
               + ('<div style="overflow-x:auto;margin-bottom:28px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">New date</th><th style="text-align:right;padding:6px">Others that week</th><th style="text-align:left;padding:6px">Launching the same week</th></tr></thead><tbody>'
                  + "".join(f'<tr><td style="padding:6px;border-top:1px solid #2a2d35">{_gname(g)}</td><td style="padding:6px;border-top:1px solid #2a2d35;white-space:nowrap">{e(short_date(g))}</td><td style="text-align:right;padding:6px;border-top:1px solid #2a2d35">{len(o)}</td><td style="padding:6px;border-top:1px solid #2a2d35">{(", ".join(_gname(x) for x in o[:3]) + (f" +{len(o) - 3} more" if len(o) > 3 else "")) if o else "No other launch"}</td></tr>' for d, g, o in _cl_new)
                  + '</tbody></table></div>' if _cl_new else '<p style="margin-bottom:28px">No new or changed dates in the last 21 days.</p>') +
@@ -3656,7 +3712,7 @@ clash_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Clas
               f'</div><div class="sec-head"><h2>Which big 2027 games launch within a week of each other?</h2><span class="muted">{len(_big_pairs)} pairs</span></div>'
               f'<p class="muted">Big games here means games with a full DayOneDrop release guide. Days between the two launches on the right. The console buttons above also filter this list to pairs that are both on your console.</p><p class="mono amber" id="bp-count" aria-live="polite" style="margin:0 0 8px"></p><div class="out" id="bp-list" style="margin-bottom:28px">'
               + ("".join(f'<div class="row" data-plat="{e(_bp_plat(a, b2))}"><span>{_gname(a)} ({e(short_date(a))}) and {_gname(b2)} ({e(short_date(b2))})</span><b>{"same day" if d == 0 else str(d) + (" day" if d == 1 else " days")}</b></div>' for a, b2, d in _big_pairs) or '<div class="empty">No big games launch within a week of each other yet.</div>') +
-              '</div>' + _cl_tp_html + f'<div class="sec-head"><h2>When is the quietest stretch of 2027?</h2></div>'
+              '</div>' + _cl_tp_html + _cl_mv_html + f'<div class="sec-head"><h2>When is the quietest stretch of 2027?</h2></div>'
               f'<p class="muted">The longest waits between one dated launch and the next. Good windows to catch up on your backlog.</p><div class="out" style="margin-bottom:12px">'
               + "".join(f'<div class="row"><span>{_gname(a)} ({e(short_date(a))}) → {_gname(b2)} ({e(short_date(b2))})</span><b>{d} days</b></div>' for a, b2, d in _gaps_all[:3]) +
               f'</div><p class="muted">Between big games only, the longest wait is ' + (f'{e(str(_gaps_big[0][2]))} days, from {_gname(_gaps_big[0][0])} to {_gname(_gaps_big[0][1])}' if _gaps_big else 'not known yet') + '.</p>'
@@ -3689,10 +3745,12 @@ if _cl_tp_rows:
     _cl_brk = _cl_tp_hold.get("Could break up", [])
     if _cl_brk:
         clash_faq.append(("Which 2027 release clashes could still change?", "By our reading, these clashes could break up because one of the two games has moved its date before: " + "; ".join(f"{a['title']} and {b2['title']} (" + " and ".join(g["title"] for g in (a, b2) if _risk_tier(g)[0] == 1) + " moved before)" for a, b2, d, sh, h, c in _cl_brk) + ". We update the page the day a date moves."))
+if _cl_mv:
+    clash_faq.append(("Do games change their release date to avoid other games?", _cl_mv_q))
 clash_faq.append(("Does a clash mean a game will be delayed?", "Not always. Publishers do sometimes move a date to avoid a bigger launch, but a clash on its own is not a delay. We only change a date when the publisher or two trusted outlets confirm it."))
 clash_faq.append(("How does the clash checker work?", "Tick the games you want and pick a gap, such as 7 days. The checker lists every pair of your games that launch within that gap and shows the days between each launch. It runs in your browser and nothing is sent anywhere."))
 page("release-clashes-2027.html", "2027 Release Clashes: Games Launching the Same Week | DayOneDrop",
-     (f"Which 2027 games launch the same week? Crowded weeks, new clashes from The Game Awards, big-game pairs by console and a free clash checker. Checked {UPDATED}.")[:160],
+     (f"Which 2027 games launch the same week? Crowded weeks, big-game pairs by console, which clash to buy first, date moves and a free clash checker. Checked {UPDATED}.")[:160],
      clash_body, 0, clash_faq, crumbs=[("Home", DOMAIN + "/"), ("Tools", canon("tools.html")), ("Release clashes 2027", canon("release-clashes-2027.html"))])
 
 
@@ -7820,6 +7878,37 @@ if _cd_eal:
     _cd_ea_html += (f'<div class="sec-head" style="margin-top:28px"><h2>Which countdowns end in Early Access, not a finished game?</h2><span class="muted">{len(_cd_eal)}</span></div>'
         f'<p>These {len(_cd_eal)} dated games open in PC Early Access on the day shown (Steam, and for some also the Microsoft Store), so the timer ends with an unfinished version that is still being built. The finished 1.0 release comes later, and our timer only covers the Early Access day; for State of Decay 3 that later launch is also when the PS5 and Xbox versions arrive. Worth knowing before you count down to {e(_cd_eal[0]["title"])} or {e(_cd_eal[-1]["title"])}.</p>'
         f'<div class="out" style="margin-bottom:10px">{"".join(_cdrow(g) for g in _cd_eal)}</div>')
+# Quality pass 2 Jan 2027 (recovery): countdowns that already hit zero. Big December 2026 launches (DEC26, big flag) with days since launch
+# and the review verdict already sourced for /games-december-2026 (DEC_REVIEWS: PC Gamer, Game Informer, Shacknews, GamesRadar+, RPG Site, Nintendo Life, Push Square, Nintendo Everything, RPGFan).
+_cd_today = datetime.date.fromisoformat(UPDATED)
+_cd_rev = {t: (sc, v) for t, sc, v, n in DEC_REVIEWS}
+def _cd_revkey(title):
+    for k in _cd_rev:
+        if k == title or k.startswith(title + " (") or title.startswith(k):
+            return k
+    return None
+_cd_done = [x for x in DEC26 if x[6] and datetime.date.fromisoformat(x[0]) <= _cd_today]
+_cd_done.sort(key=lambda x: x[0], reverse=True)
+_cd_done_rev = [x for x in _cd_done if _cd_revkey(x[1])]
+_cd_done_q = ""
+if _cd_done:
+    _cd_done_q = (f"{len(_cd_done)} big games launched in December 2026, so their countdowns are over; the most recent is {_cd_done[0][1]} ({nice_date({'date': _cd_done[0][0], 'window': ''})}). "
+                  + (f"Reviews are in for {len(_cd_done_rev)} of them. " if _cd_done_rev else "")
+                  + f"The next timer to hit zero is {_cd_first['title']} on {nice_date(_cd_first)}.")
+_cd_done_html = ""
+if _cd_done:
+    _cd_done_html = (f'<div class="sec-head" style="margin-top:28px" id="out-now"><h2>Which countdowns just hit zero, and were they worth the wait?</h2><span class="muted">{len(_cd_done)} out now</span></div>'
+        f'<p><strong>Short answer:</strong> {e(_cd_done_q)}</p>'
+        f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+        f'<th {_TH}>Game</th><th {_TH}>Came out</th><th {_TH}>On</th><th {_TH}>What reviewers said</th><th {_TH}>Our verdict</th></tr></thead><tbody>'
+        + "".join(f'<tr><td class="tc"><strong>{e(x[1])}</strong><br><span class="muted">{e(x[4])}</span></td>'
+                  f'<td class="tc" style="white-space:nowrap">{e(short_date({"date": x[0], "window": ""}))}<br><span class="muted">{(_cd_today - datetime.date.fromisoformat(x[0])).days} days ago</span></td>'
+                  f'<td class="tc">{e(", ".join(x[2]))}</td>'
+                  f'<td class="tc">' + (e("; ".join(f"{o} {sc}" for o, sc in _cd_rev[_cd_revkey(x[1])][0])) if _cd_revkey(x[1]) else '<span class="muted">No two trusted reviews logged yet</span>') + '</td>'
+                  f'<td class="tc">' + (f'<strong class="amber">{e(_cd_rev[_cd_revkey(x[1])][1])}</strong>' if _cd_revkey(x[1]) else '<span class="muted">Not rated</span>') + '</td></tr>' for x in _cd_done)
+        + '</tbody></table></div>'
+        f'<p class="muted" style="margin-bottom:10px">Scores are from the outlets named, as collected on our <a href="{href("games-december-2026.html", 0)}#reviews">December 2026 games</a> page, where each verdict is explained. "Our verdict" is our opinion from those reviews, not our own review. '
+        f'Games launching this month are on <a href="{href("months/january-2027.html", 0)}">January 2027 games</a> and <a href="{href("new-games-this-week.html", 0)}">new games this week</a>. Checked {e(UPDATED)}.</p>')
 cd_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Tool · live countdown</span>'
            f'<h1>Game release countdown:<br><span class="amber">how long until launch day?</span></h1>'
            f'<p class="lead">A live split-flap timer for any dated game of 2027, down to the second, in your own time zone. Pick a game, then copy the link to share that countdown.</p>'
@@ -7845,7 +7934,7 @@ cd_body = (f'<header class="hero"><div class="wrap"><span class="kicker">Tool ·
            f'<div class="sec-head" style="margin-top:28px"><h2>How many days until the big games of 2027?</h2><span class="muted">{len(_cd_big)}</span></div>'
            f'<div class="out" style="margin-bottom:10px">{"".join(_cdrow(g) for g in _cd_big)}</div>'
            f'<p class="muted">Day counts update live on this page. Games with only a season or “2027” have no timer yet: see <a href="{href("games-without-release-date-2027.html", 0)}">2027 games with no release date</a>.</p>'
-           + _cd_ea_html + f'<div class="sec-head" style="margin-top:28px"><h2>How far away is each month of releases?</h2></div>{_cd_mtbl}'
+           + _cd_ea_html + _cd_done_html + f'<div class="sec-head" style="margin-top:28px"><h2>How far away is each month of releases?</h2></div>{_cd_mtbl}'
            f'<div class="sec-head" style="margin-top:28px"><h2>What time does the countdown end?</h2></div>'
            f'<p>At midnight on release day in your own time zone, which is when most digital games unlock on console stores. Some PC games and global launches unlock at a fixed time instead (for example 6pm in the UK), so check the game guide for the exact unlock time when the publisher gives one.</p>'
            f'<div class="sec-head" style="margin-top:28px"><h2>Can I share a countdown?</h2></div>'
@@ -7866,6 +7955,7 @@ cd_faq = [
     *([("Which 2027 games can I play early?", "With a deluxe or premium edition: " + "; ".join(f"{x['g']['title']} from {nice_date({'date': x['d'], 'window': ''})} ({x['ed']})" for x in _cd_ea) + ".")] if _cd_ea else []),
     *([("When does Forza Horizon 6 early access start on PS5?", "On " + nice_date({'date': x['d'], 'window': ''}) + " for Premium Edition owners, five days before the standard PS5 launch on " + nice_date(x['g']) + ".") for x in _cd_ea if x['g']['slug'] == 'forza-horizon-6']),
     *([("Does the countdown include early access?", "No. The main timer counts to the standard launch day. The 'When can I start playing early?' table counts to the early start for each deluxe or premium edition.")] if _cd_ea else []),
+    *([("Which big games just came out?", _cd_done_q)] if _cd_done else []),
     ("Is there a countdown for games without a date?", "No. A timer starts only when the publisher confirms an exact day. Undated 2027 games are listed on our 'no release date yet' page."),
 ]
 page("countdown.html", "Game Release Countdown 2027: Live Timers for Every Game",
