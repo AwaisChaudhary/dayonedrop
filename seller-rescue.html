@@ -197,7 +197,7 @@ $('go').addEventListener('click',()=>{
 const t0=Math.floor(Date.now()/1000);
 $('f').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;b.textContent='Sending...';
  const fd=new FormData();fd.append('name',$('nm').value);fd.append('email',$('em').value);fd.append('message',$('ms').value);fd.append('website',$('hp').value);fd.append('form_ts',String(t0));
- fd.append('product','Seller Rescue (getdayonedrop.com/seller-rescue)');fd.append('plan',$('pl').value);
+ fd.append('service','Seller Rescue');fd.append('plan',$('pl').value);
  try{await fetch('https://rvparkpilot.com/app/contact/send.php',{method:'POST',mode:'no-cors',body:fd});$('sent').style.display='block';e.target.reset();try{gtag('event','seller_rescue_request')}catch(_){}}
  catch(_){$('sent').textContent='Sorry, that did not go through. Please email hello@zawntechnologies.com instead.';$('sent').style.display='block';}
  b.disabled=false;b.textContent='Send my case';});
