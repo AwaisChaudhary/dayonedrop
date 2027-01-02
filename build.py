@@ -2148,11 +2148,35 @@ _gi_method = (f'<div class="out" id="method" style="margin:0 0 28px"><div class=
     f'DayOneDrop is edited by Awais Chaudhary and the ZAWN Technologies team. A game goes on this list only when its publisher or platform holder confirms it for 2027, or two trusted outlets (such as IGN, GameSpot, Gematsu or Push Square) report it; leaks and retailer listings never count. '
     f'We re-check dates every day and after every showcase, and keep each old date in the game\'s history, which is where the "latest news first" sort and the last-7-days list come from. '
     f'Last checked {e(UPDATED)}. Full <a href="{href("about.html", 0)}#editorial">editorial policy</a>; spotted a mistake? <a href="{href("contact.html", 0)}">Tell us</a>.</span></div></div>')
-gi = gi.replace("<!--GI_LESS-->", _gi_less_sec).replace("<!--GI_METHOD-->", _gi_method)
-gi = gi.replace(f'<strong>Quick answer:</strong> {e(_gi_quick)}', f'<strong>Quick answer:</strong> {e(_gi_quick)} {len(_gi_less)} can be played or tried without buying the finished game, through a free-to-play launch, Game Pass, a demo or Early Access (<a href="#play-for-less">see which</a>).', 1)
+# 2 Jan 2027 recovery quality pass: remakes/re-releases folded in from the noindexed /remakes-2027 (board games only, _RM_KIND), with "can I start here?" (our read).
+_GI_RM_START = {"final-fantasy-vii-revelation": "No: play Final Fantasy VII Remake and Rebirth first. Revelation is part three of one story.",
+                "danganronpa-2x2": "Yes, but it remakes the second game of the series and looks back on the first, so Danganronpa: Trigger Happy Havoc first is better.",
+                "resident-evil-veronica": "Yes. It follows Claire Redfield after Resident Evil 2, so the Resident Evil 2 remake adds context.",
+                "hyrule-warriors-age-of-calamity-definitive-edition": "Yes. Switch 1 owners get a discount and can carry their save over.",
+                "hitman-classic-trilogy-remastered": "Yes. It is the first three games, where the series begins."}
+_GI_RM_DEF = {"Collection": "Yes. Each game in the collection stands alone.", "Re-release": "Yes. It is the original game on modern systems."}
+_gi_rm = sorted([g for g in GAMES if g["slug"] in _RM_KIND], key=lambda g: (g["date"] or "9999", g["month"] or 13, g["title"]))
+_gi_rm_d = [g for g in _gi_rm if g["date"]]
+_gi_rm_up = [g for g in _gi_rm_d if g["date"] >= UPDATED]
+_gi_rm_no = [g for g in _gi_rm if _GI_RM_START.get(g["slug"], "").startswith("No")]
+_gi_rm_short = (f'{len(_gi_rm)} of the {len(GAMES)} games we track ({round(100 * len(_gi_rm) / len(GAMES))}%) are remakes, remasters, re-releases or collections of older games. '
+    f'{len(_gi_rm_d)} have an exact day' + (f', starting with {_gi_rm_up[0]["title"]} on {nice_date(_gi_rm_up[0])}' if _gi_rm_up else '') + '. '
+    + (f'{_gi_and([g["title"] for g in _gi_rm_no])} is the one not to start with, as it continues an earlier story; the rest work as a first game in their series.' if _gi_rm_no else 'All of them work as a first game in their series.'))
+_gi_rm_sec = (f'<div class="sec-head" id="remakes"><h2>Which 2027 games are remakes or re-releases, and can I start with them?</h2><span class="muted">{len(_gi_rm)} games</span></div>'
+    f'<p><strong>Short answer:</strong> {e(_gi_rm_short)}</p>'
+    '<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+    + "".join(f'<th {_CT}>{x}</th>' for x in ("Game", "Type", "Release date", "What it is", "Can I start here? (our read)")) + '</tr></thead><tbody>'
+    + "".join(f'<tr><td {_CD}><strong>{_gi_link(g)}</strong><br><span class="muted">{e(", ".join(g["platforms"]))}</span></td><td {_CD}>{e(_RM_KIND[g["slug"]])}</td><td {_CD}>{e(nice_date(g))}</td>'
+              f'<td {_CD}>{e((g.get("about") or g["genre"]).split(". ")[0].rstrip(".") + ".")}</td><td {_CD}>{e(_GI_RM_START.get(g["slug"]) or _GI_RM_DEF.get(_RM_KIND[g["slug"]], "Yes. It is a new version of the older game, so it is a good place to start."))}</td></tr>' for g in _gi_rm)
+    + '</tbody></table></div>'
+    f'<p class="muted" style="margin-bottom:28px">How we work this out: a game is listed when its publisher calls it a remake, remaster, re-release, collection or new edition; dates and consoles are the ones on this list. "Can I start here?" is our opinion. '
+    f'For the big February games, including sequels, see <a href="{href("months/february-2027.html", 0)}#before-you-play">what to play first</a> on the February 2027 page.</p>')
+gi = gi.replace("<!--GI_LESS-->", _gi_less_sec + _gi_rm_sec).replace("<!--GI_METHOD-->", _gi_method)
+gi = gi.replace(f'<strong>Quick answer:</strong> {e(_gi_quick)}', f'<strong>Quick answer:</strong> {e(_gi_quick)} {len(_gi_less)} can be played or tried without buying the finished game, through a free-to-play launch, Game Pass, a demo or Early Access (<a href="#play-for-less">see which</a>). {len(_gi_rm)} are remakes or re-releases of older games (<a href="#remakes">list</a>).', 1)
 _gi_free = [g for r, _lb, g in _gi_less if r == 0]
 _gi_gp = [g for r, _lb, g in _gi_less if r == 1]
 gi_faq[-1:-1] = [
+    ("Which 2027 games are remakes?", f"{len(_gi_rm)} on our list, including " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _gi_rm[:6]) + ". Most are a fine first game in their series; Final Fantasy VII Revelation is part three of one story, so play Remake and Rebirth first."),
     ("Which 2027 games are free to play?", (f"{_gi_and([g['title'] + ' (' + nice_date(g) + ', ' + _gi_and(g['platforms']) + ')' for g in _gi_free])} is free to play, so there is nothing to buy to start." if len(_gi_free) == 1 else f"{_gi_and([g['title'] for g in _gi_free])} are free to play.") if _gi_free else "None of the 2027 games we track is free to play yet."),
     ("Which 2027 games are on Game Pass on day one?", (f"{len(_gi_gp)} so far: " + ", ".join(f"{g['title']} ({nice_date(g)})" for g in _gi_gp) + f". They are included with Game Pass Ultimate (${GPU_PRICE:.2f} a month) on Xbox and PC from launch day; on PS5 and Switch 2 you have to buy them.") if _gi_gp else "None confirmed yet."),
 ]
@@ -2849,6 +2873,20 @@ MONTH_BUY_SRC = {4: "our checked price list (publisher listings or two trusted o
 JAN_SHOWS_CHECKED = "2026-12-28"
 # 31 Dec 2026 recovery/AdSense pass (January 2027): unlock times for the big January games, checked 31 Dec 2026.
 # Only the publisher or the official store counts for an hour; fan-site times are left out until official.
+# 2 Jan 2027 recovery quality pass: what you need before each big February 2027 game (story, subscription, upgrade).
+# slug: (need: "No" / "Recommended" / "Yes", what you need, our tip, sources). Remake/reboot facts come from the game's guide (games.json facts).
+FEB_FIRST_CHECKED = "2027-01-02"
+FEB_FIRST = [
+    ("metro-2039", "No", "A new hero, the Stranger, returns to Moscow's metro four years after Metro Exodus; Artyom is gone. Earlier games add context (Hunter from Metro 2033 is back) but are not required.", "Read a story recap. If you have time for one older game, make it Metro Exodus.", "Epic Games Store news recap (1 May 2026), PC Gamer preview (26 Aug 2026)"),
+    ("muramasa-revenant-blades", "No", "It is a new version of Muramasa: The Demon Blade and Muramasa Rebirth, with the Genroku Legends side stories folded into one game.", "This is the best way to play the series. It also has a Reminisce mode with the old Vita versions.", "Marvelous announcement (see the guide)"),
+    ("outward-2", "No", "It is set about 50 years after the first Outward, with a new story. You play an ordinary adventurer, not a chosen hero.", "The first game teaches the same harsh survival rules, but you can start here. Early Access is PC only.", "GameSpew preview (25 May 2026), GamingBolt (18 Jun 2026)"),
+    ("tomb-raider-legacy-of-atlantis", "No", "It remakes Lara Croft's first adventure from 1996, so it is the start of the story.", "Nothing to play first.", "Crystal Dynamics (see the guide)"),
+    ("persona-4-revival", "No", "It remakes Persona 4 Golden. Each numbered Persona game has its own town and cast.", "Nothing to play first. If you finished Persona 4 Golden, expect the same story told again.", "Atlus (see the guide)"),
+    ("fable", "No", "It is a reboot with a new Hero in Albion.", "Nothing to play first.", "Xbox / Playground Games (see the guide)"),
+    ("final-fantasy-xiv-evercold", "Yes", "The full Final Fantasy XIV (not the free trial) and a paid subscription. Buying Evercold also registers Endwalker and Dawntrail. To start the new story you need a level 100 job and the Dawntrail main story finished up to patch 7.56.", "Catch up now: the $9.99 'Winter's Prelude' skip only covers patches 6.1 to 7.4. Players away for 150+ days can get 30 free days until 14 January 2027.", "Square Enix Evercold product page, Dot Esports (3 Dec 2026), Player.One (17 Nov 2026), LepreStore guide (upd. 29 Dec 2026)"),
+    ("hyrule-warriors-age-of-calamity-definitive-edition", "No", "It is a prequel set 100 years before Breath of the Wild, with its own story.", "Switch 1 owners get a discount and can carry their save over.", "Nintendo (see the guide)"),
+    ("warhammer-40-000-dark-heresy", "No", "It is not a direct sequel to Rogue Trader. You play an acolyte of the Inquisition in the Calixis Sector.", "Rogue Trader players will know the turn-based combat, but it is a new story.", "ComicBook.com preview (5 Jan 2026), PC Gamer hands-on (11 Feb 2026)"),
+]
 JAN_UNLOCK_CHECKED = "2026-12-31"
 JAN_UNLOCK = [
     # slug, confirmed unlock (UTC datetime or ""), what is confirmed, source
@@ -3003,6 +3041,25 @@ for m in month_pages_list():
                 f'Every launch day is also on the <a href="{href("countdown.html", 1)}">release countdown</a> and in the <a href="{href("calendar.html", 1)}">2027 calendar</a> feeds.</p>')
             _mjan_unlock_faq = [("What time does Forza Horizon 6 come out on PS5?", "At 8am PT / 11am ET / 4pm UTC on Tuesday 26 January 2027, at the same moment worldwide, according to Playground Games' PS5 FAQ. Premium Edition owners can start at the same hour on Thursday 21 January."),
                                 ("What time do January 2027 games unlock?", "Most big January games have a release day but no announced hour yet, so expect midnight local time on PlayStation, Xbox and Nintendo stores. Forza Horizon 6 on PS5 is the exception: it unlocks at 4pm UTC worldwide on 26 January (21 January for Premium early access).")]
+    _mfeb_first_faq = []
+    if m == 2:
+        _ff = [(next(g for g in GAMES if g["slug"] == sl), nd, w, t, src) for sl, nd, w, t, src in FEB_FIRST if any(g["slug"] == sl and (g["date"] or "").startswith("2027-02") for g in GAMES)]
+        _ff.sort(key=lambda r: r[0]["date"])
+        _ffy = [r for r in _ff if r[1] == "Yes"]
+        if _ff:
+            _mprice += (f'<div class="sec-head" id="before-you-play"><h2>Do I need to play anything before the big February 2027 games?</h2><span class="muted">checked {e(FEB_FIRST_CHECKED)}</span></div>'
+                f'<p><strong>Short answer:</strong> {len(_ff) - len(_ffy)} of the {len(_ff)} big February games need nothing first: the remakes, reboots and new editions start from the beginning, and the sequels tell new stories. '
+                + (" ".join(f'{e(g["title"])} is the exception: you need the full game, a subscription and the earlier story finished.' for g, *_x in _ffy))
+                + '</p>'
+                f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th {_TH}>Game</th><th {_TH}>Need to play or own anything first?</th><th {_TH}>Why</th><th {_TH}>Our tip</th></tr></thead><tbody>'
+                + "".join(f'<tr><td {_TD}><strong>{_glink(g, 1)}</strong><br><span class="muted mono">{int(g["date"][8:])} Feb</span></td><td {_TD}><strong>{e(nd)}</strong></td>'
+                          f'<td {_TD}>{e(w)}<br><span class="muted">Source: {e(src)}</span></td><td {_TD}>{e(t)}</td></tr>' for g, nd, w, t, src in _ff)
+                + '</tbody></table></div>'
+                f'<p class="muted" style="margin-bottom:28px">How we check: "No" means the publisher calls it a remake, reboot or new story, or two outlets that played it say the story stands alone. Tips are our own opinion. '
+                f'Need time to catch up? The <a href="{href("backlog-planner-2027.html", 1)}">backlog planner</a> shows how many hours you have before each launch.</p>')
+            _mfeb_first_faq = [("Do I need to play Metro Exodus before Metro 2039?", "No. Metro 2039 has a new hero, the Stranger, and is set four years after Exodus back in the Moscow metro. A recap helps, and Exodus is the best older game to play if you have time."),
+                               ("What do I need to play Final Fantasy XIV: Evercold?", "The full Final Fantasy XIV (the free trial does not count), a subscription, a level 100 job and the Dawntrail main story finished up to patch 7.56. Buying Evercold also registers Endwalker and Dawntrail. A $9.99 story skip covers patches 6.1 to 7.4 only."),
+                               ("Do I need to play Rogue Trader before Warhammer 40,000: Dark Heresy?", "No. Dark Heresy is not a direct sequel. It uses similar turn-based combat, but you play a new character, an acolyte of the Inquisition, in a new story.")]
     if len(_mea) > 1:
         _mprice += (f'<div class="sec-head"><h2>Which {mname} 2027 launches are Early Access, not finished games?</h2><span class="muted">{len(_mea)}</span></div>'
                     f'<p style="margin-bottom:28px">{", ".join(_glink(g, 1) for g in _mea)}. These start on PC in {mname} and keep changing until their full release, so wait if you only want the finished version.</p>')
@@ -3246,7 +3303,7 @@ for m in month_pages_list():
       + ([("Is God of War Laufey coming to PC?", "Not announced. It is confirmed for PS5 only on 20 May 2027, and Sony has said nothing about PC. God of War (2018) and Ragnarök each reached PC two to four years after their console launch."),
           ("Is there a God of War Laufey demo or early access?", "No. No demo has been announced, and no edition plays early: the $79.99 Digital Deluxe adds extras but unlocks on 20 May like the $69.99 Standard Edition."),
           ("What did the God of War Laufey Game Awards trailer show?", "Mostly gameplay: Faye's Flora Magic, a Jötnar Strike, special magic moves, the Serpent Bow and a short scene with Kratos, ending on the 20 May 2027 date.")] if _mgow else []) \
-      + ([(f"Can I play any {mname} 2027 games early?", "Yes, with the right pre-order or edition: " + "; ".join(f"{g['title']} ({x})" for g, x in _mearly) + ".")] if _mearly else []) + ([(f"Which games come to another console in {mname} 2027?", "; ".join(f"{g['title']} on {p}, {_mlate_nice(pd)} 2027 (out on other systems on {nice_date(g)})" for pd, p, g in _mlate) + ".")] if _mlate else []) + [(f, a) for f, a in MONTH_FAQ.get(m, [])] + _mjan_faq + (_mjan_unlock_faq if m == 1 else []) + [(f"Which {mname} 2027 games are on {l2}?", (f"{pc[p2]}, including {_mpl_n(p2)}. Use the console filter on this page for the full list.") if pc[p2] else f"None of the {mname} 2027 games we track are confirmed for {l2} yet.") for p2, s2, l2 in PLAT_PAGES if p2 in ("PS5", "Switch 2")]
+      + ([(f"Can I play any {mname} 2027 games early?", "Yes, with the right pre-order or edition: " + "; ".join(f"{g['title']} ({x})" for g, x in _mearly) + ".")] if _mearly else []) + ([(f"Which games come to another console in {mname} 2027?", "; ".join(f"{g['title']} on {p}, {_mlate_nice(pd)} 2027 (out on other systems on {nice_date(g)})" for pd, p, g in _mlate) + ".")] if _mlate else []) + [(f, a) for f, a in MONTH_FAQ.get(m, [])] + _mjan_faq + (_mjan_unlock_faq if m == 1 else []) + (_mfeb_first_faq if m == 2 else []) + [(f"Which {mname} 2027 games are on {l2}?", (f"{pc[p2]}, including {_mpl_n(p2)}. Use the console filter on this page for the full list.") if pc[p2] else f"None of the {mname} 2027 games we track are confirmed for {l2} yet.") for p2, s2, l2 in PLAT_PAGES if p2 in ("PS5", "Switch 2")]
     page(f, f"Games Coming Out in {mname} 2027: All {len(games)} Release Dates | DayOneDrop",
          (f"All {len(games)} video games releasing in {mname} 2027 on PS5, Xbox, PC and Switch 2, with dates, prices, Game Pass and early access. Checked {UPDATED}." if len(_mpr) >= 2 else
           f"All {len(games)} video games releasing in {mname} 2027 on PS5, Xbox, PC and Switch 2, in date order with platforms and delays. Checked {UPDATED}.")[:160],
