@@ -4405,6 +4405,39 @@ _gs_sec = (f'<div class="sec-head" id="settled" style="margin-top:28px"><h2>How 
     + "".join(f'<tr><td {_CD}><a href="#{k}">{e(_gen_meta[k][0])}</a></td>' + "".join(f'<td {_CD} class="mono">{v}</td>' for v in _gs_stat[k][:5]) + f'<td {_CD} class="mono">{_gs_stat[k][5]}%</td></tr>' for k in _gs_order)
     + '</tbody></table></div>'
     f'<p class="muted" style="margin-bottom:0">Sorted from most to least settled. "Delayed before" counts games whose date has moved back at least once on our tracker (a date brought forward does not count). Every undated game, with our read on whether it will really make 2027, is on <a href="{href("games-without-release-date-2027.html", 0)}">2027 games without a release date</a>.</p>')
+# 2 Jan 2027 recovery/AdSense pass: launch-day price by genre, computed from PRICES (US standard editions, publisher stores or 2+ outlets), GP_DAY_ONE, DEMO_NOW, EA_LAUNCH.
+import statistics as _stx
+_gc = {}
+for _k in _gen:
+    _pr = [(g, _rpg_std(g)) for g in _gen[_k] if g["date"] and _rpg_std(g) is not None]
+    _paid = [(g, p) for g, p in _pr if p]
+    _less = [g for g in _gen[_k] if g["date"] and (_rpg_std(g) == 0.0 or g["slug"] in GP_DAY_ONE or g["slug"] in DEMO_NOW or g["slug"] in EA_LAUNCH)]
+    _gc[_k] = (_pr, _paid, _less)
+_gc_keys = sorted([k for k in _gen if _gc[k][1]], key=lambda k: (_stx.median(p for _, p in _gc[k][1]), k))
+_gc_all = [p for k in _gen for _, p in _gc[k][1]]
+_gc_min = min(((g, p) for k in _gen for g, p in _gc[k][1]), key=lambda x: x[1]) if _gc_all else None
+_gc_big = [k for k in _gc_keys if len(_gc[k][1]) >= 3]
+def _gc_usd(x): return f"${x:,.2f}"
+def _gc_med(k): return _stx.median(p for _, p in _gc[k][1])
+def _gc_names(ks): return _and([_gen_meta[k][0] for k in ks])
+_gc_lo_k = [k for k in _gc_big if _gc_med(k) == _gc_med(_gc_big[0])] if _gc_big else []
+_gc_hi_k = [k for k in _gc_big if _gc_med(k) == _gc_med(_gc_big[-1])] if _gc_big else []
+_gc_lo = (_gc_names(_gc_lo_k) + (" are the" if True else "")) if _gc_lo_k else ""
+_gc_hi = _gc_names(_gc_hi_k) + (" are all" if len(_gc_hi_k) > 1 else " are") if _gc_hi_k else ""
+_gc_short = ((f"Of the dated 2027 games with a confirmed US price, the typical standard edition costs {_gc_usd(_stx.median(_gc_all))} (median of {len(_gc_all)} paid games). "
+              + (f"Among genres with three or more priced games, {_gc_lo.lower().replace("rpgs", "RPGs")} cheapest (median {_gc_usd(_gc_med(_gc_big[0]))}), and the highest median, {_gc_usd(_gc_med(_gc_big[-1]))}, is {"shared by " if len(_gc_hi_k) > 1 else "for "}{_gc_names(_gc_hi_k).lower().replace("rpgs", "RPGs")}. " if len(_gc_big) >= 2 and _gc_med(_gc_big[0]) != _gc_med(_gc_big[-1]) else "")
+              + f"{sum(len(_gc[k][2]) for k in _gen)} dated games can be played or tried on launch day without paying full price for a finished game: free to play, Game Pass, a free demo, or an Early Access start.") if _gc_all else "")
+_gc_sec = ((f'<div class="sec-head" id="genre-prices" style="margin-top:28px"><h2>How much do 2027 games cost in each genre?</h2><span class="muted">our data</span></div>'
+    f'<p><strong>Short answer:</strong> {e(_gc_short)}</p>'
+    '<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+    + "".join(f'<th {_CT}>{x}</th>' for x in ("Genre", "Paid games priced", "Typical price (median)", "Cheapest", "Most expensive", "Free, Game Pass, demo or Early Access on day one")) + '</tr></thead><tbody>'
+    + "".join(f'<tr><td {_CD}><a href="#{k}">{e(_gen_meta[k][0])}</a></td><td {_CD} class="mono">{len(_gc[k][1])}</td>'
+              f'<td {_CD} class="mono">{_gc_usd(_stx.median(p for _, p in _gc[k][1]))}</td>'
+              f'<td {_CD}>{_gname(min(_gc[k][1], key=lambda x: x[1])[0])} <span class="mono">{_gc_usd(min(p for _, p in _gc[k][1]))}</span></td>'
+              f'<td {_CD}>{_gname(max(_gc[k][1], key=lambda x: x[1])[0])} <span class="mono">{_gc_usd(max(p for _, p in _gc[k][1]))}</span></td>'
+              f'<td {_CD}>{(", ".join(_gname(g) + " (" + ("free" if _rpg_std(g) == 0.0 else "Game Pass" if g["slug"] in GP_DAY_ONE else "demo" if g["slug"] in DEMO_NOW else "Early Access") + ")" for g in _gc[k][2][:4]) + (f" and {len(_gc[k][2]) - 4} more" if len(_gc[k][2]) > 4 else "")) or "None yet"}</td></tr>' for k in _gc_keys)
+    + '</tbody></table></div>'
+    f'<p class="muted" style="margin-bottom:0">How we work this out: only games with an exact 2027 day and a confirmed US standard-edition price (the first price on the publisher\'s store, or reported by two trusted outlets) count; free-to-play games are left out of the typical price and listed as a cheaper way in instead. Prices are for the standard edition; deluxe editions cost more. Sorted from the cheapest genre to the most expensive. Which big games to pre-order and which to wait on is on <a href="{href("biggest-games-2027.html", 0)}">the biggest games of 2027</a>; Game Pass launches are on <a href="{href("game-pass-2027.html", 0)}">Game Pass 2027</a>.</p>') if _gc_keys else "")
 _gen_method = (f'<div class="out" id="method" style="margin:28px 0 0"><div class="row"><span><strong>Who checks this list, and how?</strong> '
     f'DayOneDrop is edited by Awais Chaudhary and the ZAWN Technologies team. A game is listed only when its publisher or platform holder confirms it for 2027, or two trusted outlets (such as IGN, GameSpot, Gematsu or Push Square) report it; leaks and retailer listings never count. '
     f'Each game sits in one genre group, based on the genre its publisher announced. Dates are re-checked every day and after every showcase. '
@@ -4428,7 +4461,7 @@ gen_body = (f'<header class="hero"><div class="wrap"><span class="kicker">By gen
             f'<div style="overflow-x:auto"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr><th style="text-align:left;padding:6px">Genre</th><th style="text-align:left;padding:6px">Next game</th><th style="text-align:left;padding:6px">Date</th></tr></thead><tbody>'
             + "".join(f'<tr><td style="padding:6px;border-top:1px solid var(--rule)"><a href="#{k}">{e(_gen_meta[k][0])}</a></td><td style="padding:6px;border-top:1px solid var(--rule)">{_gname(_gen_next[k]) if _gen_next[k] else "No exact date yet"}</td><td style="padding:6px;border-top:1px solid var(--rule)" class="mono">{e(short_date(_gen_next[k])) if _gen_next[k] else "-"}</td></tr>' for k in _gen)
             + '</tbody></table></div>'
-            + _gs_sec +
+            + _gs_sec + _gc_sec +
             f'<div class="sec-head" style="margin-top:28px"><h2>Are there any sports games coming out in 2027?</h2></div>'
             f'<p>Only party sports games so far: {_sports_txt}. No yearly sports series (football, soccer, basketball) has a 2027 edition dated yet. Football Manager 27 already came out on 10 November 2026. EA\'s current editions came out in 2026: College Football 27 on 9 July 2026 (PS5, Xbox Series X|S, PC) and EA Sports FC 27 on 25 September 2026 (also on Switch 2). The yearly 2027 editions are normally revealed a few months before launch, so expect news in spring and summer 2027.</p>'
             f'<p>For racing and driving games, {_sport_race} See <a href="{href("racing-games-2027.html", 0)}">every racing game of 2027</a>, or <a href="{href("games-like-forza-horizon.html", 0)}">games like Forza Horizon</a> to play now.</p>'
@@ -4491,6 +4524,7 @@ if _gm_line: gen_faq.append(("Which genre has the most games in each month of 20
 gen_faq.append(("What is the next 2027 game in each genre?", "; ".join(f"{_gen_meta[k][0]}: {_gen_next[k]['title']} ({nice_date(_gen_next[k])})" for k in _gen if _gen_next[k]) + "."))
 gen_faq.append(("Which 2027 game should I look forward to in each genre?", _gp_short))
 gen_faq.append(("Which genre has the most settled 2027 release dates?", _gs_short))
+if _gc_short: gen_faq.append(("Which genre of 2027 games is the cheapest?", _gc_short))
 gen_faq.append(("Which genre has the most 2027 games on Switch 2?", f"{_gen_meta[_gen_top['Switch 2']][0]}, with {sum(1 for g in _gen[_gen_top['Switch 2']] if 'Switch 2' in g['platforms'])} games."))
 page("games-by-genre-2027.html", "Upcoming Games 2027 by Genre: Horror, Shooters, RPGs, Sports | DayOneDrop",
      f"Every 2027 game by genre: horror, shooters, RPGs, roguelites, survival, fighting, platformers and sims, plus the next game in each genre. Checked {UPDATED}."[:160],
@@ -7114,6 +7148,34 @@ _tga_night_rows = "".join(
     f'<tr><td {_TD}><strong>{_gname(g)}</strong><br><span class="muted">{e(", ".join(g["platforms"]) or "Platforms not announced")}</span></td>'
     f'<td {_TD}>{e(t)}</td><td {_TD} style="white-space:nowrap">{e(nice_date(g) if g["date"] else (g["window"] or "2027"))}</td>'
     f'<td {_TD}>{e(_risk_tier(g)[1])}</td></tr>' for g, t in _tga_night)
+# 2 Jan 2027 recovery/AdSense pass: 'since the show' follow-up, computed from each game's dated history in games.json (lines after 10 Dec 2026).
+def _tga_pd(s):
+    for _f in ("%d %b %Y", "%d %B %Y"):
+        try: return datetime.datetime.strptime(s, _f).date()
+        except Exception: pass
+    return None
+_tga_since = []
+for _g, _t in _tga_night:
+    _after = [h for h in (_g.get("history") or []) if (_tga_pd(h.get("when", "")) or datetime.date(2000, 1, 1)) > _tga_d]
+    _moved = [h for h in _after if any(k in h.get("text", "").lower() for k in ("delay", "moved", "pushed", "new date", "now out"))]
+    _tga_since.append((_g, _after, _moved))
+_tga_held = [g for g, a, m in _tga_since if not m]
+_tga_news = [(g, a) for g, a, m in _tga_since if a]
+_tga_days_since = (_tga_today - _tga_d).days
+_tga_dated_since = sorted([g for g, a, m in _tga_since if g["date"]], key=lambda g: g["date"])
+_tga_gap = sorted((datetime.date.fromisoformat(g["date"]) - _tga_d).days for g in _tga_dated_since)
+_tga_sq = (f"{_tga_days_since} days after the show, " + ("all " if len(_tga_held) == len(_tga_since) else f"{len(_tga_held)} of the ") + f"{len(_tga_since)} games on our 2027 board that had news on the night still have the same date or window"
+           + (f"; {len(_tga_since) - len(_tga_held)} moved" if len(_tga_held) < len(_tga_since) else ", and none has been delayed")
+           + (f". Follow-up news came for {_and([g['title'] + ' (' + a[-1]['when'] + ')' for g, a in _tga_news])}; details are in the table" if _tga_news else "")
+           + (f". The first game dated on the night, {_tga_dated_since[0]['title']}, is out on {nice_date(_tga_dated_since[0])}; the typical gap from the show to launch for the {len(_tga_gap)} games with an exact day is {int(_stx.median(_tga_gap))} days." if _tga_gap else "."))
+_tga_since_rows = "".join(
+    f'<tr><td {_TD}><strong>{_gname(g)}</strong></td><td {_TD} style="white-space:nowrap">{e(nice_date(g) if g["date"] else (g["window"] or "2027"))}</td>'
+    f'<td {_TD}>{"Moved: " + e(m[-1]["text"]) if m else ("Held" + (". " + e(a[-1]["when"]) + ": " + e(a[-1]["text"]) if a else ", no news since"))}</td>'
+    f'<td {_TD} class="mono" style="white-space:nowrap">{e(_tga_left(g)) if g["date"] else "No day yet"}</td></tr>' for g, a, m in _tga_since)
+_tga_since_sec = (f'<div class="sec-head" id="since" style="margin-top:28px"><h2>Have the dates set at The Game Awards 2026 held since the show?</h2><span class="muted">our tracker</span></div>'
+    f'<p><strong>Short answer:</strong> {e(_tga_sq)}</p>'
+    f'<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.95rem"><thead><tr><th style="text-align:left;padding:6px">Game</th><th style="text-align:left;padding:6px">Date now</th><th style="text-align:left;padding:6px">Since 10 December</th><th style="text-align:left;padding:6px">Countdown</th></tr></thead><tbody>{_tga_since_rows}</tbody></table></div>'
+    f'<p class="muted" style="margin-bottom:28px">How we track this: every game\'s date is re-checked each day against the publisher and trusted outlets, and any change is logged with its date in the game\'s history on our board; this table reads that log. A show date usually holds for the first few weeks; the real test is the month before launch, so the rows with the shortest countdown matter most. Delays across the year are on <a href="{href("delayed-games-2027.html", 0)}">delayed games of 2027</a>, and every date is on the <a href="{href("calendar.html", 0)}">2027 release calendar</a>. Last checked {e(UPDATED)}.</p>')
 _tga_quick = (f"Grand Theft Auto 6 won Game of the Year at The Game Awards 2026 (10 December, Los Angeles) and took 8 awards in all, including the fan-voted Player's Voice. "
               f"Big Walk won 3 and Pokémon Pokopia 2. Most Anticipated Game went to The Witcher 4, which is aimed at 2028, so none of the four 2027 nominees won. "
               f"For 2027, the show set exact days for {len(_tga_new_day)} games on our board, including "
@@ -7158,7 +7220,7 @@ tga_body = (f'<header class="hero"><div class="wrap"><span class="kicker">The Ga
     f'Resident Evil Requiem\'s story DLC, Echoes of Spencer, was dated March 2027 (VGC, PC Guide, Dexerto); it is DLC, so it is not a separate row on our main board. '
     f'Not 2027: The Witcher 4, the BioShock remake, Dead Rising: Wreckoning and Hazelight\'s next game all point to 2028.</p>'
     f'<p style="margin-bottom:28px">Every date above is on the <a href="{href("calendar.html", 0)}">2027 release calendar</a>, which you can subscribe to.</p>'
-    f'<div class="sec-head"><h2>Did a 2027 game win Most Anticipated Game?</h2></div>'
+    + _tga_since_sec + f'<div class="sec-head"><h2>Did a 2027 game win Most Anticipated Game?</h2></div>'
     f'<p>No. The Witcher 4 won, and CD Projekt is aiming for 2028. The four 2027 nominees all lost, but each still has a date or window: '
     + "; ".join(f"{_gname(g)}, {e(nice_date(g) if g['date'] else (g['window'] or '2027'))}" + (f" ({_tga_left(g)})" if g["date"] else "") for g in sorted(_tga_ma, key=lambda g: g["date"] or "9999"))
     + f'. Fable is the first of them.</p></div></section>'
@@ -7181,6 +7243,7 @@ tga_faq = [
     ("Which games were announced for 2027 at The Game Awards 2026?", "Games revealed at the show, or given a 2027 date or window there, include " + _and([g["title"] for g, t in _tga_night if any(k in t for k in ("Announced", "Revealed", "announced for"))][:8]) + "."),
     ("Who won Best RPG at The Game Awards 2026?", "The Blood of Dawnwalker."),
     ("Who won Best Independent Game at The Game Awards 2026?", "Big Walk, which also won Games for Impact and Best Multiplayer Game. Orbitals won Best Debut Indie Game."),
+    ("Have any Game Awards 2026 release dates been delayed?", _tga_sq),
     ("When is The Game Awards 2027?", "Not announced yet. The show is usually held in early to mid December; we will add the date when it is confirmed."),
 ]
 page("game-awards-2026.html", "The Game Awards 2026 Winners and Every 2027 Date Announced",
