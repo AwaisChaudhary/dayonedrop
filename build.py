@@ -4164,7 +4164,43 @@ _rpg_d1_sec = (f'<div class="sec-head" id="day-one"><h2>Which 2027 RPGs are wort
     + f'<div class="sec-head" id="method"><h2>Who checks this page, and how?</h2></div>'
     f'<div class="out" style="margin-bottom:28px"><div class="row"><span>DayOneDrop is edited by Awais Chaudhary and the ZAWN Technologies team. A game is listed as an RPG when its publisher announces it as one; a date or price goes on the page only when the publisher, or two trusted outlets (IGN, GameSpot, Eurogamer, VGC, RPG Site, Gematsu, Push Square and the like), confirm it. '
     f'We re-check dates every day and change this page the day something moves. Last checked {e(UPDATED)}. Read our <a href="{href("about.html", 0)}#editorial">editorial policy</a> or <a href="{href("contact.html", 0)}">tell us about a mistake</a>.</span></div></div>')
-_rpg_quick += " Our day-one picks and the total cost are below."
+# quality pass 2 Jan 2027: big RPGs (with a guide) that launch within 7 days of each other, and which to start first (from _rpg_call)
+_rpg_bg = sorted([g for g in _rpg if g["page"] and g["date"] and datetime.date.fromisoformat(g["date"]) >= datetime.date.fromisoformat(UPDATED)], key=lambda g: (g["date"], g["title"]))
+_rpg_cl = []
+for _g in _rpg_bg:
+    if _rpg_cl and (datetime.date.fromisoformat(_g["date"]) - datetime.date.fromisoformat(_rpg_cl[-1][-1]["date"])).days <= 7: _rpg_cl[-1].append(_g)
+    else: _rpg_cl.append([_g])
+_rpg_cl = [c for c in _rpg_cl if len(c) > 1]
+def _rpg_dm(d): return _dm(datetime.date.fromisoformat(d))
+def _rpg_cl_other(c):
+    a = datetime.date.fromisoformat(c[0]["date"]); b = datetime.date.fromisoformat(c[-1]["date"])
+    return [g for g in _rpg if g["date"] and not g["page"] and a <= datetime.date.fromisoformat(g["date"]) <= b]
+_RPG_WHY = {"Just play it": "it is free to play, so it costs nothing to start", "Safe day-one pick": "it is the safest day-one buy of the group",
+            "Play it on Game Pass first": "it is on Game Pass on launch day, so on Xbox or PC it costs no extra", "Try the free demo first": "a free demo is out now, so you can decide before paying",
+            "Day one if you are new to it": "it is a good buy if you never played the original"}
+def _rpg_cl_read(c):
+    first = sorted(c, key=lambda g: (_rpg_call(g)[0], g["date"]))[0]
+    lbl = _rpg_call(first)[1]
+    why = _RPG_WHY.get(lbl, "it launches first")
+    rest = [g for g in c if g is not first]
+    same = [g["title"] for g in rest if _rpg_call(g)[1] == lbl == "Play it on Game Pass first"]
+    wait = [g["title"] for g in rest if _rpg_call(g)[0] >= 3]
+    return (f"Start with {first['title']}: {why}. "
+            + (f"{_and(same)} {'is' if len(same) == 1 else 'are'} on Game Pass on day one too, so one subscription covers {'both' if len(same) == 1 else 'all ' + str(len(same) + 1)}. " if same else "")
+            + (f"Let reviews decide on {_and(wait)}." if wait else ("" if same else f"Then {_and([g['title'] for g in rest])}.")))
+_rpg_cl_html = ((f'<div class="sec-head" id="same-week"><h2>Which big 2027 RPGs launch back to back, and which should I start first?</h2><span class="muted">our read · {len(_rpg_cl)}</span></div>'
+    f'<p><strong>Short answer:</strong> {len(_rpg_cl)} times by the end of ' + MONTHS[int(_rpg_cl[-1][-1]["date"][5:7]) - 1] + ', two or more big RPGs land back to back, each seven days or less after the one before. The biggest pile-up is '
+    + (lambda c: f'{_and([g["title"] for g in c])} ({e(_rpg_dm(c[0]["date"]))} to {e(_rpg_dm(c[-1]["date"]))})')(max(_rpg_cl, key=len))
+    + '. Each of these games can take weeks, so pick one to start. Our pick for each group follows the same rules as the day-one table above: free or Game Pass first, then a safe buy, and let reviews decide on the rest.</p>'
+    '<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+    f'<th {_TH}>Week</th><th {_TH}>Big RPGs (our day-one call)</th><th {_TH}>Smaller RPGs the same days</th><th {_TH}>Which to start first</th></tr></thead><tbody>'
+    + "".join(f'<tr><td {_TD} style="white-space:nowrap">{e(_rpg_dm(c[0]["date"]))} to {e(_rpg_dm(c[-1]["date"]))}</td><td {_TD}>'
+              + "<br>".join(f'{_gname(g)} · {e(short_date(g))} · <span class="muted">{e(_rpg_call(g)[1])}</span>' for g in c)
+              + f'</td><td {_TD}>' + (e(", ".join(g["title"] for g in _rpg_cl_other(c))) or "–") + f'</td><td {_TD}><strong class="amber">{e(_rpg_cl_read(c))}</strong></td></tr>' for c in _rpg_cl)
+    + '</tbody></table></div>'
+    f'<p class="muted" style="margin-bottom:28px">"Big RPGs" are the ones with a full DayOneDrop guide; a group is a run of big RPGs where each launches seven days or less after the one before. Dates are the first launch on any console. This is our opinion, not a review. See every clash across all genres on <a href="{href("release-clashes-2027.html", 0)}">2027 release clashes</a>, or check if you have time for them all in the <a href="{href("backlog-planner-2027.html", 0)}">backlog planner</a>.</p>')
+    if _rpg_cl else "")
+_rpg_quick += " Our day-one picks, the total cost and which same-week RPG to start first are below."
 rpg_body = (f'<header class="hero"><div class="wrap"><span class="kicker">RPGs</span>'
             f'<h1>Every RPG coming in 2027:<br><span class="amber">{len(_rpg)} games, dates and consoles.</span></h1>'
             f'<p class="lead">2027 is packed with role-playing games: Persona 4 Revival, Fable, Final Fantasy VII Revelation, Exodus, Kingdom Hearts IV and more. Here is every one we track, in release order, with a filter for your console.</p>'
@@ -4176,7 +4212,7 @@ rpg_body = (f'<header class="hero"><div class="wrap"><span class="kicker">RPGs</
             + AD.format("rpg-mid") +
             f'<section><div class="wrap" id="rpg-list"><div class="sec-head"><h2>When do the 2027 RPGs come out?</h2><span class="muted">{len(_rpg)}</span></div>{_rpg_secs}'
             f'<p class="empty" id="rpg-none" hidden>No tracked 2027 RPGs match that filter yet.</p></div></section>'
-            f'<section><div class="wrap">{_rpg_d1_sec}'
+            f'<section><div class="wrap">' + _rpg_d1_sec.replace('<div class="sec-head" id="method">', _rpg_cl_html + '<div class="sec-head" id="method">', 1) +
             f'<div class="sec-head"><h2>When is the big RPG crunch of 2027?</h2><span class="mono amber">{_rb_n} in 30 days</span></div>'
             f'<p>From {e(_dm(_rb_start))} to {e(_dm(_rb_end))} 2027, {_rb_n} RPGs launch. If you want to finish one before the next arrives, plan this stretch first.</p>'
             f'<div class="out" style="margin-bottom:28px">' + "".join(f'<div class="row"><span>{_gname(g)}</span><b>{e(nice_date(g))}</b></div>' for g in _rb_games) + '</div>'
@@ -4246,6 +4282,7 @@ rpg_faq += [
     ("What turn-based RPGs come out in 2027?", (", ".join(f"{g['title']} ({nice_date(g)})" for g in _rpg_tb) + ".") if _rpg_tb else "None confirmed yet."),
 ]
 rpg_faq += [
+    ("Which big 2027 RPGs come out back to back?", (" ".join(_and([g["title"] for g in c]) + f" ({_rpg_dm(c[0]['date'])} to {_rpg_dm(c[-1]['date'])}). {_rpg_cl_read(c)}" for c in _rpg_cl)) if _rpg_cl else "None of the big dated RPGs are within a week of each other."),
     ("Which 2027 RPGs should I buy on day one?", _rpg_d1_lead + " Each game's call and the reason for it are in our day-one table."),
 ]
 if _rpg_spend:
@@ -7711,6 +7748,62 @@ _tb_tbl = ('<div style="overflow-x:auto"><table class="gen-table" style="width:1
            '<th style="padding:6px">No exact date</th><th style="text-align:left;padding:6px">Biggest one</th></tr></thead><tbody>'
            + "".join(f'<tr><td {_tc}>{e(p)}</td><td class="mono" {_tc[:-1]};text-align:center">{len(_nd_pc[p])}</td><td {_tc}>{e(next((g["title"] for g in _nd_pc[p] if g["page"]), "-"))}</td></tr>' for p in PLATS)
            + '</tbody></table></div>')
+# quality pass 2 Jan 2027: how far ahead do games announce their day? Measured on January + February 2027 launches
+# (nearly all of them already have a day, so the sample is close to complete), from the history entry that set the current day.
+import statistics as _stats
+def _tb_lead(g):
+    d = datetime.date.fromisoformat(g["date"]); tgt = f"{d.day} {MONTHS[d.month - 1]} {d.year}"
+    for h in g.get("history") or []:
+        if tgt in h.get("text", ""):
+            hd = _hist_date(h.get("when", ""))
+            if hd:
+                a = datetime.date(hd[0], hd[1], hd[2] or 15)   # month-only entries count from the 15th
+                if a <= d: return (d - a).days
+            return None
+    return None
+_tb_ld = [(g, _tb_lead(g)) for g in GAMES if g["date"] and g["date"][:7] in ("2027-01", "2027-02")]
+_tb_ld_n_all = len(_tb_ld); _tb_ld = [(g, v) for g, v in _tb_ld if v is not None]
+def _tb_ld_row(lbl, xs):
+    vs = sorted(v for _g, v in xs)
+    if not vs: return None
+    return (lbl, len(vs), round(_stats.median(vs) / 7), round(vs[0] / 7), round(vs[-1] / 7), sum(v <= 56 for v in vs), round(100 * sum(v <= 56 for v in vs) / len(vs)))
+_tb_ld_big = [x for x in _tb_ld if x[0]["page"]]; _tb_ld_small = [x for x in _tb_ld if not x[0]["page"]]
+_tb_ld_rows = [r for r in (_tb_ld_row("Big games (with a DayOneDrop guide)", _tb_ld_big), _tb_ld_row("Smaller games", _tb_ld_small), _tb_ld_row("All January and February launches", _tb_ld)) if r]
+_tb_ld_wk = {"big": _tb_ld_rows[0][2] if _tb_ld_big else 19, "small": _tb_ld_rows[1][2] if _tb_ld_small else 9}
+def _tb_wend(g):
+    m = g["month"]; return datetime.date(2027, m, [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1])
+_tb_pace = []
+for _g in _nd_g:
+    if (_g.get("window") or "2027").strip() == "2027": continue
+    _wk = _tb_ld_wk["big" if _g["page"] else "small"]
+    _by = _tb_wend(_g) - datetime.timedelta(weeks=_wk)
+    _tb_pace.append((_by, _g, _wk))
+_tb_pace.sort(key=lambda x: (x[0], x[1]["title"]))
+_tb_behind = [x for x in _tb_pace if x[0] < _TD]
+_tb_pace_rows = [x for x in _tb_pace if x[1]["month"] <= 6]
+def _tb_pace_call(by):
+    w = (by - _TD).days // 7
+    if by < _TD: return "Behind the usual pace"
+    return "Due any time now" if w <= 2 else f"Normal for about {w} more weeks"
+_tb_ld_html = ((f'<div class="sec-head" id="lead-time" style="margin-top:28px"><h2>How far ahead do games announce their release day?</h2><span class="muted">our data</span></div>'
+    f'<p><strong>Short answer:</strong> about {_tb_ld_wk["small"]} weeks ahead for smaller games and about {_tb_ld_wk["big"]} weeks for the big ones. '
+    f'We measured it on the {len(_tb_ld)} January and February 2027 launches where our change log shows when the current day was announced (of {_tb_ld_n_all} dated for those two months). '
+    f'Only {_tb_ld_rows[-1][5]} of them ({_tb_ld_rows[-1][6]}%) got their day eight weeks or less before launch. ' + (f'By that measure, {len(_tb_behind)} of the {len(_tb_pace)} games here with a month or season are already later than usual, and ' if _tb_behind else f'None of the {len(_tb_pace)} games here with a month or season is behind that pace yet, though ') + (f'{_tb_pace_rows[0][1]["title"]} is the next to run out of time.</p>' if _tb_pace_rows and not _tb_behind else 'the table below shows which.</p>')
+    + '<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+    f'<th {_TH}>Group</th><th style="padding:6px">Games</th><th style="padding:6px">Typical lead (median)</th><th style="padding:6px">Shortest</th><th style="padding:6px">Longest</th><th style="padding:6px">Dated 8 weeks or less ahead</th></tr></thead><tbody>'
+    + "".join(f'<tr><td {_tc}>{e(r[0])}</td><td class="mono" {_tc[:-1]};text-align:center">{r[1]}</td><td class="mono" {_tc[:-1]};text-align:center">{r[2]} weeks</td>'
+              f'<td class="mono" {_tc[:-1]};text-align:center">{r[3]} weeks</td><td class="mono" {_tc[:-1]};text-align:center">{r[4]} weeks</td><td class="mono" {_tc[:-1]};text-align:center">{r[5]} ({r[6]}%)</td></tr>' for r in _tb_ld_rows)
+    + '</tbody></table></div>'
+    + (f'<p>What that means for the games on this page that are due by June. "Usual day news by" is the end of the publisher\'s window minus the typical lead for a game of its size; after that date, a game that wants to hit its window is later than most were.</p>'
+       '<div style="overflow-x:auto;margin-bottom:12px"><table class="gen-table" style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'
+       f'<th {_TH}>Game</th><th {_TH}>Window now</th><th {_TH}>Usual day news by</th><th {_TH}>Our read</th></tr></thead><tbody>'
+       + "".join(f'<tr><td {_tc}>{_gname(g)}' + (' <span class="muted">(delayed before)</span>' if g["status"] == "delayed" else "") + f'</td><td {_tc}>{e(g.get("window") or "2027")}</td>'
+                 f'<td class="mono" {_tc[:-1]};white-space:nowrap">{e(_dnice(by.isoformat()))}</td><td {_tc}><strong class="amber">{e(_tb_pace_call(by))}</strong></td></tr>' for by, g, wk in _tb_pace_rows)
+       + '</tbody></table></div>' if _tb_pace_rows else "")
+    + f'<p class="muted" style="margin-bottom:28px">How we count: the lead is the gap between the change-log entry that first gave the current day and the launch day; where a source only gives the month of the news, we count from the 15th. "Big games" are the ones with a full DayOneDrop guide. '
+      f'January and February are used because almost every game due then already has a day; later months would only include the games that announced early. This is a pattern, not a rule: some games, like The End of History (dated two weeks ahead), announce very late, and a game behind the pace is not confirmed as delayed. '
+      f'Window ends: "Early 2027" and "Q1 2027" count as 31 March, "Spring 2027" as 30 April, "First half" and "Q2" as 30 June.</p>')
+    if len(_tb_ld_rows) == 3 else "")
 _tb_shows = [
     ("10 December 2026", "The Game Awards 2026", "Done. See what it changed above."),
     ("Late January 2027", "Xbox Developer Direct", "Not announced. The last two aired on 23 January 2025 and 22 January 2026."),
@@ -7766,7 +7859,7 @@ tb_body = (f'<header class="hero"><div class="wrap"><span class="kicker">No date
                          for lbl, grp in (("Got an exact day", _tb_tga_dated), ("New game, dated", [x for x in _tb_tga_new if x[0]["date"]]), ("New game, no day yet", _tb_tga_newnd), ("Shown again, still no day", _tb_tga_still)) for g, h in grp)
                + '</tbody></table></div>'
                f'<p class="muted">Dated games are on the <a href="{href("calendar.html", 0)}">2027 calendar</a>; the full show recap is on our <a href="{href("game-awards-2026.html", 0)}">Game Awards 2026 page</a>.</p>') if _tb_tga_all else "") +
-           _tb_rd_html +
+           _tb_rd_html + _tb_ld_html +
            f'<div class="sec-head" style="margin-top:28px"><h2>How many undated 2027 games are on each console?</h2></div>{_tb_tbl}'
            f'<div class="sec-head" style="margin-top:28px"><h2>When does MLB The Show 27 come out?</h2></div>'
            f'<p>Not announced yet. Sony and San Diego Studio confirmed MLB The Show 27 on the PlayStation Blog on 17 November 2026, but gave no release date and no console list. They did confirm that the Tech Test returns for the first time since MLB The Show 23, with details "in the new year", and that Now and Later Packs earned in MLB The Show 26 Diamond Dynasty turn into The Show Packs when you sign in to MLB The Show 27 on the same console account. Recent games in the series launched in March, so some outlets expect March 2027, but that is a guess, not a date. We add it to the board as soon as Sony confirms a date and consoles.</p>'
@@ -7799,6 +7892,7 @@ tb_faq = [
     ("Which games announced at The Game Awards 2026 have no release date?", (_and_list([f"{g['title']} ({nice_date(g)})" for g, h in _tb_tga_newnd]) + ".") if _tb_tga_newnd else "None: every new game came with a date."),
     ("Which undated 2027 games could slip to 2028?", (f"In our read, {len(_tb_risk)} of them: " + _tb_rd_names((6, "Real 2028 risk"), 6) + ". They were already delayed into 2027 and still give no season. This is our opinion from each game's track record, not a confirmed delay.") if _tb_risk else "None stand out right now."),
     ("Which undated 2027 games are safest bets?", f"{len(_tb_soon)} look solid: " + "; ".join(f"{g['title']} ({g.get('window') or '2027'})" for g in sorted(_tb_soon, key=lambda g: (not g['page'], g['month'], g['title']))[:6]) + ". They have a promise on record or a spring window that has never moved."),
+    ("How far ahead do games announce their release date?", (f"For January and February 2027 launches, smaller games got their exact day about {_tb_ld_wk['small']} weeks ahead (median) and big games about {_tb_ld_wk['big']} weeks ahead. Only {_tb_ld_rows[-1][6]}% were dated eight weeks or less before launch." + (f" {len(_tb_behind)} undated games with a window are already past that usual point: " + _and_list([x[1]['title'] for x in _tb_behind[:6]]) + "." if _tb_behind else "")) if len(_tb_ld_rows) == 3 else "Usually two to five months ahead; big games announce earlier than small ones."),
     ("What does 'spring 2027' mean for a release date?", "It is the publisher's own window, usually March to May. The exact day is still to come, so it can still move."),
 ]
 page("games-without-release-date-2027.html", f"2027 Games With No Release Date Yet: All {len(_nd_g)} by Console",
